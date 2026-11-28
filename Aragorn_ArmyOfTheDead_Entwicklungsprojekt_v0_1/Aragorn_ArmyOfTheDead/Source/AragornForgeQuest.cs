@@ -660,6 +660,11 @@ namespace AragornArmy
                     "[Aragorn] Cannot recover the smithy: vanilla defs absent.");
 
             IntVec3 center = map.Center;
+            var recoveryCells = new List<IntVec3>();
+            for (int z = -9; z <= 9; z++)
+            for (int x = -11; x <= 11; x++)
+                recoveryCells.Add(center + new IntVec3(x, 0, z));
+            AragornTrialSitePreparation.RequireSafeClearance(map, recoveryCells);
             for (int z = -9; z <= 9; z++)
             for (int x = -11; x <= 11; x++)
             {
@@ -674,7 +679,8 @@ namespace AragornArmy
                 foreach (Thing t in cell.GetThingList(map).ToList())
                 {
                     if (t == null || !t.Spawned || t is Pawn) continue;
-                    t.Destroy(DestroyMode.Vanish);
+                    if (!t.def.destroyable) t.DeSpawn(DestroyMode.Vanish);
+                    else t.Destroy(DestroyMode.Vanish);
                 }
                 map.terrainGrid.SetTerrain(cell, TerrainDefOf.Soil);
             }

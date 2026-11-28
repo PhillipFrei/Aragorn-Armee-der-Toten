@@ -197,6 +197,12 @@ namespace AragornArmy
             // Never remove a player colonist or Aragorn from an already saved
             // broken map. Clear the three-wide SOUTHERN passage as well, even
             // if the first builder previously generated a partial deep moat.
+            var recoveryCells = new List<IntVec3>();
+            for (int z = -36; z <= 15; z++)
+            for (int x = -16; x <= 16; x++)
+                if (Math.Abs(z) <= 15 || Math.Abs(x) <= 2)
+                    recoveryCells.Add(At(c, x, z));
+            AragornTrialSitePreparation.RequireSafeClearance(map, recoveryCells);
             for (int z = -36; z <= 15; z++)
             for (int x = -16; x <= 16; x++)
             {
@@ -258,7 +264,7 @@ namespace AragornArmy
                 {
                     IntVec3 p = At(c, x * side, -16);
                     if (p.InBounds(map) && p.Standable(map) &&
-                        !p.GetThingList(map).Any(t => t is Building))
+                        !p.GetThingList(map).Any(t => t is Building || AragornTrialSitePreparation.IsProtected(t)))
                     {
                         ThingDef barricade = DefDatabase<ThingDef>
                             .GetNamedSilentFail("Barricade");

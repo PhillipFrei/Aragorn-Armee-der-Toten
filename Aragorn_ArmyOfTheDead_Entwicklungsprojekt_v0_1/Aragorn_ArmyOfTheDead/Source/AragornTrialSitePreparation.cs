@@ -13,6 +13,33 @@ namespace AragornArmy
     // so "if any Building" silently skipped half the intended walls.
     internal static class AragornTrialSitePreparation
     {
+        // Fail BEFORE any terrain, roofs or things are changed. Natural stone
+        // chunks remain ordinary terrain blockers; never erase other loose
+        // items, corpses, player structures, quest objects or occupied holders.
+        public static bool IsProtected(Thing t)
+        {
+            if (t == null || !t.Spawned || t is Pawn) return false;
+            return t.Faction == Faction.OfPlayer || t is Corpse ||
+                t.def.defName.StartsWith("AR_", StringComparison.Ordinal) ||
+                (t.def.category == ThingCategory.Item &&
+                    !t.def.defName.StartsWith("Chunk", StringComparison.Ordinal)) ||
+                (t is IThingHolder holder && holder.GetDirectlyHeldThings()?.Count > 0);
+        }
+
+        public static void RequireSafeClearance(Map map, IEnumerable<IntVec3> cells)
+        {
+            foreach (IntVec3 cell in cells)
+            {
+                if (!cell.InBounds(map))
+                    throw new InvalidOperationException("[Aragorn] Recovery footprint outside map: " + cell);
+                Thing protectedThing = cell.GetThingList(map).FirstOrDefault(IsProtected);
+                if (protectedThing != null)
+                    throw new InvalidOperationException("[Aragorn] Protected object blocks recovery: " +
+                        protectedThing.def.defName + " at " + cell +
+                        ". Move it out of the construction area before retrying.");
+            }
+        }
+
         public static void ClearFootprint(Map map, IntVec3 center,
             int width, int height, int margin = 3, Func<IntVec3, bool> footprint = null)
         {
@@ -39,6 +66,15 @@ namespace AragornArmy
             if (buildableGround == null)
                 throw new InvalidOperationException(
                     "[Aragorn] Vanilla Soil terrain is unavailable.");
+
+            var cells = new List<IntVec3>();
+            for (int z = minZ; z <= maxZ; z++)
+            for (int x = minX; x <= maxX; x++)
+            {
+                IntVec3 cell = new IntVec3(x, 0, z);
+                if (footprint == null || footprint(cell)) cells.Add(cell);
+            }
+            RequireSafeClearance(map, cells);
 
             // 1. Remove existing natural / overhead rock first. If mountain
             // supports disappear while their thick roof remains, vanilla may

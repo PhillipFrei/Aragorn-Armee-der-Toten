@@ -68,3 +68,17 @@ for language in ["German", "English"]:
 print("Blank-map recovery QA OK: failed rescue or forging layouts can be "
       "retried from existing saves, emergency nested prison has dry access, "
       "old Aragorn/smith pawns are not duplicated, full Gizmos remain intact.")
+
+# Recovery must refuse protected objects before any destructive mutation.
+prep = (base / "Source" / "AragornTrialSitePreparation.cs").read_text(encoding="utf-8")
+mech = (base / "Source" / "AragornMechQuest.cs").read_text(encoding="utf-8")
+assert "t is Corpse" in prep and "t.Faction == Faction.OfPlayer" in prep
+assert 'StartsWith("AR_", StringComparison.Ordinal)' in prep
+assert prep.index("RequireSafeClearance(map, cells)") < prep.index("map.roofGrid.SetRoof(cell, null)")
+assert recovery.index("RequireSafeClearance(map, recoveryCells)") < recovery.index("map.roofGrid.SetRoof(p, null)")
+smithy = forge.split("public static Thing BuildRecoverySmithy", 1)[1]
+assert smithy.index("RequireSafeClearance(map, recoveryCells)") < smithy.index("map.roofGrid.SetRoof(cell, null)")
+assert 'Scribe_Values.Look(ref fortressBuilt' in mech
+assert 'PopulateMap(site.Map)' in mech and 'nextPopulateRetryTick' in mech
+assert 'if (!fortressBuilt)' in mech and 'RequireBuilding(map,' in mech
+print("Recovery QA: protected-object preflight and persistent staged mech recovery.")

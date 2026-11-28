@@ -18,6 +18,8 @@ namespace AragornArmy
         private List<Pawn> defenders = new List<Pawn>();
         private bool completed;
         private bool mapPopulated;
+        private bool fortressBuilt;
+        private int nextPopulateRetryTick;
         private int lastPulseTick = -1000000;
         private int savedCount;
         private float frozenThreatPoints;
@@ -34,6 +36,8 @@ namespace AragornArmy
             Scribe_Collections.Look(ref defenders, "arMechDefenders", LookMode.Reference);
             Scribe_Values.Look(ref completed, "arMechCompleted", false);
             Scribe_Values.Look(ref mapPopulated, "arMechMapPopulated", false);
+            Scribe_Values.Look(ref fortressBuilt, "arMechFortressBuilt", false);
+            Scribe_Values.Look(ref nextPopulateRetryTick, "arMechNextPopulateRetryTick", 0);
             Scribe_Values.Look(ref lastPulseTick, "arMechLastPulse", -1000000);
             Scribe_Values.Look(ref savedCount, "arMechEnemyCount", 0);
             Scribe_Values.Look(ref frozenThreatPoints, "arMechThreatPoints", 0f);
@@ -65,8 +69,14 @@ namespace AragornArmy
 
         public override void GameComponentTick()
         {
-            if (completed || !mapPopulated ||
-                Find.TickManager.TicksGame % 60 != 0) return;
+            if (completed || Find.TickManager.TicksGame % 60 != 0) return;
+            if (!mapPopulated)
+            {
+                if (quest != null && quest.State == QuestState.Ongoing && site != null && site.HasMap &&
+                    Find.TickManager.TicksGame >= nextPopulateRetryTick)
+                    PopulateMap(site.Map);
+                return;
+            }
             int now = Find.TickManager.TicksGame;
             bool absent = site == null || !site.HasMap ||
                 !AragornThreat.HasPlayerPawns(site.Map);
@@ -102,6 +112,8 @@ namespace AragornArmy
             site = null;
             defenders.Clear();
             mapPopulated = false;
+            fortressBuilt = false;
+            nextPopulateRetryTick = 0;
             savedCount = 0;
             frozenThreatPoints = 0f;
             abandonedSinceTick = -1;
@@ -154,12 +166,27 @@ namespace AragornArmy
         public void PopulateMap(Map map)
         {
             if (map == null || site == null || map.Parent != site || mapPopulated) return;
+            nextPopulateRetryTick = Find.TickManager.TicksGame + 600;
             Faction faction = Faction.OfMechanoids;
             if (faction == null || faction.deactivated) return;
             try
             {
                 // Ruined fortified compound with one central stronghold.
-                IntVec3 center = AragornMechFortBuilder.Build(map, map.Center, faction);
+                IntVec3 center = map.Center;
+                // Old partially populated saves may already have tracked defenders.
+                // Never rebuild or duplicate a battle that has actually begun.
+                if (defenders.Any(p => p != null && (p.Dead || (p.Spawned && p.Map == map))))
+                {
+                    savedCount = Math.Max(savedCount, defenders.Count(p => p != null));
+                    fortressBuilt = true;
+                    mapPopulated = true;
+                    return;
+                }
+                if (!fortressBuilt)
+                {
+                    center = AragornMechFortBuilder.Build(map, map.Center, faction);
+                    fortressBuilt = true;
+                }
                 var parms = new PawnGroupMakerParms {
                     faction = faction,
                     groupKind = PawnGroupKindDefOf.Combat,
@@ -295,8 +322,10 @@ namespace AragornArmy
             ThingDef door = DefDatabase<ThingDef>.GetNamedSilentFail("Door");
             ThingDef steel = ThingDefOf.Steel;
             TerrainDef floor = DefDatabase<TerrainDef>.GetNamedSilentFail("Concrete");
-            IntVec3 center = CellFinder.RandomClosewalkCellNear(near, map, 18);
-            if (wall == null || door == null || steel == null) return center;
+            IntVec3 center = map.Center;
+            if (wall == null || door == null || steel == null || floor == null)
+                throw new InvalidOperationException("[Aragorn] Missing mech fortress building defs.");
+            AragornTrialSitePreparation.ClearFootprint(map, center, 27, 23);
             // Large reinforced rectangular keep, four entrances, hard cover.
             const int rx = 13, rz = 11;
             for (int x = -rx; x <= rx; x++)
@@ -325,8 +354,17 @@ namespace AragornArmy
                 }
                 catch (Exception ex)
                 {
-                    Log.WarningOnce("[Aragorn] Mech fortress block: " + ex.Message, 317786);
+                    throw new InvalidOperationException("[Aragorn] Mech fortress block at " + c, ex);
                 }
+            }
+            for (int x = -rx; x <= rx; x++)
+            for (int z = -rz; z <= rz; z++)
+            {
+                if (Math.Abs(x) != rx && Math.Abs(z) != rz) continue;
+                bool gate = (x == 0 && Math.Abs(z) == rz) ||
+                            (z == 0 && Math.Abs(x) == rx);
+                AragornTrialSitePreparation.RequireBuilding(map,
+                    center + new IntVec3(x, 0, z), gate ? door : wall);
             }
             AragornCryptInteriors.RoofRoom(map, center, -rx, -rz, rx, rz);
             AragornCryptInteriors.RefreshDiscoverableRooms(map);
