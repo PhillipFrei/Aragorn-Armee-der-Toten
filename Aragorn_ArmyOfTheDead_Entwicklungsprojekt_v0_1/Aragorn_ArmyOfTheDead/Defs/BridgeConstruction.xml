@@ -12,5 +12,5 @@
     <rotatable>false</rotatable><size>(1,1)</size><neverMultiSelect>true</neverMultiSelect>
     <building><isEdifice>false</isEdifice><deconstructible>false</deconstructible></building>
   </ThingDef>
-  <JobDef><defName>AR_BuildMoatBridge</defName><driverClass>AragornArmy.JobDriver_BuildMoatBridge</driverClass><reportString>baut die Holzbrücke.</reportString><checkOverrideOnExpire>false</checkOverrideOnExpire></JobDef>
+  <JobDef><defName>AR_BuildMoatBridge</defName><driverClass>AragornArmy.JobDriver_BuildMoatBridge</driverClass><reportString>baut die Holzbrücke.</reportString></JobDef>
 </Defs>

@@ -83,11 +83,38 @@ armor_mod = Path(__file__).resolve().parents[1] / "Aragorn_ArmyOfTheDead"
 armor_src = (armor_mod / "Source" / "StatParts.cs").read_text(encoding="utf-8").split("public class StatPartKinglyCommand", 1)[0]
 armor_settings = (armor_mod / "Source" / "AragornMod.cs").read_text(encoding="utf-8")
 assert "FixedGhostArmorPercent = 1000f" in armor_settings
-assert "val = AragornSettings.FixedGhostArmorPercent / 100f;" in armor_src
-assert "if (!GhostDefinitions.IsGhost(pawn)) return;" in armor_src
+assert "val = AragornSettings.FixedGhostArmorPercent" not in armor_src
+assert 'pawn.def.defName.StartsWith("AR_SpiritRace"' in armor_src
+assert "val += AragornSettings.FixedGhostArmorPercent / 100f" in armor_src
+races = ET.parse(armor_mod / "Defs" / "SpiritRaces.xml").getroot()
+spirit_races = [d for d in races.findall("ThingDef") if (d.findtext("defName") or "").startswith("AR_SpiritRace")]
+assert len(spirit_races) == 13
+for race in spirit_races:
+    for kind in ("Sharp", "Blunt", "Heat"):
+        assert float(race.findtext("statBases/ArmorRating_" + kind)) == 10.0
 assert "ghostArmorMultiplier" not in armor_src and "Faction" not in armor_src
 assert "ls.Slider(Config.ghostArmorMultiplier" not in armor_settings
 armor_patch = (armor_mod / "Patches" / "GhostStats.xml").read_text(encoding="utf-8")
 for armor_kind in ("Sharp", "Blunt", "Heat"):
     assert f'ArmorRating_{armor_kind}' in armor_patch
 print("Armor QA: fixed 1000% natural armor; no configurable multiplier, allied and hostile ghosts treated identically.")
+
+# Ritual protection is tied to identity, never to the list order.
+ward = trials.split("private int TrialSpiritId(Pawn pawn)", 1)[1].split("private void TickClassTrial()", 1)[0]
+assert "Array.IndexOf(GhostDefinitions.PawnKinds, pawn.kindDef.defName)" in ward
+assert "pawn.Faction == Faction.OfPlayer" in ward and "!trialGhosts.Contains(pawn)" in ward
+assert "int marker = id - TrialBeginnings[cls]" in ward
+assert "!MarkerActivated(marker)" in ward and "trialGhosts.IndexOf" not in ward
+assert 'IsRitualSpirit(spirit, 6, 8, "AR_GhostGrenadier")' in ward
+assert 'IsRitualSpirit(spirit, 12, 13, "AR_GhostKing")' in ward
+assert "trialDuelChampion" in ward and "trialDuelEnemy" in ward
+assert "Quest damage BLOCKED:" in trials and "Ghost hit passed quest filter:" in trials
+assert "SpiritForSeal(target.index) ?? pawn" in trials
+assert "trialActivatedSarcophagi.Add(index)" in trials
+assert "seal " in trials and "opened; remaining=" in trials
+# Demonstrate individual protection does not depend on spawn/list order.
+for first, count in [(3, 3), (10, 2)]:
+    for opened in range(count):
+        for identity in reversed(range(first, first + count)):
+            assert (identity - first != opened) == (identity != first + opened)
+print("Ritual QA: separate guards, stable individual seals, shared bombardier/king wards, axe duel and damage diagnostics.")

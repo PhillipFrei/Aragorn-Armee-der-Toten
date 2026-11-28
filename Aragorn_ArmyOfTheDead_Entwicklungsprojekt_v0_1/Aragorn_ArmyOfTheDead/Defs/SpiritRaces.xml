@@ -7,6 +7,9 @@
     <label>Schwertgeist</label>
     <description>Ein beschworener, körperloser Geisterkrieger. Trägt eine fest gebundene Waffe, aber keine wechselbare Kleidung und verrichtet keine Arbeit.</description>
     <statBases>
+      <ArmorRating_Sharp>10</ArmorRating_Sharp>
+      <ArmorRating_Blunt>10</ArmorRating_Blunt>
+      <ArmorRating_Heat>10</ArmorRating_Heat>
       <MoveSpeed>4.6</MoveSpeed>
       <FilthRate>0</FilthRate>
       <Wildness>0</Wildness>
@@ -57,6 +60,9 @@
     <label>Schwertgeist</label>
     <description>Ein beschworener, körperloser Geisterkrieger. Trägt eine fest gebundene Waffe, aber keine wechselbare Kleidung und verrichtet keine Arbeit.</description>
     <statBases>
+      <ArmorRating_Sharp>10</ArmorRating_Sharp>
+      <ArmorRating_Blunt>10</ArmorRating_Blunt>
+      <ArmorRating_Heat>10</ArmorRating_Heat>
       <MoveSpeed>4.6</MoveSpeed>
       <FilthRate>0</FilthRate>
       <Wildness>0</Wildness>
@@ -107,6 +113,9 @@
     <label>Schwertgeist</label>
     <description>Ein beschworener, körperloser Geisterkrieger. Trägt eine fest gebundene Waffe, aber keine wechselbare Kleidung und verrichtet keine Arbeit.</description>
     <statBases>
+      <ArmorRating_Sharp>10</ArmorRating_Sharp>
+      <ArmorRating_Blunt>10</ArmorRating_Blunt>
+      <ArmorRating_Heat>10</ArmorRating_Heat>
       <MoveSpeed>4.6</MoveSpeed>
       <FilthRate>0</FilthRate>
       <Wildness>0</Wildness>
@@ -157,6 +166,9 @@
     <label>Bogenschütze</label>
     <description>Ein beschworener, körperloser Geisterkrieger. Trägt eine fest gebundene Waffe, aber keine wechselbare Kleidung und verrichtet keine Arbeit.</description>
     <statBases>
+      <ArmorRating_Sharp>10</ArmorRating_Sharp>
+      <ArmorRating_Blunt>10</ArmorRating_Blunt>
+      <ArmorRating_Heat>10</ArmorRating_Heat>
       <MoveSpeed>4.6</MoveSpeed>
       <FilthRate>0</FilthRate>
       <Wildness>0</Wildness>
@@ -207,6 +219,9 @@
     <label>Bogenschütze</label>
     <description>Ein beschworener, körperloser Geisterkrieger. Trägt eine fest gebundene Waffe, aber keine wechselbare Kleidung und verrichtet keine Arbeit.</description>
     <statBases>
+      <ArmorRating_Sharp>10</ArmorRating_Sharp>
+      <ArmorRating_Blunt>10</ArmorRating_Blunt>
+      <ArmorRating_Heat>10</ArmorRating_Heat>
       <MoveSpeed>4.6</MoveSpeed>
       <FilthRate>0</FilthRate>
       <Wildness>0</Wildness>
@@ -257,6 +272,9 @@
     <label>Bogenschütze</label>
     <description>Ein beschworener, körperloser Geisterkrieger. Trägt eine fest gebundene Waffe, aber keine wechselbare Kleidung und verrichtet keine Arbeit.</description>
     <statBases>
+      <ArmorRating_Sharp>10</ArmorRating_Sharp>
+      <ArmorRating_Blunt>10</ArmorRating_Blunt>
+      <ArmorRating_Heat>10</ArmorRating_Heat>
       <MoveSpeed>4.6</MoveSpeed>
       <FilthRate>0</FilthRate>
       <Wildness>0</Wildness>
@@ -307,6 +325,9 @@
     <label>Bombardier</label>
     <description>Ein beschworener, körperloser Geisterkrieger. Trägt eine fest gebundene Waffe, aber keine wechselbare Kleidung und verrichtet keine Arbeit.</description>
     <statBases>
+      <ArmorRating_Sharp>10</ArmorRating_Sharp>
+      <ArmorRating_Blunt>10</ArmorRating_Blunt>
+      <ArmorRating_Heat>10</ArmorRating_Heat>
       <MoveSpeed>4.6</MoveSpeed>
       <FilthRate>0</FilthRate>
       <Wildness>0</Wildness>
@@ -357,6 +378,9 @@
     <label>Bombardier</label>
     <description>Ein beschworener, körperloser Geisterkrieger. Trägt eine fest gebundene Waffe, aber keine wechselbare Kleidung und verrichtet keine Arbeit.</description>
     <statBases>
+      <ArmorRating_Sharp>10</ArmorRating_Sharp>
+      <ArmorRating_Blunt>10</ArmorRating_Blunt>
+      <ArmorRating_Heat>10</ArmorRating_Heat>
       <MoveSpeed>4.6</MoveSpeed>
       <FilthRate>0</FilthRate>
       <Wildness>0</Wildness>
@@ -407,6 +431,9 @@
     <label>Axtgeist</label>
     <description>Ein beschworener, körperloser Geisterkrieger. Trägt eine fest gebundene Waffe, aber keine wechselbare Kleidung und verrichtet keine Arbeit.</description>
     <statBases>
+      <ArmorRating_Sharp>10</ArmorRating_Sharp>
+      <ArmorRating_Blunt>10</ArmorRating_Blunt>
+      <ArmorRating_Heat>10</ArmorRating_Heat>
       <MoveSpeed>4.6</MoveSpeed>
       <FilthRate>0</FilthRate>
       <Wildness>0</Wildness>
@@ -457,6 +484,9 @@
     <label>Axtgeist</label>
     <description>Ein beschworener, körperloser Geisterkrieger. Trägt eine fest gebundene Waffe, aber keine wechselbare Kleidung und verrichtet keine Arbeit.</description>
     <statBases>
+      <ArmorRating_Sharp>10</ArmorRating_Sharp>
+      <ArmorRating_Blunt>10</ArmorRating_Blunt>
+      <ArmorRating_Heat>10</ArmorRating_Heat>
       <MoveSpeed>4.6</MoveSpeed>
       <FilthRate>0</FilthRate>
       <Wildness>0</Wildness>
@@ -507,6 +537,9 @@
     <label>Verfluchter Hauptmann</label>
     <description>Ein beschworener, körperloser Geisterkrieger. Trägt eine fest gebundene Waffe, aber keine wechselbare Kleidung und verrichtet keine Arbeit.</description>
     <statBases>
+      <ArmorRating_Sharp>10</ArmorRating_Sharp>
+      <ArmorRating_Blunt>10</ArmorRating_Blunt>
+      <ArmorRating_Heat>10</ArmorRating_Heat>
       <MoveSpeed>4.0</MoveSpeed>
       <FilthRate>0</FilthRate>
       <Wildness>0</Wildness>
@@ -557,6 +590,9 @@
     <label>Verfluchter Hauptmann</label>
     <description>Ein beschworener, körperloser Geisterkrieger. Trägt eine fest gebundene Waffe, aber keine wechselbare Kleidung und verrichtet keine Arbeit.</description>
     <statBases>
+      <ArmorRating_Sharp>10</ArmorRating_Sharp>
+      <ArmorRating_Blunt>10</ArmorRating_Blunt>
+      <ArmorRating_Heat>10</ArmorRating_Heat>
       <MoveSpeed>4.0</MoveSpeed>
       <FilthRate>0</FilthRate>
       <Wildness>0</Wildness>
@@ -607,6 +643,9 @@
     <label>König der Toten</label>
     <description>Ein beschworener, körperloser Geisterkrieger. Trägt eine fest gebundene Waffe, aber keine wechselbare Kleidung und verrichtet keine Arbeit.</description>
     <statBases>
+      <ArmorRating_Sharp>10</ArmorRating_Sharp>
+      <ArmorRating_Blunt>10</ArmorRating_Blunt>
+      <ArmorRating_Heat>10</ArmorRating_Heat>
       <MoveSpeed>4.3</MoveSpeed>
       <FilthRate>0</FilthRate>
       <Wildness>0</Wildness>

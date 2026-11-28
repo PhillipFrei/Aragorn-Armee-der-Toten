@@ -7,10 +7,10 @@ import xml.etree.ElementTree as ET
 
 root = Path(__file__).resolve().parents[1]
 mod = root / "Aragorn_ArmyOfTheDead"
-name = "Aragorn_Armee_der_Toten_v0.39.8-dev1_Komplettmod.zip"
+name = "Aragorn_Armee_der_Toten_v0.39.8-dev2_Komplettmod.zip"
 out = root / "dist" / name
 meta = ET.parse(mod / "About" / "About.xml").getroot()
-assert meta.findtext("name") == "Aragorn – Armee der Toten (v0.39.8-dev1)"
+assert meta.findtext("name") == "Aragorn – Armee der Toten (v0.39.8-dev2)"
 assert meta.findtext("packageId") == "aragorn.armyofthedead"
 assembly = mod / "1.6" / "Assemblies" / "Aragorn_ArmyOfTheDead.dll"
 if not assembly.is_file() or assembly.stat().st_size < 4096:
@@ -45,5 +45,5 @@ with zipfile.ZipFile(out) as z:
     assert all(n.startswith("Aragorn_ArmyOfTheDead/") for n in names)
     assert "Aragorn_ArmyOfTheDead/1.6/Assemblies/Aragorn_ArmyOfTheDead.dll" in names
     assert "Aragorn_ArmyOfTheDead/About/About.xml" in names
-    assert z.read("Aragorn_ArmyOfTheDead/About/About.xml").find(b"v0.39.8-dev1") >= 0
+    assert z.read("Aragorn_ArmyOfTheDead/About/About.xml").find(b"v0.39.8-dev2") >= 0
 print("PACKAGE OK:", out, "-", len(names), "files;", out.stat().st_size, "bytes")

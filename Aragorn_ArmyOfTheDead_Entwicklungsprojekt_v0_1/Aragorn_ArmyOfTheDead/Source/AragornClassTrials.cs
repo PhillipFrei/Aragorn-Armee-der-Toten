@@ -168,6 +168,9 @@ namespace AragornArmy
             if (index < 0 || index >= trialMarkers.Count ||
                 trialActivatedSarcophagi.Contains(index)) return;
             trialActivatedSarcophagi.Add(index);
+            Log.Message("[Aragorn] Trial " + (ClassNumber(trialIndex) + 1) +
+                " seal " + (index + 1) + " opened; remaining=" + RemainingMarkers +
+                "; spirit=" + (SpiritForSeal(index)?.kindDef?.defName ?? "shared ritual"));
             Thing thing = trialMarkers[index];
             if (thing != null && thing.Spawned)
             {
@@ -615,16 +618,14 @@ namespace AragornArmy
                 Find.LetterStack.ReceiveLetter(
                     AragornText.T("AR_OathGraves_ArcherFreedTitle"),
                     AragornText.F("AR_OathGraves_ArcherFreedBody", target.index + 1),
-                    LetterDefOf.ThreatBig, trialGhosts.Count > target.index
-                        ? trialGhosts[target.index] : pawn);
+                    LetterDefOf.ThreatBig, SpiritForSeal(target.index) ?? pawn);
             }
             else if (cls == 4)
             {
                 Find.LetterStack.ReceiveLetter(
                     AragornText.T("AR_OathGraves_CaptainAwakesTitle"),
                     AragornText.F("AR_OathGraves_CaptainAwakesBody", target.index + 1),
-                    LetterDefOf.ThreatBig, trialGhosts.Count > target.index
-                        ? trialGhosts[target.index] : pawn);
+                    LetterDefOf.ThreatBig, SpiritForSeal(target.index) ?? pawn);
             }
         }
 
@@ -683,50 +684,84 @@ namespace AragornArmy
                 pawn, MessageTypeDefOf.ThreatBig);
         }
 
-        // Enforced 1v1: spectators and other attackers cannot hurt duelists
-        // and the King is protected until all three seals are broken.
-        public bool AllowTrialDamage(Thing target, Thing attacker)
+        // Stable identity: the PawnKind, not position in a mutable save list,
+        // determines the individual grave. Wards never apply to Profaned guards
+        // or player-summoned spirits. Legacy shared rituals are preserved.
+        private int TrialSpiritId(Pawn pawn)
         {
-            if (!trialCampaignActive || trialMap == null || target == null ||
-                target.Map != trialMap) return true;
-            if (IsQuestSarcophagus(target)) return false;
+            if (pawn == null || pawn.Faction == Faction.OfPlayer ||
+                !GhostDefinitions.IsGhost(pawn) || !trialGhosts.Contains(pawn))
+                return -1;
+            return Array.IndexOf(GhostDefinitions.PawnKinds, pawn.kindDef.defName);
+        }
+
+        private Pawn SpiritForSeal(int index)
+        {
+            if (index < 0 || trialIndex < 0) return null;
+            int cls = ClassNumber(trialIndex);
+            if (cls != 1 && cls != 4) return null;
+            int identity = TrialBeginnings[cls] + index;
+            if (identity >= TrialEnds[cls]) return null;
+            return trialGhosts.FirstOrDefault(p => TrialSpiritId(p) == identity);
+        }
+
+        private bool IsRitualSpirit(Pawn pawn, int first, int end, string legacyKind)
+        {
+            int id = TrialSpiritId(pawn);
+            if (id >= first && id < end) return true;
+            return pawn != null && pawn.Faction != Faction.OfPlayer &&
+                trialGhosts.Contains(pawn) && pawn.kindDef?.defName == legacyKind;
+        }
+
+        public string TrialDamageBlockReason(Thing target, Thing attacker)
+        {
+            if (!trialCampaignActive || trialIndex < 0 || trialMap == null ||
+                target == null || target.Map != trialMap) return null;
+            if (IsQuestSarcophagus(target)) return "indestructible sarcophagus";
 
             int cls = ClassNumber(trialIndex);
             Pawn spirit = target as Pawn;
-            if (cls == 1 && !LegacyTrial && spirit != null)
+            // Each archer/captain owns one fixed seal. Missing or unknown
+            // identities must not create permanent invulnerability.
+            if ((cls == 1 || cls == 4) && !LegacyTrial)
             {
-                int i = trialGhosts.IndexOf(spirit);
-                if (i >= 0 && !MarkerActivated(i)) return false;
+                int id = TrialSpiritId(spirit);
+                int marker = id - TrialBeginnings[cls];
+                if (id >= TrialBeginnings[cls] && id < TrialEnds[cls] &&
+                    marker < trialMarkers.Count && trialMarkers[marker] != null &&
+                    !trialMarkers[marker].Destroyed && !MarkerActivated(marker))
+                    return "sealed individual grave " + (marker + 1);
             }
             if (cls == 2 && RemainingMarkers > 0 &&
-                spirit != null && trialGhosts.Contains(spirit)) return false;
-            if (cls == 4 && !LegacyTrial && spirit != null)
-            {
-                int i = trialGhosts.IndexOf(spirit);
-                if (i >= 0 && !MarkerActivated(i)) return false;
-            }
-            if (cls == 5 && spirit != null &&
-                trialGhosts.Count > 0 && spirit == trialGhosts[0] &&
-                (RemainingMarkers > 0 ||
-                    (!LegacyTrial && trialKingPhase < 5))) return false;
+                IsRitualSpirit(spirit, 6, 8, "AR_GhostGrenadier"))
+                return "bombardier shared seals; remaining=" + RemainingMarkers;
+            if (cls == 5 && IsRitualSpirit(spirit, 12, 13, "AR_GhostKing") &&
+                (RemainingMarkers > 0 || (!LegacyTrial && trialKingPhase < 5)))
+                return "king ritual; phase=" + trialKingPhase + ", seals=" + RemainingMarkers;
 
+            // Sword ghosts have no ward: they spawn after opening their grave.
+            // Axe ritual: only the current champion and designated enemy duel.
             if (cls != 3 || trialDuelEnemy == null ||
+                !GhostDefinitions.IsGhost(trialDuelEnemy) ||
+                trialDuelEnemy.Faction == Faction.OfPlayer ||
+                !trialGhosts.Contains(trialDuelEnemy) ||
                 !trialDuelEnemy.Spawned || trialDuelEnemy.Dead ||
-                trialDuelEnemy.Downed) return true;
+                trialDuelEnemy.Downed) return null;
 
-            // Sacred 1v1: only the current champion and duel spirit
-            // may hurt each other. Spectators cannot kill either one.
             bool championReady = trialDuelChampion != null &&
                 trialDuelChampion.Spawned && !trialDuelChampion.Dead &&
                 !trialDuelChampion.Downed;
-            if (target == trialDuelEnemy)
-                return championReady && attacker == trialDuelChampion;
-            if (target == trialDuelChampion && championReady)
-                return attacker == trialDuelEnemy;
-            if (attacker == trialDuelEnemy)
-                return championReady && target == trialDuelChampion;
-            return true;
+            if (target == trialDuelEnemy && (!championReady || attacker != trialDuelChampion))
+                return "axe duel: only designated champion may hit the spirit";
+            if (target == trialDuelChampion && championReady && attacker != trialDuelEnemy)
+                return "axe duel: champion protected from spectators";
+            if (attacker == trialDuelEnemy && (!championReady || target != trialDuelChampion))
+                return "axe duel: spirit may only hit champion";
+            return null;
         }
+
+        public bool AllowTrialDamage(Thing target, Thing attacker) =>
+            TrialDamageBlockReason(target, attacker) == null;
 
         private void TickClassTrial()
         {
@@ -951,8 +986,26 @@ namespace AragornArmy
             ref DamageWorker.DamageResult __result)
         {
             var game = Current.Game?.GetComponent<AragornGame>();
-            if (game == null || game.AllowTrialDamage(__instance, dinfo.Instigator))
+            string reason = game?.TrialDamageBlockReason(__instance, dinfo.Instigator);
+            if (reason == null)
+            {
+                if (__instance is Pawn allowed && GhostDefinitions.IsGhost(allowed))
+                    Log.WarningOnce("[Aragorn] Ghost hit passed quest filter: " +
+                        allowed.kindDef.defName + " id=" + allowed.thingIDNumber +
+                        " damage=" + dinfo.Def?.defName + " amount=" + dinfo.Amount,
+                        Gen.HashCombineInt(allowed.thingIDNumber, 392751));
                 return true;
+            }
+            if (__instance is Pawn blocked)
+            {
+                string diagnostic = "[Aragorn] Quest damage BLOCKED: " +
+                    blocked.kindDef?.defName + " id=" + blocked.thingIDNumber +
+                    " reason=" + reason + " damage=" + dinfo.Def?.defName +
+                    " amount=" + dinfo.Amount;
+                if (Prefs.DevMode) Log.Message(diagnostic);
+                else Log.WarningOnce(diagnostic, Gen.HashCombineInt(
+                    blocked.thingIDNumber, reason.GetHashCode()));
+            }
             __result = new DamageWorker.DamageResult();
             return false;
         }
