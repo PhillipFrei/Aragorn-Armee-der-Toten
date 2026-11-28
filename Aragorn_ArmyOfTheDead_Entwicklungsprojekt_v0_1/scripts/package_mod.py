@@ -23,7 +23,7 @@ required += [f"Textures/Aragorn/Spirits/AR_Ghost_{i:02d}_{direction}.png"
 required += [f"Textures/Aragorn/Gizmos/{icon}.png" for icon in
              ("BeginReforging","DevComplete","GhostTrial","GuardForge",
               "KingsLightning","RecallGhosts","SummonGhosts","SwordWhirl")]
-required += ["Textures/Aragorn/Buildings/BridgeWorksite.png", "About/ModIcon.png", "About/Preview.png", "Textures/Things/Weapons/Anduril.png",
+required += ["Textures/Aragorn/Buildings/BridgeWorksite.png", "About/ModIcon.png", "About/Preview.png", "Textures/Aragorn/Weapons/Anduril_Reforged.png",
              "Textures/Things/Weapons/AR_KingSpectralStaff.png"]
 for rel in required:
     if not (mod / rel).is_file():
