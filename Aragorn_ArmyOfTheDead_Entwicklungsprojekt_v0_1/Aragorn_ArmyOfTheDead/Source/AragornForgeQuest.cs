@@ -391,12 +391,13 @@ namespace AragornArmy
                     "and generating the golden hall.");
                 try
                 {
-                    forge = AndurilForgeBuilder.Build(map, map.Center, site.Faction);
+                    if (forge == null || !forge.Spawned || forge.Map != map)
+                        forge = AndurilForgeBuilder.Build(map, map.Center, site.Faction);
                     if (forge == null || !forge.Spawned)
                         throw new InvalidOperationException(
                             "Forge workbench not created in generated golden hall.");
                 }
-                catch (Exception layoutEx)
+                catch (Exception layoutEx) when (!(layoutEx is AragornTrialSitePreparation.ProtectedClearanceException))
                 {
                     // The fallback is intentionally small and independent of
                     // the large footprint/roof system. The smith and Anduril

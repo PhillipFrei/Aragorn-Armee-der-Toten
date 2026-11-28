@@ -21,6 +21,8 @@ namespace AragornArmy
         private List<Pawn> guards = new List<Pawn>();
         private bool siteCreated;
         private bool encounterCreated;
+        private bool rescueLayoutBuilt;
+        private int guardGroupsCompleted;
         private bool completed;
         private int nextRetryTick;
         private bool rescueOfferLetterSent;
@@ -122,6 +124,8 @@ namespace AragornArmy
             Scribe_Collections.Look(ref guards, "arRescueGuards", LookMode.Reference);
             Scribe_Values.Look(ref siteCreated, "arRescueSiteCreated");
             Scribe_Values.Look(ref encounterCreated, "arRescueEncounterCreated");
+            Scribe_Values.Look(ref rescueLayoutBuilt, "arRescueLayoutBuilt", false);
+            Scribe_Values.Look(ref guardGroupsCompleted, "arRescueGuardGroupsCompleted", 0);
             Scribe_Values.Look(ref completed, "arRescueCompleted");
             Scribe_Values.Look(ref nextRetryTick, "arRescueRetryTick");
             Scribe_Values.Look(ref rescueOfferLetterSent, "arRescueOfferLetterSent", false);
@@ -225,6 +229,8 @@ namespace AragornArmy
             guards.Clear();
             siteCreated = false;
             encounterCreated = false;
+            rescueLayoutBuilt = false;
+            guardGroupsCompleted = 0;
             rescueOfferLetterSent = false;
             abandonedSinceTick = -1;
             moatRequiresPreparation = false;
@@ -319,8 +325,25 @@ namespace AragornArmy
 
             try
             {
+                // Earlier versions spawn the captive only after the layout.
+                // Keep that layout even if the remaining population failed.
+                if (captive != null && (captive.Dead || captive.Destroyed))
+                {
+                    Finish(QuestEndOutcome.Fail);
+                    return;
+                }
+                if (!rescueLayoutBuilt && ((captive != null && captive.Spawned && captive.Map == map) ||
+                    map.mapPawns.AllPawnsSpawned.Any(p => p != null && !p.Dead &&
+                        GhostDefinitions.IsAragorn(p) && p.Faction != Faction.OfPlayer)))
+                    rescueLayoutBuilt = true;
+                // Old partial saves do not have group progress. Preserve their
+                // recorded defenders rather than deleting or duplicating them.
+                if (guardGroupsCompleted == 0 && guards.Any(p => p != null))
+                    guardGroupsCompleted = 6;
                 IntVec3 guardPost;
-                IntVec3 prisonCell;
+                IntVec3 prisonCell = map.Center;
+                if (!rescueLayoutBuilt)
+                {
                 try
                 {
                     Log.Message("[Aragorn] Rescue map stage 1: clearing terrain " +
@@ -332,7 +355,7 @@ namespace AragornArmy
                     Log.Message("[Aragorn] Rescue map stage 2: moat, " +
                         "barricades and nested prison complete.");
                 }
-                catch (Exception layoutException)
+                catch (Exception layoutException) when (!(layoutException is AragornTrialSitePreparation.ProtectedClearanceException))
                 {
                     Log.Error("[Aragorn] Main rescue fortress construction " +
                         "failed. Switching to emergency rescue prison. " +
@@ -341,6 +364,8 @@ namespace AragornArmy
                         map, out guardPost);
                     moatRequiresPreparation = false;
                     moatCrossingPrepared = true; // emergency land path is open
+                }
+                rescueLayoutBuilt = true;
                 }
                 PawnGenerationRequest request = new PawnGenerationRequest(aragornKind,
                     faction: null, forceGenerateNewPawn: true,
@@ -379,21 +404,19 @@ namespace AragornArmy
                 // A failed prior attempt may have spawned some guards but
                 // never marked the encounter complete. Do not duplicate them
                 // every time the recovery logic runs.
-                foreach (Pawn orphan in guards.Where(p =>
-                    p != null && p.Spawned && p.Map == map).ToList())
-                {
-                    orphan.Destroy(DestroyMode.Vanish);
-                }
-                guards.Clear();
+                // A successfully spawned group is recorded before its Lord is
+                // assigned. Retrying never destroys existing or defeated guards.
                 List<IntVec3> archerPosts = AragornRescueMoatFortress.ArcherPosts(map);
                 int perArcherPost = Math.Max(2, (count + 3) / 4);
                 for (int i = 0; i < archerPosts.Count; i++)
                 {
+                    if (guardGroupsCompleted > i) continue;
                     IntVec3 at = archerPosts[i];
                     List<Pawn> archers = ProfanedEncounterUtility.SpawnThemedGuards(
                         map, at, guardFaction, perArcherPost, "archers",
                         AragornRescueMoatFortress.ArcherCoverPositions(map, i));
                     guards.AddRange(archers);
+                    guardGroupsCompleted = i + 1;
                     if (archers.Count > 0)
                         LordMaker.MakeNewLord(guardFaction,
                             new LordJob_DefendPoint(at, wanderRadius: 2f,
@@ -408,12 +431,15 @@ namespace AragornArmy
                 int perSkeletonFlank = Math.Max(3, count / 5);
                 foreach (bool east in new[] { false, true })
                 {
+                    int groupIndex = east ? 5 : 4;
+                    if (guardGroupsCompleted > groupIndex) continue;
                     IntVec3 post = map.Center +
                         new IntVec3(east ? 9 : -9, 0, 0);
                     List<Pawn> skeletons = ProfanedEncounterUtility.SpawnThemedGuards(
                         map, post, guardFaction, perSkeletonFlank, "skeletons",
                         AragornRescueMoatFortress.SkeletonPositions(map, east));
                     guards.AddRange(skeletons);
+                    guardGroupsCompleted = groupIndex + 1;
                     if (skeletons.Count > 0)
                         LordMaker.MakeNewLord(guardFaction,
                             new LordJob_DefendPoint(post, wanderRadius: 2.5f,
@@ -422,8 +448,11 @@ namespace AragornArmy
                             map, skeletons);
                 }
                 if (guards.Count == 0)
+                {
+                    guardGroupsCompleted = 0;
                     throw new InvalidOperationException(
                         "No Profaned defenders spawned on the rescue map.");
+                }
                 Log.Message("[Aragorn] Rescue map stage 4: " +
                     guards.Count + " Profaned bowmen/skeletons spawned.");
                 encounterCreated = true;
@@ -550,6 +579,8 @@ namespace AragornArmy
                 guards.Clear();
                 siteCreated = false;
                 encounterCreated = false;
+                rescueLayoutBuilt = false;
+                guardGroupsCompleted = 0;
                 abandonedSinceTick = -1;
                 moatRequiresPreparation = false;
                 moatCrossingPrepared = false;

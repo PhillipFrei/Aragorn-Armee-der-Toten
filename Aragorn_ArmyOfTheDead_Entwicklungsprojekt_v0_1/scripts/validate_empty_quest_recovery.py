@@ -82,3 +82,14 @@ assert 'Scribe_Values.Look(ref fortressBuilt' in mech
 assert 'PopulateMap(site.Map)' in mech and 'nextPopulateRetryTick' in mech
 assert 'if (!fortressBuilt)' in mech and 'RequireBuilding(map,' in mech
 print("Recovery QA: protected-object preflight and persistent staged mech recovery.")
+
+# Persistent rescue construction and group progress prevent destructive retries.
+assert 'Scribe_Values.Look(ref rescueLayoutBuilt' in rescue
+assert 'Scribe_Values.Look(ref guardGroupsCompleted' in rescue
+assert 'if (!rescueLayoutBuilt)' in rescue
+assert 'guardGroupsCompleted = i + 1' in rescue
+assert 'guardGroupsCompleted = groupIndex + 1' in rescue
+assert 'orphan.Destroy' not in rescue
+assert 'ProtectedClearanceException' in prep and 'ProtectedClearanceException' in rescue and 'ProtectedClearanceException' in forge
+assert 'if (forge == null || !forge.Spawned || forge.Map != map)' in forge
+print("Recovery QA: persistent rescue layout and guard groups, protected fallback gates and existing smithy reuse.")

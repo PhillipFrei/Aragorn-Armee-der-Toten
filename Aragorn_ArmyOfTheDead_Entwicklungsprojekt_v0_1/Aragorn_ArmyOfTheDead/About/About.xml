@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ModMetaData>
-  <name>Aragorn – Armee der Toten (v0.39.5-dev2)</name>
+  <name>Aragorn – Armee der Toten (v0.39.5-dev3)</name>
   <author>Aragorn Mod Project</author>
   <packageId>aragorn.armyofthedead</packageId>
   <description>DEUTSCH — Aragorn – Armee der Toten
@@ -10,6 +10,8 @@ Rette Aragorn, schmiede Andúril neu und befreie 13 Geisterkrieger in einer zusa
 ENGLISH — Aragorn – Army of the Dead
 
 Rescue Aragorn, reforge Andúril, and release 13 spectral warriors in a connected quest campaign. Summon an army across six classes and wield the King's Command, devastating lightning strikes, Andúril's sweeping attack, and Aragorn's EMP Storm. Adjust quest difficulty, spirit armor, and abilities in the mod settings.
+
+v0.39.5-dev3: Preserve already built rescue sites, generated guard groups and existing smithy; never bypass protected-object clearance with fallback builders.
 
 v0.39.5-dev2: Protected-object clearance checks and staged mech fortress recovery. Development test build.
 

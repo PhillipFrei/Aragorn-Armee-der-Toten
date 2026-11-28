@@ -13,6 +13,11 @@ namespace AragornArmy
     // so "if any Building" silently skipped half the intended walls.
     internal static class AragornTrialSitePreparation
     {
+        internal sealed class ProtectedClearanceException : InvalidOperationException
+        {
+            public ProtectedClearanceException(string message) : base(message) { }
+        }
+
         // Fail BEFORE any terrain, roofs or things are changed. Natural stone
         // chunks remain ordinary terrain blockers; never erase other loose
         // items, corpses, player structures, quest objects or occupied holders.
@@ -34,7 +39,7 @@ namespace AragornArmy
                     throw new InvalidOperationException("[Aragorn] Recovery footprint outside map: " + cell);
                 Thing protectedThing = cell.GetThingList(map).FirstOrDefault(IsProtected);
                 if (protectedThing != null)
-                    throw new InvalidOperationException("[Aragorn] Protected object blocks recovery: " +
+                    throw new ProtectedClearanceException("[Aragorn] Protected object blocks recovery: " +
                         protectedThing.def.defName + " at " + cell +
                         ". Move it out of the construction area before retrying.");
             }
