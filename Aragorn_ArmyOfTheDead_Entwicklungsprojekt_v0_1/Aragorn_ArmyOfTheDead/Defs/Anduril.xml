@@ -6,7 +6,7 @@
     <label>Andúril</label>
     <description>Die Flamme des Westens. Aragorns einzigartige Klinge. Schaltet die Geisterprüfungen, die Beschwörung und den Rundumschlag frei.</description>
     <graphicData>
-      <texPath>Things/Weapons/Anduril</texPath>
+      <texPath>Aragorn/Weapons/Anduril_Reforged</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>1.18</drawSize>
     </graphicData>
