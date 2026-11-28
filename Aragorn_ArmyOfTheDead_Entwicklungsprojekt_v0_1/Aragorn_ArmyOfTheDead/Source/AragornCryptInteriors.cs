@@ -88,19 +88,32 @@ namespace AragornArmy
                     .Where(c => c.x > origin.x + minX && c.x < origin.x + maxX &&
                         c.z > origin.z + minZ && c.z < origin.z + maxZ &&
                         c.InBounds(map) && c.Standable(map) &&
-                        !c.GetThingList(map).Any(t => t is Building || t is Pawn))
+                        !c.GetThingList(map).Any(t => t.Spawned))
                     .DefaultIfEmpty(IntVec3.Invalid).First();
                 if (!support.IsValid || !support.InBounds(map))
                     throw new InvalidOperationException("No safe roof support position.");
                 Build(map, support, column);
             }
+            var roofCells = new List<IntVec3>();
             for (int x = minX; x <= maxX; x++)
             for (int z = minZ; z <= maxZ; z++)
-            {
-                IntVec3 p = At(origin, x, z);
-                if (p.InBounds(map) && RoofSupported(map, p))
-                    map.roofGrid.SetRoof(p, RoofDefOf.RoofConstructed);
-            }
+                roofCells.Add(At(origin, x, z));
+            ApplyVerifiedRoof(map, roofCells);
+        }
+
+        // Do not mark a partially roofed chamber as complete.
+        internal static void ApplyVerifiedRoof(Map map, IEnumerable<IntVec3> cells)
+        {
+            var planned = cells.Distinct().ToList();
+            foreach (IntVec3 p in planned)
+                if (!p.InBounds(map) || !RoofSupported(map, p))
+                    throw new InvalidOperationException("[Aragorn] Unsupported planned roof cell: " + p);
+            foreach (IntVec3 p in planned)
+                map.roofGrid.SetRoof(p, RoofDefOf.RoofConstructed);
+            foreach (IntVec3 p in planned)
+                if (map.roofGrid.RoofAt(p) != RoofDefOf.RoofConstructed)
+                    throw new InvalidOperationException("[Aragorn] Missing planned roof at " + p);
+            Log.Message("[Aragorn] Verified " + planned.Count + " supported roof cells.");
         }
 
         internal static bool RoofSupported(Map map, IntVec3 p)
@@ -192,15 +205,18 @@ namespace AragornArmy
 
         // RimWorld 1.6 exposes Refog(CellRect), not a parameterless Refog.
         // Fog only constructed interiors, never water or an entire outdoor map.
-        public static void RefreshDiscoverableRooms(Map map)
+        public static void RefreshDiscoverableRooms(Map map, Func<IntVec3, bool> scope = null)
         {
             if (map?.fogGrid == null) return;
             map.regionAndRoomUpdater.RebuildAllRegionsAndRooms();
             foreach (IntVec3 p in map.AllCells)
-                if (map.roofGrid.RoofAt(p) == RoofDefOf.RoofConstructed)
+                if ((scope == null || scope(p)) &&
+                    map.roofGrid.RoofAt(p) == RoofDefOf.RoofConstructed &&
+                    p.GetTerrain(map).defName != "WaterDeep")
                     map.fogGrid.Refog(new CellRect(p.x, p.z, 1, 1));
             foreach (IntVec3 p in map.AllCells)
-                if (map.roofGrid.RoofAt(p) == RoofDefOf.RoofConstructed &&
+                if ((scope == null || scope(p)) &&
+                    map.roofGrid.RoofAt(p) == RoofDefOf.RoofConstructed &&
                     GenAdj.CardinalDirections.Any(d => (p + d).InBounds(map) &&
                         map.roofGrid.RoofAt(p + d) == null && !(p + d).Fogged(map)))
                     map.fogGrid.Unfog(p); // exterior wall/door, not the chamber

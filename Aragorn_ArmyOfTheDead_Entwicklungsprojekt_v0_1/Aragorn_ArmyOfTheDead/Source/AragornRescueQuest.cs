@@ -31,6 +31,7 @@ namespace AragornArmy
         // Old already-generated rescue sites retain their previous layout.
         private bool moatRequiresPreparation;
         private bool moatCrossingPrepared;
+        private bool moatExteriorVisibilityUpdated;
 
         public AragornRescueGame(Game game) { }
 
@@ -134,6 +135,8 @@ namespace AragornArmy
                 "arRescueMoatRequiresPreparation", false);
             Scribe_Values.Look(ref moatCrossingPrepared,
                 "arRescueMoatCrossingPrepared", false);
+            Scribe_Values.Look(ref moatExteriorVisibilityUpdated,
+                "arRescueMoatExteriorVisibilityUpdated", false);
             if (Scribe.mode == LoadSaveMode.PostLoadInit && guards == null)
                 guards = new List<Pawn>();
         }
@@ -235,6 +238,7 @@ namespace AragornArmy
             abandonedSinceTick = -1;
             moatRequiresPreparation = false;
             moatCrossingPrepared = false;
+            moatExteriorVisibilityUpdated = false;
             nextRetryTick = Find.TickManager.TicksGame + 600;
             Messages.Message(AragornText.T("AR_Msg_RescueAborted"),
                 MessageTypeDefOf.NeutralEvent);
@@ -352,6 +356,7 @@ namespace AragornArmy
                         map, map.Center, out guardPost);
                     moatRequiresPreparation = true;
                     moatCrossingPrepared = false;
+                    moatExteriorVisibilityUpdated = false;
                     Log.Message("[Aragorn] Rescue map stage 2: moat, " +
                         "barricades and nested prison complete.");
                 }
@@ -584,6 +589,7 @@ namespace AragornArmy
                 abandonedSinceTick = -1;
                 moatRequiresPreparation = false;
                 moatCrossingPrepared = false;
+                moatExteriorVisibilityUpdated = false;
             }
         }
     }

@@ -1049,7 +1049,8 @@ namespace AragornArmy
             {
                 AragornTrialSitePreparation.ClearFootprint(map, map.Center,
                     AragornSwordCryptLayout.Width, AragornSwordCryptLayout.Height,
-                    footprint: AragornSwordCryptLayout.PreparationMask(map));
+                    footprint: AragornSwordCryptLayout.PreparationMask(map),
+                    terrainFootprint: AragornSwordCryptLayout.TerrainMask(map));
                 IntVec3 crypt = AragornSwordCryptLayout.Build(map);
                 AragornCryptInteriors.RefreshDiscoverableRooms(map);
                 return crypt;

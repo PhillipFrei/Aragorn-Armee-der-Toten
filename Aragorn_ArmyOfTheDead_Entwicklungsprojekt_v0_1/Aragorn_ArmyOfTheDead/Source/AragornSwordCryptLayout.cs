@@ -233,6 +233,22 @@ namespace AragornArmy
             return cells.Contains;
         }
 
+        // Keep the natural terrain under the outer rock band. Only the exact
+        // masonry/floor silhouette is normalized; the entrance path is
+        // changed only where otherwise impassable after obstacle removal.
+        public static Func<IntVec3, bool> TerrainMask(Map map)
+        {
+            var grid = CreateBlueprint();
+            var floor = new HashSet<IntVec3>();
+            var approach = new HashSet<IntVec3>();
+            for (int y = 0; y < Height; y++)
+            for (int x = 0; x < Width; x++)
+                if (grid[x, y] != 'R') floor.Add(Cell(map, x, y));
+            for (int x = 0; x <= OffsetX + 1; x++)
+                approach.Add(Cell(map, x, OffsetY + 18));
+            return p => floor.Contains(p) || (approach.Contains(p) && !p.Standable(map));
+        }
+
         public static IntVec3 Build(Map map)
         {
             var grid = CreateBlueprint();
@@ -318,20 +334,33 @@ namespace AragornArmy
                     "BotchJob_ProfanedBrazierDarklight",
                     "BotchJob_ProfanedLantern");
 
-            // Only roof cells with a nearby support; avoids cave-ins. The
-            // original 52x32 walkability structure is otherwise unchanged.
+            // Complete the exact blueprint roof without placing a column
+            // on a sarcophagus or its immediate access cells.
+            var roofCells = new HashSet<IntVec3>();
+            var reserved = new HashSet<IntVec3>();
+            for (int i = 0; i < GraveAnchors.Length; i++)
+            {
+                IntVec3 grave = Grave(map, i);
+                foreach (IntVec3 p in GenRadial.RadialCellsAround(grave, 1.5f, true))
+                    reserved.Add(p);
+            }
             for (int y = 0; y < Height; y++)
             for (int x = 0; x < Width; x++)
+                if (grid[x, y] != 'R') roofCells.Add(Cell(map, x, y));
+            ThingDef column = DefDatabase<ThingDef>.GetNamedSilentFail("Column");
+            foreach (IntVec3 p in roofCells.OrderBy(c => c.z).ThenBy(c => c.x))
             {
-                if (grid[x, y] == 'R') continue;
-                IntVec3 cell = Cell(map, x, y);
-                if (cell.InBounds(map))
-                {
-                    if (!AragornCryptInteriors.RoofSupported(map, cell))
-                        AragornCryptInteriors.Build(map, cell, DefDatabase<ThingDef>.GetNamedSilentFail("Column"));
-                    map.roofGrid.SetRoof(cell, RoofDefOf.RoofConstructed);
-                }
+                if (AragornCryptInteriors.RoofSupported(map, p)) continue;
+                IntVec3 support = GenRadial.RadialCellsAround(p, 3f, true)
+                    .Where(c => roofCells.Contains(c) && !reserved.Contains(c) &&
+                        c.InBounds(map) && c.Standable(map) &&
+                        !c.GetThingList(map).Any(t => t.Spawned))
+                    .DefaultIfEmpty(IntVec3.Invalid).First();
+                if (!support.IsValid)
+                    throw new InvalidOperationException("[Aragorn] No safe sword crypt roof support at " + p);
+                AragornCryptInteriors.Build(map, support, column);
             }
+            AragornCryptInteriors.ApplyVerifiedRoof(map, roofCells);
 
             // Reopen the route from the outside to the entrance.
             for (int x = 0; x <= OffsetX + 1; x++)

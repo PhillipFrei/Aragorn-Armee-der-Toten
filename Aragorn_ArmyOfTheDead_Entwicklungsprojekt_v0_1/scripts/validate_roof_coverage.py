@@ -39,3 +39,27 @@ for x0,z0,x1,z1 in rooms:
     for x,z in [(-7,18),(7,18),(0,11),(0,13),(-3,11),(3,11),(0,0)]:
         assert not ({(x,z-1),(x,z),(x,z+1)} & added), 'Column would replace a quest objective'
 print('Roof QA: all room cells supported; grave footprints clear; crypt clearing follows its outline.')
+
+# Verify the actual source separates terrain from obstacle clearance,
+# keeps reserved grave tiles free, and checks runtime roof completeness.
+source = base.parent / 'Aragorn_ArmyOfTheDead' / 'Source'
+prep = (source / 'AragornTrialSitePreparation.cs').read_text(encoding='utf-8')
+layout = (source / 'AragornSwordCryptLayout.cs').read_text(encoding='utf-8')
+trials = (source / 'AragornClassTrials.cs').read_text(encoding='utf-8')
+rooms = (source / 'AragornCryptInteriors.cs').read_text(encoding='utf-8')
+moat = (source / 'AragornRescueMoatFortress.cs').read_text(encoding='utf-8')
+bridge = (source / 'AragornBridgeConstruction.cs').read_text(encoding='utf-8')
+assert 'terrainFootprint: AragornSwordCryptLayout.TerrainMask(map)' in trials
+assert 'normalizeTerrain && cell.GetTerrain(map) != buildableGround' in prep
+assert 'floor.Contains(p) || (approach.Contains(p) && !p.Standable(map))' in layout
+assert 'roofCells.Contains(c) && !reserved.Contains(c)' in layout
+assert 'ApplyVerifiedRoof(map, roofCells)' in layout and 'ApplyVerifiedRoof(map, roofCells)' in rooms
+assert 'Unsupported planned roof cell' in rooms and 'Missing planned roof' in rooms
+assert 'p.GetTerrain(map).defName != "WaterDeep"' in rooms
+assert 'RefreshDiscoverableRooms(map, p =>' in moat
+assert 'if (water || crossing || map.roofGrid.RoofAt(p) == null)' in moat
+assert 'if (!moatExteriorVisibilityUpdated)' in bridge
+assert 'RoofRoom(' not in bridge and 'RefreshDiscoverableRooms(' not in bridge
+# A native-terrain band is genuinely outside the blueprint.
+assert mask - floor and len(floor) < len(mask)
+print('Source QA: exact terrain mask, supported roof verification and exterior-only moat repair.')

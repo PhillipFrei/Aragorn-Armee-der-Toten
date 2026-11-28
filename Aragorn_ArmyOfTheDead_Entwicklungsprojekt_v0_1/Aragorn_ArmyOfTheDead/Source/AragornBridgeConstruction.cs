@@ -14,11 +14,15 @@ namespace AragornArmy
             if (!moatRequiresPreparation || rescueSite == null || !rescueSite.HasMap) return;
             Map map = rescueSite.Map;
             ThingDef signDef = DefDatabase<ThingDef>.GetNamed("AR_BridgeWorksite");
+            // Fix the exterior once even if a worksite is already present
+            // in an older save. Never roof or refog an explored building
+            // from the bridge construction code.
+            if (!moatExteriorVisibilityUpdated)
+            {
+                AragornRescueMoatFortress.RevealExterior(map);
+                moatExteriorVisibilityUpdated = true;
+            }
             if (map.listerThings.ThingsOfDef(signDef).Count != 0) return;
-            // One-time upgrade of existing moat sites; never rebuild their walls or NPCs.
-            AragornCryptInteriors.RoofRoom(map, map.Center, -13, -10, 13, 10);
-            AragornRescueMoatFortress.RevealExterior(map);
-            AragornCryptInteriors.RefreshDiscoverableRooms(map);
             var sign = (Building_AragornBridge)ThingMaker.MakeThing(signDef);
             sign.finished = moatCrossingPrepared || AragornRescueMoatFortress.CrossingIsPrepared(map);
             GenSpawn.Spawn(sign, AragornRescueMoatFortress.SouthBank(map) + new IntVec3(2, 0, 0), map);

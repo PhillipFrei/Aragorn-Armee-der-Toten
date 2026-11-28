@@ -13,7 +13,7 @@ namespace AragornArmy
         {
             Config = GetSettings<AragornSettings>();
             new Harmony("aragorn.armyofthedead.patch").PatchAll();
-            Log.Message("[Aragorn] v0.39.5-dev3 loaded (persistent rescue phases).");
+            Log.Message("[Aragorn] v0.39.6-dev1 loaded (quest roof, terrain and exterior visibility).");
         }
 
         public override string SettingsCategory() => AragornText.T("AR_Mod_Name");

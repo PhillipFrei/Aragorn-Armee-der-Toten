@@ -166,7 +166,9 @@ namespace AragornArmy
                     "[Aragorn] Guard post blocked inside fortress entrance.");
 
             RevealExterior(map);
-            AragornCryptInteriors.RefreshDiscoverableRooms(map);
+            AragornCryptInteriors.RefreshDiscoverableRooms(map, p =>
+                Math.Abs(p.x - center.x) <= 13 && Math.Abs(p.z - center.z) <= 10);
+            RevealExterior(map);
             Log.Message("[Aragorn] Rescue fortress v0.39.1: 77x65 site, " +
                 "UNBROKEN deep-water moat, four Profaned archer barricade lines, " +
                 "roofed central keep with skeleton defenders and nested 13x9 prison at " +
@@ -299,7 +301,16 @@ namespace AragornArmy
             for (int z = -35; z <= 32; z++)
             {
                 IntVec3 p = At(map.Center, x, z);
-                if (p.InBounds(map) && map.roofGrid.RoofAt(p) == null)
+                if (!p.InBounds(map)) continue;
+                // Old maps can retain constructed roofing over the moat.
+                // Water and the planned bridge route are exterior, never
+                // undiscovered chambers. Leave existing land roofs alone.
+                bool water = p.GetTerrain(map).defName == "WaterDeep";
+                bool crossing = Math.Abs(x) <= 1 &&
+                    z >= -MoatOuterZ && z <= -MoatInnerZ;
+                if (water && map.roofGrid.RoofAt(p) != null)
+                    map.roofGrid.SetRoof(p, null);
+                if (water || crossing || map.roofGrid.RoofAt(p) == null)
                     map.fogGrid.Unfog(p);
             }
         }
@@ -340,6 +351,7 @@ namespace AragornArmy
                 }
                 if (!pos.Standable(map))
                     map.terrainGrid.SetTerrain(pos, road);
+                map.fogGrid.Unfog(pos);
                 if (!pos.Standable(map))
                     throw new InvalidOperationException(
                         "[Aragorn] Rescue crossing cell impassable after building: " +

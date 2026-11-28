@@ -46,7 +46,8 @@ namespace AragornArmy
         }
 
         public static void ClearFootprint(Map map, IntVec3 center,
-            int width, int height, int margin = 3, Func<IntVec3, bool> footprint = null)
+            int width, int height, int margin = 3, Func<IntVec3, bool> footprint = null,
+            Func<IntVec3, bool> terrainFootprint = null)
         {
             if (map == null)
                 throw new ArgumentNullException(nameof(map));
@@ -140,7 +141,8 @@ namespace AragornArmy
 
                 // 3. Replace deep water, marsh, rough stone and other
                 // non-buildable ground BEFORE new floors or walls are placed.
-                if (cell.GetTerrain(map) != buildableGround)
+                bool normalizeTerrain = terrainFootprint == null || terrainFootprint(cell);
+                if (normalizeTerrain && cell.GetTerrain(map) != buildableGround)
                 {
                     map.terrainGrid.SetTerrain(cell, buildableGround);
                     changedTerrain++;
@@ -148,7 +150,7 @@ namespace AragornArmy
 
                 // A rare impassable terrain from another mod must not result
                 // in an incomplete (but seemingly successful) quest building.
-                if (!cell.Standable(map) && !cell.GetThingList(map).Any(t => t is Pawn))
+                if (normalizeTerrain && !cell.Standable(map) && !cell.GetThingList(map).Any(t => t is Pawn))
                     throw new InvalidOperationException(
                         "[Aragorn] Trial construction cell remains blocked: " + cell);
             }
