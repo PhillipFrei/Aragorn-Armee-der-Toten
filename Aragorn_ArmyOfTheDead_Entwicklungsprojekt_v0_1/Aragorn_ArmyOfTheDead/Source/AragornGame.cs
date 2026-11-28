@@ -113,6 +113,7 @@ namespace AragornArmy
                 summoner = null;
             }
 
+            if (Ticks % 600 == 0) GhostDefinitions.RefreshQuestArmorOnLoadedMaps();
             // Upgrade surviving tracked quest combatants in existing saves;
             // leave unrelated Profaned raids and settlements alone.
             foreach (Pawn guard in trialGuards)
@@ -352,7 +353,6 @@ namespace AragornArmy
                 forceBaselinerChance: 1f, dontGiveWeapon: true,
                 maximumAgeTraits: 0, minimumAgeTraits: 0, forceNoGear: true);
             Pawn pawn = PawnGenerator.GeneratePawn(request);
-            GhostDefinitions.EnsureQuestArmor(pawn);
             pawn.Name = new NameSingle(GhostDefinitions.Names[i]);
             if (pawn.story != null)
             {
@@ -382,6 +382,7 @@ namespace AragornArmy
             // ToolUser is non-humanlike but has a real weapon tracker.
             // The original weapon is permanently locked via Harmony patches.
             GhostDefinitions.EnsureGhostWeapon(pawn);
+            GhostDefinitions.EnsureQuestArmor(pawn);
             return pawn;
         }
 

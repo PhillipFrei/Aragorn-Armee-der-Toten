@@ -11,4 +11,5 @@
 Beispiel bei x2: Bewegung +100 %, Abklingzeiten und Zielzeit −50 %. Die tatsächlichen Einzelwerte stehen im Gesundheitstooltip. „Laufen: 100 %“ ist eine Gesundheitskapazität, kein Geschwindigkeitstempo.</AR_KinglyCommand.description>
   <AR_QuestArmor.label>Geisterrüstung</AR_QuestArmor.label>
   <AR_QuestArmor.description>Natürliche Rüstung für Aragorns Geister und Profaned-Missionskämpfer. Erhöht den Rüstungsgrundwert gegen scharfen, stumpfen und Hitzeschaden um 1000 Prozentpunkte. Kein Schild und keine Unverwundbarkeit. Armor Integrity kann die Rüstung abnutzen.</AR_QuestArmor.description>
+  <AR_QuestArmor.stages.0.label>inaktiv</AR_QuestArmor.stages.0.label>
 </LanguageData>

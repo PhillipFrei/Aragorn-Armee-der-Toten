@@ -47,6 +47,10 @@
     <maxSeverity>1</maxSeverity>
     <stages>
       <li>
+        <label>inactive</label>
+      </li>
+      <li>
+        <minSeverity>0.5</minSeverity>
         <statOffsets>
           <ArmorRating_Sharp>10</ArmorRating_Sharp>
           <ArmorRating_Blunt>10</ArmorRating_Blunt>

@@ -79,8 +79,8 @@ Reise mit Aragorn zur markierten Krypta. Besiege den verfluchten Geist und seine
   <AR_Settings_DangerHelp>Gilt für Rettung, Schmiedewellen, Geisterprüfungen und Mechanoidenfestung.</AR_Settings_DangerHelp>
   <AR_Settings_SectionSpirits>GEISTER</AR_Settings_SectionSpirits>
   <AR_Settings_SummonDuration>Beschwörungsdauer: {0} Ingame-Stunden (13 Stunden Abklingzeit)</AR_Settings_SummonDuration>
-  <AR_Settings_Armor>Quest-Rüstungsbuff: +{0} Prozentpunkte (fest)</AR_Settings_Armor>
-  <AR_Settings_ArmorHelp>Alle Geister und erzeugten Profaned-Questgegner erhalten den Rüstungs-Hediff. Er erhöht natürliche Rüstung um 1000 Prozentpunkte; Verschleiß und Ritualschutz bleiben getrennt.</AR_Settings_ArmorHelp>
+  <AR_Settings_Armor>Quest-Rüstungsbuff aktiv (+{0} Prozentpunkte)</AR_Settings_Armor>
+  <AR_Settings_ArmorHelp>Gilt für eigene Geister und Profaned-Missionsgegner, auch bereits erzeugte. Aus: Der Hediff bleibt als inaktive Markierung ohne Rüstungsbonus. Natürliche Rüstung, Verschleiß und Ritualschutz bleiben unverändert.</AR_Settings_ArmorHelp>
   <AR_Settings_KingBuff>Königsbuff: x{0} (schnellere Bewegung, kürzere Angriffs-/Zielzeit)</AR_Settings_KingBuff>
   <AR_Settings_SectionAbilities>FÄHIGKEITEN</AR_Settings_SectionAbilities>
   <AR_Settings_Emp>Aragorns EMP-Sturm: {0} Schaden je Mechanoid (+10 s Betäubung)</AR_Settings_Emp>
@@ -105,7 +105,6 @@ Reise mit Aragorn zur markierten Krypta. Besiege den verfluchten Geist und seine
   <AR_Buff_Note>Werte vor dem Pfeil sind ohne Königsbuff, aber mit allen anderen aktiven Boni berechnet.</AR_Buff_Note>
   <AR_Buff_StatMissing>Statistik in dieser Modliste nicht verfügbar</AR_Buff_StatMissing>
   <AR_Buff_Factor>Faktor</AR_Buff_Factor>
-  <AR_Stat_Armor>Aragorn: fester natürlicher Geisterrüstungswert {0} %</AR_Stat_Armor>
   <AR_Stat_KingSpeed>Königlicher Befehl: x{0} (Bewegung +{1} %)</AR_Stat_KingSpeed>
   <AR_Stat_KingAttack>Königlicher Befehl: x{0} (Angriffs-/Zielzeit −{1} %)</AR_Stat_KingAttack>
   <AR_UI_Cooldown>Abklingzeit: {0} Sekunden.</AR_UI_Cooldown>

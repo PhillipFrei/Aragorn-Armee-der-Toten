@@ -107,11 +107,31 @@ namespace AragornArmy
                 Log.ErrorOnce("[Aragorn] AR_QuestArmor HediffDef missing.", 392760);
                 return;
             }
-            if (pawn.health.hediffSet.HasHediff(armor)) return;
-            pawn.health.AddHediff(armor);
-            if (Prefs.DevMode)
-                Log.Message("[Aragorn] Quest armor added: " + pawn.kindDef?.defName +
-                    " id=" + pawn.thingIDNumber);
+            Hediff effect = pawn.health.hediffSet.GetFirstHediffOfDef(armor);
+            float desired = AragornMod.Config?.questArmorEnabled == false ? 0.01f : 1f;
+            if (effect == null)
+            {
+                effect = HediffMaker.MakeHediff(armor, pawn);
+                effect.Severity = desired;
+                pawn.health.AddHediff(effect);
+            }
+            else if (Math.Abs(effect.Severity - desired) > 0.001f)
+                effect.Severity = desired;
+        }
+
+        // Retain the inactive marker so previously generated quest pawns
+        // can be re-enabled even after they leave their original quest group.
+        // No changes to Armor Integrity's independent wear Hediffs.
+        public static void RefreshQuestArmorOnLoadedMaps()
+        {
+            if (Current.Game == null || Find.Maps == null) return;
+            HediffDef armor = DefDatabase<HediffDef>.GetNamedSilentFail("AR_QuestArmor");
+            if (armor == null) return;
+            foreach (Map map in Find.Maps)
+                foreach (Pawn pawn in map.mapPawns.AllPawnsSpawned)
+                    if (IsGhost(pawn) ||
+                        pawn.health?.hediffSet?.HasHediff(armor) == true)
+                        EnsureQuestArmor(pawn);
         }
 
         // Gives a spectral ToolUser its immutable original weapon.

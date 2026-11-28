@@ -80,14 +80,22 @@ print("All six quest state machines, thirteen protected coffin objectives, "
 # Armor is one ordinary Hediff, not a global StatPart override.
 armor_settings = (base / "Source" / "AragornMod.cs").read_text(encoding="utf-8")
 assert "FixedGhostArmorPercent = 1000f" in armor_settings
-assert "ls.Slider(Config.ghostArmorMultiplier" not in armor_settings
+assert "public bool questArmorEnabled = true;" in armor_settings
+assert 'Scribe_Values.Look(ref questArmorEnabled, "questArmorEnabled", true)' in armor_settings
+assert "ls.CheckboxLabeled" in armor_settings and "ref Config.questArmorEnabled" in armor_settings
+for obsolete in ("armorLevel", "ghostArmorMultiplier", "swordArmor", "archerArmor", "grenadeArmor", "axeArmor", "captainArmor", "kingArmor", "BaseArmorPercent"):
+    assert not re.search(r"\b" + obsolete + r"\b", armor_settings), obsolete
 races = ET.parse(base / "Defs" / "SpiritRaces.xml").getroot()
 spirit_races = [d for d in races.findall("ThingDef") if (d.findtext("defName") or "").startswith("AR_SpiritRace")]
 assert len(spirit_races) == 13
 armor_defs = ET.parse(base / "Defs" / "PawnsAndHediff.xml").getroot()
 armor = next(d for d in armor_defs.findall("HediffDef") if d.findtext("defName") == "AR_QuestArmor")
+stages = armor.findall("stages/li")
+assert len(stages) == 2
+assert stages[0].find("statOffsets") is None
+assert float(stages[1].findtext("minSeverity")) == 0.5
 for kind in ("Sharp", "Blunt", "Heat"):
-    assert float(armor.findtext("stages/li/statOffsets/ArmorRating_" + kind)) == 10.0
+    assert float(stages[1].findtext("statOffsets/ArmorRating_" + kind)) == 10.0
     for race in spirit_races:
         assert float(race.findtext("statBases/ArmorRating_" + kind)) == 0.0
 assert armor.findtext("hediffClass") == "HediffWithComps"
@@ -96,8 +104,15 @@ assert "StatPartGhostNaturalArmor" not in (base / "Patches" / "GhostStats.xml").
 assert "StatPartGhostNaturalArmor" not in (base / "Source" / "StatParts.cs").read_text(encoding="utf-8")
 ghost_defs = (base / "Source" / "GhostDefinitions.cs").read_text(encoding="utf-8")
 assert 'GetNamedSilentFail("AR_QuestArmor")' in ghost_defs
-assert "if (pawn.health.hediffSet.HasHediff(armor)) return;" in ghost_defs
-assert "pawn.health.AddHediff(armor)" in ghost_defs
+assert "GetFirstHediffOfDef(armor)" in ghost_defs
+assert "if (effect == null)" in ghost_defs
+assert "pawn.health.AddHediff(effect)" in ghost_defs
+assert "questArmorEnabled == false ? 0.01f : 1f" in ghost_defs
+assert "RefreshQuestArmorOnLoadedMaps" in ghost_defs
+assert "effect.Severity = desired" in ghost_defs
+assert "AI_IntrinsicArmorWear" not in ghost_defs
+creation = codes.split("public static Pawn CreateGhost", 1)[1].split("private void RefreshKinglyCommand", 1)[0]
+assert creation.index("pawn.health.Reset()") < creation.index("GhostDefinitions.EnsureQuestArmor(pawn)")
 spawns = (base / "Source" / "ProfanedEncounterUtility.cs").read_text(encoding="utf-8")
 assert spawns.count("GhostDefinitions.EnsureQuestArmor(") == 3
 assert "GhostDefinitions.EnsureQuestArmor(pawn)" in codes
