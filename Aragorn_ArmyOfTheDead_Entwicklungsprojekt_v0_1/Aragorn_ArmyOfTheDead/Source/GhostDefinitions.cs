@@ -95,9 +95,24 @@ namespace AragornArmy
         public static bool HasAnduril(Pawn pawn) => IsAragorn(pawn) && pawn.equipment != null &&
             pawn.equipment.Primary != null && pawn.equipment.Primary.def.defName == "AR_Anduril";
 
-        // All 13 spirits use the same global armor slider (v0.29).
-        // Older per-class settings are read for compatibility but no longer applied.
-        public static float ArmorMultiplier(Pawn pawn) => IsGhost(pawn) ? 1f : 0f;
+        // One ordinary health effect for our ghosts and explicitly generated
+        // Profaned quest combatants. Never add it to a whole faction globally.
+        public static void EnsureQuestArmor(Pawn pawn)
+        {
+            if (pawn == null || pawn.Dead || pawn.Destroyed || pawn.health == null)
+                return;
+            HediffDef armor = DefDatabase<HediffDef>.GetNamedSilentFail("AR_QuestArmor");
+            if (armor == null)
+            {
+                Log.ErrorOnce("[Aragorn] AR_QuestArmor HediffDef missing.", 392760);
+                return;
+            }
+            if (pawn.health.hediffSet.HasHediff(armor)) return;
+            pawn.health.AddHediff(armor);
+            if (Prefs.DevMode)
+                Log.Message("[Aragorn] Quest armor added: " + pawn.kindDef?.defName +
+                    " id=" + pawn.thingIDNumber);
+        }
 
         // Gives a spectral ToolUser its immutable original weapon.
         // Also repairs already-summoned ghosts saved while the race was Animal.

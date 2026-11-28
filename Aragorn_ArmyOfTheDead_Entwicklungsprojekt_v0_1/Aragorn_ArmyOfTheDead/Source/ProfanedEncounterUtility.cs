@@ -74,6 +74,7 @@ namespace AragornArmy
                 try
                 {
                     Pawn guard = PawnGenerator.GeneratePawn(new PawnGenerationRequest(kind, faction: faction, canGeneratePawnRelations: false));
+                    GhostDefinitions.EnsureQuestArmor(guard);
                     // The new rescue fortress has five separated guard
                     // rooms/courtyards; distribute existing threat-scaled
                     // enemy count without changing the global danger slider.
@@ -169,6 +170,7 @@ namespace AragornArmy
                 try
                 {
                     Pawn guard = PawnGenerator.GeneratePawn(new PawnGenerationRequest(kind, faction: faction, canGeneratePawnRelations: false));
+                    GhostDefinitions.EnsureQuestArmor(guard);
                     // Every archer unit gets a working bow, not just a
                     // vaguely archer-sounding label.
                     if (role == "archers" && rangedBow != null &&
@@ -258,6 +260,7 @@ namespace AragornArmy
                 try
                 {
                     Pawn pawn = PawnGenerator.GeneratePawn(new PawnGenerationRequest(kind, faction: faction, canGeneratePawnRelations: false));
+                    GhostDefinitions.EnsureQuestArmor(pawn);
                     IntVec3 pos = CellFinder.RandomClosewalkCellNear(edge, map, 12);
                     GenSpawn.Spawn(pawn, pos, map);
                     result.Add(pawn);

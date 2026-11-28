@@ -113,10 +113,17 @@ namespace AragornArmy
                 summoner = null;
             }
 
+            // Upgrade surviving tracked quest combatants in existing saves;
+            // leave unrelated Profaned raids and settlements alone.
+            foreach (Pawn guard in trialGuards)
+                if (guard != null && guard.Spawned && guard.Faction != Faction.OfPlayer)
+                    GhostDefinitions.EnsureQuestArmor(guard);
             foreach (Map map in Find.Maps)
             {
                 foreach (Pawn pawn in map.mapPawns.AllPawnsSpawned)
                 {
+                    if (GhostDefinitions.IsGhost(pawn))
+                        GhostDefinitions.EnsureQuestArmor(pawn);
                     // Captive quest Aragorn is prepared only AFTER joining the player.
                     // This avoids handing Anduril to the prisoner's hostile captors.
                     if (IsPlayerGhost(pawn) && !ghosts.Contains(pawn))
@@ -345,6 +352,7 @@ namespace AragornArmy
                 forceBaselinerChance: 1f, dontGiveWeapon: true,
                 maximumAgeTraits: 0, minimumAgeTraits: 0, forceNoGear: true);
             Pawn pawn = PawnGenerator.GeneratePawn(request);
+            GhostDefinitions.EnsureQuestArmor(pawn);
             pawn.Name = new NameSingle(GhostDefinitions.Names[i]);
             if (pawn.story != null)
             {

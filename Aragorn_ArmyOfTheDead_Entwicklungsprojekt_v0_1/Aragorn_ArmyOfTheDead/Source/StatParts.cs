@@ -3,33 +3,6 @@ using Verse;
 
 namespace AragornArmy
 {
-    // Attached to the three natural armor stats; armor is NOT attached to clothing.
-    public class StatPartGhostNaturalArmor : StatPart
-    {
-        public override void TransformValue(StatRequest req, ref float val)
-        {
-            Pawn pawn = req.Thing as Pawn;
-            // The 13 dedicated races now define their armor in statBases.
-            // Do not overwrite effective armor after Armor Integrity applies wear.
-            // Legacy human-based spirits keep a fixed, wear-aware bonus.
-            if (!GhostDefinitions.IsGhost(pawn) ||
-                pawn.def.defName.StartsWith("AR_SpiritRace", System.StringComparison.Ordinal)) return;
-            var wearDef = DefDatabase<HediffDef>.GetNamedSilentFail("AI_IntrinsicArmorWear");
-            float wear = wearDef == null ? 0f :
-                pawn.health?.hediffSet?.GetFirstHediffOfDef(wearDef)?.Severity ?? 0f;
-            val += AragornSettings.FixedGhostArmorPercent / 100f *
-                UnityEngine.Mathf.Clamp01(1f - wear);
-        }
-        public override string ExplanationPart(StatRequest req)
-        {
-            Pawn pawn = req.Thing as Pawn;
-            return GhostDefinitions.IsGhost(pawn) &&
-                !pawn.def.defName.StartsWith("AR_SpiritRace", System.StringComparison.Ordinal)
-                ? AragornText.F("AR_Stat_Armor", AragornSettings.FixedGhostArmorPercent.ToString("0"))
-                : null;
-        }
-    }
-
     // The status Hediff determines eligibility; this stat part supplies the live multiplier.
     public class StatPartKinglyCommand : StatPart
     {

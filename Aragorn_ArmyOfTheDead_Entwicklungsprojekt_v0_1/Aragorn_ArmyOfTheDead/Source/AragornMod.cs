@@ -13,7 +13,7 @@ namespace AragornArmy
         {
             Config = GetSettings<AragornSettings>();
             new Harmony("aragorn.armyofthedead.patch").PatchAll();
-            Log.Message("[Aragorn] v0.39.8-dev2 loaded (separate ritual damage and degradable base armor).");
+            Log.Message("[Aragorn] v0.39.9-dev1 loaded (shared quest armor Hediff).");
         }
 
         public override string SettingsCategory() => AragornText.T("AR_Mod_Name");

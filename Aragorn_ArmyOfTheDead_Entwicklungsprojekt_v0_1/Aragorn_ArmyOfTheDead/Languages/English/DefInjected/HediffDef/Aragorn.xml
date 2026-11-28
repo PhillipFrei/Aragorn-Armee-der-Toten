@@ -9,4 +9,6 @@
 • Aiming time: same reduction.
 
 At x2: movement +100%, cooldowns and aiming time −50%. Actual numbers appear in each spirit's health tooltip. A health capacity of “Moving: 100%” is not its movement speed.</AR_KinglyCommand.description>
+  <AR_QuestArmor.label>Spectral armor</AR_QuestArmor.label>
+  <AR_QuestArmor.description>Natural armor granted to Aragorn's spirits and Profaned mission combatants. Adds 1000 percentage points of sharp, blunt and heat armor; not a shield or damage immunity. Armor Integrity can wear it down.</AR_QuestArmor.description>
 </LanguageData>

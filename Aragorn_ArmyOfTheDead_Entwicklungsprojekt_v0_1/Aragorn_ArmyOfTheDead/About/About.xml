@@ -1,15 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ModMetaData>
-  <name>Aragorn – Armee der Toten (v0.39.8-dev2)</name>
+  <name>Aragorn – Armee der Toten (v0.39.9-dev1)</name>
   <author>Aragorn Mod Project</author>
   <packageId>aragorn.armyofthedead</packageId>
   <description>DEUTSCH — Aragorn – Armee der Toten
 
-Rette Aragorn, schmiede Andúril neu und befreie 13 Geisterkrieger in einer zusammenhängenden Questreihe. Beschwöre eine Geisterarmee mit sechs Klassen, nutze den Königlichen Befehl, mächtige Blitze, Andúrils Rundumschlag und Aragorns EMP-Sturm. Gegnerstärke und Fähigkeiten sind einstellbar. Alle Geister besitzen einen festen natürlichen Rüstungswert von 1000 %.
+Rette Aragorn, schmiede Andúril neu und befreie 13 Geisterkrieger in einer zusammenhängenden Questreihe. Beschwöre eine Geisterarmee mit sechs Klassen, nutze den Königlichen Befehl, mächtige Blitze, Andúrils Rundumschlag und Aragorns EMP-Sturm. Gegnerstärke und Fähigkeiten sind einstellbar. Alle Geister und erzeugten Profaned-Questgegner erhalten den sichtbaren Rüstungseffekt mit +1000 Prozentpunkten natürlicher Rüstung.
 
 ENGLISH — Aragorn – Army of the Dead
 
-Rescue Aragorn, reforge Andúril, and release 13 spectral warriors in a connected quest campaign. Summon an army across six classes and wield the King's Command, devastating lightning strikes, Andúril's sweeping attack, and Aragorn's EMP Storm. Adjust quest difficulty and abilities in the mod settings. All spirits have fixed natural armor of 1000%.
+Rescue Aragorn, reforge Andúril, and release 13 spectral warriors in a connected quest campaign. Summon an army across six classes and wield the King's Command, devastating lightning strikes, Andúril's sweeping attack, and Aragorn's EMP Storm. Adjust quest difficulty and abilities in the mod settings. All spirits and spawned Profaned quest enemies receive a visible armor Hediff adding 1000 percentage points of natural armor.
+
+v0.39.9-dev1: Shared AR_QuestArmor Hediff for all spirits and explicitly spawned Profaned quest combatants; ordinary stat offsets, no custom armor override, no ritual invulnerability. Native Profaned armor is retained. Development test build.
 
 v0.39.8-dev2: Stable PawnKind-to-seal mapping for individual spirits, explicit shared ritual and duel protection, diagnostic logging of blocked and admitted hits. Natural 1000% base armor is defined in all 13 spirit races so armor wear is not overwritten. Removed obsolete bridge JobDef field. Development test build.
 

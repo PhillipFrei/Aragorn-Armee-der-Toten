@@ -37,4 +37,22 @@
     <isBad>false</isBad>
     <stages><li /></stages>
   </HediffDef>
+  <HediffDef>
+    <defName>AR_QuestArmor</defName>
+    <label>spectral armor</label>
+    <description>Natural armor granted to Aragorn's spirits and Profaned mission combatants. Adds 1000 percentage points of sharp, blunt and heat armor; not a shield or damage immunity. Armor Integrity can wear it down.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <initialSeverity>1</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <stages>
+      <li>
+        <statOffsets>
+          <ArmorRating_Sharp>10</ArmorRating_Sharp>
+          <ArmorRating_Blunt>10</ArmorRating_Blunt>
+          <ArmorRating_Heat>10</ArmorRating_Heat>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
 </Defs>

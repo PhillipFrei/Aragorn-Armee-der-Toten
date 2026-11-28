@@ -77,27 +77,34 @@ for language in ["German", "English"]:
 print("All six quest state machines, thirteen protected coffin objectives, "
       "old-save migration, translation files and metadata checks passed.")
 
-# Fixed ghost armor must be independent of old settings, faction and class.
-from pathlib import Path
-armor_mod = Path(__file__).resolve().parents[1] / "Aragorn_ArmyOfTheDead"
-armor_src = (armor_mod / "Source" / "StatParts.cs").read_text(encoding="utf-8").split("public class StatPartKinglyCommand", 1)[0]
-armor_settings = (armor_mod / "Source" / "AragornMod.cs").read_text(encoding="utf-8")
+# Armor is one ordinary Hediff, not a global StatPart override.
+armor_settings = (base / "Source" / "AragornMod.cs").read_text(encoding="utf-8")
 assert "FixedGhostArmorPercent = 1000f" in armor_settings
-assert "val = AragornSettings.FixedGhostArmorPercent" not in armor_src
-assert 'pawn.def.defName.StartsWith("AR_SpiritRace"' in armor_src
-assert "val += AragornSettings.FixedGhostArmorPercent / 100f" in armor_src
-races = ET.parse(armor_mod / "Defs" / "SpiritRaces.xml").getroot()
+assert "ls.Slider(Config.ghostArmorMultiplier" not in armor_settings
+races = ET.parse(base / "Defs" / "SpiritRaces.xml").getroot()
 spirit_races = [d for d in races.findall("ThingDef") if (d.findtext("defName") or "").startswith("AR_SpiritRace")]
 assert len(spirit_races) == 13
-for race in spirit_races:
-    for kind in ("Sharp", "Blunt", "Heat"):
-        assert float(race.findtext("statBases/ArmorRating_" + kind)) == 10.0
-assert "ghostArmorMultiplier" not in armor_src and "Faction" not in armor_src
-assert "ls.Slider(Config.ghostArmorMultiplier" not in armor_settings
-armor_patch = (armor_mod / "Patches" / "GhostStats.xml").read_text(encoding="utf-8")
-for armor_kind in ("Sharp", "Blunt", "Heat"):
-    assert f'ArmorRating_{armor_kind}' in armor_patch
-print("Armor QA: fixed 1000% natural armor; no configurable multiplier, allied and hostile ghosts treated identically.")
+armor_defs = ET.parse(base / "Defs" / "PawnsAndHediff.xml").getroot()
+armor = next(d for d in armor_defs.findall("HediffDef") if d.findtext("defName") == "AR_QuestArmor")
+for kind in ("Sharp", "Blunt", "Heat"):
+    assert float(armor.findtext("stages/li/statOffsets/ArmorRating_" + kind)) == 10.0
+    for race in spirit_races:
+        assert float(race.findtext("statBases/ArmorRating_" + kind)) == 0.0
+assert armor.findtext("hediffClass") == "HediffWithComps"
+assert armor.findtext("isBad") == "false"
+assert "StatPartGhostNaturalArmor" not in (base / "Patches" / "GhostStats.xml").read_text(encoding="utf-8")
+assert "StatPartGhostNaturalArmor" not in (base / "Source" / "StatParts.cs").read_text(encoding="utf-8")
+ghost_defs = (base / "Source" / "GhostDefinitions.cs").read_text(encoding="utf-8")
+assert 'GetNamedSilentFail("AR_QuestArmor")' in ghost_defs
+assert "if (pawn.health.hediffSet.HasHediff(armor)) return;" in ghost_defs
+assert "pawn.health.AddHediff(armor)" in ghost_defs
+spawns = (base / "Source" / "ProfanedEncounterUtility.cs").read_text(encoding="utf-8")
+assert spawns.count("GhostDefinitions.EnsureQuestArmor(") == 3
+assert "GhostDefinitions.EnsureQuestArmor(pawn)" in codes
+assert "GhostDefinitions.EnsureQuestArmor(guard)" in codes
+rescue = (base / "Source" / "AragornRescueQuest.cs").read_text(encoding="utf-8")
+assert "GhostDefinitions.EnsureQuestArmor(guard)" in rescue
+print("Armor QA: single visible +1000% Hediff, no duplicate race armor, all three Profaned spawn routes and spirit creation, no global faction patch.")
 
 # Ritual protection is tied to identity, never to the list order.
 ward = trials.split("private int TrialSpiritId(Pawn pawn)", 1)[1].split("private void TickClassTrial()", 1)[0]

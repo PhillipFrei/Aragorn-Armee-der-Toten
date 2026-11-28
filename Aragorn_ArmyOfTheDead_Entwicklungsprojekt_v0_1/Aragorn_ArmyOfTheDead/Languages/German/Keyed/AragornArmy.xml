@@ -79,8 +79,8 @@ Reise mit Aragorn zur markierten Krypta. Besiege den verfluchten Geist und seine
   <AR_Settings_DangerHelp>Gilt für Rettung, Schmiedewellen, Geisterprüfungen und Mechanoidenfestung.</AR_Settings_DangerHelp>
   <AR_Settings_SectionSpirits>GEISTER</AR_Settings_SectionSpirits>
   <AR_Settings_SummonDuration>Beschwörungsdauer: {0} Ingame-Stunden (13 Stunden Abklingzeit)</AR_Settings_SummonDuration>
-  <AR_Settings_Armor>Geisterrüstung (alle Klassen): {0} % (fest)</AR_Settings_Armor>
-  <AR_Settings_ArmorHelp>Fester natürlicher Rüstungswert für alle eigenen und feindlichen Geister: 1000 % gegen scharfen, stumpfen und Hitzeschaden. Magische Questschutzregeln bleiben unverändert.</AR_Settings_ArmorHelp>
+  <AR_Settings_Armor>Quest-Rüstungsbuff: +{0} Prozentpunkte (fest)</AR_Settings_Armor>
+  <AR_Settings_ArmorHelp>Alle Geister und erzeugten Profaned-Questgegner erhalten den Rüstungs-Hediff. Er erhöht natürliche Rüstung um 1000 Prozentpunkte; Verschleiß und Ritualschutz bleiben getrennt.</AR_Settings_ArmorHelp>
   <AR_Settings_KingBuff>Königsbuff: x{0} (schnellere Bewegung, kürzere Angriffs-/Zielzeit)</AR_Settings_KingBuff>
   <AR_Settings_SectionAbilities>FÄHIGKEITEN</AR_Settings_SectionAbilities>
   <AR_Settings_Emp>Aragorns EMP-Sturm: {0} Schaden je Mechanoid (+10 s Betäubung)</AR_Settings_Emp>

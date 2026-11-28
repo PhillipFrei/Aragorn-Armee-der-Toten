@@ -79,8 +79,8 @@ Travel to the marked crypt with Aragorn. Defeat the cursed spirit and its Profan
   <AR_Settings_DangerHelp>Applies to rescue, forge waves, spirit trials and the mechanoid fortress.</AR_Settings_DangerHelp>
   <AR_Settings_SectionSpirits>SPIRITS</AR_Settings_SectionSpirits>
   <AR_Settings_SummonDuration>Summon duration: {0} in-game hours (13-hour cooldown)</AR_Settings_SummonDuration>
-  <AR_Settings_Armor>Spirit armor (all classes): {0}% (fixed)</AR_Settings_Armor>
-  <AR_Settings_ArmorHelp>Fixed natural armor for all allied and hostile spirits: 1000% against sharp, blunt and heat damage. Magical quest protection remains unchanged.</AR_Settings_ArmorHelp>
+  <AR_Settings_Armor>Quest armor buff: +{0} percentage points (fixed)</AR_Settings_Armor>
+  <AR_Settings_ArmorHelp>All spirits and spawned Profaned quest combatants receive the armor Hediff. It adds 1000 percentage points of natural armor; wear and ritual protection are separate.</AR_Settings_ArmorHelp>
   <AR_Settings_KingBuff>King's command: x{0} (faster movement, shorter attack and aiming time)</AR_Settings_KingBuff>
   <AR_Settings_SectionAbilities>ABILITIES</AR_Settings_SectionAbilities>
   <AR_Settings_Emp>Aragorn's EMP storm: {0} damage per mechanoid (+10 s stun)</AR_Settings_Emp>

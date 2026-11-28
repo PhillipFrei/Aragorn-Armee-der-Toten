@@ -216,6 +216,13 @@ namespace AragornArmy
         {
             if (Find.TickManager.TicksGame % 60 != 0 || quest == null || completed) return;
             if (quest.State != QuestState.Ongoing) return;
+            // Migrate only attackers belonging to this quest's own siege lord.
+            if (site != null && site.HasMap && Find.TickManager.TicksGame % 600 == 0)
+                foreach (Pawn attacker in site.Map.mapPawns.AllPawnsSpawned)
+                    if (attacker.Faction != Faction.OfPlayer &&
+                        attacker.Faction?.def?.defName == "BotchJob_ProfanedFaction" &&
+                        attacker.GetLord()?.LordJob is LordJob_AragornSiegeNoRetreat)
+                        GhostDefinitions.EnsureQuestArmor(attacker);
             if (built)
             {
                 bool absent = site == null || !site.HasMap ||

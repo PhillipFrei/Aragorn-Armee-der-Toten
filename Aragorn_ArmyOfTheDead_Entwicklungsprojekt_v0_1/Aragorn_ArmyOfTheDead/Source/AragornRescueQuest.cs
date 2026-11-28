@@ -179,6 +179,9 @@ namespace AragornArmy
 
             if (!completed && rescueQuest == null) OfferQuest();
             if (rescueQuest == null || completed) return;
+            foreach (Pawn guard in guards)
+                if (guard != null && guard.Spawned && guard.Faction != Faction.OfPlayer)
+                    GhostDefinitions.EnsureQuestArmor(guard);
             if (rescueQuest.Historical)
             {
                 ResetAbandonedRescue();
