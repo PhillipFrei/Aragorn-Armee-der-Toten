@@ -73,7 +73,7 @@ namespace AragornArmy
                 if (kind == null) kind = options.RandomElementByWeight(o => o.selectionWeight).kind;
                 try
                 {
-                    Pawn guard = PawnGenerator.GeneratePawn(kind, faction);
+                    Pawn guard = PawnGenerator.GeneratePawn(new PawnGenerationRequest(kind, faction: faction, canGeneratePawnRelations: false));
                     // The new rescue fortress has five separated guard
                     // rooms/courtyards; distribute existing threat-scaled
                     // enemy count without changing the global danger slider.
@@ -168,7 +168,7 @@ namespace AragornArmy
                     kind = pool.RandomElementByWeight(x => x.selectionWeight).kind;
                 try
                 {
-                    Pawn guard = PawnGenerator.GeneratePawn(kind, faction);
+                    Pawn guard = PawnGenerator.GeneratePawn(new PawnGenerationRequest(kind, faction: faction, canGeneratePawnRelations: false));
                     // Every archer unit gets a working bow, not just a
                     // vaguely archer-sounding label.
                     if (role == "archers" && rangedBow != null &&
@@ -257,7 +257,7 @@ namespace AragornArmy
                     kind = common.RandomElementByWeight(x => x.selectionWeight).kind;
                 try
                 {
-                    Pawn pawn = PawnGenerator.GeneratePawn(kind, faction);
+                    Pawn pawn = PawnGenerator.GeneratePawn(new PawnGenerationRequest(kind, faction: faction, canGeneratePawnRelations: false));
                     IntVec3 pos = CellFinder.RandomClosewalkCellNear(edge, map, 12);
                     GenSpawn.Spawn(pawn, pos, map);
                     result.Add(pawn);

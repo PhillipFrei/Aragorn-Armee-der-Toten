@@ -113,3 +113,21 @@ assert "new IntVec3(0, 0, 11)" in main
 print("Architecture QA: 71x55 archer, axe, captain and king complexes; "
       "64x44 sword and 65x49 bomber; accessible quest coffins and enemies; "
       "roofed foggable rooms, cover positions and Profaned props present.")
+
+# Real construction ordering: optional cover cannot occupy later room walls.
+archer = interiors.split("public static void ArcherFortress", 1)[1].split("public static void AxeTemple", 1)[0]
+king = interiors.split("public static void KingSanctuary", 1)[1]
+assert archer.index("Room(map, origin, -32,") < archer.index("BarricadeRow(")
+assert archer.index("Room(map, origin, 23,") < archer.index("BarricadeRow(")
+assert king.index("Room(map, origin, -30,") < king.index("BarricadeRow(")
+assert king.index("Room(map, origin, 17,") < king.index("BarricadeRow(")
+assert "Build(map, At(origin, x, z), Cover, required: false)" in interiors
+# Confirm actual intersections which previously aborted construction.
+def room_border(x0,z0,x1,z1):
+    return {(x,z) for x in range(x0,x1+1) for z in range(z0,z1+1)
+            if x in (x0,x1) or z in (z0,z1)}
+archer_cover = {(x,-1) for s in (-20,0,20) for x in list(range(s-6,s-1))+list(range(s+2,s+7))}
+assert archer_cover & (room_border(-32,-11,-23,1)|room_border(23,-11,32,1))
+king_cover = {(x,-3) for x in list(range(-24,-5))+list(range(6,25)) if x not in (-14,14)}
+assert king_cover & (room_border(-30,-13,-17,-1)|room_border(17,-13,30,-1))
+print("Regression QA: known archer/king cover overlaps; required rooms precede optional cover.")

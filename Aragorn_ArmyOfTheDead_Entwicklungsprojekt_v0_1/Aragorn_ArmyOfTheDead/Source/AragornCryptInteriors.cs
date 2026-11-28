@@ -118,7 +118,7 @@ namespace AragornArmy
         {
             if (Cover == null) return;
             for (int x = x0; x <= x1; x++)
-                if (x != gapX) Build(map, At(origin, x, z), Cover);
+                if (x != gapX) Build(map, At(origin, x, z), Cover, required: false);
         }
 
         public static void BarricadeColumn(Map map, IntVec3 origin,
@@ -126,7 +126,7 @@ namespace AragornArmy
         {
             if (Cover == null) return;
             for (int z = z0; z <= z1; z++)
-                if (z != gapZ) Build(map, At(origin, x, z), Cover);
+                if (z != gapZ) Build(map, At(origin, x, z), Cover, required: false);
         }
 
         public static List<IntVec3> HoldBehindRow(IntVec3 origin, int centerX,
@@ -210,6 +210,8 @@ namespace AragornArmy
 
         public static void ArcherFortress(Map map, IntVec3 origin)
         {
+            Room(map, origin, -32, -11, -23, 1, -23, -5);
+            Room(map, origin, 23, -11, 32, 1, 23, -5);
             // Three independently enclosed tomb chambers behind three firing
             // lines. Rear doors lead into initially hidden, roofed crypts.
             for (int t = -1; t <= 1; t++)
@@ -223,8 +225,6 @@ namespace AragornArmy
             }
             // Fogged side barracks and rear stores. No quest objectives are
             // hidden here; they provide flank options and visual depth.
-            Room(map, origin, -32, -11, -23, 1, -23, -5);
-            Room(map, origin, 23, -11, 32, 1, 23, -5);
             Decoration(map, origin, -29, -2,
                 "BotchJob_ProfanedLantern", "BotchJob_ProfanedBrazier");
             Decoration(map, origin, 29, -2,
@@ -279,11 +279,11 @@ namespace AragornArmy
                 foreach (int z in new[] { 13, 19 })
                     Build(map, At(origin, x, z), Wall);
             RoofRoom(map, origin, -12, 7, 12, 25);
+            Room(map, origin, -30, -13, -17, -1, -23, -13);
+            Room(map, origin, 17, -13, 30, -1, 23, -13);
             BarricadeRow(map, origin, -24, -6, -3, gapX: -14);
             BarricadeRow(map, origin, 6, 24, -3, gapX: 14);
             DressChapel(map, origin, 0, 22);
-            Room(map, origin, -30, -13, -17, -1, -23, -13);
-            Room(map, origin, 17, -13, 30, -1, 23, -13);
         }
     }
 }
