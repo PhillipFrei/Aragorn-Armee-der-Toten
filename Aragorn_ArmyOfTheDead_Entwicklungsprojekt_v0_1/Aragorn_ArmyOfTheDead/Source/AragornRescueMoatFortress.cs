@@ -324,10 +324,10 @@ namespace AragornArmy
             return true;
         }
 
-        // A mission-specific act of preparing the route. In vanilla,
-        // bridges cannot be constructed over actual WaterDeep, so this
-        // action builds a makeshift 3x7 stone causeway. There is NO bridge
-        // on initial arrival, and the player must initiate this action.
+        // A quest-specific, directly placed 3x7 wooden bridge. This bypasses
+        // the normal construction affordance check on WaterDeep; if a mod
+        // rejects direct placement, use a solid foundation ONLY under the
+        // 21 bridge cells. Never expose a stone or soil crossing as the reward.
         public static void PrepareCrossing(Map map)
         {
             if (map == null || CrossingIsPrepared(map)) return;
@@ -341,12 +341,30 @@ namespace AragornArmy
                 IntVec3 pos = At(map.Center, x, z);
                 original.Add(pos, pos.GetTerrain(map));
             }
+            int foundationCells = 0;
             try
             {
                 foreach (IntVec3 pos in original.Keys)
                 {
                     map.roofGrid.SetRoof(pos, null);
-                    map.terrainGrid.SetTerrain(pos, bridge);
+                    try
+                    {
+                        // SetTerrain is not a blueprint or construction order.
+                        map.terrainGrid.SetTerrain(pos, bridge);
+                    }
+                    catch (Exception directError)
+                    {
+                        Log.WarningOnce("[Aragorn] Direct deep-water bridge placement: " +
+                            directError.Message, 392741);
+                    }
+                    if (pos.GetTerrain(map) != bridge || !pos.Standable(map))
+                    {
+                        // The support is hidden by the actual wooden bridge.
+                        // No terrain outside the crossing rectangle is changed.
+                        map.terrainGrid.SetTerrain(pos, TerrainDefOf.Soil);
+                        map.terrainGrid.SetTerrain(pos, bridge);
+                        foundationCells++;
+                    }
                     map.fogGrid.Unfog(pos);
                     if (pos.GetTerrain(map) != bridge || !pos.Standable(map))
                         throw new InvalidOperationException(
@@ -362,7 +380,8 @@ namespace AragornArmy
                     map.terrainGrid.SetTerrain(old.Key, old.Value);
                 throw;
             }
-            Log.Message("[Aragorn] The player prepared the 3x7 rescue crossing.");
+            Log.Message("[Aragorn] The player prepared the 3x7 wooden rescue crossing; " +
+                foundationCells + "/21 cells required a hidden solid foundation.");
         }
 
         public static List<IntVec3> ArcherPosts(Map map)

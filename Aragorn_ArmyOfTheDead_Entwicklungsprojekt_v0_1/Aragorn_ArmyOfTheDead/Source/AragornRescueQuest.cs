@@ -519,7 +519,9 @@ namespace AragornArmy
                 return;
             Map map = rescueSite.Map;
             IntVec3 bank = AragornRescueMoatFortress.SouthBank(map);
-            if (pawn.Position.DistanceTo(bank) > 5f) return;
+            // The worksite may be offset by up to four cells from the
+            // bank, and the builder works on an adjacent cell.
+            if (pawn.Position.DistanceTo(bank) > 6f) return;
             try
             {
                 AragornRescueMoatFortress.PrepareCrossing(map);

@@ -146,3 +146,13 @@ for lang in ["German", "English"]:
     assert "500" in values.findtext("AR_Rescue_Description")
     assert "{3}" in values.findtext("AR_Bridge_Status")
 print("Bridge QA: pretravel notice, persistent construction, wooden-only terrain and worksite art.")
+
+# A normal bridge blueprint is never placed on deep water.
+crossing = moat.split("public static void PrepareCrossing", 1)[1].split("public static List<IntVec3> ArcherPosts", 1)[0]
+assert crossing.index("map.terrainGrid.SetTerrain(pos, bridge)") < crossing.index("map.terrainGrid.SetTerrain(pos, TerrainDefOf.Soil)")
+assert "map.terrainGrid.SetTerrain(pos, TerrainDefOf.Soil);\n                        map.terrainGrid.SetTerrain(pos, bridge);" in crossing
+assert "foreach (IntVec3 pos in original.Keys)" in crossing
+assert "foundationCells + \"/21 cells" in crossing
+assert "pos.GetTerrain(map) != bridge || !pos.Standable(map)" in crossing
+assert "map.terrainGrid.SetTerrain(old.Key, old.Value)" in crossing
+print("Deep-water bridge QA: direct placement, hidden foundation limited to crossing, wooden top and rollback.")
