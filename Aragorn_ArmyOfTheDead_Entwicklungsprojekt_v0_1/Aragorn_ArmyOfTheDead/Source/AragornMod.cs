@@ -13,7 +13,7 @@ namespace AragornArmy
         {
             Config = GetSettings<AragornSettings>();
             new Harmony("aragorn.armyofthedead.patch").PatchAll();
-            Log.Message("[Aragorn] v0.39.7-dev2 loaded (deep-water bridge support).");
+            Log.Message("[Aragorn] v0.39.8-dev1 loaded (fixed spirit armor 1000%).");
         }
 
         public override string SettingsCategory() => AragornText.T("AR_Mod_Name");
@@ -35,9 +35,7 @@ namespace AragornArmy
             ls.Label(AragornText.F("AR_Settings_SummonDuration", Config.summonHours));
             Config.summonHours = Mathf.RoundToInt(ls.Slider(Config.summonHours, 6, 13));
 
-            ls.Label(AragornText.F("AR_Settings_Armor", Config.ghostArmorMultiplier.ToString("0.00")));
-            Config.ghostArmorMultiplier = Mathf.Round(
-                ls.Slider(Config.ghostArmorMultiplier, .05f, 2f) * 20f) / 20f;
+            ls.Label(AragornText.F("AR_Settings_Armor", AragornSettings.FixedGhostArmorPercent.ToString("0")));
             ls.Label(AragornText.T("AR_Settings_ArmorHelp"));
 
             ls.Label(AragornText.F("AR_Settings_KingBuff", Config.kingBuff.ToString("0.0")));
@@ -113,6 +111,8 @@ namespace AragornArmy
             base.ExposeData();
         }
 
-        public float BaseArmorPercent => 1000f * Mathf.Clamp(ghostArmorMultiplier, .05f, 2f);
+        // Legacy settings remain readable, but no longer affect armor.
+        public const float FixedGhostArmorPercent = 1000f;
+        public float BaseArmorPercent => FixedGhostArmorPercent;
     }
 }

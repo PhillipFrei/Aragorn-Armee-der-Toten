@@ -76,3 +76,18 @@ for language in ["German", "English"]:
         assert values.get(key), f"missing {language} {key}"
 print("All six quest state machines, thirteen protected coffin objectives, "
       "old-save migration, translation files and metadata checks passed.")
+
+# Fixed ghost armor must be independent of old settings, faction and class.
+from pathlib import Path
+armor_mod = Path(__file__).resolve().parents[1] / "Aragorn_ArmyOfTheDead"
+armor_src = (armor_mod / "Source" / "StatParts.cs").read_text(encoding="utf-8").split("public class StatPartKinglyCommand", 1)[0]
+armor_settings = (armor_mod / "Source" / "AragornMod.cs").read_text(encoding="utf-8")
+assert "FixedGhostArmorPercent = 1000f" in armor_settings
+assert "val = AragornSettings.FixedGhostArmorPercent / 100f;" in armor_src
+assert "if (!GhostDefinitions.IsGhost(pawn)) return;" in armor_src
+assert "ghostArmorMultiplier" not in armor_src and "Faction" not in armor_src
+assert "ls.Slider(Config.ghostArmorMultiplier" not in armor_settings
+armor_patch = (armor_mod / "Patches" / "GhostStats.xml").read_text(encoding="utf-8")
+for armor_kind in ("Sharp", "Blunt", "Heat"):
+    assert f'ArmorRating_{armor_kind}' in armor_patch
+print("Armor QA: fixed 1000% natural armor; no configurable multiplier, allied and hostile ghosts treated identically.")

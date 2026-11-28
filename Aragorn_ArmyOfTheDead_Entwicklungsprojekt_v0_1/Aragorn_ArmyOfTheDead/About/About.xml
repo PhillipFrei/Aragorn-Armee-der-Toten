@@ -1,15 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ModMetaData>
-  <name>Aragorn – Armee der Toten (v0.39.7-dev2)</name>
+  <name>Aragorn – Armee der Toten (v0.39.8-dev1)</name>
   <author>Aragorn Mod Project</author>
   <packageId>aragorn.armyofthedead</packageId>
   <description>DEUTSCH — Aragorn – Armee der Toten
 
-Rette Aragorn, schmiede Andúril neu und befreie 13 Geisterkrieger in einer zusammenhängenden Questreihe. Beschwöre eine Geisterarmee mit sechs Klassen, nutze den Königlichen Befehl, mächtige Blitze, Andúrils Rundumschlag und Aragorns EMP-Sturm. Gegnerstärke, Geisterrüstung und Fähigkeiten sind einstellbar.
+Rette Aragorn, schmiede Andúril neu und befreie 13 Geisterkrieger in einer zusammenhängenden Questreihe. Beschwöre eine Geisterarmee mit sechs Klassen, nutze den Königlichen Befehl, mächtige Blitze, Andúrils Rundumschlag und Aragorns EMP-Sturm. Gegnerstärke und Fähigkeiten sind einstellbar. Alle Geister besitzen einen festen natürlichen Rüstungswert von 1000 %.
 
 ENGLISH — Aragorn – Army of the Dead
 
-Rescue Aragorn, reforge Andúril, and release 13 spectral warriors in a connected quest campaign. Summon an army across six classes and wield the King's Command, devastating lightning strikes, Andúril's sweeping attack, and Aragorn's EMP Storm. Adjust quest difficulty, spirit armor, and abilities in the mod settings.
+Rescue Aragorn, reforge Andúril, and release 13 spectral warriors in a connected quest campaign. Summon an army across six classes and wield the King's Command, devastating lightning strikes, Andúril's sweeping attack, and Aragorn's EMP Storm. Adjust quest difficulty and abilities in the mod settings. All spirits have fixed natural armor of 1000%.
+
+v0.39.8-dev1: Set fixed natural armor to 1000% for all allied and hostile spirits; remove armor slider while preserving legacy settings and quest seal protection. Development test build.
 
 v0.39.7-dev2: Direct deep-water bridge placement with a hidden solid foundation fallback confined to the 21 crossing cells; verify wooden surface and traversability. Development test build.
 

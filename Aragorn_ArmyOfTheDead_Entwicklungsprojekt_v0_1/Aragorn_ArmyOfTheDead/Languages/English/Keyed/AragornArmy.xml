@@ -79,8 +79,8 @@ Travel to the marked crypt with Aragorn. Defeat the cursed spirit and its Profan
   <AR_Settings_DangerHelp>Applies to rescue, forge waves, spirit trials and the mechanoid fortress.</AR_Settings_DangerHelp>
   <AR_Settings_SectionSpirits>SPIRITS</AR_Settings_SectionSpirits>
   <AR_Settings_SummonDuration>Summon duration: {0} in-game hours (13-hour cooldown)</AR_Settings_SummonDuration>
-  <AR_Settings_Armor>Spirit armor (all classes): x{0}</AR_Settings_Armor>
-  <AR_Settings_ArmorHelp>At x1: +1000% natural armor over base values. Replaces the old class and level sliders.</AR_Settings_ArmorHelp>
+  <AR_Settings_Armor>Spirit armor (all classes): {0}% (fixed)</AR_Settings_Armor>
+  <AR_Settings_ArmorHelp>Fixed natural armor for all allied and hostile spirits: 1000% against sharp, blunt and heat damage. Magical quest protection remains unchanged.</AR_Settings_ArmorHelp>
   <AR_Settings_KingBuff>King's command: x{0} (faster movement, shorter attack and aiming time)</AR_Settings_KingBuff>
   <AR_Settings_SectionAbilities>ABILITIES</AR_Settings_SectionAbilities>
   <AR_Settings_Emp>Aragorn's EMP storm: {0} damage per mechanoid (+10 s stun)</AR_Settings_Emp>
@@ -105,7 +105,7 @@ Travel to the marked crypt with Aragorn. Defeat the cursed spirit and its Profan
   <AR_Buff_Note>Values before the arrow exclude the king's buff but include all other active bonuses.</AR_Buff_Note>
   <AR_Buff_StatMissing>Stat unavailable with this mod list</AR_Buff_StatMissing>
   <AR_Buff_Factor>factor</AR_Buff_Factor>
-  <AR_Stat_Armor>Aragorn: shared spirit armor bonus +{0}% (mod settings)</AR_Stat_Armor>
+  <AR_Stat_Armor>Aragorn: fixed natural spirit armor {0}%</AR_Stat_Armor>
   <AR_Stat_KingSpeed>King's Command: x{0} (movement +{1}%)</AR_Stat_KingSpeed>
   <AR_Stat_KingAttack>King's Command: x{0} (attack/aim time −{1}%)</AR_Stat_KingAttack>
   <AR_UI_Cooldown>Cooldown: {0} seconds.</AR_UI_Cooldown>

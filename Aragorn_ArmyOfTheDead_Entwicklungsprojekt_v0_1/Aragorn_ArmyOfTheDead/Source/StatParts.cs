@@ -9,15 +9,16 @@ namespace AragornArmy
         public override void TransformValue(StatRequest req, ref float val)
         {
             Pawn pawn = req.Thing as Pawn;
-            if (!GhostDefinitions.IsGhost(pawn) || AragornMod.Config == null) return;
-            // ArmorRating stats use 1.0 = 100%; 10.0 = 1000%.
-            val += AragornMod.Config.BaseArmorPercent / 100f * GhostDefinitions.ArmorMultiplier(pawn);
+            if (!GhostDefinitions.IsGhost(pawn)) return;
+            // Fixed natural armor for every ghost, independent of faction,
+            // class, legacy settings and inherited base armor.
+            val = AragornSettings.FixedGhostArmorPercent / 100f;
         }
         public override string ExplanationPart(StatRequest req)
         {
             Pawn pawn = req.Thing as Pawn;
             return GhostDefinitions.IsGhost(pawn)
-                ? AragornText.F("AR_Stat_Armor", (AragornMod.Config?.BaseArmorPercent ?? 1000f).ToString("0"))
+                ? AragornText.F("AR_Stat_Armor", AragornSettings.FixedGhostArmorPercent.ToString("0"))
                 : null;
         }
     }

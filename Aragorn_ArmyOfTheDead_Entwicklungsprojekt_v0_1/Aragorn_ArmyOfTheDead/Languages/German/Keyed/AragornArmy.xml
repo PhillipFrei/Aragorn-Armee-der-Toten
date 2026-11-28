@@ -79,8 +79,8 @@ Reise mit Aragorn zur markierten Krypta. Besiege den verfluchten Geist und seine
   <AR_Settings_DangerHelp>Gilt für Rettung, Schmiedewellen, Geisterprüfungen und Mechanoidenfestung.</AR_Settings_DangerHelp>
   <AR_Settings_SectionSpirits>GEISTER</AR_Settings_SectionSpirits>
   <AR_Settings_SummonDuration>Beschwörungsdauer: {0} Ingame-Stunden (13 Stunden Abklingzeit)</AR_Settings_SummonDuration>
-  <AR_Settings_Armor>Geisterrüstung (alle Klassen): x{0}</AR_Settings_Armor>
-  <AR_Settings_ArmorHelp>Bei x1: +1000 % natürliche Rüstung auf Basiswerte. Ersetzt alte Klassen- und Stufenregler.</AR_Settings_ArmorHelp>
+  <AR_Settings_Armor>Geisterrüstung (alle Klassen): {0} % (fest)</AR_Settings_Armor>
+  <AR_Settings_ArmorHelp>Fester natürlicher Rüstungswert für alle eigenen und feindlichen Geister: 1000 % gegen scharfen, stumpfen und Hitzeschaden. Magische Questschutzregeln bleiben unverändert.</AR_Settings_ArmorHelp>
   <AR_Settings_KingBuff>Königsbuff: x{0} (schnellere Bewegung, kürzere Angriffs-/Zielzeit)</AR_Settings_KingBuff>
   <AR_Settings_SectionAbilities>FÄHIGKEITEN</AR_Settings_SectionAbilities>
   <AR_Settings_Emp>Aragorns EMP-Sturm: {0} Schaden je Mechanoid (+10 s Betäubung)</AR_Settings_Emp>
@@ -105,7 +105,7 @@ Reise mit Aragorn zur markierten Krypta. Besiege den verfluchten Geist und seine
   <AR_Buff_Note>Werte vor dem Pfeil sind ohne Königsbuff, aber mit allen anderen aktiven Boni berechnet.</AR_Buff_Note>
   <AR_Buff_StatMissing>Statistik in dieser Modliste nicht verfügbar</AR_Buff_StatMissing>
   <AR_Buff_Factor>Faktor</AR_Buff_Factor>
-  <AR_Stat_Armor>Aragorn: einheitlicher Geisterrüstungsbonus +{0} % (Modmenü)</AR_Stat_Armor>
+  <AR_Stat_Armor>Aragorn: fester natürlicher Geisterrüstungswert {0} %</AR_Stat_Armor>
   <AR_Stat_KingSpeed>Königlicher Befehl: x{0} (Bewegung +{1} %)</AR_Stat_KingSpeed>
   <AR_Stat_KingAttack>Königlicher Befehl: x{0} (Angriffs-/Zielzeit −{1} %)</AR_Stat_KingAttack>
   <AR_UI_Cooldown>Abklingzeit: {0} Sekunden.</AR_UI_Cooldown>
