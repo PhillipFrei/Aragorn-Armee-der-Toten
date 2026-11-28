@@ -88,6 +88,19 @@ for obsolete in ("armorLevel", "ghostArmorMultiplier", "swordArmor", "archerArmo
 races = ET.parse(base / "Defs" / "SpiritRaces.xml").getroot()
 spirit_races = [d for d in races.findall("ThingDef") if (d.findtext("defName") or "").startswith("AR_SpiritRace")]
 assert len(spirit_races) == 13
+race_base = next(d for d in races.findall("ThingDef") if d.get("Name") == "AR_SpiritRaceBase")
+assert race_base.get("Abstract") == "True"
+assert race_base.get("ParentName") == "BotchJob_UndeadAnimalBase"
+assert race_base.findtext("race/intelligence") == "ToolUser"
+assert race_base.findtext("race/body") == "Human"
+assert all(d.get("ParentName") == "AR_SpiritRaceBase" for d in spirit_races)
+assert {d.findtext("defName") for d in spirit_races} == {f"AR_SpiritRace{i:02}" for i in range(1,14)}
+assert all({c.tag for c in d.find("statBases")} == {"MoveSpeed", "RangedWeapon_Cooldown"} for d in spirit_races)
+assert all({c.tag for c in d.find("race")} == {"baseHealthScale"} for d in spirit_races)
+assert all(d.find("comps") is None and d.find("tools") is None for d in spirit_races)
+kinds = [d for d in races.findall("PawnKindDef") if d.findtext("defName")]
+assert len(kinds) == 13 and all(d.get("ParentName") == "AR_SpiritKindBase" for d in kinds)
+assert {d.findtext("race") for d in kinds} == {d.findtext("defName") for d in spirit_races}
 armor_defs = ET.parse(base / "Defs" / "PawnsAndHediff.xml").getroot()
 armor = next(d for d in armor_defs.findall("HediffDef") if d.findtext("defName") == "AR_QuestArmor")
 stages = armor.findall("stages/li")
@@ -96,8 +109,8 @@ assert stages[0].find("statOffsets") is None
 assert float(stages[1].findtext("minSeverity")) == 0.5
 for kind in ("Sharp", "Blunt", "Heat"):
     assert float(stages[1].findtext("statOffsets/ArmorRating_" + kind)) == 10.0
-    for race in spirit_races:
-        assert float(race.findtext("statBases/ArmorRating_" + kind)) == 0.0
+    assert float(race_base.findtext("statBases/ArmorRating_" + kind)) == 0.0
+    assert all(race.find("statBases/ArmorRating_" + kind) is None for race in spirit_races)
 assert armor.findtext("hediffClass") == "HediffWithComps"
 assert armor.findtext("isBad") == "false"
 assert "StatPartGhostNaturalArmor" not in (base / "Patches" / "GhostStats.xml").read_text(encoding="utf-8")
@@ -111,6 +124,14 @@ assert "questArmorEnabled == false ? 0.01f : 1f" in ghost_defs
 assert "RefreshQuestArmorOnLoadedMaps" in ghost_defs
 assert "effect.Severity = desired" in ghost_defs
 assert "AI_IntrinsicArmorWear" not in ghost_defs
+assert "internal static bool IsQuestCombatant(Pawn pawn)" in ghost_defs
+assert 'h.def.defName == "BotchJob_ScourgeknightAuraBuff"' in ghost_defs
+assert "if (!IsQuestCombatant(pawn)) return;" in ghost_defs
+assert 'source?.def?.defName != "BotchJob_ScourgeknightAura"' in ghost_defs
+assert "!IsQuestCombatant(source.pawn)" in ghost_defs
+assert "GhostDefinitions.InstallQuestAuraPatch(harmony)" in armor_settings
+assert "GhostDefinitions.RemoveForeignQuestWard(targetPawn)" in trials
+print("Shared spirit base and targeted Scourge Knight aura suppression validated (static).")
 creation = codes.split("public static Pawn CreateGhost", 1)[1].split("private void RefreshKinglyCommand", 1)[0]
 assert creation.index("pawn.health.Reset()") < creation.index("GhostDefinitions.EnsureQuestArmor(pawn)")
 spawns = (base / "Source" / "ProfanedEncounterUtility.cs").read_text(encoding="utf-8")

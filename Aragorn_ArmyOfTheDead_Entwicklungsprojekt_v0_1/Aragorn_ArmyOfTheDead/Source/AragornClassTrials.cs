@@ -989,6 +989,10 @@ namespace AragornArmy
             string reason = game?.TrialDamageBlockReason(__instance, dinfo.Instigator);
             if (reason == null)
             {
+                // Remove the exact external aura before the normal damage
+                // worker, even if a different nearby pawn has re-applied it.
+                if (__instance is Pawn targetPawn)
+                    GhostDefinitions.RemoveForeignQuestWard(targetPawn);
                 if (__instance is Pawn allowed && GhostDefinitions.IsGhost(allowed))
                     Log.WarningOnce("[Aragorn] Ghost hit passed quest filter: " +
                         allowed.kindDef.defName + " id=" + allowed.thingIDNumber +

@@ -12,8 +12,10 @@ namespace AragornArmy
         public AragornMod(ModContentPack content) : base(content)
         {
             Config = GetSettings<AragornSettings>();
-            new Harmony("aragorn.armyofthedead.patch").PatchAll();
-            Log.Message("[Aragorn] v0.39.9-dev2 loaded (switchable shared quest armor).");
+            var harmony = new Harmony("aragorn.armyofthedead.patch");
+            harmony.PatchAll();
+            GhostDefinitions.InstallQuestAuraPatch(harmony);
+            Log.Message("[Aragorn] v0.39.9-dev3 loaded (shared spirit base; scoped quest aura suppression).");
         }
 
         public override string SettingsCategory() => AragornText.T("AR_Mod_Name");

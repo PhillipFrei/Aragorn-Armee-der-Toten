@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
+using HarmonyLib;
 using RimWorld;
 using Verse;
 
@@ -117,6 +119,72 @@ namespace AragornArmy
             }
             else if (Math.Abs(effect.Severity - desired) > 0.001f)
                 effect.Severity = desired;
+            RemoveForeignQuestWard(pawn);
+        }
+
+        // AR_QuestArmor remains present even when its armor bonus is disabled.
+        // It identifies mission combatants without changing the original faction.
+        internal static bool IsQuestCombatant(Pawn pawn)
+        {
+            if (pawn == null || pawn.Dead || pawn.Destroyed || pawn.health == null)
+                return false;
+            if (IsGhost(pawn)) return true;
+            HediffDef marker = DefDatabase<HediffDef>.GetNamedSilentFail("AR_QuestArmor");
+            return marker != null && pawn.health.hediffSet.HasHediff(marker);
+        }
+
+        internal static void RemoveForeignQuestWard(Pawn pawn)
+        {
+            if (!IsQuestCombatant(pawn)) return;
+            // Do not remove armor, genes, injuries, Armor Integrity wear or
+            // any other Hediff. Only the known additive Scourge Knight ward.
+            foreach (Hediff effect in pawn.health.hediffSet.hediffs
+                .Where(h => h.def.defName == "BotchJob_ScourgeknightAuraBuff").ToList())
+            {
+                pawn.health.RemoveHediff(effect);
+                if (Prefs.DevMode)
+                    Log.Message("[Aragorn] Removed external Scourge Knight ward from " +
+                        pawn.kindDef?.defName + " id=" + pawn.thingIDNumber);
+            }
+        }
+
+        // Keep the original armor and its stats/graphics; suppress only the
+        // area buff emitter on mission combatants. Install separately so an
+        // unexpected game API does not prevent other Aragorn patches loading.
+        internal static void InstallQuestAuraPatch(Harmony harmony)
+        {
+            try
+            {
+                Type type = AccessTools.TypeByName("Verse.HediffComp_GiveHediffsInRange");
+                if (type == null)
+                {
+                    Log.Warning("[Aragorn] Aura emitter unavailable; using targeted ward removal.");
+                    return;
+                }
+                MethodInfo prefix = AccessTools.Method(typeof(GhostDefinitions), nameof(AllowQuestAuraTick));
+                int count = 0;
+                foreach (MethodInfo method in type.GetMethods(BindingFlags.Instance |
+                    BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly))
+                {
+                    if (method.Name != "CompPostTick" && method.Name != "CompPostTickInterval")
+                        continue;
+                    harmony.Patch(method, prefix: new HarmonyMethod(prefix));
+                    count++;
+                }
+                Log.Message("[Aragorn] Scoped Scourge Knight aura suppression: " + count +
+                    " emitter tick method(s) patched.");
+            }
+            catch (Exception ex)
+            {
+                Log.Warning("[Aragorn] Aura patch unavailable; using targeted ward removal: " + ex.Message);
+            }
+        }
+
+        private static bool AllowQuestAuraTick(HediffComp __instance)
+        {
+            Hediff source = __instance?.parent;
+            return source?.def?.defName != "BotchJob_ScourgeknightAura" ||
+                !IsQuestCombatant(source.pawn);
         }
 
         // Retain the inactive marker so previously generated quest pawns
