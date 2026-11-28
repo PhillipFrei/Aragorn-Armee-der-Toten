@@ -25,7 +25,20 @@ namespace AragornArmy
             if (map.listerThings.ThingsOfDef(signDef).Count != 0) return;
             var sign = (Building_AragornBridge)ThingMaker.MakeThing(signDef);
             sign.finished = moatCrossingPrepared || AragornRescueMoatFortress.CrossingIsPrepared(map);
-            GenSpawn.Spawn(sign, AragornRescueMoatFortress.SouthBank(map) + new IntVec3(2, 0, 0), map);
+            IntVec3 preferred = AragornRescueMoatFortress.SouthBank(map) + new IntVec3(2, 0, 0);
+            IntVec3 spot = GenRadial.RadialCellsAround(preferred, 2f, true)
+                .Where(c => c.InBounds(map) && c.Standable(map) &&
+                    c.DistanceTo(AragornRescueMoatFortress.SouthBank(map)) <= 4f &&
+                    !c.GetThingList(map).Any(t => t is Building || t is Pawn ||
+                        AragornTrialSitePreparation.IsProtected(t)))
+                .DefaultIfEmpty(IntVec3.Invalid).First();
+            if (!spot.IsValid)
+            {
+                Log.WarningOnce("[Aragorn] Bridge worksite blocked; clear the southern bank.", 392740);
+                return;
+            }
+            GenSpawn.Spawn(sign, spot, map);
+            map.fogGrid.Unfog(spot);
         }
 
         private void PrepareMoatCrossing(Pawn pawn)
@@ -44,14 +57,18 @@ namespace AragornArmy
         public const int WorkRequired = 10000; // four in-game hours at normal work rate
         private bool paid;
         private int work;
+        private float fractionalWork;
         public bool finished;
-        public float Progress => (float)work / WorkRequired;
+        public float Progress => finished ? 1f : Math.Min(1f, (work + fractionalWork) / WorkRequired);
+        private int NearbyWood => Map == null ? 0 : Map.listerThings.ThingsOfDef(ThingDefOf.WoodLog)
+            .Where(t => t.Spawned && t.Position.DistanceTo(Position) <= 5f).Sum(t => t.stackCount);
 
         public override void ExposeData()
         {
             base.ExposeData();
             Scribe_Values.Look(ref paid, "bridgeWoodPaid");
             Scribe_Values.Look(ref work, "bridgeWork");
+            Scribe_Values.Look(ref fractionalWork, "bridgeFractionalWork", 0f);
             Scribe_Values.Look(ref finished, "bridgeFinished");
         }
 
@@ -62,7 +79,7 @@ namespace AragornArmy
         public override string GetInspectString() => base.GetInspectString() + "\n" +
             (finished ? AragornText.T("AR_Bridge_Finished") :
                 AragornText.F("AR_Bridge_Status", paid ? WoodRequired : 0, WoodRequired,
-                    (int)(Progress * 100f)) + "\n" + AragornText.T("AR_Bridge_Instructions"));
+                    (int)(Progress * 100f), NearbyWood) + "\n" + AragornText.T("AR_Bridge_Instructions"));
 
         public override IEnumerable<FloatMenuOption> GetFloatMenuOptions(Pawn pawn)
         {
@@ -73,7 +90,9 @@ namespace AragornArmy
 
         public void OrderWork(Pawn pawn)
         {
-            if (finished || pawn == null || !pawn.CanReserveAndReach(this, PathEndMode.Touch, Danger.Some)) return;
+            if (finished || pawn == null || pawn.Faction != Faction.OfPlayer ||
+                !pawn.RaceProps.Humanlike || pawn.Downed || pawn.Map != Map ||
+                !pawn.CanReserveAndReach(this, PathEndMode.Touch, Danger.Some)) return;
             if (!paid && AvailableWood(pawn).Sum(t => t.stackCount) < WoodRequired)
             {
                 Messages.Message(AragornText.T("AR_Bridge_NeedWood"), this, MessageTypeDefOf.RejectInput);
@@ -99,13 +118,19 @@ namespace AragornArmy
             return true;
         }
 
-        public void Work(Pawn pawn)
+        // Keep the original integer save field and persist fractional work.
+        // ConstructionSpeed = 1 means exactly 10,000 ticks (four hours).
+        public bool Work(Pawn pawn)
         {
-            if (!paid || finished) return;
-            work = Math.Min(work + 1, WorkRequired);
-            if (work < WorkRequired) return;
+            if (!paid || finished) return false;
+            fractionalWork += Math.Max(0f, pawn.GetStatValue(StatDefOf.ConstructionSpeed));
+            int whole = (int)fractionalWork;
+            fractionalWork -= whole;
+            work = Math.Min(work + whole, WorkRequired);
+            if (work < WorkRequired) return true;
             Current.Game.GetComponent<AragornRescueGame>().FinishMoatCrossing(pawn);
             finished = AragornRescueMoatFortress.CrossingIsPrepared(Map);
+            return finished;
         }
     }
 
@@ -125,7 +150,7 @@ namespace AragornArmy
             build.tickAction = () => {
                 if (Site == null) { EndJobWith(JobCondition.Incompletable); return; }
                 pawn.rotationTracker.FaceTarget(Site);
-                Site.Work(pawn);
+                if (!Site.Work(pawn)) { EndJobWith(JobCondition.Incompletable); return; }
                 if (Site.finished) ReadyForNextToil();
             };
             build.defaultCompleteMode = ToilCompleteMode.Never;

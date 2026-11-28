@@ -23,7 +23,7 @@ for requirement in [
     "AragornCryptInteriors.BarricadeRow(map, center,",
     "ArcherCoverPositions(Map map, int postIndex)",
     "SkeletonPositions(Map map, bool east)",
-    "RefreshDiscoverableRooms(map)",
+    "RefreshDiscoverableRooms(map, p =>",
     "AragornTrialSitePreparation.RequireBuilding(",
 ]:
     assert requirement in moat, f"Missing rescue feature: {requirement}"
@@ -129,3 +129,20 @@ print("Rescue QA OK: no bridge on arrival, 77x65 deep-water ring, "
       "only the player-prepared 3x7 causeway unlocks 3 nested gates; "
       "4 barricaded Profaned archer lines, 2 inner-keep skeleton garrisons, "
       "all targets reachable, and no active watchhouses.")
+
+# Bridge worksite material, work rate, persistence and wooden-only completion.
+bridge = (base / "Source" / "AragornBridgeConstruction.cs").read_text(encoding="utf-8")
+assert "WoodRequired = 500" in bridge and "WorkRequired = 10000" in bridge
+assert "pawn.GetStatValue(StatDefOf.ConstructionSpeed)" in bridge
+assert 'Scribe_Values.Look(ref work, "bridgeWork")' in bridge
+assert 'Scribe_Values.Look(ref fractionalWork' in bridge and 'Scribe_Values.Look(ref paid' in bridge
+assert "DistanceTo(Position) <= 5f" in bridge and "if (!paid || finished)" in bridge
+assert 'GetNamedSilentFail("Bridge")' in moat and "pos.GetTerrain(map) != bridge" in moat
+assert "map.terrainGrid.SetTerrain(old.Key, old.Value)" in moat
+assert "FlagstoneSlate" not in moat.split("public static void PrepareCrossing", 1)[1].split("public static List<IntVec3> ArcherPosts", 1)[0]
+assert (base / "Textures/Aragorn/Buildings/BridgeWorksite.png").read_bytes().startswith(b"\x89PNG\r\n\x1a\n")
+for lang in ["German", "English"]:
+    values = ET.parse(base / "Languages" / lang / "Keyed" / "AragornArmy.xml").getroot()
+    assert "500" in values.findtext("AR_Rescue_Description")
+    assert "{3}" in values.findtext("AR_Bridge_Status")
+print("Bridge QA: pretravel notice, persistent construction, wooden-only terrain and worksite art.")

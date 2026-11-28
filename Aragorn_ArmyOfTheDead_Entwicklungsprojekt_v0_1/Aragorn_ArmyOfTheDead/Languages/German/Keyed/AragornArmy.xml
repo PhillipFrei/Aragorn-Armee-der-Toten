@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <AR_Rescue_Title>Der verlorene Erbe</AR_Rescue_Title>
-  <AR_Rescue_Description>Hinter einem Ring aus schwarzem Tiefwasser hält die Profaned-Legion Aragorn im Inneren ihrer Festung gefangen. Kein Steg führt über den Graben: Bereite am südlichen Ufer selbst einen Übergang. Besiege die Bogenschützen hinter ihren Barrikaden und die Skelette des Bergfrieds, um den Erben aus der innersten Kammer zu befreien.</AR_Rescue_Description>
+  <AR_Rescue_Description>Hinter einem Ring aus schwarzem Tiefwasser hält die Profaned-Legion Aragorn im Inneren ihrer Festung gefangen. Kein Steg führt über den Graben: Nimm 500 Holz mit. Am Südufer steht eine Brückenbaustelle: Lade das Holz im Umkreis von fünf Feldern ab und lass einen Kolonisten dort vier Spielstunden bei normaler Baugeschwindigkeit arbeiten. Besiege die Bogenschützen hinter ihren Barrikaden und die Skelette des Bergfrieds, um den Erben aus der innersten Kammer zu befreien.</AR_Rescue_Description>
   <AR_Rescue_Site>Aragorns Gefängnis</AR_Rescue_Site>
   <AR_Rescue_ArrivalTitle>Das Gefängnis entdeckt</AR_Rescue_ArrivalTitle>
-  <AR_Rescue_ArrivalBody>Die Spur führt zu einer Festung, ringsum vom tiefen Wasser umschlossen. Es gibt keine Brücke. Bereite selbst einen Weg über den Graben, überwinde die Profaned-Bogenschützenstellungen und die Skelette im Bergfried.</AR_Rescue_ArrivalBody>
+  <AR_Rescue_ArrivalBody>Die Spur führt zu einer Festung, ringsum vom tiefen Wasser umschlossen. Es gibt keine Brücke. Bringe 500 Holz zur Baustelle am Südufer, baue die Holzbrücke per Rechtsklick, überwinde die Profaned-Bogenschützenstellungen und die Skelette im Bergfried.</AR_Rescue_ArrivalBody>
   <AR_Rescue_Encounter>Hier wird Aragorn gefangen gehalten. Besiege seine {0} Profaned-Wachen.</AR_Rescue_Encounter>
   <AR_Rescue_Success>Aragorn ist frei und hat sich deiner Kolonie angeschlossen.</AR_Rescue_Success>
   <AR_Forge_Title>Die Klinge neu geschmiedet</AR_Forge_Title>
@@ -242,7 +242,7 @@ Reise mit Aragorn zur markierten Krypta. Besiege den verfluchten Geist und seine
   <AR_OathGraves_Sealed>Versiegelt</AR_OathGraves_Sealed>
   <AR_OathGraves_Indestructible>Unzerstörbarer Eidsarkophag</AR_OathGraves_Indestructible>
   <AR_Rescue_MoatTitle>Das Wassergefängnis der Profaned</AR_Rescue_MoatTitle>
-  <AR_Rescue_MoatBody>Die Festung ist von Tiefwasser umgeben. Am Südufer steht die Brückenbaustelle. Bringe 500 Holz mit, lade es im Umkreis von 5 Feldern ab und schicke einen Kolonisten zur Baustelle. Rechtsklick: Brücke bauen. Nach vier Spielstunden Arbeit ist der Übergang fertig.</AR_Rescue_MoatBody>
+  <AR_Rescue_MoatBody>Die Festung ist von Tiefwasser umgeben. Am Südufer steht die Brückenbaustelle. Bringe 500 Holz mit, lade es im Umkreis von 5 Feldern ab und schicke einen Kolonisten zur Baustelle. Rechtsklick: Brücke bauen. Nach vier Spielstunden Arbeit bei normaler Baugeschwindigkeit ist der Übergang fertig.</AR_Rescue_MoatBody>
   <AR_Rescue_PrepareCrossing>Holzbrücke bauen</AR_Rescue_PrepareCrossing>
   <AR_Rescue_PrepareCrossingDesc>Am Südufer stehen Bauhinweise. 500 Holz dort ablegen und mit 4 Spielstunden Arbeit die Brücke errichten.</AR_Rescue_PrepareCrossingDesc>
   <AR_Rescue_GoToSouthBank>Gehe mit diesem Kolonisten zum südlichen Ufer des Wassergrabens (bei der markierten Stelle).</AR_Rescue_GoToSouthBank>
@@ -250,8 +250,8 @@ Reise mit Aragorn zur markierten Krypta. Besiege den verfluchten Geist und seine
   <AR_Rescue_CrossingReadyBody>Die Holzbrücke ist fertig. Der Übergang zur Festung ist jetzt begehbar.</AR_Rescue_CrossingReadyBody>
   <AR_Rescue_CrossingFailed>Der Weg über den Wassergraben konnte nicht angelegt werden. Prüfe das Fehlerprotokoll.</AR_Rescue_CrossingFailed>
   <AR_Bridge_Finished>Holzbrücke fertig.</AR_Bridge_Finished>
-  <AR_Bridge_Status>Holz verbaut: {0}/{1} · Baufortschritt: {2}%</AR_Bridge_Status>
-  <AR_Bridge_Instructions>500 Holz im Umkreis von 5 Feldern ablegen (auch von Packtieren entladen). Kolonisten auswählen und Rechtsklick auf diese Baustelle: Brücke bauen. Arbeitszeit: 4 Spielstunden. Arbeit kann fortgesetzt werden.</AR_Bridge_Instructions>
+  <AR_Bridge_Status>Holz verbaut: {0}/{1} · Baufortschritt: {2}% · Holz in der Nähe: {3}</AR_Bridge_Status>
+  <AR_Bridge_Instructions>500 Holz im Umkreis von 5 Feldern ablegen (auch von Packtieren entladen). Kolonisten auswählen und Rechtsklick auf diese Baustelle: Brücke bauen. Arbeitszeit: 4 Spielstunden bei 100 % Baugeschwindigkeit. Arbeit kann fortgesetzt werden.</AR_Bridge_Instructions>
   <AR_Bridge_Build>Brücke bauen / fortsetzen</AR_Bridge_Build>
   <AR_Bridge_NeedWood>Lege zuerst 500 nicht verbotenes, erreichbares Holz im Umkreis von 5 Feldern um die Baustelle ab.</AR_Bridge_NeedWood>
 </LanguageData>

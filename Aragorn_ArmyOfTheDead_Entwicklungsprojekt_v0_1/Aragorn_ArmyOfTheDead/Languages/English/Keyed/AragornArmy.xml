@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <AR_Rescue_Title>The Lost Heir</AR_Rescue_Title>
-  <AR_Rescue_Description>Beyond a ring of black deep water the Profaned Legion holds Aragorn in the heart of their fortress. No bridge crosses the moat: prepare your own route from its southern bank. Defeat the bowmen behind their barricades and the skeletons in the keep to free the heir from the innermost chamber.</AR_Rescue_Description>
+  <AR_Rescue_Description>Beyond a ring of black deep water the Profaned Legion holds Aragorn in the heart of their fortress. No bridge crosses the moat: bring 500 wood to the worksite on the southern bank. Unload it within five tiles and have a colonist build the bridge (four in-game hours at normal construction speed). Defeat the bowmen behind their barricades and the skeletons in the keep to free the heir from the innermost chamber.</AR_Rescue_Description>
   <AR_Rescue_Site>Aragorn's Prison</AR_Rescue_Site>
   <AR_Rescue_ArrivalTitle>The Prison Revealed</AR_Rescue_ArrivalTitle>
-  <AR_Rescue_ArrivalBody>The trail ends at a fortress surrounded by deep water on all sides. There is no bridge. Prepare your own crossing, then overcome the Profaned archers holding their barricades and the skeletons inside the keep.</AR_Rescue_ArrivalBody>
+  <AR_Rescue_ArrivalBody>The trail ends at a fortress surrounded by deep water on all sides. There is no bridge. Bring 500 wood to the south-bank worksite and right-click to build the wooden bridge, then overcome the Profaned archers holding their barricades and the skeletons inside the keep.</AR_Rescue_ArrivalBody>
   <AR_Rescue_Encounter>Aragorn is held here. Defeat his {0} Profaned guards.</AR_Rescue_Encounter>
   <AR_Rescue_Success>Aragorn is free, and has joined your people.</AR_Rescue_Success>
   <AR_Forge_Title>The Blade Reforged</AR_Forge_Title>
@@ -242,7 +242,7 @@ Travel to the marked crypt with Aragorn. Defeat the cursed spirit and its Profan
   <AR_OathGraves_Sealed>Sealed</AR_OathGraves_Sealed>
   <AR_OathGraves_Indestructible>Indestructible oath sarcophagus</AR_OathGraves_Indestructible>
   <AR_Rescue_MoatTitle>The Profaned Moat Prison</AR_Rescue_MoatTitle>
-  <AR_Rescue_MoatBody>Deep water surrounds the fortress. The bridge worksite stands on the south bank. Bring 500 wood, unload it within 5 tiles and send a colonist to the worksite. Right-click: Build bridge. Construction takes four in-game hours.</AR_Rescue_MoatBody>
+  <AR_Rescue_MoatBody>Deep water surrounds the fortress. The bridge worksite stands on the south bank. Bring 500 wood, unload it within 5 tiles and send a colonist to the worksite. Right-click: Build bridge. Construction takes four in-game hours at normal construction speed.</AR_Rescue_MoatBody>
   <AR_Rescue_PrepareCrossing>Build wooden bridge</AR_Rescue_PrepareCrossing>
   <AR_Rescue_PrepareCrossingDesc>Read the worksite instructions on the south bank. Unload 500 wood there and spend 4 in-game hours building the bridge.</AR_Rescue_PrepareCrossingDesc>
   <AR_Rescue_GoToSouthBank>Move this colonist to the southern bank of the moat, near the marked location.</AR_Rescue_GoToSouthBank>
@@ -250,8 +250,8 @@ Travel to the marked crypt with Aragorn. Defeat the cursed spirit and its Profan
   <AR_Rescue_CrossingReadyBody>The wooden bridge is complete. The fortress crossing is now walkable.</AR_Rescue_CrossingReadyBody>
   <AR_Rescue_CrossingFailed>The crossing could not be built. Check the game log for details.</AR_Rescue_CrossingFailed>
   <AR_Bridge_Finished>Wooden bridge completed.</AR_Bridge_Finished>
-  <AR_Bridge_Status>Wood used: {0}/{1} · Construction: {2}%</AR_Bridge_Status>
-  <AR_Bridge_Instructions>Unload 500 wood within 5 tiles (including pack-animal cargo). Select a colonist and right-click this worksite: Build bridge. Work time: 4 in-game hours. Interrupted work can be resumed.</AR_Bridge_Instructions>
+  <AR_Bridge_Status>Wood used: {0}/{1} · Construction: {2}% · Wood nearby: {3}</AR_Bridge_Status>
+  <AR_Bridge_Instructions>Unload 500 wood within 5 tiles (including pack-animal cargo). Select a colonist and right-click this worksite: Build bridge. Work time: 4 in-game hours at 100% construction speed. Interrupted work can be resumed.</AR_Bridge_Instructions>
   <AR_Bridge_Build>Build / resume bridge</AR_Bridge_Build>
   <AR_Bridge_NeedWood>First unload 500 reachable, unforbidden wood within 5 tiles of the worksite.</AR_Bridge_NeedWood>
 </LanguageData>

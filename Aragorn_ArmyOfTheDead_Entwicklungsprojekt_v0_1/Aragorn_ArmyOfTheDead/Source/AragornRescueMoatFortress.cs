@@ -332,34 +332,36 @@ namespace AragornArmy
         {
             if (map == null || CrossingIsPrepared(map)) return;
             TerrainDef bridge = DefDatabase<TerrainDef>.GetNamedSilentFail("Bridge");
-            TerrainDef road = DefDatabase<TerrainDef>.GetNamedSilentFail("FlagstoneSlate")
-                ?? TerrainDefOf.Soil;
+            if (bridge == null)
+                throw new InvalidOperationException("[Aragorn] Wooden Bridge terrain missing.");
+            var original = new Dictionary<IntVec3, TerrainDef>();
             for (int z = -MoatOuterZ; z <= -MoatInnerZ; z++)
             for (int x = -1; x <= 1; x++)
             {
                 IntVec3 pos = At(map.Center, x, z);
-                map.roofGrid.SetRoof(pos, null);
-                map.fogGrid.Unfog(pos);
-                if (bridge != null)
-                {
-                    try { map.terrainGrid.SetTerrain(pos, bridge); }
-                    catch (Exception e)
-                    {
-                        Log.WarningOnce("[Aragorn] Causeway bridge terrain: " +
-                            e.Message, 391801);
-                    }
-                }
-                if (!pos.Standable(map))
-                    map.terrainGrid.SetTerrain(pos, road);
-                map.fogGrid.Unfog(pos);
-                if (!pos.Standable(map))
-                    throw new InvalidOperationException(
-                        "[Aragorn] Rescue crossing cell impassable after building: " +
-                        pos);
+                original.Add(pos, pos.GetTerrain(map));
             }
-            if (!CrossingIsPrepared(map))
-                throw new InvalidOperationException(
-                    "[Aragorn] Rescue crossing did not finish correctly.");
+            try
+            {
+                foreach (IntVec3 pos in original.Keys)
+                {
+                    map.roofGrid.SetRoof(pos, null);
+                    map.terrainGrid.SetTerrain(pos, bridge);
+                    map.fogGrid.Unfog(pos);
+                    if (pos.GetTerrain(map) != bridge || !pos.Standable(map))
+                        throw new InvalidOperationException(
+                            "[Aragorn] Wooden crossing cell impassable: " + pos);
+                }
+                if (!CrossingIsPrepared(map))
+                    throw new InvalidOperationException("[Aragorn] Rescue crossing incomplete.");
+            }
+            catch
+            {
+                // Do not leave a partly usable bridge or substitute stone.
+                foreach (var old in original)
+                    map.terrainGrid.SetTerrain(old.Key, old.Value);
+                throw;
+            }
             Log.Message("[Aragorn] The player prepared the 3x7 rescue crossing.");
         }
 

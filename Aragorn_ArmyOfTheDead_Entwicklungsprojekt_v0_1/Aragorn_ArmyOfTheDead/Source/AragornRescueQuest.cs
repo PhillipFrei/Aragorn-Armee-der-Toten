@@ -501,7 +501,7 @@ namespace AragornArmy
             var cmd = new Command_Action {
                 defaultLabel = AragornText.T("AR_Rescue_PrepareCrossing"),
                 defaultDesc = AragornText.T("AR_Rescue_PrepareCrossingDesc"),
-                icon = ContentFinder<Texture2D>.Get("Aragorn/Gizmos/GhostTrial", false),
+                icon = ContentFinder<Texture2D>.Get("Aragorn/Buildings/BridgeWorksite", false),
                 action = () => PrepareMoatCrossing(pawn)
             };
             if (pawn.Position.DistanceTo(bank) > 5f)
