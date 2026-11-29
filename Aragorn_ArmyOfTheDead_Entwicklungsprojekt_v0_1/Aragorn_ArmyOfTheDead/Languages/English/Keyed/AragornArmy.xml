@@ -137,18 +137,18 @@ Select Aragorn and use “EMP storm” against hostile mechanoids.</AR_Mech_WinB
 
   <!-- Shared user-interface, gameplay feedback and developer localization -->
   <AR_Mod_Name>Aragorn – Army of the Dead</AR_Mod_Name>
-  <AR_Settings_SectionQuests>QUESTS</AR_Settings_SectionQuests>
+  <AR_Settings_SectionQuests>Campaign &amp; Difficulty</AR_Settings_SectionQuests>
   <AR_Settings_QuestDanger>Global quest danger: x{0} (all Aragorn quests, at most 100 enemies at once)</AR_Settings_QuestDanger>
   <AR_Settings_DangerHelp>Applies to rescue, forge waves, spirit trials and the mechanoid fortress.</AR_Settings_DangerHelp>
-  <AR_Settings_SectionSpirits>SPIRITS</AR_Settings_SectionSpirits>
+  <AR_Settings_SectionSpirits>Spirit Army</AR_Settings_SectionSpirits>
   <AR_Settings_SummonDuration>Summon duration: {0} in-game hours (13-hour cooldown)</AR_Settings_SummonDuration>
   <AR_Settings_Armor>Enable quest armor buff (+{0} percentage points)</AR_Settings_Armor>
   <AR_Settings_ArmorHelp>Applies to spirits and Profaned mission combatants, including existing ones. Off: the Hediff remains as an inactive marker without armor offsets. Native armor, wear and ritual protection are unchanged.</AR_Settings_ArmorHelp>
   <AR_Settings_KingBuff>King's command: x{0} (faster movement, shorter attack and aiming time)</AR_Settings_KingBuff>
-  <AR_Settings_SectionAbilities>ABILITIES</AR_Settings_SectionAbilities>
+  <AR_Settings_SectionAbilities>Special Abilities</AR_Settings_SectionAbilities>
   <AR_Settings_Emp>Aragorn's EMP storm: {0} damage per mechanoid (+10 s stun)</AR_Settings_Emp>
   <AR_Settings_Lightning>King's lightning: {0} burn damage per hit (5 bolts)</AR_Settings_Lightning>
-  <AR_Settings_SectionDev>DEVELOPER MODE</AR_Settings_SectionDev>
+  <AR_Settings_SectionDev>Developer Tools</AR_Settings_SectionDev>
   <AR_Settings_OfferRescue>Offer Aragorn's rescue quest now</AR_Settings_OfferRescue>
   <AR_Settings_NoQuestComponent>No quest component: load a saved game.</AR_Settings_NoQuestComponent>
   <AR_Settings_RetryForge>Replay the Andúril forge quest</AR_Settings_RetryForge>
@@ -460,4 +460,20 @@ Cross the bridge and rescue Aragorn.</AR_Rescue_MoatBody>
   <AR_UI_ClassSuccess>An oath fulfilled</AR_UI_ClassSuccess>
   <AR_UI_AllTrials>All thirteen spirits are freed. Your army is complete.</AR_UI_AllTrials>
   <AR_UI_NextTrial>Select Aragorn to begin the next trial.</AR_UI_NextTrial>
+  <AR_Settings_Header>ARAGORN – ARMY OF THE DEAD</AR_Settings_Header>
+  <AR_Settings_Subtitle>Campaign Settings</AR_Settings_Subtitle>
+  <AR_Settings_NameDanger>Quest Danger</AR_Settings_NameDanger>
+  <AR_Settings_HelpDanger>Adjusts the difficulty of campaign encounters (at most 100 enemies at once).</AR_Settings_HelpDanger>
+  <AR_Settings_NameDuration>Summon Duration</AR_Settings_NameDuration>
+  <AR_Settings_HelpDuration>Determines how long summoned spirits remain active. Cooldown remains 13 in-game hours.</AR_Settings_HelpDuration>
+  <AR_Settings_NameArmor>Quest Armor</AR_Settings_NameArmor>
+  <AR_Settings_ArmorOn>Enabled · +{0} percentage points of natural armor.</AR_Settings_ArmorOn>
+  <AR_Settings_ArmorOff>Disabled · No additional armor bonus.</AR_Settings_ArmorOff>
+  <AR_Settings_ArmorFullHelp>Applies to allied and hostile spirits and explicitly spawned Profaned quest combatants, including existing ones. Native armor, wear and ritual protection are retained. When disabled, the Hediff remains an inactive marker without armor offsets.</AR_Settings_ArmorFullHelp>
+  <AR_Settings_NameKing>King’s Command</AR_Settings_NameKing>
+  <AR_Settings_HelpKing>Increases the combat efficiency of other summoned spirits while the king is active (faster movement, shorter attack and aiming time).</AR_Settings_HelpKing>
+  <AR_Settings_NameEmp>EMP Storm Damage</AR_Settings_NameEmp>
+  <AR_Settings_HelpEmp>Damage dealt by Aragorn’s EMP storm to each hostile mechanoid. Stun: 10 seconds.</AR_Settings_HelpEmp>
+  <AR_Settings_NameLightning>Royal Lightning Damage</AR_Settings_NameLightning>
+  <AR_Settings_HelpLightning>Burn damage per hit dealt by the King of the Dead’s lightning ability (5 bolts).</AR_Settings_HelpLightning>
 </LanguageData>

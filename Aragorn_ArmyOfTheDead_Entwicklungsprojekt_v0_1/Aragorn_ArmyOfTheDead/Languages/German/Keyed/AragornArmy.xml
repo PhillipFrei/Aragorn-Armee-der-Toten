@@ -137,18 +137,18 @@ Wähle Aragorn und nutze „EMP-Sturm“ gegen feindliche Mechanoiden.</AR_Mech_
 
   <!-- Shared user-interface, gameplay feedback and developer localization -->
   <AR_Mod_Name>Aragorn – Armee der Toten</AR_Mod_Name>
-  <AR_Settings_SectionQuests>QUESTS</AR_Settings_SectionQuests>
+  <AR_Settings_SectionQuests>Kampagne und Schwierigkeit</AR_Settings_SectionQuests>
   <AR_Settings_QuestDanger>Globale Questgefahr: x{0} (alle Aragorn-Quests, höchstens 100 Feinde gleichzeitig)</AR_Settings_QuestDanger>
   <AR_Settings_DangerHelp>Gilt für Rettung, Schmiedewellen, Geisterprüfungen und Mechanoidenfestung.</AR_Settings_DangerHelp>
-  <AR_Settings_SectionSpirits>GEISTER</AR_Settings_SectionSpirits>
+  <AR_Settings_SectionSpirits>Geisterarmee</AR_Settings_SectionSpirits>
   <AR_Settings_SummonDuration>Beschwörungsdauer: {0} Ingame-Stunden (13 Stunden Abklingzeit)</AR_Settings_SummonDuration>
   <AR_Settings_Armor>Quest-Rüstungsbuff aktiv (+{0} Prozentpunkte)</AR_Settings_Armor>
   <AR_Settings_ArmorHelp>Gilt für eigene Geister und Profaned-Missionsgegner, auch bereits erzeugte. Aus: Der Hediff bleibt als inaktive Markierung ohne Rüstungsbonus. Natürliche Rüstung, Verschleiß und Ritualschutz bleiben unverändert.</AR_Settings_ArmorHelp>
   <AR_Settings_KingBuff>Königsbuff: x{0} (schnellere Bewegung, kürzere Angriffs-/Zielzeit)</AR_Settings_KingBuff>
-  <AR_Settings_SectionAbilities>FÄHIGKEITEN</AR_Settings_SectionAbilities>
+  <AR_Settings_SectionAbilities>Besondere Fähigkeiten</AR_Settings_SectionAbilities>
   <AR_Settings_Emp>Aragorns EMP-Sturm: {0} Schaden je Mechanoid (+10 s Betäubung)</AR_Settings_Emp>
   <AR_Settings_Lightning>Blitze des Königs: {0} Brandschaden je Treffer (5 Blitze)</AR_Settings_Lightning>
-  <AR_Settings_SectionDev>ENTWICKLERMODUS</AR_Settings_SectionDev>
+  <AR_Settings_SectionDev>Entwicklerwerkzeuge</AR_Settings_SectionDev>
   <AR_Settings_OfferRescue>Aragorn-Rettungsquest jetzt anbieten</AR_Settings_OfferRescue>
   <AR_Settings_NoQuestComponent>Keine Quest-Komponente: Bitte Spielstand laden.</AR_Settings_NoQuestComponent>
   <AR_Settings_RetryForge>Andúril-Schmiedequest erneut testen</AR_Settings_RetryForge>
@@ -460,4 +460,20 @@ NÄCHSTER SCHRITT
   <AR_UI_ClassSuccess>Ein Eid ist erfüllt</AR_UI_ClassSuccess>
   <AR_UI_AllTrials>Alle dreizehn Geister sind befreit. Deine Armee ist vollständig.</AR_UI_AllTrials>
   <AR_UI_NextTrial>Wähle Aragorn, um die nächste Prüfung zu beginnen.</AR_UI_NextTrial>
+  <AR_Settings_Header>ARAGORN – ARMEE DER TOTEN</AR_Settings_Header>
+  <AR_Settings_Subtitle>Kampagneneinstellungen</AR_Settings_Subtitle>
+  <AR_Settings_NameDanger>Questgefahr</AR_Settings_NameDanger>
+  <AR_Settings_HelpDanger>Passt die Schwierigkeit aller Kampagnenbegegnungen an (höchstens 100 Feinde gleichzeitig).</AR_Settings_HelpDanger>
+  <AR_Settings_NameDuration>Beschwörungsdauer</AR_Settings_NameDuration>
+  <AR_Settings_HelpDuration>Bestimmt, wie lange beschworene Geister aktiv bleiben. Die Abklingzeit beträgt weiterhin 13 Spielstunden.</AR_Settings_HelpDuration>
+  <AR_Settings_NameArmor>Quest-Rüstung</AR_Settings_NameArmor>
+  <AR_Settings_ArmorOn>Aktiviert · +{0} Prozentpunkte natürlicher Rüstung.</AR_Settings_ArmorOn>
+  <AR_Settings_ArmorOff>Deaktiviert · Kein zusätzlicher Rüstungsbonus.</AR_Settings_ArmorOff>
+  <AR_Settings_ArmorFullHelp>Gilt für eigene und feindliche Geister sowie ausdrücklich erzeugte Profaned-Questgegner, auch bereits vorhandene. Die ursprüngliche Rüstung, ihr Verschleiß und der Ritualschutz bleiben erhalten. Aus: Der Hediff bleibt als inaktive Markierung ohne Bonus bestehen.</AR_Settings_ArmorFullHelp>
+  <AR_Settings_NameKing>Königlicher Befehl</AR_Settings_NameKing>
+  <AR_Settings_HelpKing>Steigert die Kampfeffizienz der anderen beschworenen Geister, solange der König aktiv ist (schnellere Bewegung, kürzere Angriffs- und Zielzeit).</AR_Settings_HelpKing>
+  <AR_Settings_NameEmp>EMP-Sturm-Schaden</AR_Settings_NameEmp>
+  <AR_Settings_HelpEmp>Schaden von Aragorns EMP-Sturm je feindlichem Mechanoid. Betäubung: 10 Sekunden.</AR_Settings_HelpEmp>
+  <AR_Settings_NameLightning>Königlicher Blitzschaden</AR_Settings_NameLightning>
+  <AR_Settings_HelpLightning>Brandschaden pro Treffer der Blitzfähigkeit des Königs der Toten (5 Blitze).</AR_Settings_HelpLightning>
 </LanguageData>

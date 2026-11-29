@@ -43,12 +43,12 @@ namespace AragornArmy
 
     internal sealed class AragornChronicleWindow : Window
     {
-        private static readonly Color Background = new Color(.098f, .137f, .129f);
-        private static readonly Color Header = new Color(.149f, .220f, .196f);
-        private static readonly Color Border = new Color(.392f, .486f, .439f);
-        private static readonly Color Primary = new Color(.212f, .349f, .306f);
-        private static readonly Color Secondary = new Color(.161f, .208f, .188f);
-        private static readonly Color Light = new Color(.89f, .94f, .91f);
+        private static readonly Color Background = AragornUITheme.Background;
+        private static readonly Color Header = AragornUITheme.Header;
+        private static readonly Color Border = AragornUITheme.Border;
+        private static readonly Color Primary = AragornUITheme.Primary;
+        private static readonly Color Secondary = AragornUITheme.Secondary;
+        private static readonly Color Light = AragornUITheme.Light;
         private const float Pad = 14f;
         private readonly ChoiceLetter letter;
         private readonly string titleText;
@@ -124,7 +124,7 @@ namespace AragornArmy
             }
             if (letter.def == LetterDefOf.ThreatBig || letter.def == LetterDefOf.NegativeEvent)
             {
-                color = "#C77770";
+                color = AragornUITheme.WarningHex;
                 return AragornText.T("AR_UI_Danger");
             }
             return AragornText.T("AR_UI_Mission");
@@ -132,18 +132,12 @@ namespace AragornArmy
 
         internal static void DrawLabel(Rect rect, string text)
         {
-            // Listing_Standard avoids the GUIContent overload of Widgets.Label,
-            // keeping the existing CoreModule-only Unity compile references.
-            var listing = new Listing_Standard();
-            listing.Begin(rect);
-            listing.Label(text);
-            listing.End();
+            AragornUITheme.DrawLabel(rect, text);
         }
 
         private bool Button(Rect rect, string label, bool primary = false)
         {
-            return Widgets.CustomButtonText(ref rect, label, primary ? Primary : Secondary,
-                Light, Border, cacheHeight: false, borderSize: 1f);
+            return AragornUITheme.Button(rect, label, primary);
         }
 
         public override void DoWindowContents(Rect rect)

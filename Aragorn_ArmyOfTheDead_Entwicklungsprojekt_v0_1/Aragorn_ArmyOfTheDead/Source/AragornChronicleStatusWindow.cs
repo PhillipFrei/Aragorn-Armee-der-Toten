@@ -36,10 +36,10 @@ namespace AragornArmy
         private string body;
         private float refreshAt = -1f;
         private Vector2 scroll;
-        private static readonly Color Bg = new Color(.098f, .137f, .129f);
-        private static readonly Color Border = new Color(.392f, .486f, .439f);
-        private static readonly Color Primary = new Color(.212f, .349f, .306f);
-        private static readonly Color Light = new Color(.89f, .94f, .91f);
+        private static readonly Color Bg = AragornUITheme.Background;
+        private static readonly Color Border = AragornUITheme.Border;
+        private static readonly Color Primary = AragornUITheme.Primary;
+        private static readonly Color Light = AragornUITheme.Light;
         public override Vector2 InitialSize => new Vector2(
             Mathf.Min(460f, UI.screenWidth - 40f), Mathf.Min(480f, UI.screenHeight - 40f));
 
@@ -81,10 +81,10 @@ namespace AragornArmy
             if (status == null) status = rescue?.Chronicle() ?? forge?.Chronicle() ??
                 army?.ChronicleTrial() ?? mech?.Chronicle();
             body = AragornNotificationUI.Accent(status?.Title ??
-                AragornText.T("AR_UI_NoMission"), "#97CFBB") + "\n\n" +
+                AragornText.T("AR_UI_NoMission"), AragornUITheme.SpiritHex) + "\n\n" +
                 (status?.Body ?? AragornText.T("AR_UI_NoMissionHint"));
             if (army != null)
-                body += "\n\n" + AragornNotificationUI.Accent(AragornText.T("AR_UI_Army"), "#E1CF9D") +
+                body += "\n\n" + AragornNotificationUI.Accent(AragornText.T("AR_UI_Army"), AragornUITheme.GoldHex) +
                     "\n" + AragornText.F("AR_UI_ArmyUnlocked", army.Unlocked) +
                     "\n" + AragornText.F("AR_UI_ArmyActive", army.ActiveSpiritCount) +
                     "\n" + AragornText.F("AR_UI_ArmyDuration", (army.SummonDurationRemaining / 2500f).ToString("0.0")) +
@@ -107,7 +107,7 @@ namespace AragornArmy
                 Widgets.DrawBoxSolidWithOutline(rect, Bg, Border, 1);
                 float x = rect.x + 12, w = rect.width - 24;
                 AragornChronicleWindow.DrawLabel(new Rect(x, rect.y + 8, w, 26),
-                    AragornNotificationUI.Accent(AragornText.T("AR_UI_StatusTitle"), "#E1CF9D"));
+                    AragornNotificationUI.Accent(AragornText.T("AR_UI_StatusTitle"), AragornUITheme.GoldHex));
                 float top = rect.y + 42;
                 if (status != null && status.Progress >= 0)
                 {

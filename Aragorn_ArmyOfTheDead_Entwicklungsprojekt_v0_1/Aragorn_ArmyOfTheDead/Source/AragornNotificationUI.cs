@@ -7,11 +7,11 @@ namespace AragornArmy
     // map/world targets, urgency, translations, and existing save representation.
     internal static class AragornNotificationUI
     {
-        internal const string Gold = "#E1CF9D";
-        internal const string Spirit = "#97CFBB";
+        internal const string Gold = AragornUITheme.GoldHex;
+        internal const string Spirit = AragornUITheme.SpiritHex;
 
         internal static string Accent(string text, string color) =>
-            "<color=" + color + ">" + text + "</color>";
+            AragornUITheme.Accent(text, color);
 
         public static string FormatBody(string body) =>
             Accent(AragornText.T("AR_UI_Chronicle"), Gold) + "\n\n" + body;
