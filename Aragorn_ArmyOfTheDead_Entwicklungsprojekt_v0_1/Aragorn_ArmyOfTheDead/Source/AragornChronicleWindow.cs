@@ -6,8 +6,9 @@ using Verse;
 
 namespace AragornArmy
 {
-    // Only our standard informational letters are restyled. Their native
-    // LetterDef, urgency, archive entry, target and serialized type are retained.
+    // Preserve native letter classes and scope the visual override to our own
+    // marked letters and the four exact Aragorn quest roots. Quest.End links its
+    // native completion/failure letters to the quest, including older saves.
     [HarmonyPatch(typeof(ChoiceLetter), nameof(ChoiceLetter.OpenLetter))]
     internal static class AragornChronicleLetterPatch
     {
@@ -16,29 +17,54 @@ namespace AragornArmy
             "<color=#E1CF9D>Chronicle of the Oaths</color>\n\n"
         };
 
-        private static bool Prefix(ChoiceLetter __instance)
+        private static bool Prefix(ChoiceLetter __instance) =>
+            TryOpen(__instance, false);
+
+        internal static bool TryOpen(ChoiceLetter letter, bool offer)
         {
-            if (__instance == null || __instance.GetType() != typeof(StandardLetter))
+            if (letter == null || letter.GetType() !=
+                (offer ? typeof(NewQuestLetter) : typeof(StandardLetter)))
                 return true;
-            string body = __instance.Text.RawText;
-            if (string.IsNullOrEmpty(body)) return true;
+            bool ownedQuest = AragornNotificationUI.OwnsQuest(letter.quest);
+            if (offer && !ownedQuest) return true;
+            string body = letter.Text.RawText ?? "";
+            bool marked = false;
             foreach (string marker in Markers)
             {
                 if (!body.StartsWith(marker, StringComparison.Ordinal)) continue;
-                try
-                {
-                    Find.WindowStack.Add(new AragornChronicleWindow(__instance,
-                        body.Substring(marker.Length)));
-                    return false;
-                }
-                catch (Exception ex)
-                {
-                    Log.Warning("[Aragorn] Chronicle dialog fallback: " + ex);
-                    return true; // native letter remains available
-                }
+                body = body.Substring(marker.Length);
+                marked = true;
+                break;
             }
-            return true;
+            if (!ownedQuest && !marked) return true;
+            if (offer)
+            {
+                if (!string.IsNullOrEmpty(letter.quest.description))
+                    body = letter.quest.description;
+                if (letter.quest.State == QuestState.NotYetAccepted)
+                    body += "\n\n" + AragornText.T("AR_UI_Accept");
+            }
+            if (string.IsNullOrEmpty(body)) return true;
+            try
+            {
+                Find.WindowStack.Add(new AragornChronicleWindow(letter, body, offer));
+                return false;
+            }
+            catch (Exception ex)
+            {
+                Log.Warning("[Aragorn] Chronicle dialog fallback: " + ex);
+                return true;
+            }
         }
+    }
+
+    // NewQuestLetter overrides OpenLetter rather than using ChoiceLetter's
+    // normal dialogue path. Its native quest menu still handles acceptance.
+    [HarmonyPatch(typeof(NewQuestLetter), nameof(NewQuestLetter.OpenLetter))]
+    internal static class AragornChronicleQuestOfferPatch
+    {
+        private static bool Prefix(NewQuestLetter __instance) =>
+            AragornChronicleLetterPatch.TryOpen(__instance, true);
     }
 
     internal sealed class AragornChronicleWindow : Window
@@ -51,6 +77,7 @@ namespace AragornArmy
         private static readonly Color Light = AragornUITheme.Light;
         private const float Pad = 14f;
         private readonly ChoiceLetter letter;
+        private readonly bool questOffer;
         private readonly string titleText;
         private readonly string bodyText;
         private readonly string confirmLabel;
@@ -62,10 +89,12 @@ namespace AragornArmy
             Mathf.Min(620f, UI.screenWidth - 32f),
             Mathf.Min(560f, UI.screenHeight - 32f));
 
-        public AragornChronicleWindow(ChoiceLetter source, string body)
+        public AragornChronicleWindow(ChoiceLetter source, string body, bool offer = false)
         {
             letter = source;
-            titleText = source.Label.RawText;
+            questOffer = offer;
+            titleText = offer && !string.IsNullOrEmpty(source.quest?.name) ?
+                source.quest.name : source.Label.RawText;
             bodyText = Decorate(body);
             Configure();
         }
@@ -87,11 +116,11 @@ namespace AragornArmy
             closeOnCancel = true;
             closeOnAccept = false; // no accidental acceptance via Enter
             absorbInputAroundWindow = true;
-            forcePause = true; // only an explicitly opened letter or smith dialogue
+            forcePause = !questOffer; // a quest preview does not force a new pause
             draggable = true;
         }
 
-        private static string Decorate(string body)
+        internal static string Decorate(string body)
         {
             string[] headings = {
                 "DEINE AUFGABEN", "DEINE AUFGABE", "DEIN ZIEL", "VORBEREITUNG",
@@ -100,14 +129,15 @@ namespace AragornArmy
                 "PREPARATION", "OBJECTIVE", "IMPORTANT", "NEXT STEP",
                 "HOW TO BUILD THE BRIDGE", "HOW TO BREAK A SEAL"
             };
-            string[] lines = body.Replace("\r\n", "\n").Split('\n');
+            string[] lines = (body ?? "").Replace("\r\n", "\n").Split('\n');
             for (int i = 0; i < lines.Length; i++)
             {
                 string line = lines[i];
-                if (line == "BELOHNUNG" || line == "FREIGESCHALTET" ||
-                    line == "REWARD" || line == "UNLOCKED")
+                string heading = line.Trim().TrimEnd(':').ToUpperInvariant();
+                if (heading == "BELOHNUNG" || heading == "FREIGESCHALTET" ||
+                    heading == "REWARD" || heading == "UNLOCKED")
                     lines[i] = AragornNotificationUI.Accent(line, AragornNotificationUI.Gold);
-                else if (Array.IndexOf(headings, line) >= 0)
+                else if (Array.IndexOf(headings, heading) >= 0)
                     lines[i] = AragornNotificationUI.Accent(line, AragornNotificationUI.Spirit);
             }
             return string.Join("\n", lines);
@@ -117,6 +147,7 @@ namespace AragornArmy
         {
             color = AragornNotificationUI.Spirit;
             if (letter == null) return AragornText.T("AR_UI_Dialogue");
+            if (questOffer) return AragornText.T("AR_UI_QuestOffer");
             if (letter.def == LetterDefOf.PositiveEvent)
             {
                 color = AragornNotificationUI.Gold;
@@ -125,7 +156,8 @@ namespace AragornArmy
             if (letter.def == LetterDefOf.ThreatBig || letter.def == LetterDefOf.NegativeEvent)
             {
                 color = AragornUITheme.WarningHex;
-                return AragornText.T("AR_UI_Danger");
+                return letter.def == LetterDefOf.NegativeEvent && letter.quest?.Historical == true ?
+                    AragornText.T("AR_UI_Failure") : AragornText.T("AR_UI_Danger");
             }
             return AragornText.T("AR_UI_Mission");
         }
@@ -159,7 +191,8 @@ namespace AragornArmy
                 DrawLabel(new Rect(x, rect.y + 8, width, 24),
                     AragornNotificationUI.Accent(AragornText.T("AR_UI_Chronicle"), AragornNotificationUI.Gold));
                 Text.Font = GameFont.Medium;
-                DrawLabel(new Rect(x, rect.y + 30, width, titleHeight), titleText);
+                DrawLabel(new Rect(x, rect.y + 30, width, titleHeight),
+                    AragornNotificationUI.Accent(titleText, AragornNotificationUI.Gold));
                 Text.Font = GameFont.Small;
                 string category = Category(out string categoryColor);
                 DrawLabel(new Rect(x, rect.y + 32 + titleHeight, width, 24),
@@ -211,6 +244,10 @@ namespace AragornArmy
                     Close();
                     Find.MainTabsRoot.SetCurrentTab(MainButtonDefOf.Quests);
                     (MainButtonDefOf.Quests.TabWindow as MainTabWindow_Quests)?.Select(letter.quest);
+                    // Native NewQuestLetter.OpenLetter removes the live offer
+                    // after opening the quest tab, without accepting the quest.
+                    if (questOffer && Find.LetterStack.LettersListForReading.Contains(letter))
+                        Find.LetterStack.RemoveLetter(letter);
                     return;
                 }
                 bool live = Find.LetterStack.LettersListForReading.Contains(letter);

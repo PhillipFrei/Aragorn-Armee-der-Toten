@@ -147,7 +147,7 @@ namespace AragornArmy
             quest.SetNotYetAccepted();
             quest.AddPart(new QuestPart_AragornRescueTarget());
             Find.QuestManager.Add(quest);
-            QuestUtility.SendLetterQuestAvailable(quest);
+            AragornNotificationUI.Offer(quest);
         }
 
         private void CreateSite()

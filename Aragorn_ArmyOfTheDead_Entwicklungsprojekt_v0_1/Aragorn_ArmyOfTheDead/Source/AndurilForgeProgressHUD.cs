@@ -4,14 +4,14 @@ using Verse;
 
 namespace AragornArmy
 {
-    // Visible green-and-gray progress bar floating above the vanilla forge.
+    // Chronicle gold-and-dark progress bar floating above the vanilla forge.
     // Using world rendering avoids UI toolkit dependencies and zoom interference.
     public sealed class AndurilForgeProgressHUD : MapComponent
     {
         private static readonly Material FillMaterial =
-            SolidColorMaterials.SimpleSolidColorMaterial(new Color(0.95f, 0.71f, 0.17f));
+            SolidColorMaterials.SimpleSolidColorMaterial(AragornUITheme.Gold);
         private static readonly Material EmptyMaterial =
-            SolidColorMaterials.SimpleSolidColorMaterial(new Color(0.15f, 0.15f, 0.15f));
+            SolidColorMaterials.SimpleSolidColorMaterial(AragornUITheme.Background);
 
         public AndurilForgeProgressHUD(Map map) : base(map) { }
 

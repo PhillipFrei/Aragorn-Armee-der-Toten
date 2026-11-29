@@ -90,7 +90,8 @@ namespace AragornArmy
                 y += 16f;
             }
             string title = T(key);
-            float h = Mathf.Max(34f, Text.CalcHeight(title, ContentWidth - 40f) + 4f);
+            Text.Font = GameFont.Medium;
+            float h = Mathf.Max(38f, Text.CalcHeight(title, Mathf.Max(20f, ContentWidth - 40f)) + 6f);
             if (paint)
             {
                 var icon = ContentFinder<Texture2D>.Get("Aragorn/Gizmos/" + iconName, false);
@@ -98,58 +99,53 @@ namespace AragornArmy
                 Label(new Rect(Pad + 40f, y + 3f, ContentWidth - 40f, h),
                     ColorText(title, AragornUITheme.GoldHex));
             }
-            y += h + 8f;
+            Text.Font = GameFont.Small;
+            y += h + 10f;
         }
 
         private float Slider(string labelKey, string helpKey, float value, float min,
             float max, float step, System.Func<float, string> format)
         {
+            Text.Font = GameFont.Medium;
             // Reserve width using both ends so the label does not reflow
             // when the displayed value changes during dragging.
             string current = format(value);
             string left = format(min), right = format(max);
-            float vw = Mathf.Max(Text.CalcSize(left).x, Text.CalcSize(right).x) + 6f;
+            float vw = Mathf.Max(Text.CalcSize(current).x,
+                Mathf.Max(Text.CalcSize(left).x, Text.CalcSize(right).x)) + 10f;
             vw = Mathf.Min(ContentWidth, Mathf.Max(60f, vw));
             string label = T(labelKey);
             float lw = ContentWidth - vw - 8f;
             if (lw < 90f)
             {
                 Paragraph(label, AragornUITheme.LightHex, 0f);
-                Label(new Rect(Pad + ContentWidth - vw, y, vw, 24f), ColorText(current, AragornUITheme.SpiritHex));
-                y += 26f;
+                Label(new Rect(Pad + ContentWidth - vw, y, vw, 32f), ColorText(current, AragornUITheme.SpiritHex));
+                y += 34f;
             }
             else
             {
-                float h = Mathf.Max(24f, Text.CalcHeight(label, lw) + 2f);
+                float h = Mathf.Max(32f, Text.CalcHeight(label, lw) + 4f);
                 Label(new Rect(Pad, y, lw, h), ColorText(label, AragornUITheme.LightHex));
                 Label(new Rect(Pad + ContentWidth - vw, y, vw, h), ColorText(current, AragornUITheme.SpiritHex));
                 y += h + 3f;
             }
 
-            Rect sliderRect = new Rect(Pad, y, ContentWidth, 24f);
+            Text.Font = GameFont.Small;
+            Rect sliderRect = AragornUITheme.PixelRect(new Rect(Pad, y, ContentWidth, 28f));
             float result = value;
             if (paint)
             {
-                // Use RimWorld's native input/drag handling, then paint a
-                // consistent track and thumb over its visual representation.
+                // One native draw and input path; no second track or thumb
+                // painted over the vanilla control at fractional UI scales.
                 float raw = Widgets.HorizontalSlider(sliderRect, value, min, max, true);
                 result = Mathf.Clamp(min + Mathf.Round((raw - min) / step) * step, min, max);
-                Widgets.DrawBoxSolid(sliderRect, AragornUITheme.Background);
-                Rect track = new Rect(sliderRect.x + 7f, sliderRect.y + 9f,
-                    Mathf.Max(1f, sliderRect.width - 14f), 6f);
-                float fraction = Mathf.InverseLerp(min, max, result);
-                Widgets.DrawBoxSolidWithOutline(track, AragornUITheme.Secondary, AragornUITheme.Border, 1);
-                Widgets.DrawBoxSolid(new Rect(track.x, track.y, track.width * fraction, track.height),
-                    AragornUITheme.Spirit);
-                Widgets.DrawBoxSolidWithOutline(new Rect(track.x + track.width * fraction - 6f,
-                    sliderRect.y + 3f, 12f, 18f), AragornUITheme.Spirit, AragornUITheme.Border, 1);
             }
-            y += 26f;
+            y += 30f;
             Label(new Rect(Pad, y, ContentWidth / 2f, 24f), ColorText(left, AragornUITheme.MutedHex));
             float rw = Mathf.Min(ContentWidth / 2f, Text.CalcSize(right).x + 4f);
             Label(new Rect(Pad + ContentWidth - rw, y, rw, 24f), ColorText(right, AragornUITheme.MutedHex));
             y += 24f;
-            Paragraph(T(helpKey), AragornUITheme.MutedHex, 16f);
+            Paragraph(T(helpKey), AragornUITheme.LightHex, 18f);
             return result;
         }
 
@@ -157,7 +153,8 @@ namespace AragornArmy
         {
             bool before = config.questArmorEnabled;
             string label = T("AR_Settings_NameArmor");
-            float h = Mathf.Max(28f, Text.CalcHeight(label, ContentWidth - 32f) + 2f);
+            Text.Font = GameFont.Medium;
+            float h = Mathf.Max(34f, Text.CalcHeight(label, Mathf.Max(20f, ContentWidth - 32f)) + 4f);
             if (paint)
             {
                 var ls = new Listing_Standard();
@@ -167,7 +164,8 @@ namespace AragornArmy
                 if (before != config.questArmorEnabled)
                     GhostDefinitions.RefreshQuestArmorOnLoadedMaps();
             }
-            y += h + 2f;
+            Text.Font = GameFont.Small;
+            y += h + 4f;
             string enabled = AragornText.F("AR_Settings_ArmorOn", AragornSettings.FixedGhostArmorPercent.ToString("0"));
             string disabled = T("AR_Settings_ArmorOff");
             float stateHeight = Mathf.Max(24f, Mathf.Max(Text.CalcHeight(enabled, ContentWidth),
@@ -176,7 +174,7 @@ namespace AragornArmy
                 ColorText(config.questArmorEnabled ? enabled : disabled,
                     config.questArmorEnabled ? AragornUITheme.SpiritHex : AragornUITheme.MutedHex));
             y += stateHeight + 3f;
-            Paragraph(T("AR_Settings_ArmorFullHelp"), AragornUITheme.MutedHex, 16f);
+            Paragraph(T("AR_Settings_ArmorFullHelp"), AragornUITheme.LightHex, 18f);
         }
 
         private bool DevButton(string key)

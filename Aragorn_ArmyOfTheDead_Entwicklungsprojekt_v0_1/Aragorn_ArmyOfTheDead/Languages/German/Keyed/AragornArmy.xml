@@ -98,9 +98,20 @@ Verbleibende Dauer: {1} Spielstunden
 Die laufende Abklingzeit wird nicht zurückgesetzt.</AR_Gizmo_RecallDesc>
   <AR_Gizmo_RecallNone>Es sind keine Geister beschworen.</AR_Gizmo_RecallNone>
   <AR_Gizmo_WhirlTitle>Andúril — Rundumschlag</AR_Gizmo_WhirlTitle>
-  <AR_Gizmo_WhirlDesc>Führe einen weiten Rundumschlag mit Andúril gegen nahe Feinde aus. Ein türkisfarbener Schwingbogen macht den Angriff sichtbar.</AR_Gizmo_WhirlDesc>
+  <AR_Gizmo_WhirlDesc>Führe mit Andúril einen Rundumschlag gegen nahe Feinde aus.
+
+Reichweite: 3 Felder
+Schnittschaden: 60 je Treffer
+Abklingzeit: 25 Sekunden (Normalgeschwindigkeit)
+Getroffene Feinde können zurückgestoßen werden.</AR_Gizmo_WhirlDesc>
   <AR_Gizmo_StormTitle>Zorn der Toten</AR_Gizmo_StormTitle>
-  <AR_Gizmo_StormDesc>Rufe fünf Blitze geisterhaften Feuers herab. Der Schaden jedes Blitzes ist im Mod-Menü einstellbar; die Treffer ignorieren Rüstung. Reichweite: 15 Felder; Wirkungsradius: 6 Felder. Nur feindliche Pawns erleiden Schaden.</AR_Gizmo_StormDesc>
+  <AR_Gizmo_StormDesc>Rufe fünf Blitze geisterhaften Feuers gegen Feinde herab. Treffer ignorieren Rüstung.
+
+Brandschaden je Blitz: {0}
+Reichweite: 15 Felder
+Wirkungsradius: 6 Felder
+Abklingzeit: 62,5 Sekunden (Normalgeschwindigkeit)
+Den Schaden kannst du in den Mod-Einstellungen anpassen.</AR_Gizmo_StormDesc>
   <AR_Gizmo_RestoreTitle>Andúril wiederherstellen (Test)</AR_Gizmo_RestoreTitle>
   <AR_Gizmo_RestoreDesc>Entwicklungswerkzeug für ältere Spielstände ohne Andúril.</AR_Gizmo_RestoreDesc>
   <AR_Smith_Died>der Meisterschmied oder die Schmiede wurde zerstört</AR_Smith_Died>
@@ -132,7 +143,14 @@ NÄCHSTER SCHRITT
 Wähle Aragorn und nutze „EMP-Sturm“ gegen feindliche Mechanoiden.</AR_Mech_WinBody>
   <AR_Mech_Encounter>Mechanoidenfestung: {0} Verteidiger. Besiege sie alle!</AR_Mech_Encounter>
   <AR_Mech_StunTitle>EMP-Sturm</AR_Mech_StunTitle>
-  <AR_Mech_StunDesc>Verursacht im Mod-Menü einstellbaren Schaden und betäubt feindliche Mechanoiden 10 Sekunden lang. 30 Felder Reichweite, 6 Felder Wirkungsradius, 60 Sekunden Abklingzeit.</AR_Mech_StunDesc>
+  <AR_Mech_StunDesc>Beschädigt und betäubt feindliche Mechanoiden.
+
+Schaden: {0}
+Betäubung: 10 Sekunden
+Reichweite: 30 Felder
+Wirkungsradius: 6 Felder
+Abklingzeit: 60 Sekunden (Normalgeschwindigkeit)
+Den Schaden kannst du in den Mod-Einstellungen anpassen.</AR_Mech_StunDesc>
   <AR_Mech_StunReport>EMP-Sturm: {0} feindliche Mechanoiden für 10 Sekunden betäubt.</AR_Mech_StunReport>
 
   <!-- Shared user-interface, gameplay feedback and developer localization -->
@@ -173,7 +191,7 @@ Wähle Aragorn und nutze „EMP-Sturm“ gegen feindliche Mechanoiden.</AR_Mech_
   <AR_UI_Cooldown>Abklingzeit: {0} Sekunden.</AR_UI_Cooldown>
   <AR_UI_CooldownNormal>Abklingzeit: {0} Sekunden (bei normaler Geschwindigkeit).</AR_UI_CooldownNormal>
   <AR_Dev_CompleteTitle>DEV: Alle Aragorn-Quests abschließen</AR_Dev_CompleteTitle>
-  <AR_Dev_CompleteDesc>Nur Entwicklermodus: Rettung, Schmiede und 13 Geisterprüfungen abschließen, Andúril ausrüsten und die Beschwörung sofort ermöglichen. Andere Quests bleiben unberührt.</AR_Dev_CompleteDesc>
+  <AR_Dev_CompleteDesc>Nur Entwicklermodus: Rettung, Schmiede und sechs Klassenprüfungen (13 Geister) abschließen, Andúril ausrüsten und die Beschwörung sofort ermöglichen. Andere Quests bleiben unberührt.</AR_Dev_CompleteDesc>
   <AR_Dev_ResetTitle>DEV: Abklingzeiten zurücksetzen</AR_Dev_ResetTitle>
   <AR_Dev_ResetDesc>Setzt Beschwörung, Andúrils Rundumschlag, Königsblitze und EMP-Sturm sofort zurück. Nur im Entwicklermodus.</AR_Dev_ResetDesc>
   <AR_Dev_LoadSave>Bitte zuerst einen Spielstand vollständig laden.</AR_Dev_LoadSave>
@@ -227,7 +245,7 @@ Wähle Aragorn und nutze „EMP-Sturm“ gegen feindliche Mechanoiden.</AR_Mech_
   <AR_RescueStatus_SiteMissing>Rettungsort noch nicht erstellt – siehe Player.log.</AR_RescueStatus_SiteMissing>
   <AR_RescueStatus_State>Queststatus: {0}</AR_RescueStatus_State>
   <AR_RescueStatus_Exception>Fehler beim Erstellen ({0}). Bitte Player.log prüfen.</AR_RescueStatus_Exception>
-  <AR_Msg_RescueAvailable>Aragorn-Rettungsquest: Unter Aufträge → Verfügbar verfügbar.</AR_Msg_RescueAvailable>
+  <AR_Msg_RescueAvailable>Der Rettungsauftrag für Aragorn ist im Auftragsmenü verfügbar.</AR_Msg_RescueAvailable>
   <AR_Msg_RescueAborted>Aragorn-Rettung abgebrochen: Ein neuer Rettungsauftrag wird angeboten.</AR_Msg_RescueAborted>
   <AR_Dev_AndurilFailed>Andúril konnte nach dem Questabschluss nicht ausgerüstet werden.</AR_Dev_AndurilFailed>
   <AR_Class_Site>Prüfung {0}/6: {1}</AR_Class_Site>
@@ -476,4 +494,7 @@ NÄCHSTER SCHRITT
   <AR_Settings_HelpEmp>Schaden von Aragorns EMP-Sturm je feindlichem Mechanoid. Betäubung: 10 Sekunden.</AR_Settings_HelpEmp>
   <AR_Settings_NameLightning>Königlicher Blitzschaden</AR_Settings_NameLightning>
   <AR_Settings_HelpLightning>Brandschaden pro Treffer der Blitzfähigkeit des Königs der Toten (5 Blitze).</AR_Settings_HelpLightning>
+  <AR_UI_QuestOffer>Neuer Auftrag</AR_UI_QuestOffer>
+  <AR_UI_Failure>Auftrag gescheitert</AR_UI_Failure>
+  <AR_Forge_QuestCancelled>Der Auftrag wurde abgebrochen</AR_Forge_QuestCancelled>
 </LanguageData>

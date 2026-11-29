@@ -1,6 +1,6 @@
 # Aragorn – Armee der Toten | Design-Leitfaden
 
-**Geltung:** v0.39.9-dev9 auf unveränderter dev7-Spielmechanik (RimWorld 1.6). Dieses Dokument ist die verbindliche Gestaltungsreferenz für künftige Erweiterungen, nicht der Nachweis eines Ingame-Tests. Bei Konflikten über tatsächliche Mechanik sind der aktuelle Code, die Defs und die Übersetzungen maßgeblich; Änderungen an Mechanik bedürfen eines eigenen Auftrags.
+**Geltung:** v0.39.9-dev10 auf unveränderter dev7-Spielmechanik (RimWorld 1.6). Dieses Dokument ist die verbindliche Gestaltungsreferenz für künftige Erweiterungen, nicht der Nachweis eines Ingame-Tests. Bei Konflikten über tatsächliche Mechanik sind der aktuelle Code, die Defs und die Übersetzungen maßgeblich; Änderungen an Mechanik bedürfen eines eigenen Auftrags.
 
 ## 1. Leitidee
 
@@ -21,24 +21,24 @@ Eine zusammenhängende Fantasy-Kampagne mit Aragorn, Andúril und dreizehn türk
 | Sekundärtext | #B1C2B9 |
 | Warnung/Gefahr | #C77770 |
 
-Quelle der UI-Farben: `Source/AragornUITheme.cs`. Neue UI-Komponenten greifen auf diese zentrale Klasse zu. Keine eigenen abweichenden Farbkonstanten; vorhandene Briefmarkierungen beim Ändern der Palette rückwärtskompatibel halten. Normale RimWorld-Schrift (Small/Medium), klare Abstände, dezente Linien, verständliche Beschriftung. Farbe nicht als alleinigen Statusindikator verwenden. Lange Texte bei DE/EN, kleinen Fenstern und UI-Skalierung umbrechen; bei Bedarf scrollen.
+Quelle der UI-Farben: `Source/AragornUITheme.cs`. Neue UI-Komponenten greifen auf diese zentrale Klasse zu. Keine eigenen abweichenden Farbkonstanten; vorhandene Briefmarkierungen beim Ändern der Palette rückwärtskompatibel halten. Native RimWorld-Schrift (Small für Fließtext, Medium für Überschriften, Einstellungsnamen und Werte), klare Abstände, dezente Linien, verständliche Beschriftung. Die native Widgets.Label(Rect,string)-Methode übernimmt die Korrektur bei gebrochener UI-Skalierung; keine unnötigen verschachtelten Listing-Gruppen für Einzeltexte. Regler werden genau einmal nativ gezeichnet; die türkisen Werte und Bereichsakzente tragen das Design, keine übermalte zweite Schiene. Farbe nicht als alleinigen Statusindikator verwenden. Lange Texte bei DE/EN, kleinen Fenstern und UI-Skalierung umbrechen; bei Bedarf scrollen.
 
 ## 3. Nachrichten, Dialoge und Status
 
 - Missionsbrief: Titel, kurzer erzählerischer Einstieg, Aufgaben, Voraussetzungen/Schutzmechanik, Belohnung und nächster Schritt. Gold für Titel/Belohnungen, Türkis für Aufgaben, Rot sparsam für Gefahren. Kontextbuttons nur bei gültigem Ziel: Ziel anzeigen, Quest öffnen, Später lesen, Schließen.
-- Kampfmeldung: kurze native RimWorld-Meldung, kein erzwungenes Pausieren durch zusätzliche Pop-ups. Handlungsrelevante Hinweise, keine redundanten Meldungen.
+- Kampfmeldung: kurze native RimWorld-Meldung mit farbigem Aragorn-Präfix (Gold: Erfolg; Türkis: Hinweis; Warnrot: Gefahr/Fehler). Kein erzwungenes Pausieren durch zusätzliche Pop-ups. Native Meldungsart, Geräusch, Ziel und Archiv bleiben erhalten. Handlungsrelevante Hinweise, keine redundanten Meldungen.
 - Erfolg: klar benennen, was freigeschaltet wurde, wie es weitergeht; doppelte Abschlussmeldungen vermeiden.
 - Fehler: Grund und Lösung nennen, keine rohen technischen Begriffe ohne Erklärung. Diagnose bleibt im Log.
 - Schmiedegespräch: explizite Bestätigung und Abbruch. Keine versehentliche Annahme mit Enter. Native Questannahme, Briefhistorie, Dringlichkeit und Zielverknüpfungen bleiben erhalten.
 - Live-Chronik: freiwillig geöffnet, pausiert nicht; aktuelle Mission und Aufgabe, Brücken-/Schmiedefortschritt, Gegner, Siegel, Duelle, Wellen, aktive/freigeschaltete Geister, Restdauer und Abklingzeit aus dem tatsächlichen Spielzustand. Zielnavigation, Quest und Rückruf nur bei passenden Voraussetzungen.
-- Gizmos: kurze eindeutige Namen, Originalsymbole, Tooltip mit Wirkung, Voraussetzungen, Dauer/Abklingzeit und verständlichem Sperrgrund. Beschwörungsablauf, manueller Rückruf und Aragorns Tod unterscheiden.
+- Gizmos: kurze eindeutige Namen, Originalsymbole, Tooltip mit Chronik-Kopf und Wirkung, Voraussetzungen, Dauer/Abklingzeit und verständlichem Sperrgrund in Warnrot. Einstellbare Schadenswerte von EMP und Königsblitzen werden aus den aktuellen Einstellungen gelesen. Beschwörungsablauf, manueller Rückruf und Aragorns Tod unterscheiden.
 - Keine Änderung an Quests, Kampf, Balancing oder Speicherlogik allein aus UI-Gründen.
 
 Implementierung: `AragornNotificationUI.cs`, `AragornChronicleWindow.cs`, `AragornChronicleStatusWindow.cs`, `CombatOnlyPatches.cs`, `AragornUITheme.cs` (unter `Source/`). Native Questangebote sind bewusst nicht durch eine eigene Annahmelogik ersetzt. Übersetzungen in `Languages/German/Keyed/AragornArmy.xml` und `Languages/English/Keyed/AragornArmy.xml` synchron halten; DefInjected ebenfalls paarig. Dynamische Werte nicht als feste Workshop-Beispielzahlen in den Code übernehmen.
 
 ## 4. Mod-Einstellungen
 
-Eine gemeinsame scrollbare Seite mit Kopfzeile ARAGORN – ARMY OF THE DEAD / Campaign Settings (lokalisiert). Drei Bereiche, goldene Überschriften, Original-Gizmo-Symbole, türkisfarbene Regler, aktueller Wert rechts, Grenzen darunter, kurze Erklärung, klare Checkbox. Keine zusätzlichen Speichern-, Anwenden- oder Zurücksetzen-Schaltflächen.
+Eine gemeinsame scrollbare Seite mit Kopfzeile ARAGORN – ARMY OF THE DEAD / Campaign Settings (lokalisiert). Drei Bereiche, goldene Überschriften, Original-Gizmo-Symbole, native Regler mit türkisen Werten, aktueller Wert rechts, Grenzen darunter, kurze Erklärung, klare Checkbox. Keine zusätzlichen Speichern-, Anwenden- oder Zurücksetzen-Schaltflächen.
 
 | Bereich | Einstellung / gespeicherter Schlüssel | Standard | Grenzen | Schritt |
 |---|---|---:|---|---|
@@ -100,3 +100,10 @@ RimWorld liest `About/Preview.png` als Mod-/Workshop-Vorschaubild; Steam verlang
 - Ingame-Abnahme auf Mac M3 / RimWorld 1.6: UI-Fenster und Buttons, DE/EN, UI-Skalierung, Einstellungen speichern/neu öffnen, Quest-Rüstung und Dev-Bedingungen, Briefhistorie und laufende Missionen. Build-Erfolg ist kein Laufzeittest.
 
 **Quellenbasis:** tatsächliche dev7-Moddateien, ursprüngliche neutrale Modbeschreibung dev3 und dortige Questdesign-/Build-Dokumente, freigegebene UI-Entscheidungen dev4–dev7, bereitgestellte Settings-UI-Anleitung und vier Workshop-Referenzbilder, aktuelles Titelbild. Ältere Unterlagen sind historische Referenzen, keine Garantie der Laufzeit.
+
+## 9. Ergänzung dev10: vollständige modbezogene Benachrichtigungswege
+
+- `AragornNotificationUI` ist der gemeinsame Einstieg für kurze Meldungen, eigene Briefe, Questangebote und Tooltips. Standardbriefe mit der bisherigen Chronik-Kennung oder einer der vier exakt benannten Mod-Questwurzeln sowie `NewQuestLetter.OpenLetter` für diese Questwurzeln öffnen die Chronik. Das native Questangebot wird über die Schaltfläche Quest öffnen an das normale Questmenü übergeben; es wird nicht automatisch angenommen. Standardbriefe anderer Mods und andere native Brieftypen werden nicht ersetzt.
+- Native Abschluss-/Fehlerbriefe von `Quest.End` bleiben in ihrer nativen Briefklasse und tragen den Bezug zur Quest. Keine globale Änderung von Briefdefinitionen, Nachrichten, Questannahme, Tooltip-Hintergründen oder anderen Mods.
+- Fortschritt (Chronik und Weltbalken der Schmiede) verwendet Gold auf dunklem Hintergrund. Modbezogene Inspektionszusätze und Sperrgründe verwenden dieselben Akzente. Standard-RimWorld-Menüs, Objektinspektion und Tooltip-Hintergründe bleiben native Container.
+- `scripts/validate_chronicle_ui.py` kontrolliert bei jedem Build die zentralen modbezogenen Aufrufpfade, beide Briefarten, die native Schrift-/Reglerdarstellung und die gemeinsamen Farben. Die bestehende Spielmechanik und Workshop-ID bleiben unverändert. Tatsächliche Schärfe und Briefinteraktionen müssen ingame bei den verwendeten UI-Skalierungen auf Mac M3 geprüft werden.

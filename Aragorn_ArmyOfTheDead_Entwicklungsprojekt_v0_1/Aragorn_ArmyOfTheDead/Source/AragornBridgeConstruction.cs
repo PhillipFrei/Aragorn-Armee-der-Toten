@@ -77,9 +77,9 @@ namespace AragornArmy
                 pawn.CanReserveAndReach(t, PathEndMode.Touch, Danger.Some)).ToList();
 
         public override string GetInspectString() => base.GetInspectString() + "\n" +
-            (finished ? AragornText.T("AR_Bridge_Finished") :
-                AragornText.F("AR_Bridge_Status", paid ? WoodRequired : 0, WoodRequired,
-                    (int)(Progress * 100f), NearbyWood) + "\n" + AragornText.T("AR_Bridge_Instructions"));
+            (finished ? AragornNotificationUI.Accent(AragornText.T("AR_Bridge_Finished"), AragornNotificationUI.Spirit) :
+                AragornNotificationUI.Accent(AragornText.F("AR_Bridge_Status", paid ? WoodRequired : 0, WoodRequired,
+                    (int)(Progress * 100f), NearbyWood), AragornNotificationUI.Gold) + "\n" + AragornText.T("AR_Bridge_Instructions"));
 
         public override IEnumerable<FloatMenuOption> GetFloatMenuOptions(Pawn pawn)
         {

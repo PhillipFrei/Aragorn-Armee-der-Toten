@@ -25,10 +25,10 @@ namespace AragornArmy
             if (def == null || pawn.health == null || !pawn.health.hediffSet.HasHediff(def)) return null;
             float b = AragornMod.Config == null ? 2f : AragornMod.Config.kingBuff;
             if (parentStat == StatDefOf.MoveSpeed)
-                return AragornText.F("AR_Stat_KingSpeed", b.ToString("0.00"),
-                    ((b - 1f) * 100f).ToString("0"));
-            return AragornText.F("AR_Stat_KingAttack", (1f / b).ToString("0.00"),
-                ((1f - 1f / b) * 100f).ToString("0"));
+                return AragornNotificationUI.Accent(AragornText.F("AR_Stat_KingSpeed", b.ToString("0.00"),
+                    ((b - 1f) * 100f).ToString("0")), AragornNotificationUI.Spirit);
+            return AragornNotificationUI.Accent(AragornText.F("AR_Stat_KingAttack", (1f / b).ToString("0.00"),
+                ((1f - 1f / b) * 100f).ToString("0")), AragornNotificationUI.Spirit);
         }
     }
 }

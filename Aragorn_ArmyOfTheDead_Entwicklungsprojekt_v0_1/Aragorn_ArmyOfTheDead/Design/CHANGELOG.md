@@ -1,5 +1,9 @@
 # Development history
 
+## v0.39.9-dev10
+
+Improve Chronicle UI clarity with RimWorld's native pixel-aligned text rendering, larger setting labels/value readouts and single-pass native sliders. Extend Chronicle styling to mod-owned quest offers and native completion/failure letters; tint compact messages by urgency, organize all mod-owned gizmo descriptions and disabled reasons, and align progress and inspect displays. Keep quest acceptance, message targets, native archive behavior, all setting values, save keys, gameplay, Workshop identity and cover unchanged. Runtime UI validation on macOS is still required.
+
 ## v0.39.9-dev9
 
 GitHub-built workshop-ready package. Restore the exact approved dev8 cover; retain workshop item 3841061855 and package ID aragorn.armyofthedead; use the existing English workshop title and concise English in-game mod description. Enforce identity, preview integrity, size, version and package structure at build time. No gameplay or settings changes.

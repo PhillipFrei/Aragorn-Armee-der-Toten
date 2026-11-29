@@ -97,7 +97,7 @@ namespace AragornArmy
 
                 if (rescueQuest.State == QuestState.NotYetAccepted)
                 {
-                    QuestUtility.SendLetterQuestAvailable(rescueQuest);
+                    AragornNotificationUI.Offer(rescueQuest);
                     rescueOfferLetterSent = true;
                     return AragornText.T("AR_RescueStatus_Offered");
                 }
@@ -163,7 +163,7 @@ namespace AragornArmy
                 // but had never generated a visible letter.
                 if (rescueQuest.State == QuestState.NotYetAccepted)
                 {
-                    QuestUtility.SendLetterQuestAvailable(rescueQuest);
+                    AragornNotificationUI.Offer(rescueQuest);
                     AragornNotificationUI.Message(AragornText.T("AR_Msg_RescueAvailable"),
                         MessageTypeDefOf.PositiveEvent);
                 }
@@ -503,12 +503,12 @@ namespace AragornArmy
             IntVec3 bank = AragornRescueMoatFortress.SouthBank(map);
             var cmd = new Command_Action {
                 defaultLabel = AragornText.T("AR_Rescue_PrepareCrossing"),
-                defaultDesc = AragornText.T("AR_Rescue_PrepareCrossingDesc"),
+                defaultDesc = AragornNotificationUI.Tooltip(AragornText.T("AR_Rescue_PrepareCrossingDesc")),
                 icon = ContentFinder<Texture2D>.Get("Aragorn/Buildings/BridgeWorksite", false),
                 action = () => PrepareMoatCrossing(pawn)
             };
             if (pawn.Position.DistanceTo(bank) > 5f)
-                cmd.Disable(AragornText.T("AR_Rescue_GoToSouthBank"));
+                cmd.Disable(AragornNotificationUI.Unavailable(AragornText.T("AR_Rescue_GoToSouthBank")));
             yield return cmd;
         }
 

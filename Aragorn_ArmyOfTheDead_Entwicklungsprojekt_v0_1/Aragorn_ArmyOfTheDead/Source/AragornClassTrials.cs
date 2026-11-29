@@ -158,8 +158,10 @@ namespace AragornArmy
         {
             if (!IsQuestSarcophagus(marker)) return null;
             int index = trialMarkers.IndexOf(marker);
-            return AragornText.T(MarkerActivated(index)
-                ? "AR_OathGraves_Opened" : "AR_OathGraves_Sealed")
+            bool opened = MarkerActivated(index);
+            return AragornNotificationUI.Accent(AragornText.T(opened
+                ? "AR_OathGraves_Opened" : "AR_OathGraves_Sealed"),
+                opened ? AragornNotificationUI.Spirit : AragornNotificationUI.Gold)
                 + " · " + AragornText.T("AR_OathGraves_Indestructible");
         }
 
@@ -449,15 +451,15 @@ namespace AragornArmy
                 Thing grave = closest.grave;
                 var cmd = new Command_Action {
                     defaultLabel = AragornText.F("AR_Class_OpenGraveProgress", trialGravesOpened),
-                    defaultDesc = AragornText.T("AR_Class_OpenGraveDesc"),
+                    defaultDesc = AragornNotificationUI.Tooltip(AragornText.T("AR_Class_OpenGraveDesc")),
                     icon = art,
                     action = () => OpenTrialGrave(pawn)
                 };
                 if (!Cleared(trialGuards))
-                    cmd.Disable(AragornText.T("AR_Class_ClearCrypt"));
+                    cmd.Disable(AragornNotificationUI.Unavailable(AragornText.T("AR_Class_ClearCrypt")));
                 else if (grave == null ||
                     pawn.Position.DistanceTo(grave.Position) > 3f)
-                    cmd.Disable(AragornText.T("AR_Class_GetCloser"));
+                    cmd.Disable(AragornNotificationUI.Unavailable(AragornText.T("AR_Class_GetCloser")));
                 yield return cmd;
             }
             else if (cls == 3 && trialDuelVictories < 2)
@@ -470,25 +472,25 @@ namespace AragornArmy
                     x.grave.Position.DistanceTo(pawn.Position)).FirstOrDefault();
                 var cmd = new Command_Action {
                     defaultLabel = AragornText.T("AR_Class_StartDuel"),
-                    defaultDesc = AragornText.T("AR_OathGraves_DuelDescription"),
+                    defaultDesc = AragornNotificationUI.Tooltip(AragornText.T("AR_OathGraves_DuelDescription")),
                     icon = art,
                     action = () => BeginAxeDuel(pawn)
                 };
                 if (!Cleared(trialGuards))
-                    cmd.Disable(AragornText.T("AR_Class_ClearTemple"));
+                    cmd.Disable(AragornNotificationUI.Unavailable(AragornText.T("AR_Class_ClearTemple")));
                 else if (pawn.Position.DistanceTo(trialRingCenter) > 5f ||
                     (!LegacyTrial && !renew && (nearest.grave == null ||
                     pawn.Position.DistanceTo(nearest.grave.Position) > 4f)))
-                    cmd.Disable(AragornText.T("AR_OathGraves_DuelApproach"));
+                    cmd.Disable(AragornNotificationUI.Unavailable(AragornText.T("AR_OathGraves_DuelApproach")));
                 else if (trialDuelEnemy != null && (trialDuelEnemy.Dead ||
                     trialDuelEnemy.Downed))
-                    cmd.Disable(AragornText.T("AR_Class_DuelFinishing"));
+                    cmd.Disable(AragornNotificationUI.Unavailable(AragornText.T("AR_Class_DuelFinishing")));
                 else if (trialDuelEnemy != null && !renew)
-                    cmd.Disable(AragornText.T("AR_Class_DuelInProgress"));
+                    cmd.Disable(AragornNotificationUI.Unavailable(AragornText.T("AR_Class_DuelInProgress")));
                 else if (trialMap.mapPawns.AllPawnsSpawned.Any(other =>
                     other != pawn && other.Faction == Faction.OfPlayer &&
                     other.Position.DistanceTo(trialRingCenter) < 7f))
-                    cmd.Disable(AragornText.T("AR_Class_DuelAlone"));
+                    cmd.Disable(AragornNotificationUI.Unavailable(AragornText.T("AR_Class_DuelAlone")));
                 yield return cmd;
             }
             else if ((cls == 1 || cls == 2 || cls == 4 || cls == 5) &&
@@ -500,22 +502,22 @@ namespace AragornArmy
                 var cmd = new Command_Action {
                     defaultLabel = AragornText.F("AR_OathGraves_OpenProgress",
                         trialMarkers.Count - RemainingMarkers, trialMarkers.Count),
-                    defaultDesc = cls == 2
+                    defaultDesc = AragornNotificationUI.Tooltip(cls == 2
                         ? AragornText.T("AR_Bombardier_SealGizmoDesc")
-                        : AragornText.T("AR_OathGraves_OpenDescription"),
+                        : AragornText.T("AR_OathGraves_OpenDescription")),
                     icon = art,
                     action = () => BreakTrialSeal(pawn)
                 };
                 if (cls == 1 && !LegacyTrial && TowerStillGuarded(grave))
-                    cmd.Disable(AragornText.T("AR_OathGraves_ArchersRemain"));
+                    cmd.Disable(AragornNotificationUI.Unavailable(AragornText.T("AR_OathGraves_ArchersRemain")));
                 else if (cls == 4 && !LegacyTrial &&
                     (trialWavesSpawned < 3 || !Cleared(trialGuards)))
-                    cmd.Disable(AragornText.T("AR_OathGraves_CaptainsWait"));
+                    cmd.Disable(AragornNotificationUI.Unavailable(AragornText.T("AR_OathGraves_CaptainsWait")));
                 else if (cls == 5 && !LegacyTrial && !Cleared(trialGuards))
-                    cmd.Disable(AragornText.T("AR_OathGraves_RoyalGuards"));
+                    cmd.Disable(AragornNotificationUI.Unavailable(AragornText.T("AR_OathGraves_RoyalGuards")));
                 else if (grave == null ||
                     pawn.Position.DistanceTo(grave.Position) > 3f)
-                    cmd.Disable(AragornText.T("AR_Class_GetCloser"));
+                    cmd.Disable(AragornNotificationUI.Unavailable(AragornText.T("AR_Class_GetCloser")));
                 yield return cmd;
             }
         }

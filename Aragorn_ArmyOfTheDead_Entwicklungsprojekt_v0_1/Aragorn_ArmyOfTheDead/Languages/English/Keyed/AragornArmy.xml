@@ -98,9 +98,20 @@ Duration remaining: {1} in-game hours
 This does not reset the current cooldown.</AR_Gizmo_RecallDesc>
   <AR_Gizmo_RecallNone>No spirits are summoned.</AR_Gizmo_RecallNone>
   <AR_Gizmo_WhirlTitle>Andúril — Sweeping Strike</AR_Gizmo_WhirlTitle>
-  <AR_Gizmo_WhirlDesc>Unleash a wide sweep of Andúril, striking nearby foes with a visible turquoise swinging arc.</AR_Gizmo_WhirlDesc>
+  <AR_Gizmo_WhirlDesc>Sweep Andúril against nearby enemies.
+
+Range: 3 cells
+Cut damage: 60 per hit
+Cooldown: 25 seconds (normal speed)
+Enemies may be knocked back.</AR_Gizmo_WhirlDesc>
   <AR_Gizmo_StormTitle>Wrath of the Dead</AR_Gizmo_StormTitle>
-  <AR_Gizmo_StormDesc>Call down five bolts of spectral fire. Each ignores armor; set its Burn damage in the mod settings. Range: 15 cells; impact area: 6 cells. Only hostile pawns take damage.</AR_Gizmo_StormDesc>
+  <AR_Gizmo_StormDesc>Call down five bolts of spectral fire against enemies. Hits ignore armor.
+
+Burn damage per bolt: {0}
+Range: 15 cells
+Effect radius: 6 cells
+Cooldown: 62.5 seconds (normal speed)
+Adjust the damage in the mod settings.</AR_Gizmo_StormDesc>
   <AR_Gizmo_RestoreTitle>Restore Andúril (Test)</AR_Gizmo_RestoreTitle>
   <AR_Gizmo_RestoreDesc>Development tool for older saves missing the sword.</AR_Gizmo_RestoreDesc>
   <AR_Smith_Died>the master smith or forge was destroyed</AR_Smith_Died>
@@ -132,7 +143,14 @@ NEXT STEP
 Select Aragorn and use “EMP storm” against hostile mechanoids.</AR_Mech_WinBody>
   <AR_Mech_Encounter>Mechanoid fortress: {0} defenders. Defeat them all!</AR_Mech_Encounter>
   <AR_Mech_StunTitle>EMP Storm</AR_Mech_StunTitle>
-  <AR_Mech_StunDesc>Deals configurable damage and stuns hostile mechanoids for 10 seconds. Range: 30 cells; effect radius: 6 cells; cooldown: 60 seconds.</AR_Mech_StunDesc>
+  <AR_Mech_StunDesc>Damage and stun hostile mechanoids.
+
+Damage: {0}
+Stun: 10 seconds
+Range: 30 cells
+Effect radius: 6 cells
+Cooldown: 60 seconds (normal speed)
+Adjust the damage in the mod settings.</AR_Mech_StunDesc>
   <AR_Mech_StunReport>EMP Storm: {0} hostile mechanoids stunned for 10 seconds.</AR_Mech_StunReport>
 
   <!-- Shared user-interface, gameplay feedback and developer localization -->
@@ -173,7 +191,7 @@ Select Aragorn and use “EMP storm” against hostile mechanoids.</AR_Mech_WinB
   <AR_UI_Cooldown>Cooldown: {0} seconds.</AR_UI_Cooldown>
   <AR_UI_CooldownNormal>Cooldown: {0} seconds (at normal speed).</AR_UI_CooldownNormal>
   <AR_Dev_CompleteTitle>DEV: Complete All Aragorn Quests</AR_Dev_CompleteTitle>
-  <AR_Dev_CompleteDesc>Developer mode only: finish this mod's rescue, reforging and 13 spirit trials, equip Andúril and enable immediate summoning. Unrelated quests are untouched.</AR_Dev_CompleteDesc>
+  <AR_Dev_CompleteDesc>Developer mode only: finish the rescue, reforging and six class trials (13 spirits), equip Andúril and enable immediate summoning. Unrelated quests are untouched.</AR_Dev_CompleteDesc>
   <AR_Dev_ResetTitle>DEV: Reset Cooldowns</AR_Dev_ResetTitle>
   <AR_Dev_ResetDesc>Immediately resets summoning, Andúril's sweeping strike, the king's lightning and EMP storm. Developer mode only.</AR_Dev_ResetDesc>
   <AR_Dev_LoadSave>Please load a saved game first.</AR_Dev_LoadSave>
@@ -227,7 +245,7 @@ Select Aragorn and use “EMP storm” against hostile mechanoids.</AR_Mech_WinB
   <AR_RescueStatus_SiteMissing>Rescue site not created yet – see Player.log.</AR_RescueStatus_SiteMissing>
   <AR_RescueStatus_State>Quest status: {0}</AR_RescueStatus_State>
   <AR_RescueStatus_Exception>Error during creation ({0}). Please check Player.log.</AR_RescueStatus_Exception>
-  <AR_Msg_RescueAvailable>Aragorn rescue quest: Available in the Quests tab.</AR_Msg_RescueAvailable>
+  <AR_Msg_RescueAvailable>Aragorn's rescue quest is available in the Quests tab.</AR_Msg_RescueAvailable>
   <AR_Msg_RescueAborted>Aragorn rescue abandoned: A new rescue quest will be offered.</AR_Msg_RescueAborted>
   <AR_Dev_AndurilFailed>Could not equip Andúril after completing the quest.</AR_Dev_AndurilFailed>
   <AR_Class_Site>Trial {0}/6: {1}</AR_Class_Site>
@@ -476,4 +494,7 @@ Cross the bridge and rescue Aragorn.</AR_Rescue_MoatBody>
   <AR_Settings_HelpEmp>Damage dealt by Aragorn’s EMP storm to each hostile mechanoid. Stun: 10 seconds.</AR_Settings_HelpEmp>
   <AR_Settings_NameLightning>Royal Lightning Damage</AR_Settings_NameLightning>
   <AR_Settings_HelpLightning>Burn damage per hit dealt by the King of the Dead’s lightning ability (5 bolts).</AR_Settings_HelpLightning>
+  <AR_UI_QuestOffer>New quest</AR_UI_QuestOffer>
+  <AR_UI_Failure>Quest failed</AR_UI_Failure>
+  <AR_Forge_QuestCancelled>The quest was cancelled</AR_Forge_QuestCancelled>
 </LanguageData>

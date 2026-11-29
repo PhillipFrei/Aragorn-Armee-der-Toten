@@ -20,7 +20,7 @@ namespace AragornArmy
         public static string Build(Pawn pawn)
         {
             if (pawn == null) return "";
-            if (!Active(pawn)) return AragornText.T("AR_Buff_Inactive");
+            if (!Active(pawn)) return AragornNotificationUI.Accent(AragornText.T("AR_Buff_Inactive"), AragornUITheme.MutedHex);
             float factor = Math.Max(1.01f, AragornMod.Config?.kingBuff ?? 2f);
             float speed = pawn.GetStatValue(StatDefOf.MoveSpeed);
             float speedWithoutKing = speed / factor;
@@ -28,7 +28,7 @@ namespace AragornArmy
             float timeReductionPercent = (1f - 1f / factor) * 100f;
 
             var result = new StringBuilder();
-            result.AppendLine(AragornText.T("AR_Buff_Active"));
+            result.AppendLine(AragornNotificationUI.Accent(AragornText.T("AR_Buff_Active"), AragornNotificationUI.Gold));
             result.Append(AragornText.T("AR_Buff_Move") + ": ")
                 .Append(speedWithoutKing.ToString("0.00")).Append(" → ")
                 .Append(speed.ToString("0.00")).Append(" " + AragornText.T("AR_Buff_CellsPerSec") + " (+")

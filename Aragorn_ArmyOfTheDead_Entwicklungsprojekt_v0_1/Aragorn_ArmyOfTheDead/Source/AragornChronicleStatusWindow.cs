@@ -38,8 +38,6 @@ namespace AragornArmy
         private Vector2 scroll;
         private static readonly Color Bg = AragornUITheme.Background;
         private static readonly Color Border = AragornUITheme.Border;
-        private static readonly Color Primary = AragornUITheme.Primary;
-        private static readonly Color Light = AragornUITheme.Light;
         public override Vector2 InitialSize => new Vector2(
             Mathf.Min(460f, UI.screenWidth - 40f), Mathf.Min(480f, UI.screenHeight - 40f));
 
@@ -92,8 +90,7 @@ namespace AragornArmy
         }
 
         private static bool Button(Rect rect, string key) =>
-            Widgets.CustomButtonText(ref rect, AragornText.T(key), Primary, Light, Border,
-                cacheHeight: false, borderSize: 1f);
+            AragornUITheme.Button(rect, AragornText.T(key), key != "AR_UI_Close");
 
         public override void DoWindowContents(Rect rect)
         {
@@ -106,16 +103,19 @@ namespace AragornArmy
                 Text.WordWrap = true;
                 Widgets.DrawBoxSolidWithOutline(rect, Bg, Border, 1);
                 float x = rect.x + 12, w = rect.width - 24;
-                AragornChronicleWindow.DrawLabel(new Rect(x, rect.y + 8, w, 26),
-                    AragornNotificationUI.Accent(AragornText.T("AR_UI_StatusTitle"), AragornUITheme.GoldHex));
-                float top = rect.y + 42;
+                Text.Font = GameFont.Medium;
+                string heading = AragornText.T("AR_UI_StatusTitle");
+                float headingHeight = Mathf.Max(32f, Text.CalcHeight(heading, w) + 2f);
+                AragornChronicleWindow.DrawLabel(new Rect(x, rect.y + 8, w, headingHeight),
+                    AragornNotificationUI.Accent(heading, AragornUITheme.GoldHex));
+                Text.Font = GameFont.Small;
+                float top = rect.y + headingHeight + 18f;
                 if (status != null && status.Progress >= 0)
                 {
-                    Widgets.DrawBoxSolidWithOutline(new Rect(x, top, w, 12), Bg, Border, 1);
-                    Widgets.DrawBoxSolid(new Rect(x + 1, top + 1,
-                        (w - 2) * Mathf.Clamp01(status.Progress), 10), Primary);
+                    AragornUITheme.Progress(new Rect(x, top, w, 12), status.Progress);
                     AragornChronicleWindow.DrawLabel(new Rect(x, top + 16, w, 22),
-                        Mathf.RoundToInt(status.Progress * 100) + "%");
+                        AragornUITheme.Accent(Mathf.RoundToInt(status.Progress * 100) + "%",
+                            AragornUITheme.GoldHex));
                     top += 44;
                 }
                 Rect view = new Rect(x, top, w, Mathf.Max(30, rect.yMax - top - 88));

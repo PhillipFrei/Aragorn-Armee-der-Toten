@@ -191,7 +191,7 @@ namespace AragornArmy
             if (Find.TickManager.TicksGame < retryTick) return;
             if (quest != null && quest.Historical && !completed)
             {
-                FailForge("Die Quest wurde abgebrochen.");
+                FailForge(AragornText.T("AR_Forge_QuestCancelled"));
                 return;
             }
             if (quest == null)
@@ -208,7 +208,7 @@ namespace AragornArmy
             }
             if (quest != null && quest.State == QuestState.NotYetAccepted && !offeredLetter)
             {
-                QuestUtility.SendLetterQuestAvailable(quest);
+                AragornNotificationUI.Offer(quest);
                 offeredLetter = true;
             }
         }
