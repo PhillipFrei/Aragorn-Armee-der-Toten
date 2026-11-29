@@ -416,4 +416,12 @@ NÄCHSTER SCHRITT
   <AR_Class_DuelFinalWon>Einzelduell {0}/2 gewonnen. Beide Axtgeister sind bezwungen.</AR_Class_DuelFinalWon>
   <AR_Error_ForgeJobMissing>Die Schmiedeaktion konnte nicht geladen werden. Prüfe die Mod-Installation und Player.log.</AR_Error_ForgeJobMissing>
   <AR_UI_Chronicle>Die Chronik der Eide</AR_UI_Chronicle>
+  <AR_UI_Dialogue>Gespräch</AR_UI_Dialogue>
+  <AR_UI_Success>Erfolg</AR_UI_Success>
+  <AR_UI_Danger>Gefahr</AR_UI_Danger>
+  <AR_UI_Mission>Missionshinweis</AR_UI_Mission>
+  <AR_UI_ShowTarget>Ziel anzeigen</AR_UI_ShowTarget>
+  <AR_UI_OpenQuest>Quest öffnen</AR_UI_OpenQuest>
+  <AR_UI_Later>Später lesen</AR_UI_Later>
+  <AR_UI_Close>Schließen</AR_UI_Close>
 </LanguageData>

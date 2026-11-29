@@ -308,7 +308,7 @@ namespace AragornArmy
                 if (link != null) link.site = created;
                 AragornNotificationUI.Letter(AragornText.T("AR_Rescue_ArrivalTitle"),
                     AragornText.T("AR_Rescue_ArrivalBody"),
-                    LetterDefOf.NeutralEvent, created);
+                    LetterDefOf.NeutralEvent, created, rescueQuest);
                 Log.Message("[Aragorn] Rettungsort auf Weltkarte erstellt: " + tile);
             }
             catch (Exception ex)
@@ -470,7 +470,7 @@ namespace AragornArmy
                     AragornText.T("AR_Rescue_MoatTitle"),
                     AragornText.T("AR_Rescue_MoatBody"),
                     LetterDefOf.NeutralEvent,
-                    new TargetInfo(AragornRescueMoatFortress.SouthBank(map), map));
+                    new TargetInfo(AragornRescueMoatFortress.SouthBank(map), map), rescueQuest);
                 Log.Message("[Aragorn] Rettungsmission gestartet: " + guards.Count + " Wachen.");
             }
             catch (Exception ex)
@@ -536,7 +536,7 @@ namespace AragornArmy
                     AragornText.T("AR_Rescue_CrossingReadyTitle"),
                     AragornText.T("AR_Rescue_CrossingReadyBody"),
                     LetterDefOf.PositiveEvent,
-                    new TargetInfo(bank, map));
+                    new TargetInfo(bank, map), rescueQuest);
             }
             catch (Exception ex)
             {

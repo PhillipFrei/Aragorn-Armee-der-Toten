@@ -471,7 +471,7 @@ namespace AragornArmy
                 AragornNotificationUI.Letter(
                     AragornText.T("AR_Trial_ArrivalTitle"),
                     AragornText.F("AR_Class_ArrivalBody", groupIndex + 1, GhostDefinitions.Names[firstGhost]) + "\n\n" + quest.description,
-                    LetterDefOf.NeutralEvent, site);
+                    LetterDefOf.NeutralEvent, site, trialQuest);
                 Log.Message("[Aragorn] Class trial " + (groupIndex + 1) + "/6 at " + tile);
             }
             catch (Exception ex)

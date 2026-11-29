@@ -43,6 +43,6 @@ jobs:
         if: success()
         uses: actions/upload-artifact@v4
         with:
-          name: Aragorn_Armee_der_Toten_v0.39.9-dev4_Komplettmod
-          path: Aragorn_ArmyOfTheDead_Entwicklungsprojekt_v0_1/dist/Aragorn_Armee_der_Toten_v0.39.9-dev4_Komplettmod.zip
+          name: Aragorn_Armee_der_Toten_v0.39.9-dev5_Komplettmod
+          path: Aragorn_ArmyOfTheDead_Entwicklungsprojekt_v0_1/dist/Aragorn_Armee_der_Toten_v0.39.9-dev5_Komplettmod.zip
           if-no-files-found: error

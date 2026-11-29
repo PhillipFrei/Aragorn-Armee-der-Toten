@@ -99,7 +99,7 @@ namespace AragornArmy
             AragornNotificationUI.Letter(
                 AragornText.T("AR_Mech_WinTitle"),
                 AragornText.T("AR_Mech_WinBody"),
-                LetterDefOf.PositiveEvent, site);
+                LetterDefOf.PositiveEvent, site, quest);
             Log.Message("[Aragorn] Mechanoid quest completed; Machine Silence unlocked.");
         }
 
@@ -158,7 +158,7 @@ namespace AragornArmy
                 if (link != null) link.site = site;
                 AragornNotificationUI.Letter(AragornText.T("AR_Mech_ArrivalTitle"),
                     AragornText.T("AR_Mech_ArrivalBody"),
-                    LetterDefOf.NeutralEvent, site);
+                    LetterDefOf.NeutralEvent, site, quest);
             }
             catch (Exception e) { Log.Error("[Aragorn] Mech fortress creation: " + e); }
         }

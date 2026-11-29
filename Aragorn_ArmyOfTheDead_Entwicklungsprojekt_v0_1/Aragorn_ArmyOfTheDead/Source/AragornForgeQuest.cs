@@ -345,7 +345,7 @@ namespace AragornArmy
                 AragornNotificationUI.Letter(
                     AragornText.T("AR_Forge_ArrivalTitle"),
                     AragornText.T("AR_Forge_ArrivalBody"),
-                    LetterDefOf.NeutralEvent, found);
+                    LetterDefOf.NeutralEvent, found, quest);
                 Log.Message("[Aragorn] Anduril forge world site placed: " + tile);
             }
             catch (Exception ex) { Log.Error("[Aragorn] Could not create forge site: " + ex); }
@@ -542,13 +542,12 @@ namespace AragornArmy
                 StartGuarding(pawn);
                 return;
             }
-            Find.WindowStack.Add(new Dialog_MessageBox(
-                AragornNotificationUI.FormatBody(AragornText.T("AR_Forge_SmithDialogue")),
+            Find.WindowStack.Add(new AragornChronicleWindow(
+                AragornText.T("AR_Forge_SmithDialogueTitle"),
+                AragornText.T("AR_Forge_SmithDialogue"),
                 AragornText.T("AR_Forge_SmithBegin"),
                 () => StartGuarding(pawn),
-                AragornText.T("AR_Forge_SmithNotYet"),
-                () => { },
-                AragornText.T("AR_Forge_SmithDialogueTitle")));
+                AragornText.T("AR_Forge_SmithNotYet")));
         }
 
         public void StartGuarding(Pawn pawn)
@@ -575,7 +574,7 @@ namespace AragornArmy
                 quest.End(QuestEndOutcome.Success, sendLetter: true);
             AragornNotificationUI.Letter(AragornText.T("AR_Forge_FinishedTitle"),
                 AragornText.T("AR_Forge_FinishedBody"),
-                LetterDefOf.PositiveEvent, aragorn);
+                LetterDefOf.PositiveEvent, aragorn, quest);
             Log.Message("[Aragorn] Anduril reforged successfully; ghost trials unlocked.");
         }
 

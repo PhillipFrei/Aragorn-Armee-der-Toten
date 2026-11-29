@@ -387,7 +387,7 @@ namespace AragornArmy
                     Thing target = trialMarkers.FirstOrDefault(t => t != null && t.Spawned);
                     AragornNotificationUI.Letter(AragornText.T("AR_Class_GraveGuideTitle"),
                         AragornText.T("AR_Class_GraveGuideBody"),
-                        LetterDefOf.NeutralEvent, target);
+                        LetterDefOf.NeutralEvent, target, trialQuest);
                     trialGraveGuidanceShown = true;
                 }
                 if (cls == 2)
@@ -396,7 +396,7 @@ namespace AragornArmy
                     AragornNotificationUI.Letter(
                         AragornText.T("AR_Bombardier_GuideTitle"),
                         AragornText.T("AR_Bombardier_GuideBody"),
-                        LetterDefOf.NeutralEvent, firstSeal);
+                        LetterDefOf.NeutralEvent, firstSeal, trialQuest);
                 }
                 if (cls != 0 && !trialSarcophagusGuideShown)
                 {
@@ -404,7 +404,7 @@ namespace AragornArmy
                         AragornText.T("AR_OathGraves_GuideTitle"),
                         AragornText.F("AR_OathGraves_GuideBody",
                             expectedMarkers, cls + 1),
-                        LetterDefOf.NeutralEvent, trialMarkers[0]);
+                        LetterDefOf.NeutralEvent, trialMarkers[0], trialQuest);
                     trialSarcophagusGuideShown = true;
                 }
                 AragornNotificationUI.Message(AragornText.F("AR_Class_Encounter", cls + 1),
@@ -584,7 +584,7 @@ namespace AragornArmy
                     AragornNotificationUI.Letter(
                         AragornText.T("AR_Bombardier_SealsBrokenTitle"),
                         AragornText.T("AR_Bombardier_SealsBrokenBody"),
-                        LetterDefOf.PositiveEvent, spirit);
+                        LetterDefOf.PositiveEvent, spirit, trialQuest);
                 }
                 else
                 {
@@ -594,7 +594,7 @@ namespace AragornArmy
                     AragornNotificationUI.Letter(
                         AragornText.T("AR_Bombardier_OneSealTitle"),
                         AragornText.T("AR_Bombardier_OneSealBody"),
-                        LetterDefOf.NeutralEvent, remaining);
+                        LetterDefOf.NeutralEvent, remaining, trialQuest);
                 }
             }
             else if (cls == 5)
@@ -607,7 +607,7 @@ namespace AragornArmy
                     AragornNotificationUI.Letter(
                         AragornText.T("AR_OathGraves_KingAwakesTitle"),
                         AragornText.T("AR_OathGraves_KingAwakesBody"),
-                        LetterDefOf.ThreatBig, trialBoss);
+                        LetterDefOf.ThreatBig, trialBoss, trialQuest);
                 }
                 else if (RemainingMarkers == 0)
                     AragornNotificationUI.Message(AragornText.T("AR_Class_KingShieldBroken"),
@@ -618,14 +618,14 @@ namespace AragornArmy
                 AragornNotificationUI.Letter(
                     AragornText.T("AR_OathGraves_ArcherFreedTitle"),
                     AragornText.F("AR_OathGraves_ArcherFreedBody", target.index + 1, RemainingMarkers),
-                    LetterDefOf.ThreatBig, SpiritForSeal(target.index) ?? pawn);
+                    LetterDefOf.ThreatBig, SpiritForSeal(target.index) ?? pawn, trialQuest);
             }
             else if (cls == 4)
             {
                 AragornNotificationUI.Letter(
                     AragornText.T("AR_OathGraves_CaptainAwakesTitle"),
                     AragornText.F("AR_OathGraves_CaptainAwakesBody", target.index + 1),
-                    LetterDefOf.ThreatBig, SpiritForSeal(target.index) ?? pawn);
+                    LetterDefOf.ThreatBig, SpiritForSeal(target.index) ?? pawn, trialQuest);
             }
         }
 
@@ -784,7 +784,7 @@ namespace AragornArmy
                     AragornNotificationUI.Letter(
                         AragornText.T("AR_Class_GravesReadyTitle"),
                         AragornText.T("AR_Class_GravesReadyBody"),
-                        LetterDefOf.PositiveEvent, target);
+                        LetterDefOf.PositiveEvent, target, trialQuest);
                     trialGravesReadyShown = true;
                 }
                 // Grave destruction during combat must not soft-lock the
@@ -857,7 +857,7 @@ namespace AragornArmy
                     AragornText.T("AR_OathGraves_CaptainsReadyTitle"),
                     AragornText.T("AR_OathGraves_CaptainsReadyBody"),
                     LetterDefOf.PositiveEvent,
-                    SealedSarcophagi().Select(x => x.grave).FirstOrDefault());
+                    SealedSarcophagi().Select(x => x.grave).FirstOrDefault(), trialQuest);
             }
             // The one royal tomb releases three separate elite waves.
             // Only AFTER all three waves may the King be damaged.
@@ -891,7 +891,7 @@ namespace AragornArmy
                     AragornNotificationUI.Letter(
                         AragornText.T("AR_OathGraves_KingVulnerableTitle"),
                         AragornText.T("AR_OathGraves_KingVulnerableBody"),
-                        LetterDefOf.PositiveEvent, trialBoss);
+                        LetterDefOf.PositiveEvent, trialBoss, trialQuest);
                 }
             }
 

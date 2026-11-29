@@ -416,4 +416,12 @@ Cross the bridge and rescue Aragorn.</AR_Rescue_MoatBody>
   <AR_Class_DuelFinalWon>Duel {0}/2 won. Both axe spirits have been defeated.</AR_Class_DuelFinalWon>
   <AR_Error_ForgeJobMissing>The forge action could not be loaded. Check the mod installation and Player.log.</AR_Error_ForgeJobMissing>
   <AR_UI_Chronicle>Chronicle of the Oaths</AR_UI_Chronicle>
+  <AR_UI_Dialogue>Dialogue</AR_UI_Dialogue>
+  <AR_UI_Success>Success</AR_UI_Success>
+  <AR_UI_Danger>Danger</AR_UI_Danger>
+  <AR_UI_Mission>Mission guidance</AR_UI_Mission>
+  <AR_UI_ShowTarget>Show target</AR_UI_ShowTarget>
+  <AR_UI_OpenQuest>Open quest</AR_UI_OpenQuest>
+  <AR_UI_Later>Read later</AR_UI_Later>
+  <AR_UI_Close>Close</AR_UI_Close>
 </LanguageData>
