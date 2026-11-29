@@ -82,9 +82,31 @@ armor_settings = (base / "Source" / "AragornMod.cs").read_text(encoding="utf-8")
 assert "FixedGhostArmorPercent = 1000f" in armor_settings
 assert "public bool questArmorEnabled = true;" in armor_settings
 assert 'Scribe_Values.Look(ref questArmorEnabled, "questArmorEnabled", true)' in armor_settings
-assert "ls.CheckboxLabeled" in armor_settings and "ref Config.questArmorEnabled" in armor_settings
+settings_ui = (base / "Source" / "AragornSettingsUI.cs").read_text(encoding="utf-8")
+assert "settingsUI.Draw(rect, Config)" in armor_settings
+assert "ls.CheckboxLabeled" in settings_ui and "ref config.questArmorEnabled" in settings_ui
+assert "bool before = config.questArmorEnabled;" in settings_ui
+assert "if (before != config.questArmorEnabled)" in settings_ui
+assert "GhostDefinitions.RefreshQuestArmorOnLoadedMaps();" in settings_ui
+# Settings retain exactly their original bounds, quantization and default values.
+for spec in (
+    'c.questDangerMultiplier,\n                .5f, 5f, .25f',
+    'c.summonHours,\n                6f, 13f, 1f',
+    'c.kingBuff,\n                1.5f, 3f, .5f',
+    'c.empDamage,\n                0f, 300f, 10f',
+    'c.kingLightningDamage,\n                5f, 100f, 5f',
+):
+    assert spec in settings_ui, spec
+for field, default in (("questDangerMultiplier", "2f"), ("summonHours", "6"),
+                       ("profanedCount", "20"), ("kingBuff", "2f"),
+                       ("empDamage", "100f"), ("kingLightningDamage", "20f")):
+    assert f'Scribe_Values.Look(ref {field}, "{field}", {default})' in armor_settings
+assert "if (Prefs.DevMode)" in settings_ui
+assert "forge != null && forge.Completed && DevButton" in settings_ui
+assert "rescue.ForceOfferQuest()" in settings_ui and "forge.RestartForTesting()" in settings_ui
+assert "paint = false;" in settings_ui and "Widgets.BeginScrollView" in settings_ui
 for obsolete in ("armorLevel", "ghostArmorMultiplier", "swordArmor", "archerArmor", "grenadeArmor", "axeArmor", "captainArmor", "kingArmor", "BaseArmorPercent"):
-    assert not re.search(r"\b" + obsolete + r"\b", armor_settings), obsolete
+    assert not re.search(r"\b" + obsolete + r"\b", armor_settings + settings_ui), obsolete
 races = ET.parse(base / "Defs" / "SpiritRaces.xml").getroot()
 spirit_races = [d for d in races.findall("ThingDef") if (d.findtext("defName") or "").startswith("AR_SpiritRace")]
 assert len(spirit_races) == 13
