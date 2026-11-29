@@ -447,10 +447,21 @@ namespace AragornArmy
             if (hostile == null) { QueueTrialRetry(); return; }
             int wave = trialWavesSpawned + 1;
             IntVec3 center = trialFortCenter.IsValid ? trialFortCenter : trialMap.Center;
-            IntVec3 gate = center + new IntVec3(wave % 2 == 0 ? -14 : 14, 0, -13);
+            // Materialize inside the quest complex, not at its entrances.
+            // Prefer distinct, empty floor cells around the interior center.
+            List<IntVec3> arrivalCells = GenRadial.RadialCellsAround(center, 8f, true)
+                .Where(c => c.InBounds(trialMap) && c.Standable(trialMap) &&
+                    c.GetEdifice(trialMap) == null && !c.GetThingList(trialMap).Any(t => t is Pawn))
+                .InRandomOrder().ToList();
             trialGuards.Clear();
-            AddDefenders(gate, hostile, 8 + wave * 2, "elite");
+            trialGuards.AddRange(ProfanedEncounterUtility.SpawnThemedGuards(
+                trialMap, center, hostile, 8 + wave * 2, "elite", arrivalCells));
             if (trialGuards.Count == 0) { QueueTrialRetry(); return; }
+            foreach (Pawn guard in trialGuards)
+                if (guard != null && guard.Spawned)
+                    FleckMaker.ThrowDustPuffThick(guard.DrawPos, trialMap,
+                        2.2f, new Color(.16f, .9f, .75f));
+            Log.Message("[Aragorn] Trial wave " + wave + " materialized inside the quest complex at " + center);
             trialWavesSpawned = wave;
             trialNextWaveTick = 0;
             GuardMission(hostile, includeGhosts: false);

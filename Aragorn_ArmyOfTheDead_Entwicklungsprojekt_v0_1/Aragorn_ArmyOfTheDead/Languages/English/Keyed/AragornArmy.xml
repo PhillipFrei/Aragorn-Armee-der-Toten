@@ -486,5 +486,5 @@ Cross the bridge and rescue Aragorn.</AR_Rescue_MoatBody>
   <AR_SimpleTrial_Awakened>The spirit has awakened and can now be defeated.</AR_SimpleTrial_Awakened>
   <AR_Trial_ClearAllProfaned>Defeat all remaining Profaned units first.</AR_Trial_ClearAllProfaned>
   <AR_Trial_WaitForWaves>Wait for the next wave. Waves arrived: {0}/{1}.</AR_Trial_WaitForWaves>
-  <AR_Trial_PreparationWave>Profaned wave {0}/{1} has arrived. Defeat all enemies before opening the coffins.</AR_Trial_PreparationWave>
+  <AR_Trial_PreparationWave>Profaned wave {0}/{1} has materialized inside the complex. Defeat all enemies before opening the coffins.</AR_Trial_PreparationWave>
 </LanguageData>

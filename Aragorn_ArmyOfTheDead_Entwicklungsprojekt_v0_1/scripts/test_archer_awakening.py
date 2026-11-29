@@ -30,8 +30,11 @@ struct IntVec3 {
  public int x,z; public bool IsValid;
  public IntVec3(int x,int y,int z) { this.x=x; this.z=z; IsValid=true; }
  public static IntVec3 operator +(IntVec3 a,IntVec3 b)=>new IntVec3(a.x+b.x,0,a.z+b.z);
+ public bool InBounds(Map m)=>true; public bool Standable(Map m)=>true; public object GetEdifice(Map m)=>null; public List<Thing> GetThingList(Map m)=>new List<Thing>();
  public float DistanceTo(IntVec3 b)=>(float)Math.Sqrt((x-b.x)*(x-b.x)+(z-b.z)*(z-b.z));
 }
+static class GenRadial { public static IEnumerable<IntVec3> RadialCellsAround(IntVec3 c,float radius,bool useCenter){yield return c;yield return c+new IntVec3(1,0,0);} }
+static class RandomOrder { public static IEnumerable<T> InRandomOrder<T>(this IEnumerable<T> items)=>items; }
 class MapPawns { public List<Pawn> AllPawnsSpawned=new List<Pawn>(); }
 class Map { public MapPawns mapPawns=new MapPawns(); public IntVec3 Center = new IntVec3(50,0,50); }
 class Thing { public bool Spawned=true,Destroyed; public Map Map; public IntVec3 Position; public IntVec3 DrawPos=>Position; }
@@ -40,7 +43,11 @@ class Kind { public string defName; }
 class Pawn:Thing { public bool Dead,Downed; public Kind kindDef; public Faction Faction; public RaceProps RaceProps=new RaceProps(); }
 class FactionDef { public string defName="BotchJob_ProfanedFaction"; }
 class Faction { public FactionDef def=new FactionDef(); public static Faction OfPlayer = new Faction(); }
-static class ProfanedEncounterUtility { public static Faction Value=new Faction(); public static Faction GetOrCreateFaction()=>Value; }
+static class ProfanedEncounterUtility { public static Faction Value=new Faction(); public static Faction GetOrCreateFaction()=>Value;
+ public static Harness Active; public static IntVec3 LastCenter; public static List<IntVec3> LastCells;
+ public static List<Pawn> SpawnThemedGuards(Map map,IntVec3 center,Faction faction,int count,string role,List<IntVec3> positions){
+  LastCenter=center;LastCells=positions;var result=new List<Pawn>();if(!Active.failGuards)result.Add(Active.AddGuard(false));return result;
+ } }
 static class GhostDefinitions { KINDS public static bool IsGhost(Pawn p)=>p?.kindDef?.defName.StartsWith("AR_Ghost")==true; }
 class Color { public Color(float a,float b,float c){} }
 static class FleckMaker { public static void ThrowDustPuffThick(IntVec3 p,Map m,float f,Color c){} }
@@ -58,12 +65,12 @@ class Harness {
  Map trialMap=new Map(); IntVec3 trialFortCenter; Pawn trialDuelChampion,trialDuelEnemy;
  int spawnCalls; bool failSpawn,throwSpawn;
  int Ticks,trialWavesSpawned=3,trialNextWaveTick;
- bool trialPreparationComplete,failGuards,retry;
+ bool trialPreparationComplete,retry; public bool failGuards;
  List<Pawn> trialGuards=new List<Pawn>();
  void QueueTrialRetry(){retry=true;trialCampaignActive=false;}
  void AddDefenders(IntVec3 p,Faction f,int amount,string role){if(!failGuards)AddGuard();}
  void GuardMission(Faction f,bool includeGhosts){}
- Pawn AddGuard(bool registered=true){var p=new Pawn{Map=trialMap,Faction=ProfanedEncounterUtility.Value,kindDef=new Kind{defName="ProfanedGuard"}};trialMap.mapPawns.AllPawnsSpawned.Add(p);if(registered)trialGuards.Add(p);return p;}
+ public Pawn AddGuard(bool registered=true){var p=new Pawn{Map=trialMap,Faction=ProfanedEncounterUtility.Value,kindDef=new Kind{defName="ProfanedGuard"}};trialMap.mapPawns.AllPawnsSpawned.Add(p);if(registered)trialGuards.Add(p);return p;}
  void DefeatGuards(){foreach(var p in trialMap.mapPawns.AllPawnsSpawned)p.Downed=true;}
 
  Pawn SpawnQuestGhost(int id,IntVec3 p,Faction f) {
@@ -113,7 +120,7 @@ class Harness {
    Check(h.TrialDamageBlockReason(h.SpiritForSeal(0),null)==null,"new enemies never restore immunity");
   }
   foreach(int cls in new[]{4,5}){
-   var h=New(cls);h.trialWavesSpawned=cls==4?1:0;h.AddGuard();
+   var h=New(cls);ProfanedEncounterUtility.Active=h;h.trialWavesSpawned=cls==4?1:0;h.AddGuard();
    h.TickTrialPreparation();Check(h.trialNextWaveTick==0,"no wave before guards defeated");
    while(h.trialWavesSpawned<3){
     h.DefeatGuards();h.TickTrialPreparation();int old=h.trialWavesSpawned;
@@ -123,12 +130,14 @@ class Harness {
     int[] state=System.Text.Json.JsonSerializer.Deserialize<int[]>(save);h.trialWavesSpawned=state[0];h.trialNextWaveTick=state[1];
     h.Ticks=h.trialNextWaveTick-1;h.TickTrialPreparation();Check(h.trialWavesSpawned==old,"delay respected");
     h.Ticks++;h.TickTrialPreparation();Check(h.trialWavesSpawned==old+1,"one wave spawned");
+    Check(ProfanedEncounterUtility.LastCenter.DistanceTo(h.trialMap.Center)==0,"wave uses interior center");
+    Check(ProfanedEncounterUtility.LastCells.All(c=>c.DistanceTo(h.trialMap.Center)<=8),"arrival slots stay inside complex");
     h.TickTrialPreparation();Check(h.trialWavesSpawned==old+1,"no duplicate wave");
    }
    h.OpenTrialSarcophagus(h.ColonistAt(0));Check(h.spawnCalls==0,"last wave must be defeated");
    h.DefeatGuards();h.TickTrialPreparation();h.OpenTrialSarcophagus(h.ColonistAt(0));Check(h.spawnCalls==1,"three completed waves unlock spirit");
   }
-  var failedWave=New(4);failedWave.trialWavesSpawned=1;failedWave.failGuards=true;
+  var failedWave=New(4);ProfanedEncounterUtility.Active=failedWave;failedWave.trialWavesSpawned=1;failedWave.failGuards=true;
   failedWave.TickTrialPreparation();failedWave.Ticks=240;failedWave.TickTrialPreparation();Check(failedWave.retry&&!failedWave.trialPreparationComplete,"failed reinforcement never unlocks coffins");
   var oldOpen=New(5);oldOpen.trialWavesSpawned=0;oldOpen.MarkSarcophagusOpened(0);oldOpen.AddGuard();
   oldOpen.TickTrialPreparation();Check(oldOpen.trialPreparationComplete&&oldOpen.trialWavesSpawned==0,"old opened coffins not relocked");

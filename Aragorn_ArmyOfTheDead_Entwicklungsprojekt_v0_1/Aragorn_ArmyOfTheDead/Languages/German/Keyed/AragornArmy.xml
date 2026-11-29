@@ -486,5 +486,5 @@ NÄCHSTER SCHRITT
   <AR_SimpleTrial_Awakened>Der Geist ist erwacht und kann jetzt besiegt werden.</AR_SimpleTrial_Awakened>
   <AR_Trial_ClearAllProfaned>Besiege zuerst alle verbleibenden Profaned-Einheiten.</AR_Trial_ClearAllProfaned>
   <AR_Trial_WaitForWaves>Warte auf die nächste Welle. Bisher erschienen: {0}/{1}.</AR_Trial_WaitForWaves>
-  <AR_Trial_PreparationWave>Profaned-Welle {0}/{1} ist eingetroffen. Besiege alle Gegner, bevor du die Särge öffnest.</AR_Trial_PreparationWave>
+  <AR_Trial_PreparationWave>Profaned-Welle {0}/{1} ist im Inneren der Anlage erschienen. Besiege alle Gegner, bevor du die Särge öffnest.</AR_Trial_PreparationWave>
 </LanguageData>

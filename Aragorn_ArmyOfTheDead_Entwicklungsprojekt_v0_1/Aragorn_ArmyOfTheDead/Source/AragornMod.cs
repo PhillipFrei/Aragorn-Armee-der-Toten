@@ -15,7 +15,7 @@ namespace AragornArmy
             var harmony = new Harmony("aragorn.armyofthedead.patch");
             harmony.PatchAll();
             GhostDefinitions.InstallQuestAuraPatch(harmony);
-            Log.Message("[Aragorn] v0.39.9-dev13 loaded (guards and waves precede coffin opening; spirits remain vulnerable).");
+            Log.Message("[Aragorn] v0.39.9-dev14 loaded (captain and king waves materialize inside the quest complex).");
         }
 
         public override string SettingsCategory() => AragornText.T("AR_Mod_Name");

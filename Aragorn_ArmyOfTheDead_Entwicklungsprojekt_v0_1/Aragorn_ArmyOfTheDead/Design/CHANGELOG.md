@@ -1,5 +1,9 @@
 # Development history
 
+## v0.39.9-dev14
+
+Captain and king reinforcement waves materialize directly around the interior center, preferring distinct empty floor cells within eight tiles, with spectral arrival effects. Local five-tile spawn fallback stays near the same center. Preserve wave counts, preparation gates and normal spirit vulnerability. Already-spawned units are not relocated. In-game verification remains required.
+
 ## v0.39.9-dev13
 
 Restore preparation before coffin opening: defeat all active Profaned on the trial map; captains require three total guard waves, the king his initial royal guards plus three reinforcement waves. Apply checks to both the command and its action. Save preparation and wave progress; never re-lock already-opened old-save coffins or apply ritual immunity to emerged spirits. Normal armor and shared spirit spawning remain unchanged.
