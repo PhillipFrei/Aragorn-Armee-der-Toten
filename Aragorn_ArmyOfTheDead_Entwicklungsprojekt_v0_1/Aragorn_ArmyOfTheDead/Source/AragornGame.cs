@@ -112,6 +112,10 @@ namespace AragornArmy
                 s.Body += "\n" + AragornText.T("AR_UI_TrialLegacy");
                 return s;
             }
+            if (TrialHasWaves && !trialPreparationComplete)
+                s.Body += "\n" + AragornText.F("AR_UI_Waves", trialWavesSpawned, 3);
+            if (!TrialReadyToOpen)
+                s.Body += "\n" + TrialOpeningRequirement;
             int spirits = ChronicleStatus.Active(trialGhosts);
             s.Body += "\n" + AragornText.F("AR_UI_TrialSpirits", spirits);
             s.Body += "\n" + AragornText.F("AR_UI_Seals", trialMarkers.Count - RemainingMarkers, trialMarkers.Count);

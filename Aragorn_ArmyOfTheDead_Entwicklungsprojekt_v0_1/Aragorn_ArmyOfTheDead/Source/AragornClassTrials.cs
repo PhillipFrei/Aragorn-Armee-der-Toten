@@ -17,6 +17,7 @@ namespace AragornArmy
         private static readonly int[] TrialEnds = { 3, 6, 8, 10, 12, 13 };
         private bool trialCampaignActive;
         private bool trialSimpleRulesApplied;
+        private bool trialPreparationComplete;
         private List<int> trialDefeatedSpiritIndices = new List<int>();
         private List<Pawn> trialGhosts = new List<Pawn>();
         private List<Thing> trialMarkers = new List<Thing>();
@@ -56,6 +57,7 @@ namespace AragornArmy
         {
             Scribe_Values.Look(ref trialCampaignActive, "arTrialCampaignActive", false);
             Scribe_Values.Look(ref trialSimpleRulesApplied, "arTrialSimpleRulesApplied", false);
+            Scribe_Values.Look(ref trialPreparationComplete, "arTrialPreparationComplete", false);
             Scribe_Collections.Look(ref trialDefeatedSpiritIndices, "arTrialDefeatedSpiritIndices", LookMode.Value);
             Scribe_Collections.Look(ref trialGhosts, "arTrialGhosts", LookMode.Reference);
             Scribe_Collections.Look(ref trialMarkers, "arTrialMarkers", LookMode.Reference);
@@ -110,6 +112,7 @@ namespace AragornArmy
         {
             trialCampaignActive = false;
             trialSimpleRulesApplied = false;
+            trialPreparationComplete = false;
             trialDefeatedSpiritIndices.Clear();
             trialGhosts.Clear();
             trialMarkers.Clear();
@@ -271,6 +274,9 @@ namespace AragornArmy
                 trialMap = map;
                 trialCampaignActive = true;
                 trialSimpleRulesApplied = true;
+                trialPreparationComplete = false;
+                trialWavesSpawned = 0;
+                trialNextWaveTick = 0;
                 trialDefeatedSpiritIndices.Clear();
                 trialGhosts.Clear();
                 trialGuards.Clear();
@@ -338,7 +344,7 @@ namespace AragornArmy
                         AddTrialMarker(trialRingCenter + new IntVec3(3, 0, 0),
                             fixedPosition: true);
                         break;
-                    case 4: // Ordinary guards and two independently openable captain graves.
+                    case 4: // Three guard waves precede the two captain coffins.
                         AddTrialMarker(trialFortCenter + new IntVec3(-7, 0, 18),
                             fixedPosition: true);
                         AddTrialMarker(trialFortCenter + new IntVec3(7, 0, 18),
@@ -346,7 +352,7 @@ namespace AragornArmy
                         AddDefenders(trialFortCenter + new IntVec3(0, 0, -13), hostile, 8, "elite");
                         trialWavesSpawned = 1;
                         break;
-                    case 5: // Ordinary royal guards; the king awakens when his coffin opens.
+                    case 5: // Royal guards and three reinforcement waves precede the king.
                         AddDefenders(trialFortCenter + new IntVec3(-9, 0, 5), hostile, 10, "elite");
                         AddDefenders(trialFortCenter + new IntVec3(9, 0, 5), hostile, 10, "elite");
                         AddTrialMarker(trialFortCenter + new IntVec3(0, 0, 11),
@@ -409,6 +415,49 @@ namespace AragornArmy
 
         private int TrialSpiritCount => TrialEnds[ClassNumber(trialIndex)] - TrialBeginnings[ClassNumber(trialIndex)];
 
+        // These conditions gate the coffin command only, never pawn damage.
+        private bool TrialGuardsCleared => Cleared(trialGuards) && trialMap != null &&
+            !trialMap.mapPawns.AllPawnsSpawned.Any(p => p != null && p.Spawned && !p.Dead && !p.Downed &&
+                !GhostDefinitions.IsGhost(p) && p.Faction != Faction.OfPlayer &&
+                p.Faction?.def?.defName == "BotchJob_ProfanedFaction");
+
+        private bool TrialHasWaves => ClassNumber(trialIndex) == 4 || ClassNumber(trialIndex) == 5;
+
+        // Already-opened dev12/older coffins keep their progress. A finished
+        // preparation never re-locks the remaining coffins after combat begins.
+        private bool TrialReadyToOpen => trialPreparationComplete ||
+            Enumerable.Range(0, trialMarkers.Count).Any(MarkerActivated) ||
+            (TrialGuardsCleared && (!TrialHasWaves || trialWavesSpawned >= 3));
+
+        private string TrialOpeningRequirement => !TrialGuardsCleared
+            ? AragornText.T("AR_Trial_ClearAllProfaned")
+            : AragornText.F("AR_Trial_WaitForWaves", trialWavesSpawned, 3);
+
+        private void TickTrialPreparation()
+        {
+            if (TrialReadyToOpen)
+            {
+                trialPreparationComplete = true;
+                return;
+            }
+            if (!TrialGuardsCleared || !TrialHasWaves) return;
+            if (trialNextWaveTick <= 0) trialNextWaveTick = Ticks + 240;
+            if (Ticks < trialNextWaveTick) return;
+            Faction hostile = ProfanedEncounterUtility.GetOrCreateFaction();
+            if (hostile == null) { QueueTrialRetry(); return; }
+            int wave = trialWavesSpawned + 1;
+            IntVec3 center = trialFortCenter.IsValid ? trialFortCenter : trialMap.Center;
+            IntVec3 gate = center + new IntVec3(wave % 2 == 0 ? -14 : 14, 0, -13);
+            trialGuards.Clear();
+            AddDefenders(gate, hostile, 8 + wave * 2, "elite");
+            if (trialGuards.Count == 0) { QueueTrialRetry(); return; }
+            trialWavesSpawned = wave;
+            trialNextWaveTick = 0;
+            GuardMission(hostile, includeGhosts: false);
+            AragornNotificationUI.Message(AragornText.F("AR_Trial_PreparationWave", wave, 3),
+                MessageTypeDefOf.ThreatBig);
+        }
+
         public IEnumerable<Gizmo> GetClassTrialGizmos(Pawn pawn)
         {
             if (!trialCampaignActive || trialMap == null || pawn == null ||
@@ -421,7 +470,9 @@ namespace AragornArmy
                 icon = ContentFinder<Texture2D>.Get("Aragorn/Gizmos/GhostTrial", false),
                 action = () => OpenTrialSarcophagus(pawn)
             };
-            if (nearest.grave == null || pawn.Position.DistanceTo(nearest.grave.Position) > 3f)
+            if (!TrialReadyToOpen)
+                cmd.Disable(AragornNotificationUI.Unavailable(TrialOpeningRequirement));
+            else if (nearest.grave == null || pawn.Position.DistanceTo(nearest.grave.Position) > 3f)
                 cmd.Disable(AragornNotificationUI.Unavailable(AragornText.T("AR_Class_GetCloser")));
             yield return cmd;
         }
@@ -475,9 +526,11 @@ namespace AragornArmy
         {
             if (!trialCampaignActive || pawn == null || !pawn.Spawned || pawn.Dead || pawn.Downed ||
                 pawn.Map != trialMap || pawn.Faction != Faction.OfPlayer || !pawn.RaceProps.Humanlike) return;
+            if (!TrialReadyToOpen) return;
             var target = SealedSarcophagi().OrderBy(x => x.grave.Position.DistanceTo(pawn.Position)).FirstOrDefault();
             if (target.grave == null || pawn.Position.DistanceTo(target.grave.Position) > 3f) return;
             if (!TryAwakenTrialSpirit(target.index, target.grave.Position)) return;
+            trialPreparationComplete = true;
             MarkSarcophagusOpened(target.index);
             AragornNotificationUI.Message(AragornText.T("AR_SimpleTrial_Awakened"),
                 SpiritForSeal(target.index) ?? pawn, MessageTypeDefOf.ThreatBig);
@@ -553,6 +606,8 @@ namespace AragornArmy
                 return;
             }
             if (!MigrateSimpleTrial()) return;
+            TickTrialPreparation();
+            if (!trialCampaignActive) return; // failed wave creation queued a clean retry
             RecordDefeatedTrialSpirits();
             int cls = ClassNumber(trialIndex);
             bool complete = SimpleTrialComplete;

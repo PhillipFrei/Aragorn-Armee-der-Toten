@@ -1,5 +1,9 @@
 # Development history
 
+## v0.39.9-dev13
+
+Restore preparation before coffin opening: defeat all active Profaned on the trial map; captains require three total guard waves, the king his initial royal guards plus three reinforcement waves. Apply checks to both the command and its action. Save preparation and wave progress; never re-lock already-opened old-save coffins or apply ritual immunity to emerged spirits. Normal armor and shared spirit spawning remain unchanged.
+
 ## v0.39.9-dev12
 
 All six trials share one opening/spawn path: open each coffin and defeat its spirit. Remove pawn ritual immunity, exclusive axe duels, seal dependencies, timed ritual lightning and reinforcement-wave gates. Initial guards and normal armor remain. Existing spawned spirits are reused and their coffins count as opened; defeat progress is saved independently of corpse references. Quest coffins remain indestructible. In-game macOS validation remains required.

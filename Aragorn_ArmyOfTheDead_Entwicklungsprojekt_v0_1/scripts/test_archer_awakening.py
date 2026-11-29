@@ -15,12 +15,12 @@ def method(signature):
 def expression(signature):
  a=source.index(signature); return source[a:source.index(';',a)+1]
 methods='\n'.join(method(s) for s in [
- 'private static int ClassNumber(', 'private IEnumerable<(int index, Thing grave)> SealedSarcophagi()',
+ 'private static int ClassNumber(', 'private void TickTrialPreparation()', 'private IEnumerable<(int index, Thing grave)> SealedSarcophagi()',
  'private void MarkSarcophagusOpened(', 'private int TrialSpiritId(', 'private Pawn SpiritForSeal(',
  'private bool TryAwakenTrialSpirit(', 'private void OpenTrialSarcophagus(',
  'private void RecordDefeatedTrialSpirits()', 'private bool MigrateSimpleTrial()'])
 methods+='\n'+'\n'.join(expression(s) for s in [
- 'private int TrialSpiritCount =>','private int RemainingMarkers =>', 'private bool MarkerActivated(',
+ 'private int TrialSpiritCount =>', 'private static bool Cleared(', 'private bool TrialGuardsCleared =>', 'private bool TrialHasWaves =>', 'private bool TrialReadyToOpen =>','private int RemainingMarkers =>', 'private bool MarkerActivated(',
  'public bool IsQuestSarcophagus(', 'public string TrialDamageBlockReason(', 'private bool SimpleTrialComplete =>'])
 ghost_source=(root/'Aragorn_ArmyOfTheDead/Source/GhostDefinitions.cs').read_text()
 a=ghost_source.index('public static readonly string[] PawnKinds'); kinds=ghost_source[a:ghost_source.index(';',a)+1]
@@ -32,12 +32,14 @@ struct IntVec3 {
  public static IntVec3 operator +(IntVec3 a,IntVec3 b)=>new IntVec3(a.x+b.x,0,a.z+b.z);
  public float DistanceTo(IntVec3 b)=>(float)Math.Sqrt((x-b.x)*(x-b.x)+(z-b.z)*(z-b.z));
 }
-class Map { public IntVec3 Center = new IntVec3(50,0,50); }
+class MapPawns { public List<Pawn> AllPawnsSpawned=new List<Pawn>(); }
+class Map { public MapPawns mapPawns=new MapPawns(); public IntVec3 Center = new IntVec3(50,0,50); }
 class Thing { public bool Spawned=true,Destroyed; public Map Map; public IntVec3 Position; public IntVec3 DrawPos=>Position; }
 class RaceProps { public bool Humanlike=true; }
 class Kind { public string defName; }
 class Pawn:Thing { public bool Dead,Downed; public Kind kindDef; public Faction Faction; public RaceProps RaceProps=new RaceProps(); }
-class Faction { public static Faction OfPlayer = new Faction(); }
+class FactionDef { public string defName="BotchJob_ProfanedFaction"; }
+class Faction { public FactionDef def=new FactionDef(); public static Faction OfPlayer = new Faction(); }
 static class ProfanedEncounterUtility { public static Faction Value=new Faction(); public static Faction GetOrCreateFaction()=>Value; }
 static class GhostDefinitions { KINDS public static bool IsGhost(Pawn p)=>p?.kindDef?.defName.StartsWith("AR_Ghost")==true; }
 class Color { public Color(float a,float b,float c){} }
@@ -45,9 +47,9 @@ static class FleckMaker { public static void ThrowDustPuffThick(IntVec3 p,Map m,
 static class Log { public static void Message(string s){} public static void Error(string s){} }
 class LordJob_DefendPoint { public LordJob_DefendPoint(IntVec3 p,float wanderRadius,float defendRadius,bool isCaravanSendable,bool addFleeToil){} }
 static class LordMaker { public static void MakeNewLord(Faction f,LordJob_DefendPoint j,Map m,List<Pawn> p){} }
-static class AragornText { public static string T(string s)=>s; }
+static class AragornText { public static string T(string s)=>s; public static string F(string s,params object[] values)=>s; }
 static class MessageTypeDefOf { public static object ThreatBig; }
-static class AragornNotificationUI { public static void Message(string s,Thing p,object t){} }
+static class AragornNotificationUI { public static void Message(string s,Thing p,object t){} public static void Message(string s,object t){} }
 class Harness {
  static readonly int[] TrialBeginnings={0,3,6,8,10,12}, TrialEnds={3,6,8,10,12,13};
  int trialIndex,trialGravesOpened; bool trialCampaignActive=true,trialSimpleRulesApplied;
@@ -55,6 +57,15 @@ class Harness {
  List<int> trialActivatedSarcophagi=new List<int>(),trialOpenedGraveIndices=new List<int>(),trialDefeatedSpiritIndices=new List<int>();
  Map trialMap=new Map(); IntVec3 trialFortCenter; Pawn trialDuelChampion,trialDuelEnemy;
  int spawnCalls; bool failSpawn,throwSpawn;
+ int Ticks,trialWavesSpawned=3,trialNextWaveTick;
+ bool trialPreparationComplete,failGuards,retry;
+ List<Pawn> trialGuards=new List<Pawn>();
+ void QueueTrialRetry(){retry=true;trialCampaignActive=false;}
+ void AddDefenders(IntVec3 p,Faction f,int amount,string role){if(!failGuards)AddGuard();}
+ void GuardMission(Faction f,bool includeGhosts){}
+ Pawn AddGuard(bool registered=true){var p=new Pawn{Map=trialMap,Faction=ProfanedEncounterUtility.Value,kindDef=new Kind{defName="ProfanedGuard"}};trialMap.mapPawns.AllPawnsSpawned.Add(p);if(registered)trialGuards.Add(p);return p;}
+ void DefeatGuards(){foreach(var p in trialMap.mapPawns.AllPawnsSpawned)p.Downed=true;}
+
  Pawn SpawnQuestGhost(int id,IntVec3 p,Faction f) {
   spawnCalls++; if(throwSpawn)throw new Exception("generation failed"); if(failSpawn)return null;
   var g=new Pawn{kindDef=new Kind{defName=GhostDefinitions.PawnKinds[id]},Position=p,Map=trialMap,Faction=f};trialGhosts.Add(g);return g;
@@ -78,7 +89,7 @@ class Harness {
     g.Spawned=false;h.RecordDefeatedTrialSpirits();Check(!h.trialDefeatedSpiritIndices.Contains(i),"despawn is not victory");
     g.Spawned=true;g.Downed=true;h.RecordDefeatedTrialSpirits();
    }
-   Check(h.SimpleTrialComplete,"complete all six without guards/waves/duel");
+   Check(h.SimpleTrialComplete,"complete all six after preparation");
    // Saved defeat flags survive loss of corpse references and retain completion.
    string saved=System.Text.Json.JsonSerializer.Serialize(h.trialDefeatedSpiritIndices);
    h.trialDefeatedSpiritIndices=System.Text.Json.JsonSerializer.Deserialize<List<int>>(saved);h.trialGhosts.Clear();
@@ -92,6 +103,35 @@ class Harness {
    Check(old.spawnCalls==old.TrialSpiritCount,"migration no duplicates");
    Check(old.MigrateSimpleTrial()&&old.spawnCalls==old.TrialSpiritCount,"migration idempotent");
   }
+  // Every class checks guards in the actual opening action, including
+  // Profaned units that were not in the original registered guard list.
+  for(int cls=0;cls<6;cls++){
+   var h=New(cls);var guard=h.AddGuard(false);
+   h.OpenTrialSarcophagus(h.ColonistAt(0));Check(h.spawnCalls==0,"living Profaned block opening");
+   guard.Downed=true;h.OpenTrialSarcophagus(h.ColonistAt(0));Check(h.spawnCalls==1,"defeated guards permit opening");
+   h.AddGuard();Check(h.TrialReadyToOpen,"preparation remains complete");
+   Check(h.TrialDamageBlockReason(h.SpiritForSeal(0),null)==null,"new enemies never restore immunity");
+  }
+  foreach(int cls in new[]{4,5}){
+   var h=New(cls);h.trialWavesSpawned=cls==4?1:0;h.AddGuard();
+   h.TickTrialPreparation();Check(h.trialNextWaveTick==0,"no wave before guards defeated");
+   while(h.trialWavesSpawned<3){
+    h.DefeatGuards();h.TickTrialPreparation();int old=h.trialWavesSpawned;
+    h.OpenTrialSarcophagus(h.ColonistAt(0));Check(h.spawnCalls==0,"waiting wave blocks action");
+    // Round-trip the saved counter and scheduled tick, then resume.
+    string save=System.Text.Json.JsonSerializer.Serialize(new[]{h.trialWavesSpawned,h.trialNextWaveTick});
+    int[] state=System.Text.Json.JsonSerializer.Deserialize<int[]>(save);h.trialWavesSpawned=state[0];h.trialNextWaveTick=state[1];
+    h.Ticks=h.trialNextWaveTick-1;h.TickTrialPreparation();Check(h.trialWavesSpawned==old,"delay respected");
+    h.Ticks++;h.TickTrialPreparation();Check(h.trialWavesSpawned==old+1,"one wave spawned");
+    h.TickTrialPreparation();Check(h.trialWavesSpawned==old+1,"no duplicate wave");
+   }
+   h.OpenTrialSarcophagus(h.ColonistAt(0));Check(h.spawnCalls==0,"last wave must be defeated");
+   h.DefeatGuards();h.TickTrialPreparation();h.OpenTrialSarcophagus(h.ColonistAt(0));Check(h.spawnCalls==1,"three completed waves unlock spirit");
+  }
+  var failedWave=New(4);failedWave.trialWavesSpawned=1;failedWave.failGuards=true;
+  failedWave.TickTrialPreparation();failedWave.Ticks=240;failedWave.TickTrialPreparation();Check(failedWave.retry&&!failedWave.trialPreparationComplete,"failed reinforcement never unlocks coffins");
+  var oldOpen=New(5);oldOpen.trialWavesSpawned=0;oldOpen.MarkSarcophagusOpened(0);oldOpen.AddGuard();
+  oldOpen.TickTrialPreparation();Check(oldOpen.trialPreparationComplete&&oldOpen.trialWavesSpawned==0,"old opened coffins not relocked");
   var failed=New(1);failed.failSpawn=true;failed.OpenTrialSarcophagus(failed.ColonistAt(0));Check(!failed.MarkerActivated(0),"failed spawn preserves seal");
   failed.failSpawn=false;failed.throwSpawn=true;failed.OpenTrialSarcophagus(failed.ColonistAt(0));Check(!failed.MarkerActivated(0),"exception preserves seal");
   failed.throwSpawn=false;failed.OpenTrialSarcophagus(failed.ColonistAt(0));Check(failed.MarkerActivated(0),"retry");
@@ -102,7 +142,7 @@ class Harness {
   var far=invalid.ColonistAt(0);far.Position=new IntVec3(100,0,100);invalid.OpenTrialSarcophagus(far);Check(invalid.spawnCalls==0,"distance check");
   var enemy=invalid.ColonistAt(0);enemy.Faction=ProfanedEncounterUtility.Value;invalid.OpenTrialSarcophagus(enemy);Check(invalid.spawnCalls==0,"faction check");
   ProfanedEncounterUtility.Value=null;Check(!invalid.TryAwakenTrialSpirit(0,invalid.trialMap.Center),"missing faction");
-  Console.WriteLine("PASS: all 6 classes / 13 identities, opening order, normal pawn damage, coffin protection, duplicate prevention, saved defeat ledger, dev10/11 migration, legacy marker repair, spawn failure/retry and action guards.");
+  Console.WriteLine("PASS: all 6 classes / 13 identities, opening order, normal pawn damage, coffin protection, duplicate prevention, saved defeat ledger, dev10/11 migration, legacy marker repair, spawn failure/retry action guards, map-wide Profaned gating, captain/king wave sequencing, wait persistence and old-save grandfathering.");
  }
 }
 '''.replace('KINDS',kinds).replace('METHODS',methods)

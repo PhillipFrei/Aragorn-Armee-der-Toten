@@ -15,7 +15,7 @@ namespace AragornArmy
             var harmony = new Harmony("aragorn.armyofthedead.patch");
             harmony.PatchAll();
             GhostDefinitions.InstallQuestAuraPatch(harmony);
-            Log.Message("[Aragorn] v0.39.9-dev12 loaded (all six trials use open-and-defeat rules).");
+            Log.Message("[Aragorn] v0.39.9-dev13 loaded (guards and waves precede coffin opening; spirits remain vulnerable).");
         }
 
         public override string SettingsCategory() => AragornText.T("AR_Mod_Name");

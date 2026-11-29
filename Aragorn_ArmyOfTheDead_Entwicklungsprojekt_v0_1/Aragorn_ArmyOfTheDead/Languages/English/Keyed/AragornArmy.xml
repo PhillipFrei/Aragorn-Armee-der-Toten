@@ -255,78 +255,72 @@ Travel to the marked fortress with Aragorn.</AR_Class_ArrivalBody>
   <AR_Class_Description0>3 spectral swordsmen await in their sarcophagi.
 
 YOUR OBJECTIVES
-1. Open all 3 coffins in any order.
-2. Defeat their spirits.
+1. Defeat all Profaned units on the trial map.
+2. Open all 3 coffins in any order.
+3. Defeat their spirits.
 
-Select a colonist within 3 tiles of an unopened sarcophagus and use “Unseal oath coffin”. Its spirit appears and can be injured immediately. Each coffin can be opened independently. Normal armor still applies.
-
-Guards are ordinary enemies. There are no wave, seal or duel requirements.
+Once preparation is complete, select a colonist within 3 tiles of an unopened sarcophagus and use “Unseal oath coffin”. Its spirit appears and can be injured immediately. All fighters may help. Normal armor still applies.
 
 REWARD
 3 spectral swordsmen.</AR_Class_Description0>
   <AR_Class_Description1>3 spectral archers await in their sarcophagi.
 
 YOUR OBJECTIVES
-1. Open all 3 coffins in any order.
-2. Defeat their spirits.
+1. Defeat all Profaned units on the trial map.
+2. Open all 3 coffins in any order.
+3. Defeat their spirits.
 
-Select a colonist within 3 tiles of an unopened sarcophagus and use “Unseal oath coffin”. Its spirit appears and can be injured immediately. Each coffin can be opened independently. Normal armor still applies.
-
-Guards are ordinary enemies. There are no wave, seal or duel requirements.
+Once preparation is complete, select a colonist within 3 tiles of an unopened sarcophagus and use “Unseal oath coffin”. Its spirit appears and can be injured immediately. All fighters may help. Normal armor still applies.
 
 REWARD
 3 spectral archers.</AR_Class_Description1>
   <AR_Class_Description2>2 spectral bombardiers await in their sarcophagi.
 
 YOUR OBJECTIVES
-1. Open all 2 coffins in any order.
-2. Defeat their spirits.
+1. Defeat all Profaned units on the trial map.
+2. Open all 2 coffins in any order.
+3. Defeat their spirits.
 
-Select a colonist within 3 tiles of an unopened sarcophagus and use “Unseal oath coffin”. Its spirit appears and can be injured immediately. Each coffin can be opened independently. Normal armor still applies.
-
-Guards are ordinary enemies. There are no wave, seal or duel requirements.
+Once preparation is complete, select a colonist within 3 tiles of an unopened sarcophagus and use “Unseal oath coffin”. Its spirit appears and can be injured immediately. All fighters may help. Normal armor still applies.
 
 REWARD
 2 spectral bombardiers.</AR_Class_Description2>
   <AR_Class_Description3>2 axe spirits await in their sarcophagi.
 
 YOUR OBJECTIVES
-1. Open all 2 coffins in any order.
-2. Defeat their spirits.
+1. Defeat all Profaned units on the trial map.
+2. Open all 2 coffins in any order.
+3. Defeat their spirits.
 
-Select a colonist within 3 tiles of an unopened sarcophagus and use “Unseal oath coffin”. Its spirit appears and can be injured immediately. Each coffin can be opened independently. Normal armor still applies.
-
-Guards are ordinary enemies. There are no wave, seal or duel requirements.
+Once preparation is complete, select a colonist within 3 tiles of an unopened sarcophagus and use “Unseal oath coffin”. Its spirit appears and can be injured immediately. All fighters may help. Normal armor still applies.
 
 REWARD
 2 axe spirits.</AR_Class_Description3>
   <AR_Class_Description4>2 spectral captains await in their sarcophagi.
 
 YOUR OBJECTIVES
-1. Open all 2 coffins in any order.
-2. Defeat their spirits.
+1. Defeat all three Profaned waves completely.
+2. Open all 2 coffins in any order.
+3. Defeat their spirits.
 
-Select a colonist within 3 tiles of an unopened sarcophagus and use “Unseal oath coffin”. Its spirit appears and can be injured immediately. Each coffin can be opened independently. Normal armor still applies.
-
-Guards are ordinary enemies. There are no wave, seal or duel requirements.
+Once preparation is complete, select a colonist within 3 tiles of an unopened sarcophagus and use “Unseal oath coffin”. Its spirit appears and can be injured immediately. All fighters may help. Normal armor still applies.
 
 REWARD
 2 spectral captains.</AR_Class_Description4>
   <AR_Class_Description5>1 King of the Dead await in their sarcophagi.
 
 YOUR OBJECTIVES
-1. Open all 1 coffins in any order.
-2. Defeat their spirits.
+1. Defeat the royal guards, then all three additional Profaned waves completely.
+2. Open all 1 coffins in any order.
+3. Defeat their spirits.
 
-Select a colonist within 3 tiles of an unopened sarcophagus and use “Unseal oath coffin”. Its spirit appears and can be injured immediately. Each coffin can be opened independently. Normal armor still applies.
-
-Guards are ordinary enemies. There are no wave, seal or duel requirements.
+Once preparation is complete, select a colonist within 3 tiles of an unopened sarcophagus and use “Unseal oath coffin”. Its spirit appears and can be injured immediately. All fighters may help. Normal armor still applies.
 
 REWARD
 1 King of the Dead.</AR_Class_Description5>
   <AR_Class_Encounter>Class trial {0}/6 has started. Each class has its own objective.</AR_Class_Encounter>
   <AR_Class_OpenGrave>Open sealed grave</AR_Class_OpenGrave>
-  <AR_Class_OpenGraveDesc>Select a colonist within 3 tiles of an unopened sarcophagus and use “Unseal oath coffin”. Its spirit appears and can be injured immediately. Each coffin can be opened independently. Normal armor still applies.</AR_Class_OpenGraveDesc>
+  <AR_Class_OpenGraveDesc>Once preparation is complete, select a colonist within 3 tiles of an unopened sarcophagus and use “Unseal oath coffin”. Its spirit appears and can be injured immediately. All fighters may help. Normal armor still applies.</AR_Class_OpenGraveDesc>
   <AR_Class_GetCloser>The selected colonist must stand within 3 cells.</AR_Class_GetCloser>
   <AR_Class_BreakSeal>Break cursed oath seal</AR_Class_BreakSeal>
   <AR_Class_BreakSealDesc>Break the nearest oath seal at close range to weaken Profaned magic.</AR_Class_BreakSealDesc>
@@ -355,15 +349,15 @@ REWARD
   <AR_Class_Title5>The Final Oath</AR_Class_Title5>
   <AR_Class_OpenGraveProgress>Open grave ({0}/3 opened)</AR_Class_OpenGraveProgress>
   <AR_Class_GraveGuideTitle>The Three Oathbound Graves</AR_Class_GraveGuideTitle>
-  <AR_Class_GraveGuideBody>Select a colonist within 3 tiles of an unopened sarcophagus and use “Unseal oath coffin”. Its spirit appears and can be injured immediately. Each coffin can be opened independently. Normal armor still applies.</AR_Class_GraveGuideBody>
+  <AR_Class_GraveGuideBody>Once preparation is complete, select a colonist within 3 tiles of an unopened sarcophagus and use “Unseal oath coffin”. Its spirit appears and can be injured immediately. All fighters may help. Normal armor still applies.</AR_Class_GraveGuideBody>
   <AR_Class_GravesReadyTitle>The Dead's Watch Has Ended</AR_Class_GravesReadyTitle>
   <AR_Class_GravesReadyBody>All Profaned guards have been defeated.
 
 NEXT STEP
 Select a colonist within 3 tiles of any of the three graves and click “Open grave”. Choose any order.</AR_Class_GravesReadyBody>
   <AR_Bombardier_GuideTitle>The bombardiers’ tombs</AR_Bombardier_GuideTitle>
-  <AR_Bombardier_GuideBody>Select a colonist within 3 tiles of an unopened sarcophagus and use “Unseal oath coffin”. Its spirit appears and can be injured immediately. Each coffin can be opened independently. Normal armor still applies.</AR_Bombardier_GuideBody>
-  <AR_Bombardier_SealGizmoDesc>Select a colonist within 3 tiles of an unopened sarcophagus and use “Unseal oath coffin”. Its spirit appears and can be injured immediately. Each coffin can be opened independently. Normal armor still applies.</AR_Bombardier_SealGizmoDesc>
+  <AR_Bombardier_GuideBody>Once preparation is complete, select a colonist within 3 tiles of an unopened sarcophagus and use “Unseal oath coffin”. Its spirit appears and can be injured immediately. All fighters may help. Normal armor still applies.</AR_Bombardier_GuideBody>
+  <AR_Bombardier_SealGizmoDesc>Once preparation is complete, select a colonist within 3 tiles of an unopened sarcophagus and use “Unseal oath coffin”. Its spirit appears and can be injured immediately. All fighters may help. Normal armor still applies.</AR_Bombardier_SealGizmoDesc>
   <AR_Bombardier_OneSealTitle>The First Fire Is Extinguished</AR_Bombardier_OneSealTitle>
   <AR_Bombardier_OneSealBody>The first sarcophagus is unsealed. The lightning weakens. Enter the opposite chapel and lift its curse as well.</AR_Bombardier_OneSealBody>
   <AR_Bombardier_SealsBrokenTitle>The Ritual's Power Is Broken</AR_Bombardier_SealsBrokenTitle>
@@ -371,11 +365,11 @@ Select a colonist within 3 tiles of any of the three graves and click “Open gr
   <AR_OathGraves_GuideTitle>The Unbreakable Oath Coffins</AR_OathGraves_GuideTitle>
   <AR_OathGraves_GuideBody>Class trial {1}/6: {0} sarcophagi.
 
-Select a colonist within 3 tiles of an unopened sarcophagus and use “Unseal oath coffin”. Its spirit appears and can be injured immediately. Each coffin can be opened independently. Normal armor still applies.
+Defeat all Profaned first. Captains require three waves; the king requires the royal guards plus three waves.
 
-Coffins remain in place and are indestructible.</AR_OathGraves_GuideBody>
+Once preparation is complete, select a colonist within 3 tiles of an unopened sarcophagus and use “Unseal oath coffin”. Its spirit appears and can be injured immediately. All fighters may help. Normal armor still applies.</AR_OathGraves_GuideBody>
   <AR_OathGraves_OpenProgress>Unseal oath coffin ({0}/{1})</AR_OathGraves_OpenProgress>
-  <AR_OathGraves_OpenDescription>Select a colonist within 3 tiles of an unopened sarcophagus and use “Unseal oath coffin”. Its spirit appears and can be injured immediately. Each coffin can be opened independently. Normal armor still applies.</AR_OathGraves_OpenDescription>
+  <AR_OathGraves_OpenDescription>Once preparation is complete, select a colonist within 3 tiles of an unopened sarcophagus and use “Unseal oath coffin”. Its spirit appears and can be injured immediately. All fighters may help. Normal armor still applies.</AR_OathGraves_OpenDescription>
   <AR_OathGraves_DuelDescription>Defeat the ghouls first. Send just one colonist beside either of the two coffins in the inner arena and challenge its axe spirit. Only that colonist may fight.</AR_OathGraves_DuelDescription>
   <AR_OathGraves_DuelApproach>A colonist must stand alone in the ring and within four cells of an unopened axe tomb.</AR_OathGraves_DuelApproach>
   <AR_OathGraves_ArchersRemain>First defeat the Profaned bowmen guarding this tomb.</AR_OathGraves_ArchersRemain>
@@ -450,12 +444,12 @@ Cross the bridge and rescue Aragorn.</AR_Rescue_MoatBody>
   <AR_UI_Waves>Attack waves arrived: {0}/{1}</AR_UI_Waves>
   <AR_UI_Next>Next step</AR_UI_Next>
   <AR_UI_TrialLegacy>Defeat the guards and the spirit.</AR_UI_TrialLegacy>
-  <AR_UI_TrialHint0>Open each coffin and defeat its spirit. All fighters may help.</AR_UI_TrialHint0>
-  <AR_UI_TrialHint1>Open each coffin and defeat its spirit. All fighters may help.</AR_UI_TrialHint1>
-  <AR_UI_TrialHint2>Open each coffin and defeat its spirit. All fighters may help.</AR_UI_TrialHint2>
-  <AR_UI_TrialHint3>Open each coffin and defeat its spirit. All fighters may help.</AR_UI_TrialHint3>
-  <AR_UI_TrialHint4>Open each coffin and defeat its spirit. All fighters may help.</AR_UI_TrialHint4>
-  <AR_UI_TrialHint5>Open each coffin and defeat its spirit. All fighters may help.</AR_UI_TrialHint5>
+  <AR_UI_TrialHint0>Defeat all Profaned units on the trial map. Then open the coffins and defeat their spirits.</AR_UI_TrialHint0>
+  <AR_UI_TrialHint1>Defeat all Profaned units on the trial map. Then open the coffins and defeat their spirits.</AR_UI_TrialHint1>
+  <AR_UI_TrialHint2>Defeat all Profaned units on the trial map. Then open the coffins and defeat their spirits.</AR_UI_TrialHint2>
+  <AR_UI_TrialHint3>Defeat all Profaned units on the trial map. Then open the coffins and defeat their spirits.</AR_UI_TrialHint3>
+  <AR_UI_TrialHint4>Defeat all three Profaned waves completely. Then open the coffins and defeat their spirits.</AR_UI_TrialHint4>
+  <AR_UI_TrialHint5>Defeat the royal guards, then all three additional Profaned waves completely. Then open the coffins and defeat their spirits.</AR_UI_TrialHint5>
   <AR_UI_RescueHint>Defeat the guards to free Aragorn.</AR_UI_RescueHint>
   <AR_UI_ForgeRemaining>Forging time remaining: {0} in-game hours</AR_UI_ForgeRemaining>
   <AR_UI_ForgeHint>Select Aragorn and use the forge guard command. Remain at the guard post and repel the attacks.</AR_UI_ForgeHint>
@@ -490,4 +484,7 @@ Cross the bridge and rescue Aragorn.</AR_Rescue_MoatBody>
   <AR_UI_Failure>Quest failed</AR_UI_Failure>
   <AR_Forge_QuestCancelled>The quest was cancelled</AR_Forge_QuestCancelled>
   <AR_SimpleTrial_Awakened>The spirit has awakened and can now be defeated.</AR_SimpleTrial_Awakened>
+  <AR_Trial_ClearAllProfaned>Defeat all remaining Profaned units first.</AR_Trial_ClearAllProfaned>
+  <AR_Trial_WaitForWaves>Wait for the next wave. Waves arrived: {0}/{1}.</AR_Trial_WaitForWaves>
+  <AR_Trial_PreparationWave>Profaned wave {0}/{1} has arrived. Defeat all enemies before opening the coffins.</AR_Trial_PreparationWave>
 </LanguageData>

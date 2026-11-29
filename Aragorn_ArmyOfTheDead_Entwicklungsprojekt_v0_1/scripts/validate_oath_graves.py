@@ -14,7 +14,10 @@ assert "arTrialDefeatedSpiritIndices" in trials and "arTrialSimpleRulesApplied" 
 assert "MigrateSimpleTrial()" in trials
 assert "trialDefeatedSpiritIndices.Clear()" in trials
 assert "SimpleTrialComplete" in trials
-assert "trialKingPhase <" not in trials and "trialWavesSpawned <" not in trials
+assert "trialKingPhase <" not in trials
+assert "if (!TrialReadyToOpen) return;" in trials
+assert "arTrialPreparationComplete" in trials
+assert "TickTrialPreparation();" in trials
 assert "BeginAxeDuel(" not in trials and "BreakTrialSeal(" not in trials
 assert "IsQuestSarcophagus(target) ?" in trials
 assert "AragornOathSarcophagusNoDestroy" in trials
