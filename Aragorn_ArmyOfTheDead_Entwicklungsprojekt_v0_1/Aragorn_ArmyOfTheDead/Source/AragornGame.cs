@@ -125,7 +125,8 @@ namespace AragornArmy
             if (cls == 5 && !LegacyTrial)
                 s.Body += "\n" + AragornText.F("AR_UI_Waves", Math.Max(0, Math.Min(3, trialKingPhase - 1)), 3);
             s.Body += "\n\n" + AragornText.T("AR_UI_Next") + "\n" +
-                AragornText.T("AR_UI_TrialHint" + cls);
+                AragornText.T(new[] { "AR_UI_TrialHint0", "AR_UI_TrialHint1", "AR_UI_TrialHint2",
+                    "AR_UI_TrialHint3", "AR_UI_TrialHint4", "AR_UI_TrialHint5" }[cls]);
             return s;
         }
 
