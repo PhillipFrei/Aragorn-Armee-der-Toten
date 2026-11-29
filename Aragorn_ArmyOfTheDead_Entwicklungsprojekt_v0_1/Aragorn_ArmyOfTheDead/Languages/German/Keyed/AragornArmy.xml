@@ -252,76 +252,81 @@ Den Schaden kannst du in den Mod-Einstellungen anpassen.</AR_Mech_StunDesc>
   <AR_Class_Title>Die sechs Eide – Prüfung {0}/6: {1}</AR_Class_Title>
   <AR_Class_ArrivalBody>Klassenprüfung {0}/6: {1}.
 Reise mit Aragorn zur markierten Festung.</AR_Class_ArrivalBody>
-  <AR_Class_Description0>Drei Krieger warten auf die Erneuerung ihres Eides.
+  <AR_Class_Description0>Schwertgeister ruhen in 3 Sarkophagen.
 
 DEINE AUFGABEN
-1. Besiege alle Profaned-Wachen in der Krypta.
-2. Wähle einen Kolonisten nahe einem Grab (maximal 3 Felder) und nutze „Grab öffnen“. Öffne alle drei Gräber in beliebiger Reihenfolge.
-3. Bezwinge die drei Schwertgeister.
+1. Öffne alle 3 Sarkophage in beliebiger Reihenfolge.
+2. Besiege die zugehörigen Geister.
+
+Wähle einen Kolonisten höchstens 3 Felder neben einem ungeöffneten Sarkophag und klicke auf „Eidsarg entsiegeln“. Der zugehörige Geist erscheint und ist sofort verletzbar. Jeder Sarg kann unabhängig geöffnet werden. Normale Rüstung bleibt wirksam.
+
+Wachen sind normale Gegner. Es gibt keine Wellen-, Siegel- oder Duellbedingungen.
 
 BELOHNUNG
 3 Schwertgeister.</AR_Class_Description0>
-  <AR_Class_Description1>Drei Geisterbogenschützen ruhen in bewachten Sarkophagen.
+  <AR_Class_Description1>Geisterbogenschützen ruhen in 3 Sarkophagen.
 
 DEINE AUFGABEN
-1. Besiege die Wachen der drei Schützenstellungen.
-2. Entsiegele jeden Sarkophag mit einem Kolonisten in maximal 3 Feldern Entfernung.
-3. Besiege die drei Geisterbogenschützen.
+1. Öffne alle 3 Sarkophage in beliebiger Reihenfolge.
+2. Besiege die zugehörigen Geister.
 
-WICHTIG
-Jeder Geisterbogenschütze erscheint erst beim Entsiegeln seines eigenen Sarkophags. Danach ist er verletzbar; seine normale Rüstung bleibt wirksam.
+Wähle einen Kolonisten höchstens 3 Felder neben einem ungeöffneten Sarkophag und klicke auf „Eidsarg entsiegeln“. Der zugehörige Geist erscheint und ist sofort verletzbar. Jeder Sarg kann unabhängig geöffnet werden. Normale Rüstung bleibt wirksam.
+
+Wachen sind normale Gegner. Es gibt keine Wellen-, Siegel- oder Duellbedingungen.
 
 BELOHNUNG
 3 Geisterbogenschützen.</AR_Class_Description1>
-  <AR_Class_Description2>Zwei Rituale halten die Geisterbombardiere unter ihrem Bann.
+  <AR_Class_Description2>Geisterbombardiere ruhen in 2 Sarkophagen.
 
 DEINE AUFGABEN
-1. Besiege die Magier in den beiden Seitenkapellen.
-2. Entsiegele beide Sarkophage aus maximal 3 Feldern Entfernung.
-3. Bezwinge die beiden Geisterbombardiere und verbleibende Wächter.
+1. Öffne alle 2 Sarkophage in beliebiger Reihenfolge.
+2. Besiege die zugehörigen Geister.
 
-WICHTIG
-Erst beide gelösten Siegel beenden den Blitzsturm und den Ritualschutz.
+Wähle einen Kolonisten höchstens 3 Felder neben einem ungeöffneten Sarkophag und klicke auf „Eidsarg entsiegeln“. Der zugehörige Geist erscheint und ist sofort verletzbar. Jeder Sarg kann unabhängig geöffnet werden. Normale Rüstung bleibt wirksam.
+
+Wachen sind normale Gegner. Es gibt keine Wellen-, Siegel- oder Duellbedingungen.
 
 BELOHNUNG
 2 Geisterbombardiere.</AR_Class_Description2>
-  <AR_Class_Description3>Zwei Axtgeister fordern einen ehrbaren Kampf.
+  <AR_Class_Description3>Axtgeister ruhen in 2 Sarkophagen.
 
 DEINE AUFGABEN
-1. Besiege alle Profaned-Ghule.
-2. Schicke genau einen Kolonisten in den Duellring, nahe einem Sarkophag, und fordere den Axtgeist heraus.
-3. Gewinne beide Einzelduelle nacheinander. Ein anderer Kolonist darf einen gefallenen Herausforderer ersetzen.
+1. Öffne alle 2 Sarkophage in beliebiger Reihenfolge.
+2. Besiege die zugehörigen Geister.
+
+Wähle einen Kolonisten höchstens 3 Felder neben einem ungeöffneten Sarkophag und klicke auf „Eidsarg entsiegeln“. Der zugehörige Geist erscheint und ist sofort verletzbar. Jeder Sarg kann unabhängig geöffnet werden. Normale Rüstung bleibt wirksam.
+
+Wachen sind normale Gegner. Es gibt keine Wellen-, Siegel- oder Duellbedingungen.
 
 BELOHNUNG
 2 Axtgeister.</AR_Class_Description3>
-  <AR_Class_Description4>Die Banner der Profaned verteidigen eine verlassene Festung.
+  <AR_Class_Description4>Geisterhauptleute ruhen in 2 Sarkophagen.
 
 DEINE AUFGABEN
-1. Besiege alle drei Angriffswellen.
-2. Entsiegele die zwei Hauptmannsgräber im inneren Hof.
-3. Bezwinge beide Hauptleute.
+1. Öffne alle 2 Sarkophage in beliebiger Reihenfolge.
+2. Besiege die zugehörigen Geister.
 
-WICHTIG
-Jeder Hauptmann wird erst nach dem Lösen seines eigenen Siegels verwundbar.
+Wähle einen Kolonisten höchstens 3 Felder neben einem ungeöffneten Sarkophag und klicke auf „Eidsarg entsiegeln“. Der zugehörige Geist erscheint und ist sofort verletzbar. Jeder Sarg kann unabhängig geöffnet werden. Normale Rüstung bleibt wirksam.
+
+Wachen sind normale Gegner. Es gibt keine Wellen-, Siegel- oder Duellbedingungen.
 
 BELOHNUNG
 2 Geisterhauptleute.</AR_Class_Description4>
-  <AR_Class_Description5>Ein vergessener König harrt seines Schwures.
+  <AR_Class_Description5>König der Toten ruhen in 1 Sarkophagen.
 
 DEINE AUFGABEN
-1. Besiege die königliche Leibgarde.
-2. Entsiegele den königlichen Sarkophag.
-3. Besiege drei weitere Elitewellen.
-4. Bezwinge den König im Blitzsturm.
+1. Öffne alle 1 Sarkophage in beliebiger Reihenfolge.
+2. Besiege die zugehörigen Geister.
 
-WICHTIG
-Der König bleibt bis zum Ende der drei Elitewellen geschützt.
+Wähle einen Kolonisten höchstens 3 Felder neben einem ungeöffneten Sarkophag und klicke auf „Eidsarg entsiegeln“. Der zugehörige Geist erscheint und ist sofort verletzbar. Jeder Sarg kann unabhängig geöffnet werden. Normale Rüstung bleibt wirksam.
+
+Wachen sind normale Gegner. Es gibt keine Wellen-, Siegel- oder Duellbedingungen.
 
 BELOHNUNG
-Der König der Toten.</AR_Class_Description5>
+1 König der Toten.</AR_Class_Description5>
   <AR_Class_Encounter>Klassenprüfung {0}/6 hat begonnen. Achtung: Jede Klasse hat ein eigenes Missionsziel.</AR_Class_Encounter>
   <AR_Class_OpenGrave>Versiegeltes Grab öffnen</AR_Class_OpenGrave>
-  <AR_Class_OpenGraveDesc>Besiege zuerst alle Profaned-Wachen. Stelle dann einen Kolonisten höchstens drei Felder neben EIN beliebiges ungeöffnetes Grab, wähle den Kolonisten aus und nutze diesen Befehl. Die Reihenfolge ist frei.</AR_Class_OpenGraveDesc>
+  <AR_Class_OpenGraveDesc>Wähle einen Kolonisten höchstens 3 Felder neben einem ungeöffneten Sarkophag und klicke auf „Eidsarg entsiegeln“. Der zugehörige Geist erscheint und ist sofort verletzbar. Jeder Sarg kann unabhängig geöffnet werden. Normale Rüstung bleibt wirksam.</AR_Class_OpenGraveDesc>
   <AR_Class_GetCloser>Der ausgewählte Kolonist muss höchstens 3 Felder entfernt sein.</AR_Class_GetCloser>
   <AR_Class_BreakSeal>Verfluchtes Eidsiegel brechen</AR_Class_BreakSeal>
   <AR_Class_BreakSealDesc>Brich das nächstgelegene Eidsiegel in unmittelbarer Nähe. Die Magie der Profaned wird geschwächt.</AR_Class_BreakSealDesc>
@@ -350,40 +355,27 @@ Der König der Toten.</AR_Class_Description5>
   <AR_Class_Title5>Der letzte Eid</AR_Class_Title5>
   <AR_Class_OpenGraveProgress>Grab öffnen ({0}/3 geöffnet)</AR_Class_OpenGraveProgress>
   <AR_Class_GraveGuideTitle>Die drei Gräber des Eides</AR_Class_GraveGuideTitle>
-  <AR_Class_GraveGuideBody>Drei Sarkophage liegen in der östlichen Grabkammer.
-
-1. Besiege alle Profaned-Wächter der Krypta.
-2. Wähle einen Kolonisten in höchstens 3 Feldern Entfernung zu einem Grab.
-3. Klicke auf „Grab öffnen“. Wiederhole dies bei den anderen Gräbern in beliebiger Reihenfolge.</AR_Class_GraveGuideBody>
+  <AR_Class_GraveGuideBody>Wähle einen Kolonisten höchstens 3 Felder neben einem ungeöffneten Sarkophag und klicke auf „Eidsarg entsiegeln“. Der zugehörige Geist erscheint und ist sofort verletzbar. Jeder Sarg kann unabhängig geöffnet werden. Normale Rüstung bleibt wirksam.</AR_Class_GraveGuideBody>
   <AR_Class_GravesReadyTitle>Die Wächter sind gefallen</AR_Class_GravesReadyTitle>
   <AR_Class_GravesReadyBody>Alle Profaned-Wachen sind besiegt.
 
 NÄCHSTER SCHRITT
 Wähle einen Kolonisten neben einem der drei Gräber (maximal 3 Felder) und klicke auf „Grab öffnen“. Die Reihenfolge ist frei.</AR_Class_GravesReadyBody>
-  <AR_Bombardier_GuideTitle>Die zwei Feuer des Fluchs</AR_Bombardier_GuideTitle>
-  <AR_Bombardier_GuideBody>Zwei Seitenkapellen (Westen und Osten) halten den Blitzsturm aufrecht.
-
-DEINE AUFGABEN
-1. Vertreibe die Magier.
-2. Wähle einen Kolonisten höchstens 3 Felder neben einem Sarkophag.
-3. Klicke auf „Eidsarg entsiegeln“ und wiederhole dies in der anderen Kapelle.
-
-Erst danach endet der Blitzsturm und die Bombardiere werden verwundbar.</AR_Bombardier_GuideBody>
-  <AR_Bombardier_SealGizmoDesc>In den beiden Magierkapellen stehen unzerstörbare Eidsarkophage. Gehe mit dem ausgewählten Kolonisten bis auf drei Felder an einen davon heran. Entsiegele beide, um den Blitzsturm zu beenden und die Bombardiere verwundbar zu machen.</AR_Bombardier_SealGizmoDesc>
+  <AR_Bombardier_GuideTitle>Die Gräber der Bombardiere</AR_Bombardier_GuideTitle>
+  <AR_Bombardier_GuideBody>Wähle einen Kolonisten höchstens 3 Felder neben einem ungeöffneten Sarkophag und klicke auf „Eidsarg entsiegeln“. Der zugehörige Geist erscheint und ist sofort verletzbar. Jeder Sarg kann unabhängig geöffnet werden. Normale Rüstung bleibt wirksam.</AR_Bombardier_GuideBody>
+  <AR_Bombardier_SealGizmoDesc>Wähle einen Kolonisten höchstens 3 Felder neben einem ungeöffneten Sarkophag und klicke auf „Eidsarg entsiegeln“. Der zugehörige Geist erscheint und ist sofort verletzbar. Jeder Sarg kann unabhängig geöffnet werden. Normale Rüstung bleibt wirksam.</AR_Bombardier_SealGizmoDesc>
   <AR_Bombardier_OneSealTitle>Das erste Feuer ist erloschen</AR_Bombardier_OneSealTitle>
   <AR_Bombardier_OneSealBody>Der erste Sarkophag ist entsiegelt. Die Blitze werden schwächer. Begib dich zur anderen Kapelle und löse auch deren Bann.</AR_Bombardier_OneSealBody>
   <AR_Bombardier_SealsBrokenTitle>Die Magie des Rituals zerfällt</AR_Bombardier_SealsBrokenTitle>
   <AR_Bombardier_SealsBrokenBody>Beide Sarkophage sind entsiegelt und stehen unversehrt. Der Blitzsturm endet, die zwei Geisterbombardiere im nördlichen Heiligtum sind nun verwundbar. Bezwinge sie und die letzten Wächter.</AR_Bombardier_SealsBrokenBody>
   <AR_OathGraves_GuideTitle>Die unzerbrechlichen Eidsärge</AR_OathGraves_GuideTitle>
-  <AR_OathGraves_GuideBody>Klassenprüfung {1}/6: {0} magisch geschützte Sarkophage.
+  <AR_OathGraves_GuideBody>Klassenprüfung {1}/6: {0} Sarkophage.
 
-SO LÖST DU EIN SIEGEL
-Besiege die zuständigen Wachen. Wähle einen Kolonisten höchstens 3 Felder neben einem versiegelten Sarkophag und klicke auf „Eidsarg entsiegeln“. Beim Axtduell gelten die eigenen Duellregeln.
+Wähle einen Kolonisten höchstens 3 Felder neben einem ungeöffneten Sarkophag und klicke auf „Eidsarg entsiegeln“. Der zugehörige Geist erscheint und ist sofort verletzbar. Jeder Sarg kann unabhängig geöffnet werden. Normale Rüstung bleibt wirksam.
 
-WICHTIG
-Die Sarkophage bleiben stehen. Waffen, Bomben und Blitze können sie nicht zerstören.</AR_OathGraves_GuideBody>
+Die Särge bleiben stehen und sind unzerstörbar.</AR_OathGraves_GuideBody>
   <AR_OathGraves_OpenProgress>Eidsarg entsiegeln ({0}/{1})</AR_OathGraves_OpenProgress>
-  <AR_OathGraves_OpenDescription>Wähle einen Kolonisten nahe einem versiegelten Sarkophag. Nur dessen Ritual wird ausgelöst; der Sarg bleibt stehen und ist unzerstörbar. Andere Gräber können separat geöffnet werden.</AR_OathGraves_OpenDescription>
+  <AR_OathGraves_OpenDescription>Wähle einen Kolonisten höchstens 3 Felder neben einem ungeöffneten Sarkophag und klicke auf „Eidsarg entsiegeln“. Der zugehörige Geist erscheint und ist sofort verletzbar. Jeder Sarg kann unabhängig geöffnet werden. Normale Rüstung bleibt wirksam.</AR_OathGraves_OpenDescription>
   <AR_OathGraves_DuelDescription>Vertreibe erst alle Ghule. Schicke genau einen Kolonisten neben einen der zwei Sarkophage im inneren Duellring und fordere den zugehörigen Axtgeist heraus. Nur dieser Kolonist darf kämpfen.</AR_OathGraves_DuelDescription>
   <AR_OathGraves_DuelApproach>Ein Kolonist muss allein im Ring stehen und höchstens vier Felder von einem ungeöffneten Axtgrab entfernt sein.</AR_OathGraves_DuelApproach>
   <AR_OathGraves_ArchersRemain>Die Profaned-Bogenschützen an diesem Grab müssen zuerst bezwungen werden.</AR_OathGraves_ArchersRemain>
@@ -458,12 +450,12 @@ NÄCHSTER SCHRITT
   <AR_UI_Waves>Eingetroffene Angriffswellen: {0}/{1}</AR_UI_Waves>
   <AR_UI_Next>Nächster Schritt</AR_UI_Next>
   <AR_UI_TrialLegacy>Bezwinge die Wächter und den Geist.</AR_UI_TrialLegacy>
-  <AR_UI_TrialHint0>Besiege die Wächter, öffne alle drei Gräber und bezwinge die Schwertgeister.</AR_UI_TrialHint0>
-  <AR_UI_TrialHint1>Entsiegle die Eidsärge, sobald ihre Wächter besiegt sind, und bezwinge die Schützen.</AR_UI_TrialHint1>
-  <AR_UI_TrialHint2>Löse beide Siegel, damit die Bombardiere verwundbar werden.</AR_UI_TrialHint2>
-  <AR_UI_TrialHint3>Besiege die Ghule. Fordere die Axtgeister einzeln im Duell heraus.</AR_UI_TrialHint3>
-  <AR_UI_TrialHint4>Überstehe die drei Angriffswellen. Entsiegle danach die beiden Särge und bezwinge die Hauptleute.</AR_UI_TrialHint4>
-  <AR_UI_TrialHint5>Entsiegle den Sarg des Königs, überstehe seine drei Wellen und bezwinge ihn nach dem Ende des Schutzrituals.</AR_UI_TrialHint5>
+  <AR_UI_TrialHint0>Öffne jeden Sarg und besiege seinen Geist. Alle Kämpfer dürfen helfen.</AR_UI_TrialHint0>
+  <AR_UI_TrialHint1>Öffne jeden Sarg und besiege seinen Geist. Alle Kämpfer dürfen helfen.</AR_UI_TrialHint1>
+  <AR_UI_TrialHint2>Öffne jeden Sarg und besiege seinen Geist. Alle Kämpfer dürfen helfen.</AR_UI_TrialHint2>
+  <AR_UI_TrialHint3>Öffne jeden Sarg und besiege seinen Geist. Alle Kämpfer dürfen helfen.</AR_UI_TrialHint3>
+  <AR_UI_TrialHint4>Öffne jeden Sarg und besiege seinen Geist. Alle Kämpfer dürfen helfen.</AR_UI_TrialHint4>
+  <AR_UI_TrialHint5>Öffne jeden Sarg und besiege seinen Geist. Alle Kämpfer dürfen helfen.</AR_UI_TrialHint5>
   <AR_UI_RescueHint>Besiege die Wächter, um Aragorn zu befreien.</AR_UI_RescueHint>
   <AR_UI_ForgeRemaining>Verbleibende Schmiedezeit: {0} Spielstunden</AR_UI_ForgeRemaining>
   <AR_UI_ForgeHint>Wähle Aragorn und nutze die Schmiedewache. Bleibe auf dem Wachposten und wehre die Angriffe ab.</AR_UI_ForgeHint>
@@ -497,4 +489,5 @@ NÄCHSTER SCHRITT
   <AR_UI_QuestOffer>Neuer Auftrag</AR_UI_QuestOffer>
   <AR_UI_Failure>Auftrag gescheitert</AR_UI_Failure>
   <AR_Forge_QuestCancelled>Der Auftrag wurde abgebrochen</AR_Forge_QuestCancelled>
+  <AR_SimpleTrial_Awakened>Der Geist ist erwacht und kann jetzt besiegt werden.</AR_SimpleTrial_Awakened>
 </LanguageData>

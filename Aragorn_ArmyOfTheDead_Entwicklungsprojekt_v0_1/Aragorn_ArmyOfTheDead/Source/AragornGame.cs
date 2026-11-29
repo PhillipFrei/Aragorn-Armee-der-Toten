@@ -114,16 +114,7 @@ namespace AragornArmy
             }
             int spirits = ChronicleStatus.Active(trialGhosts);
             s.Body += "\n" + AragornText.F("AR_UI_TrialSpirits", spirits);
-            if (cls == 0)
-                s.Body += "\n" + AragornText.F("AR_Class_OpenGraveProgress", trialGravesOpened);
-            else if (!LegacyTrial)
-                s.Body += "\n" + AragornText.F("AR_UI_Seals", trialMarkers.Count - RemainingMarkers, trialMarkers.Count);
-            if (cls == 3)
-                s.Body += "\n" + AragornText.F("AR_UI_Duels", trialDuelVictories);
-            if (cls == 4 && !LegacyTrial)
-                s.Body += "\n" + AragornText.F("AR_UI_Waves", trialWavesSpawned, 3);
-            if (cls == 5 && !LegacyTrial)
-                s.Body += "\n" + AragornText.F("AR_UI_Waves", Math.Max(0, Math.Min(3, trialKingPhase - 1)), 3);
+            s.Body += "\n" + AragornText.F("AR_UI_Seals", trialMarkers.Count - RemainingMarkers, trialMarkers.Count);
             s.Body += "\n\n" + AragornText.T("AR_UI_Next") + "\n" +
                 AragornText.T(new[] { "AR_UI_TrialHint0", "AR_UI_TrialHint1", "AR_UI_TrialHint2",
                     "AR_UI_TrialHint3", "AR_UI_TrialHint4", "AR_UI_TrialHint5" }[cls]);

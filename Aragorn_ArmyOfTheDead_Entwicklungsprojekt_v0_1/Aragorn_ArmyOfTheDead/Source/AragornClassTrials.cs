@@ -16,6 +16,8 @@ namespace AragornArmy
         private static readonly int[] TrialBeginnings = { 0, 3, 6, 8, 10, 12 };
         private static readonly int[] TrialEnds = { 3, 6, 8, 10, 12, 13 };
         private bool trialCampaignActive;
+        private bool trialSimpleRulesApplied;
+        private List<int> trialDefeatedSpiritIndices = new List<int>();
         private List<Pawn> trialGhosts = new List<Pawn>();
         private List<Thing> trialMarkers = new List<Thing>();
         // Objective state, NOT physical destruction. All quest sarcophagi
@@ -53,6 +55,8 @@ namespace AragornArmy
         private void ExposeCampaignTrial()
         {
             Scribe_Values.Look(ref trialCampaignActive, "arTrialCampaignActive", false);
+            Scribe_Values.Look(ref trialSimpleRulesApplied, "arTrialSimpleRulesApplied", false);
+            Scribe_Collections.Look(ref trialDefeatedSpiritIndices, "arTrialDefeatedSpiritIndices", LookMode.Value);
             Scribe_Collections.Look(ref trialGhosts, "arTrialGhosts", LookMode.Reference);
             Scribe_Collections.Look(ref trialMarkers, "arTrialMarkers", LookMode.Reference);
             Scribe_Collections.Look(ref trialActivatedSarcophagi,
@@ -76,6 +80,7 @@ namespace AragornArmy
             Scribe_Values.Look(ref trialNextMagicTick, "arTrialNextMagicTick", 0);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
+                if (trialDefeatedSpiritIndices == null) trialDefeatedSpiritIndices = new List<int>();
                 if (trialGhosts == null) trialGhosts = new List<Pawn>();
                 if (trialMarkers == null) trialMarkers = new List<Thing>();
                 if (trialActivatedSarcophagi == null)
@@ -104,6 +109,8 @@ namespace AragornArmy
         private void ResetCampaignTrial()
         {
             trialCampaignActive = false;
+            trialSimpleRulesApplied = false;
+            trialDefeatedSpiritIndices.Clear();
             trialGhosts.Clear();
             trialMarkers.Clear();
             if (trialActivatedSarcophagi == null)
@@ -169,6 +176,11 @@ namespace AragornArmy
         {
             if (index < 0 || index >= trialMarkers.Count ||
                 trialActivatedSarcophagi.Contains(index)) return;
+            if (ClassNumber(trialIndex) == 0)
+            {
+                if (!trialOpenedGraveIndices.Contains(index)) trialOpenedGraveIndices.Add(index);
+                trialGravesOpened = trialOpenedGraveIndices.Count;
+            }
             trialActivatedSarcophagi.Add(index);
             Log.Message("[Aragorn] Trial " + (ClassNumber(trialIndex) + 1) +
                 " seal " + (index + 1) + " opened; remaining=" + RemainingMarkers +
@@ -178,17 +190,6 @@ namespace AragornArmy
             {
                 FleckMaker.ThrowDustPuffThick(thing.DrawPos, trialMap,
                     2.2f, new Color(.16f, .9f, .75f));
-            }
-        }
-
-        private IEnumerable<(int index, Thing grave)> ClosedGraves()
-        {
-            for (int i = 0; i < Math.Min(3, trialMarkers.Count); i++)
-            {
-                Thing marker = trialMarkers[i];
-                if (!trialOpenedGraveIndices.Contains(i) && marker != null &&
-                    marker.Spawned && !marker.Destroyed)
-                    yield return (i, marker);
             }
         }
 
@@ -269,6 +270,8 @@ namespace AragornArmy
             {
                 trialMap = map;
                 trialCampaignActive = true;
+                trialSimpleRulesApplied = true;
+                trialDefeatedSpiritIndices.Clear();
                 trialGhosts.Clear();
                 trialGuards.Clear();
                 trialMarkers.Clear();
@@ -310,17 +313,11 @@ namespace AragornArmy
                         break;
                     case 2: // True ritual crypt: two guarded side chapels
                             // and a northern sanctum with both bombardiers.
-                        Pawn westGhost = SpawnQuestGhost(6,
-                            AragornBombardierCryptLayout.FirstGhost(map), hostile);
-                        Pawn eastGhost = SpawnQuestGhost(7,
-                            AragornBombardierCryptLayout.SecondGhost(map), hostile);
                         trialGuards.AddRange(AragornBombardierCryptLayout.SpawnMages(map, hostile));
                         AddTrialMarker(AragornBombardierCryptLayout.WestShrine(map),
                             fixedPosition: true);
                         AddTrialMarker(AragornBombardierCryptLayout.EastShrine(map),
                             fixedPosition: true);
-                        AragornBombardierCryptLayout.AssignBombardierGuard(
-                            map, hostile, westGhost, eastGhost);
                         break;
                     case 3: // Two separate fogged ghoul crypts, then the
                             // enclosed 1v1 arena with two indestructible tombs.
@@ -341,10 +338,7 @@ namespace AragornArmy
                         AddTrialMarker(trialRingCenter + new IntVec3(3, 0, 0),
                             fixedPosition: true);
                         break;
-                    case 4: // Three enemy waves, then two captain graves
-                            // unlock distinct commanders in the fortress.
-                        SpawnQuestGhost(10, trialFortCenter + new IntVec3(-7, 0, 12), hostile);
-                        SpawnQuestGhost(11, trialFortCenter + new IntVec3(7, 0, 12), hostile);
+                    case 4: // Ordinary guards and two independently openable captain graves.
                         AddTrialMarker(trialFortCenter + new IntVec3(-7, 0, 18),
                             fixedPosition: true);
                         AddTrialMarker(trialFortCenter + new IntVec3(7, 0, 18),
@@ -352,9 +346,7 @@ namespace AragornArmy
                         AddDefenders(trialFortCenter + new IntVec3(0, 0, -13), hostile, 8, "elite");
                         trialWavesSpawned = 1;
                         break;
-                    case 5: // One royal sarcophagus releases a three-wave
-                            // throne ritual with escalating lightning.
-                        SpawnQuestGhost(12, trialFortCenter + new IntVec3(0, 0, 13), hostile);
+                    case 5: // Ordinary royal guards; the king awakens when his coffin opens.
                         AddDefenders(trialFortCenter + new IntVec3(-9, 0, 5), hostile, 10, "elite");
                         AddDefenders(trialFortCenter + new IntVec3(9, 0, 5), hostile, 10, "elite");
                         AddTrialMarker(trialFortCenter + new IntVec3(0, 0, 11),
@@ -363,8 +355,7 @@ namespace AragornArmy
                 }
                 // Every quest must have its intended targets; a partial map
                 // must never grant free spirits or trap a save in an unwinnable site.
-                int expectedGhosts = cls == 0 || cls == 1 || cls == 3 ? 0 :
-                    cls == 5 ? 1 : 2;
+                int expectedGhosts = 0; // Every spirit is created by opening its coffin.
                 int[] markerCounts = { 3, 3, 2, 2, 2, 1 };
                 int expectedMarkers = markerCounts[cls];
                 if (trialGhosts.Count != expectedGhosts ||
@@ -416,567 +407,155 @@ namespace AragornArmy
             }
         }
 
-        private bool LegacyTrial =>
-            trialCampaignActive && trialMap != null && trialIndex >= 0 &&
-            trialMarkers.Count != new [] { 3, 3, 2, 2, 2, 1 }[ClassNumber(trialIndex)];
-
-        private bool TowerStillGuarded(Thing grave)
-        {
-            return grave != null && trialGuards.Any(p =>
-                p != null && p.Spawned && !p.Dead && !p.Downed &&
-                p.Position.DistanceTo(grave.Position) <= 10f);
-        }
+        private int TrialSpiritCount => TrialEnds[ClassNumber(trialIndex)] - TrialBeginnings[ClassNumber(trialIndex)];
 
         public IEnumerable<Gizmo> GetClassTrialGizmos(Pawn pawn)
         {
             if (!trialCampaignActive || trialMap == null || pawn == null ||
                 pawn.Faction != Faction.OfPlayer || !pawn.Spawned ||
-                pawn.Map != trialMap || !pawn.RaceProps.Humanlike) yield break;
-
-            int cls = ClassNumber(trialIndex);
-            Texture2D art = ContentFinder<Texture2D>.Get("Aragorn/Gizmos/GhostTrial", false);
-            if (cls == 0 && trialGravesOpened < 3)
-            {
-                var closest = ClosedGraves()
-                    .OrderBy(x => x.grave.Position.DistanceTo(pawn.Position))
-                    .FirstOrDefault();
-                Thing grave = closest.grave;
-                var cmd = new Command_Action {
-                    defaultLabel = AragornText.F("AR_Class_OpenGraveProgress", trialGravesOpened),
-                    defaultDesc = AragornNotificationUI.Tooltip(AragornText.T("AR_Class_OpenGraveDesc")),
-                    icon = art,
-                    action = () => OpenTrialGrave(pawn)
-                };
-                if (!Cleared(trialGuards))
-                    cmd.Disable(AragornNotificationUI.Unavailable(AragornText.T("AR_Class_ClearCrypt")));
-                else if (grave == null ||
-                    pawn.Position.DistanceTo(grave.Position) > 3f)
-                    cmd.Disable(AragornNotificationUI.Unavailable(AragornText.T("AR_Class_GetCloser")));
-                yield return cmd;
-            }
-            else if (cls == 3 && trialDuelVictories < 2)
-            {
-                bool renew = trialDuelEnemy != null && trialDuelEnemy.Spawned &&
-                    !trialDuelEnemy.Dead && !trialDuelEnemy.Downed &&
-                    (trialDuelChampion == null || trialDuelChampion.Downed ||
-                    trialDuelChampion.Dead || !trialDuelChampion.Spawned);
-                var nearest = SealedSarcophagi().OrderBy(x =>
-                    x.grave.Position.DistanceTo(pawn.Position)).FirstOrDefault();
-                var cmd = new Command_Action {
-                    defaultLabel = AragornText.T("AR_Class_StartDuel"),
-                    defaultDesc = AragornNotificationUI.Tooltip(AragornText.T("AR_OathGraves_DuelDescription")),
-                    icon = art,
-                    action = () => BeginAxeDuel(pawn)
-                };
-                if (!Cleared(trialGuards))
-                    cmd.Disable(AragornNotificationUI.Unavailable(AragornText.T("AR_Class_ClearTemple")));
-                else if (pawn.Position.DistanceTo(trialRingCenter) > 5f ||
-                    (!LegacyTrial && !renew && (nearest.grave == null ||
-                    pawn.Position.DistanceTo(nearest.grave.Position) > 4f)))
-                    cmd.Disable(AragornNotificationUI.Unavailable(AragornText.T("AR_OathGraves_DuelApproach")));
-                else if (trialDuelEnemy != null && (trialDuelEnemy.Dead ||
-                    trialDuelEnemy.Downed))
-                    cmd.Disable(AragornNotificationUI.Unavailable(AragornText.T("AR_Class_DuelFinishing")));
-                else if (trialDuelEnemy != null && !renew)
-                    cmd.Disable(AragornNotificationUI.Unavailable(AragornText.T("AR_Class_DuelInProgress")));
-                else if (trialMap.mapPawns.AllPawnsSpawned.Any(other =>
-                    other != pawn && other.Faction == Faction.OfPlayer &&
-                    other.Position.DistanceTo(trialRingCenter) < 7f))
-                    cmd.Disable(AragornNotificationUI.Unavailable(AragornText.T("AR_Class_DuelAlone")));
-                yield return cmd;
-            }
-            else if ((cls == 1 || cls == 2 || cls == 4 || cls == 5) &&
-                RemainingMarkers > 0)
-            {
-                var nearest = SealedSarcophagi().OrderBy(x =>
-                    x.grave.Position.DistanceTo(pawn.Position)).FirstOrDefault();
-                Thing grave = nearest.grave;
-                var cmd = new Command_Action {
-                    defaultLabel = AragornText.F("AR_OathGraves_OpenProgress",
-                        trialMarkers.Count - RemainingMarkers, trialMarkers.Count),
-                    defaultDesc = AragornNotificationUI.Tooltip(cls == 2
-                        ? AragornText.T("AR_Bombardier_SealGizmoDesc")
-                        : AragornText.T("AR_OathGraves_OpenDescription")),
-                    icon = art,
-                    action = () => BreakTrialSeal(pawn)
-                };
-                if (cls == 1 && !LegacyTrial && TowerStillGuarded(grave))
-                    cmd.Disable(AragornNotificationUI.Unavailable(AragornText.T("AR_OathGraves_ArchersRemain")));
-                else if (cls == 4 && !LegacyTrial &&
-                    (trialWavesSpawned < 3 || !Cleared(trialGuards)))
-                    cmd.Disable(AragornNotificationUI.Unavailable(AragornText.T("AR_OathGraves_CaptainsWait")));
-                else if (cls == 5 && !LegacyTrial && !Cleared(trialGuards))
-                    cmd.Disable(AragornNotificationUI.Unavailable(AragornText.T("AR_OathGraves_RoyalGuards")));
-                else if (grave == null ||
-                    pawn.Position.DistanceTo(grave.Position) > 3f)
-                    cmd.Disable(AragornNotificationUI.Unavailable(AragornText.T("AR_Class_GetCloser")));
-                yield return cmd;
-            }
+                pawn.Map != trialMap || !pawn.RaceProps.Humanlike || RemainingMarkers == 0) yield break;
+            var nearest = SealedSarcophagi().OrderBy(x => x.grave.Position.DistanceTo(pawn.Position)).FirstOrDefault();
+            var cmd = new Command_Action {
+                defaultLabel = AragornText.F("AR_OathGraves_OpenProgress", trialMarkers.Count - RemainingMarkers, trialMarkers.Count),
+                defaultDesc = AragornNotificationUI.Tooltip(AragornText.T("AR_OathGraves_OpenDescription")),
+                icon = ContentFinder<Texture2D>.Get("Aragorn/Gizmos/GhostTrial", false),
+                action = () => OpenTrialSarcophagus(pawn)
+            };
+            if (nearest.grave == null || pawn.Position.DistanceTo(nearest.grave.Position) > 3f)
+                cmd.Disable(AragornNotificationUI.Unavailable(AragornText.T("AR_Class_GetCloser")));
+            yield return cmd;
         }
 
-        private void SpawnOpenedGraveGhost(int index, IntVec3 spot)
-        {
-            if (trialOpenedGraveIndices.Contains(index)) return;
-            var hostile = ProfanedEncounterUtility.GetOrCreateFaction();
-            if (hostile == null) { QueueTrialRetry(); return; }
-            Pawn ghost = SpawnQuestGhost(index, spot, hostile);
-            if (ghost == null) { QueueTrialRetry(); return; }
-            trialOpenedGraveIndices.Add(index);
-            trialGravesOpened = trialOpenedGraveIndices.Count;
-            LordMaker.MakeNewLord(ghost.Faction,
-                new LordJob_DefendPoint(spot, wanderRadius: 5f,
-                    defendRadius: 14f, isCaravanSendable: false, addFleeToil: false),
-                trialMap, new List<Pawn> { ghost });
-        }
-
-        private void OpenTrialGrave(Pawn pawn)
-        {
-            if (trialMap == null || pawn == null || !pawn.Spawned ||
-                pawn.Map != trialMap || !Cleared(trialGuards) ||
-                trialGravesOpened >= 3) return;
-            var candidate = ClosedGraves()
-                .OrderBy(x => x.grave.Position.DistanceTo(pawn.Position))
-                .FirstOrDefault();
-            if (candidate.grave == null ||
-                pawn.Position.DistanceTo(candidate.grave.Position) > 3f) return;
-            IntVec3 point = candidate.grave.Position;
-            // The sarcophagus NEVER vanishes: the saved ritual status
-            // is what changes. Its ghost emerges beside the stone coffin.
-            SpawnOpenedGraveGhost(candidate.index, point);
-            if (trialOpenedGraveIndices.Contains(candidate.index))
-            {
-                FleckMaker.ThrowDustPuffThick(candidate.grave.DrawPos, trialMap,
-                    2.4f, new Color(.15f, .9f, .75f));
-                AragornNotificationUI.Message(AragornText.F("AR_Class_GraveAwakes", trialGravesOpened),
-                    pawn, MessageTypeDefOf.ThreatBig);
-            }
-        }
-
-        // dev10 saves already contain the three archers. Reuse the exact
-        // PawnKind (including a defeated pawn) rather than creating duplicates.
-        private bool TryAwakenArcher(int sealIndex, IntVec3 spot)
-        {
-            if (sealIndex < 0 || sealIndex >= 3) return false;
-            if (SpiritForSeal(sealIndex) != null) return true;
-            Faction hostile = ProfanedEncounterUtility.GetOrCreateFaction();
-            if (hostile == null) return false;
-            try
-            {
-                Pawn archer = SpawnQuestGhost(3 + sealIndex, spot, hostile);
-                if (archer == null) return false;
-                LordMaker.MakeNewLord(hostile,
-                    new LordJob_DefendPoint(spot, wanderRadius: 1.5f,
-                        defendRadius: 13f, isCaravanSendable: false, addFleeToil: false),
-                    trialMap, new List<Pawn> { archer });
-                return true;
-            }
-            catch (Exception ex)
-            {
-                Log.Error("[Aragorn] Could not awaken archer for seal " +
-                    (sealIndex + 1) + ": " + ex);
-                return false;
-            }
-        }
-
-        private void BreakTrialSeal(Pawn pawn)
-        {
-            if (pawn == null || !pawn.Spawned || pawn.Map != trialMap ||
-                pawn.Faction != Faction.OfPlayer) return;
-            var target = SealedSarcophagi().OrderBy(x =>
-                x.grave.Position.DistanceTo(pawn.Position)).FirstOrDefault();
-            Thing grave = target.grave;
-            if (grave == null || pawn.Position.DistanceTo(grave.Position) > 3f) return;
-            int cls = ClassNumber(trialIndex);
-            if (cls == 1 && !LegacyTrial && TowerStillGuarded(grave)) return;
-            if (cls == 4 && !LegacyTrial &&
-                (trialWavesSpawned < 3 || !Cleared(trialGuards))) return;
-            if (cls == 5 && !LegacyTrial && !Cleared(trialGuards)) return;
-
-            // Create/reuse the correct spirit before committing the opening.
-            // Failure leaves the seal available for another attempt. Old layouts
-            // keep their original pre-spawned spirits and shared progression.
-            if (cls == 1 && !LegacyTrial &&
-                !TryAwakenArcher(target.index, grave.Position)) return;
-
-            // Unlike v0.36, ritual markers are never physically removed.
-            MarkSarcophagusOpened(target.index);
-
-            if (cls == 2)
-            {
-                if (RemainingMarkers == 0)
-                {
-                    trialNextMagicTick = int.MaxValue;
-                    Pawn spirit = trialGhosts.FirstOrDefault(p => p != null && p.Spawned);
-                    AragornNotificationUI.Letter(
-                        AragornText.T("AR_Bombardier_SealsBrokenTitle"),
-                        AragornText.T("AR_Bombardier_SealsBrokenBody"),
-                        LetterDefOf.PositiveEvent, spirit, trialQuest);
-                }
-                else
-                {
-                    trialNextMagicTick = Ticks + 780;
-                    Thing remaining = SealedSarcophagi().Select(x => x.grave)
-                        .FirstOrDefault();
-                    AragornNotificationUI.Letter(
-                        AragornText.T("AR_Bombardier_OneSealTitle"),
-                        AragornText.T("AR_Bombardier_OneSealBody"),
-                        LetterDefOf.NeutralEvent, remaining, trialQuest);
-                }
-            }
-            else if (cls == 5)
-            {
-                if (!LegacyTrial)
-                {
-                    trialKingPhase = 1;
-                    trialKingPhaseTick = Ticks + 300;
-                    trialNextMagicTick = Ticks + 220;
-                    AragornNotificationUI.Letter(
-                        AragornText.T("AR_OathGraves_KingAwakesTitle"),
-                        AragornText.T("AR_OathGraves_KingAwakesBody"),
-                        LetterDefOf.ThreatBig, trialBoss, trialQuest);
-                }
-                else if (RemainingMarkers == 0)
-                    AragornNotificationUI.Message(AragornText.T("AR_Class_KingShieldBroken"),
-                        pawn, MessageTypeDefOf.PositiveEvent);
-            }
-            else if (cls == 1)
-            {
-                AragornNotificationUI.Letter(
-                    AragornText.T("AR_OathGraves_ArcherFreedTitle"),
-                    AragornText.F("AR_OathGraves_ArcherFreedBody", target.index + 1, RemainingMarkers),
-                    LetterDefOf.ThreatBig, SpiritForSeal(target.index) ?? pawn, trialQuest);
-            }
-            else if (cls == 4)
-            {
-                AragornNotificationUI.Letter(
-                    AragornText.T("AR_OathGraves_CaptainAwakesTitle"),
-                    AragornText.F("AR_OathGraves_CaptainAwakesBody", target.index + 1),
-                    LetterDefOf.ThreatBig, SpiritForSeal(target.index) ?? pawn, trialQuest);
-            }
-        }
-
-        private void BeginAxeDuel(Pawn pawn)
-        {
-            if (trialMap == null || trialDuelVictories >= 2 || !Cleared(trialGuards) ||
-                pawn == null || pawn.Downed || !pawn.Spawned ||
-                pawn.Map != trialMap ||
-                pawn.Position.DistanceTo(trialRingCenter) > 5f) return;
-            if (trialMap.mapPawns.AllPawnsSpawned.Any(other =>
-                other != pawn && other.Faction == Faction.OfPlayer &&
-                other.Position.DistanceTo(trialRingCenter) < 7f)) return;
-            if (trialDuelEnemy != null && (trialDuelEnemy.Dead || trialDuelEnemy.Downed))
-                return; // result is still being recorded
-
-            // If the previous challenger was downed, another colonist may
-            // take their place, but the same spirit continues fighting.
-            if (trialDuelEnemy != null && trialDuelEnemy.Spawned)
-            {
-                if (trialDuelChampion != null && trialDuelChampion.Spawned &&
-                    !trialDuelChampion.Dead && !trialDuelChampion.Downed) return;
-                trialDuelChampion = pawn;
-                AragornNotificationUI.Message(AragornText.T("AR_Class_DuelReplacement"),
-                    pawn, MessageTypeDefOf.ThreatBig);
-                return;
-            }
-
-            int chosenGrave = -1;
-            IntVec3 spawnAt = trialRingCenter + new IntVec3(0, 0, 3);
-            int ghostIndex = 8 + trialDuelVictories;
-            if (!LegacyTrial)
-            {
-                var nearest = SealedSarcophagi().OrderBy(x =>
-                    x.grave.Position.DistanceTo(pawn.Position)).FirstOrDefault();
-                if (nearest.grave == null ||
-                    pawn.Position.DistanceTo(nearest.grave.Position) > 4f) return;
-                chosenGrave = nearest.index;
-                spawnAt = nearest.grave.Position;
-                ghostIndex = 8 + chosenGrave;
-            }
-
-            Faction hostile = ProfanedEncounterUtility.GetOrCreateFaction();
-            if (hostile == null) return;
-            Pawn ghost = SpawnQuestGhost(ghostIndex, spawnAt, hostile);
-            if (ghost == null) return;
-            trialDuelChampion = pawn;
-            trialDuelEnemy = ghost;
-            trialCurrentDuelGrave = chosenGrave;
-            if (chosenGrave >= 0) MarkSarcophagusOpened(chosenGrave);
-            LordMaker.MakeNewLord(hostile,
-                new LordJob_DefendPoint(trialRingCenter,
-                    wanderRadius: 3f, defendRadius: 8f,
-                    isCaravanSendable: false, addFleeToil: false),
-                trialMap, new List<Pawn> { ghost });
-            AragornNotificationUI.Message(AragornText.F("AR_Class_DuelRound", trialDuelVictories + 1),
-                pawn, MessageTypeDefOf.ThreatBig);
-        }
-
-        // Stable identity: the PawnKind, not position in a mutable save list,
-        // determines the individual grave. Wards never apply to Profaned guards
-        // or player-summoned spirits. Legacy shared rituals are preserved.
         private int TrialSpiritId(Pawn pawn)
         {
             if (pawn == null || pawn.Faction == Faction.OfPlayer ||
-                !GhostDefinitions.IsGhost(pawn) || !trialGhosts.Contains(pawn))
-                return -1;
+                !GhostDefinitions.IsGhost(pawn) || !trialGhosts.Contains(pawn)) return -1;
             return Array.IndexOf(GhostDefinitions.PawnKinds, pawn.kindDef.defName);
         }
 
         private Pawn SpiritForSeal(int index)
         {
-            if (index < 0 || trialIndex < 0) return null;
+            if (trialIndex < 0 || index < 0 || index >= TrialSpiritCount) return null;
             int cls = ClassNumber(trialIndex);
-            if (cls != 1 && cls != 4) return null;
             int identity = TrialBeginnings[cls] + index;
-            if (identity >= TrialEnds[cls]) return null;
-            return trialGhosts.FirstOrDefault(p => TrialSpiritId(p) == identity);
+            Pawn exact = trialGhosts.FirstOrDefault(p => TrialSpiritId(p) == identity);
+            if (exact != null) return exact;
+            // Pre-numbered legacy PawnKinds had no individual ID. Keep their
+            // saved list order only for that old representation.
+            string legacy = new[] { "AR_GhostSword", "AR_GhostArcher", "AR_GhostGrenadier",
+                "AR_GhostAxe", "AR_GhostCaptain", "AR_GhostKing" }[cls];
+            return trialGhosts.Where(p => p != null && p.Faction != Faction.OfPlayer &&
+                p.kindDef?.defName == legacy).ElementAtOrDefault(index);
         }
 
-        private bool IsRitualSpirit(Pawn pawn, int first, int end, string legacyKind)
+        private bool TryAwakenTrialSpirit(int sealIndex, IntVec3 spot)
         {
-            int id = TrialSpiritId(pawn);
-            if (id >= first && id < end) return true;
-            return pawn != null && pawn.Faction != Faction.OfPlayer &&
-                trialGhosts.Contains(pawn) && pawn.kindDef?.defName == legacyKind;
-        }
-
-        public string TrialDamageBlockReason(Thing target, Thing attacker)
-        {
-            if (!trialCampaignActive || trialIndex < 0 || trialMap == null ||
-                target == null || target.Map != trialMap) return null;
-            if (IsQuestSarcophagus(target)) return "indestructible sarcophagus";
-
-            int cls = ClassNumber(trialIndex);
-            Pawn spirit = target as Pawn;
-            // Each archer/captain owns one fixed seal. Missing or unknown
-            // identities must not create permanent invulnerability.
-            if ((cls == 1 || cls == 4) && !LegacyTrial)
+            if (sealIndex < 0 || sealIndex >= TrialSpiritCount) return false;
+            if (SpiritForSeal(sealIndex) != null || trialDefeatedSpiritIndices.Contains(sealIndex)) return true;
+            Faction hostile = ProfanedEncounterUtility.GetOrCreateFaction();
+            if (hostile == null) return false;
+            try
             {
-                int id = TrialSpiritId(spirit);
-                int marker = id - TrialBeginnings[cls];
-                if (id >= TrialBeginnings[cls] && id < TrialEnds[cls] &&
-                    marker < trialMarkers.Count && trialMarkers[marker] != null &&
-                    !trialMarkers[marker].Destroyed && !MarkerActivated(marker))
-                    return "sealed individual grave " + (marker + 1);
+                Pawn spirit = SpawnQuestGhost(TrialBeginnings[ClassNumber(trialIndex)] + sealIndex, spot, hostile);
+                if (spirit == null) return false;
+                LordMaker.MakeNewLord(hostile,
+                    new LordJob_DefendPoint(spot, wanderRadius: 3f,
+                        defendRadius: 14f, isCaravanSendable: false, addFleeToil: false),
+                    trialMap, new List<Pawn> { spirit });
+                return true;
             }
-            if (cls == 2 && RemainingMarkers > 0 &&
-                IsRitualSpirit(spirit, 6, 8, "AR_GhostGrenadier"))
-                return "bombardier shared seals; remaining=" + RemainingMarkers;
-            if (cls == 5 && IsRitualSpirit(spirit, 12, 13, "AR_GhostKing") &&
-                (RemainingMarkers > 0 || (!LegacyTrial && trialKingPhase < 5)))
-                return "king ritual; phase=" + trialKingPhase + ", seals=" + RemainingMarkers;
-
-            // Sword ghosts have no ward: they spawn after opening their grave.
-            // Axe ritual: only the current champion and designated enemy duel.
-            if (cls != 3 || trialDuelEnemy == null ||
-                !GhostDefinitions.IsGhost(trialDuelEnemy) ||
-                trialDuelEnemy.Faction == Faction.OfPlayer ||
-                !trialGhosts.Contains(trialDuelEnemy) ||
-                !trialDuelEnemy.Spawned || trialDuelEnemy.Dead ||
-                trialDuelEnemy.Downed) return null;
-
-            bool championReady = trialDuelChampion != null &&
-                trialDuelChampion.Spawned && !trialDuelChampion.Dead &&
-                !trialDuelChampion.Downed;
-            if (target == trialDuelEnemy && (!championReady || attacker != trialDuelChampion))
-                return "axe duel: only designated champion may hit the spirit";
-            if (target == trialDuelChampion && championReady && attacker != trialDuelEnemy)
-                return "axe duel: champion protected from spectators";
-            if (attacker == trialDuelEnemy && (!championReady || target != trialDuelChampion))
-                return "axe duel: spirit may only hit champion";
-            return null;
+            catch (Exception ex)
+            {
+                Log.Error("[Aragorn] Could not awaken spirit for coffin " + (sealIndex + 1) + ": " + ex);
+                return false;
+            }
         }
+
+        private void OpenTrialSarcophagus(Pawn pawn)
+        {
+            if (!trialCampaignActive || pawn == null || !pawn.Spawned || pawn.Dead || pawn.Downed ||
+                pawn.Map != trialMap || pawn.Faction != Faction.OfPlayer || !pawn.RaceProps.Humanlike) return;
+            var target = SealedSarcophagi().OrderBy(x => x.grave.Position.DistanceTo(pawn.Position)).FirstOrDefault();
+            if (target.grave == null || pawn.Position.DistanceTo(target.grave.Position) > 3f) return;
+            if (!TryAwakenTrialSpirit(target.index, target.grave.Position)) return;
+            MarkSarcophagusOpened(target.index);
+            AragornNotificationUI.Message(AragornText.T("AR_SimpleTrial_Awakened"),
+                SpiritForSeal(target.index) ?? pawn, MessageTypeDefOf.ThreatBig);
+        }
+
+        // Only the coffin itself is protected. No pawn, attacker, wave, duel,
+        // seal or king-phase condition is permitted to veto combat damage.
+        public string TrialDamageBlockReason(Thing target, Thing attacker) =>
+            IsQuestSarcophagus(target) ? "indestructible sarcophagus" : null;
 
         public bool AllowTrialDamage(Thing target, Thing attacker) =>
             TrialDamageBlockReason(target, attacker) == null;
+
+        private void RecordDefeatedTrialSpirits()
+        {
+            for (int i = 0; i < TrialSpiritCount; i++)
+            {
+                Pawn spirit = SpiritForSeal(i);
+                if (spirit != null && (spirit.Dead || spirit.Downed) && !trialDefeatedSpiritIndices.Contains(i))
+                    trialDefeatedSpiritIndices.Add(i);
+            }
+        }
+
+        private bool SimpleTrialComplete => RemainingMarkers == 0 &&
+            Enumerable.Range(0, TrialSpiritCount).All(i => trialDefeatedSpiritIndices.Contains(i));
+
+        private bool MigrateSimpleTrial()
+        {
+            if (trialSimpleRulesApplied) return true;
+            // Preserve existing buildings and pawn references. Legacy layouts
+            // may have fewer/more markers than spirits; normalize only tracking.
+            int count = TrialSpiritCount;
+            if (trialMarkers.Count > count) trialMarkers.RemoveRange(count, trialMarkers.Count - count);
+            IntVec3 center = trialFortCenter.IsValid ? trialFortCenter : trialMap.Center;
+            for (int i = 0; i < count; i++)
+            {
+                if (i < trialMarkers.Count && trialMarkers[i] != null && trialMarkers[i].Spawned && !trialMarkers[i].Destroyed) continue;
+                Thing replacement = AddTrialMarker(center + new IntVec3((i - 1) * 5, 0, 0));
+                if (replacement == null) return false;
+                if (i < trialMarkers.Count - 1)
+                {
+                    trialMarkers.RemoveAt(trialMarkers.Count - 1);
+                    trialMarkers[i] = replacement;
+                }
+            }
+            RecordDefeatedTrialSpirits();
+            for (int i = 0; i < count; i++)
+            {
+                // Already-emerged spirits immediately count as opened coffins.
+                if (SpiritForSeal(i) != null || trialDefeatedSpiritIndices.Contains(i)) MarkSarcophagusOpened(i);
+                else
+                {
+                    // An opened marker without a retained pawn must remain
+                    // usable, rather than making the new objective impossible.
+                    trialActivatedSarcophagi.Remove(i);
+                    trialOpenedGraveIndices.Remove(i);
+                }
+            }
+            trialGravesOpened = trialOpenedGraveIndices.Count;
+            trialDuelChampion = null;
+            trialDuelEnemy = null;
+            trialSimpleRulesApplied = true;
+            Log.Message("[Aragorn] Existing class trial migrated to open-and-defeat rules.");
+            return true;
+        }
 
         private void TickClassTrial()
         {
             if (!trialCampaignActive || trialIndex < 0 || trialMap == null) return;
             if (trialSite == null || !trialSite.HasMap || trialSite.Map != trialMap)
             {
-                QueueTrialRetry(); // site disappeared while the trial was in progress
+                QueueTrialRetry();
                 return;
             }
+            if (!MigrateSimpleTrial()) return;
+            RecordDefeatedTrialSpirits();
             int cls = ClassNumber(trialIndex);
-            if (cls == 0)
-            {
-                // Tell players exactly how to interact as soon as the
-                // crypt guards are defeated; clicking the letter locates
-                // a still-sealed tomb. Any tomb may be opened first.
-                if (Cleared(trialGuards) && !trialGravesReadyShown &&
-                    trialGravesOpened < 3)
-                {
-                    Thing target = ClosedGraves().Select(x => x.grave).FirstOrDefault();
-                    AragornNotificationUI.Letter(
-                        AragornText.T("AR_Class_GravesReadyTitle"),
-                        AragornText.T("AR_Class_GravesReadyBody"),
-                        LetterDefOf.PositiveEvent, target, trialQuest);
-                    trialGravesReadyShown = true;
-                }
-                // Grave destruction during combat must not soft-lock the
-                // quest. Handle EACH tomb independently rather than the
-                // formerly assumed next index (0 -> 1 -> 2).
-                for (int i = 0; i < Math.Min(3, trialMarkers.Count); i++)
-                {
-                    if (trialOpenedGraveIndices.Contains(i)) continue;
-                    Thing marker = trialMarkers[i];
-                    if (marker == null || marker.Destroyed || !marker.Spawned)
-                    {
-                        IntVec3 point = AragornSwordCryptLayout.Grave(trialMap, i);
-                        SpawnOpenedGraveGhost(i, point);
-                    }
-                }
-            }
-            if (cls == 3 && trialDuelEnemy != null)
-            {
-                if (trialDuelEnemy.Dead || trialDuelEnemy.Downed)
-                {
-                    trialDuelVictories++;
-                    trialDuelEnemy = null;
-                    trialDuelChampion = null;
-                    trialCurrentDuelGrave = -1;
-                    AragornNotificationUI.Message(AragornText.F(trialDuelVictories >= 2 ? "AR_Class_DuelFinalWon" : "AR_Class_DuelWon", trialDuelVictories),
-                        MessageTypeDefOf.PositiveEvent);
-                }
-                else if (!trialDuelEnemy.Spawned)
-                {
-                    // A despawned but living opponent is not a victory.
-                    trialGhosts.Remove(trialDuelEnemy);
-                    if (trialCurrentDuelGrave >= 0)
-                        trialActivatedSarcophagi.Remove(trialCurrentDuelGrave);
-                    trialDuelEnemy = null;
-                    trialDuelChampion = null;
-                    trialCurrentDuelGrave = -1;
-                }
-                else if (trialDuelChampion == null || trialDuelChampion.Dead ||
-                    trialDuelChampion.Downed || !trialDuelChampion.Spawned)
-                {
-                    if (trialDuelChampion != null)
-                        AragornNotificationUI.Message(AragornText.T("AR_Class_DuelNeedChampion"),
-                            MessageTypeDefOf.RejectInput);
-                    trialDuelChampion = null; // one warning only; new challenger can enter
-                }
-            }
-            if (cls == 4 && Cleared(trialGuards) && trialWavesSpawned < 3)
-            {
-                if (trialNextWaveTick <= 0) trialNextWaveTick = Ticks + 240;
-                if (Ticks >= trialNextWaveTick)
-                {
-                    trialGuards.Clear();
-                    trialWavesSpawned++;
-                    trialNextWaveTick = 0;
-                    var hostile = ProfanedEncounterUtility.GetOrCreateFaction();
-                    IntVec3 gate = trialFortCenter + new IntVec3(
-                        trialWavesSpawned % 2 == 0 ? -14 : 14, 0, -13);
-                    AddDefenders(gate, hostile, 8 + trialWavesSpawned * 2, "elite");
-                    GuardMission(hostile, includeGhosts: false);
-                    AragornNotificationUI.Message(AragornText.F("AR_Class_WaveArrives", trialWavesSpawned),
-                        MessageTypeDefOf.ThreatBig);
-                }
-            }
-            if (cls == 4 && !LegacyTrial && trialWavesSpawned == 3 &&
-                Cleared(trialGuards) && RemainingMarkers > 0 &&
-                !trialCaptainsReadyShown)
-            {
-                trialCaptainsReadyShown = true;
-                AragornNotificationUI.Letter(
-                    AragornText.T("AR_OathGraves_CaptainsReadyTitle"),
-                    AragornText.T("AR_OathGraves_CaptainsReadyBody"),
-                    LetterDefOf.PositiveEvent,
-                    SealedSarcophagi().Select(x => x.grave).FirstOrDefault(), trialQuest);
-            }
-            // The one royal tomb releases three separate elite waves.
-            // Only AFTER all three waves may the King be damaged.
-            if (cls == 5 && !LegacyTrial && trialKingPhase >= 1 &&
-                trialKingPhase < 5 && Ticks >= trialKingPhaseTick &&
-                Cleared(trialGuards))
-            {
-                trialKingPhase++;
-                trialKingPhaseTick = Ticks + 300;
-                if (trialKingPhase <= 4)
-                {
-                    trialGuards.Clear();
-                    Faction kingHostile = ProfanedEncounterUtility.GetOrCreateFaction();
-                    if (kingHostile == null) { QueueTrialRetry(); return; }
-                    IntVec3 gate = trialFortCenter + new IntVec3(
-                        trialKingPhase % 2 == 0 ? -12 : 12, 0, -9);
-                    AddDefenders(gate, kingHostile,
-                        5 + trialKingPhase * 3, "elite");
-                    if (trialGuards.Count == 0)
-                    {
-                        QueueTrialRetry();
-                        return;
-                    }
-                    GuardMission(kingHostile, includeGhosts: false);
-                    AragornNotificationUI.Message(AragornText.F(
-                        "AR_OathGraves_KingWave", trialKingPhase - 1),
-                        MessageTypeDefOf.ThreatBig);
-                }
-                else
-                {
-                    AragornNotificationUI.Letter(
-                        AragornText.T("AR_OathGraves_KingVulnerableTitle"),
-                        AragornText.T("AR_OathGraves_KingVulnerableBody"),
-                        LetterDefOf.PositiveEvent, trialBoss, trialQuest);
-                }
-            }
-
-            if ((cls == 2 || cls == 5) && Ticks >= trialNextMagicTick &&
-                ((cls == 5 && (LegacyTrial || trialKingPhase > 0)) ||
-                    (cls == 2 && RemainingMarkers > 0)))
-            {
-                trialNextMagicTick = Ticks +
-                    (cls == 5
-                        ? (LegacyTrial ? 330 :
-                            trialKingPhase >= 5 ? 180 :
-                            trialKingPhase >= 3 ? 230 : 350)
-                        : RemainingMarkers >= 2 ? 480 : 780);
-                var candidates = trialMap.mapPawns.AllPawnsSpawned.Where(p =>
-                    p != null && p.Spawned && !p.Dead && p.Faction == Faction.OfPlayer &&
-                    p.RaceProps.Humanlike).ToList();
-                if (candidates.Count > 0)
-                {
-                    // Strike outdoor targets first: an actual constructed
-                    // crypt roof protects the closed rooms from vanilla weather.
-                    var outside = candidates.Where(p =>
-                        trialMap.roofGrid.RoofAt(p.Position) == null).ToList();
-                    Pawn victim = (outside.Count > 0 ? outside : candidates)
-                        .RandomElement();
-                    trialMap.weatherManager.eventHandler.AddEvent(
-                        new WeatherEvent_LightningStrike(trialMap, victim.Position));
-                    // Vanilla weather bolt provides its own visual and damage.
-                }
-            }
-            bool complete = false;
-            switch (cls)
-            {
-                case 0:
-                    complete = trialGravesOpened == 3 && trialGhosts.Count == 3 &&
-                        Cleared(trialGhosts) && Cleared(trialGuards);
-                    break;
-                case 1:
-                    complete = trialGhosts.Count == 3 && Cleared(trialGhosts) &&
-                        Cleared(trialGuards) && RemainingMarkers == 0;
-                    break;
-                case 2:
-                    complete = trialGhosts.Count == 2 && Cleared(trialGhosts) &&
-                        Cleared(trialGuards) && RemainingMarkers == 0;
-                    break;
-                case 3:
-                    complete = trialDuelVictories >= 2 && Cleared(trialGuards)
-                        && (LegacyTrial || RemainingMarkers == 0);
-                    break;
-                case 4:
-                    complete = trialWavesSpawned >= 3 && trialGhosts.Count == 2 &&
-                        Cleared(trialGhosts) && Cleared(trialGuards) &&
-                        (LegacyTrial || RemainingMarkers == 0);
-                    break;
-                case 5:
-                    complete = trialGhosts.Count == 1 && Cleared(trialGhosts) &&
-                        Cleared(trialGuards) && RemainingMarkers == 0 &&
-                        (LegacyTrial || trialKingPhase >= 5);
-                    break;
-            }
+            bool complete = SimpleTrialComplete;
             if (!complete) return;
             if (trialAragorn == null || !trialAragorn.Spawned ||
                 trialAragorn.Dead || trialAragorn.Map != trialMap)
@@ -1005,8 +584,7 @@ namespace AragornArmy
         }
     }
 
-    // Spectators cannot intervene in the two sacred axe duels.
-    // The King's oath-seals block damage until the ritual is completed.
+    // Protect quest coffins only; all spirit combat uses normal damage handling.
     [HarmonyPatch(typeof(Thing), nameof(Thing.TakeDamage))]
     internal static class AragornTrialProtectedDamage
     {

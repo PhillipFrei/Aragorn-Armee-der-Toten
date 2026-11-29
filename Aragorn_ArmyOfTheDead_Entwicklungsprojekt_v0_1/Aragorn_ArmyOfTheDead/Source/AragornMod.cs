@@ -15,7 +15,7 @@ namespace AragornArmy
             var harmony = new Harmony("aragorn.armyofthedead.patch");
             harmony.PatchAll();
             GhostDefinitions.InstallQuestAuraPatch(harmony);
-            Log.Message("[Aragorn] v0.39.9-dev11 loaded (archer spirits awaken only when their sarcophagus is unsealed).");
+            Log.Message("[Aragorn] v0.39.9-dev12 loaded (all six trials use open-and-defeat rules).");
         }
 
         public override string SettingsCategory() => AragornText.T("AR_Mod_Name");

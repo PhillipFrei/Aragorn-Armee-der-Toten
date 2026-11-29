@@ -8,13 +8,13 @@ import xml.etree.ElementTree as ET
 
 root = Path(__file__).resolve().parents[1]
 mod = root / "Aragorn_ArmyOfTheDead"
-name = "Aragorn_Armee_der_Toten_v0.39.9-dev11_Komplettmod.zip"
+name = "Aragorn_Armee_der_Toten_v0.39.9-dev12_Komplettmod.zip"
 out = root / "dist" / name
 meta = ET.parse(mod / "About" / "About.xml").getroot()
 assert meta.findtext("name") == "ARAGORN – ARMY OF THE DEAD"
 assert len(meta.findtext("description")) < 500
 assert "Rescue Aragorn" in meta.findtext("description")
-assert (mod / "Design" / "VERSION.txt").read_text(encoding="utf-8").strip() == "v0.39.9-dev11"
+assert (mod / "Design" / "VERSION.txt").read_text(encoding="utf-8").strip() == "v0.39.9-dev12"
 workshop_id = b"3841061855"
 assert (mod / "About" / "PublishedFileId.txt").read_bytes() == workshop_id
 preview = (mod / "About" / "Preview.png").read_bytes()
@@ -54,7 +54,7 @@ with zipfile.ZipFile(out) as z:
     assert all(n.startswith("Aragorn_ArmyOfTheDead/") for n in names)
     assert "Aragorn_ArmyOfTheDead/1.6/Assemblies/Aragorn_ArmyOfTheDead.dll" in names
     assert "Aragorn_ArmyOfTheDead/About/About.xml" in names
-    assert z.read("Aragorn_ArmyOfTheDead/Design/VERSION.txt").strip() == b"v0.39.9-dev11"
+    assert z.read("Aragorn_ArmyOfTheDead/Design/VERSION.txt").strip() == b"v0.39.9-dev12"
     assert z.read("Aragorn_ArmyOfTheDead/About/PublishedFileId.txt") == workshop_id
     assert z.read("Aragorn_ArmyOfTheDead/About/Preview.png") == preview
     assert z.read("Aragorn_ArmyOfTheDead/About/About.xml") == (mod / "About" / "About.xml").read_bytes()

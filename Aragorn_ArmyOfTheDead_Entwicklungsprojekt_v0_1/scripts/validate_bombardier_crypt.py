@@ -86,15 +86,15 @@ assert "wanderRadius: 2f" in layout
 
 assert "AragornBombardierCryptLayout.Build(map)" in trials
 assert "AragornBombardierCryptLayout.SpawnMages(map, hostile)" in trials
-assert "AR_Bombardier_GuideBody" in trials and "AR_Bombardier_SealsBrokenBody" in trials
-assert "cls == 2 && RemainingMarkers > 0" in trials and 'IsRitualSpirit(spirit, 6, 8, "AR_GhostGrenadier")' in trials
-assert '"Aragorn/Gizmos/GhostTrial"' in trials
-assert "RemainingMarkers >= 2 ? 480 : 780" in trials
+assert "AR_Bombardier_GuideBody" in trials
+assert "int expectedGhosts = 0;" in trials
+assert "TryAwakenTrialSpirit" in trials
+assert "WeatherEvent_LightningStrike" not in trials
 for lang in ("German", "English"):
     keys = (mod / "Languages" / lang / "Keyed" / "AragornArmy.xml").read_text(encoding="utf-8")
     for name in ("AR_Bombardier_GuideTitle", "AR_Bombardier_SealsBrokenBody",
                  "AR_Bombardier_SealGizmoDesc", "AR_Class_Description2"):
         assert f"<{name}>" in keys, f"Missing {name} in {lang}"
 print("Bombardier quest verified: 65x49, five connected, roofed chambers with defended barricades, "
-      "both seals + both ghosts reachable, five gates, lightning phase logic, "
+      "both seals + both ghosts reachable, five gates, uniform opening logic, "
       "quest guidance and objective gizmo icons present.")

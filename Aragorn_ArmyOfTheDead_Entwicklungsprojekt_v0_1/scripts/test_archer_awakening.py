@@ -1,77 +1,113 @@
-"""Execute the production awakening helper with minimal game doubles (.NET 8)."""
+"""Execute production six-class opening, migration, completion and damage rules.
+Minimal game doubles replace rendering, faction creation and actual pawn generation.
+"""
 from pathlib import Path
-import os, subprocess, tempfile
-
-root = Path(__file__).resolve().parents[1]
-source = (root / 'Aragorn_ArmyOfTheDead/Source/AragornClassTrials.cs').read_text()
-helper = source.split('        private bool TryAwakenArcher', 1)[1].split('        private void BreakTrialSeal', 1)[0]
-helper = 'private bool TryAwakenArcher' + helper
-populate = source.split('private void PopulateClassTrial', 1)[1].split('private bool LegacyTrial', 1)[0]
-archer_case = populate.split('case 1:', 1)[1].split('case 2:', 1)[0]
-assert 'SpawnQuestGhost' not in archer_case
-assert 'cls == 0 || cls == 1 || cls == 3 ? 0' in populate
-opening = source.split('private void BreakTrialSeal', 1)[1].split('private void BeginAxeDuel', 1)[0]
-assert opening.index('TowerStillGuarded') < opening.index('TryAwakenArcher') < opening.index('MarkSarcophagusOpened')
-assert '!TryAwakenArcher(target.index, grave.Position)) return;' in opening
-assert 'cls == 1 && !LegacyTrial &&' in opening
-program = r'''
-using System;
-using System.Collections.Generic;
-class Pawn { public int Identity; public bool Dead; }
-class Faction { }
-struct IntVec3 { }
-static class ProfanedEncounterUtility {
- public static Faction Faction = new Faction();
- public static Faction GetOrCreateFaction() => Faction;
+import os, subprocess, tempfile, re
+root=Path(__file__).resolve().parents[1]
+source=(root/'Aragorn_ArmyOfTheDead/Source/AragornClassTrials.cs').read_text()
+def method(signature):
+ a=source.index(signature); start=source.index('{',a); depth=1; i=start+1
+ while depth:
+  if source[i]=='{': depth+=1
+  elif source[i]=='}': depth-=1
+  i+=1
+ return source[a:i]
+def expression(signature):
+ a=source.index(signature); return source[a:source.index(';',a)+1]
+methods='\n'.join(method(s) for s in [
+ 'private static int ClassNumber(', 'private IEnumerable<(int index, Thing grave)> SealedSarcophagi()',
+ 'private void MarkSarcophagusOpened(', 'private int TrialSpiritId(', 'private Pawn SpiritForSeal(',
+ 'private bool TryAwakenTrialSpirit(', 'private void OpenTrialSarcophagus(',
+ 'private void RecordDefeatedTrialSpirits()', 'private bool MigrateSimpleTrial()'])
+methods+='\n'+'\n'.join(expression(s) for s in [
+ 'private int TrialSpiritCount =>','private int RemainingMarkers =>', 'private bool MarkerActivated(',
+ 'public bool IsQuestSarcophagus(', 'public string TrialDamageBlockReason(', 'private bool SimpleTrialComplete =>'])
+ghost_source=(root/'Aragorn_ArmyOfTheDead/Source/GhostDefinitions.cs').read_text()
+a=ghost_source.index('public static readonly string[] PawnKinds'); kinds=ghost_source[a:ghost_source.index(';',a)+1]
+program=r'''
+using System; using System.Linq; using System.Collections.Generic;
+struct IntVec3 {
+ public int x,z; public bool IsValid;
+ public IntVec3(int x,int y,int z) { this.x=x; this.z=z; IsValid=true; }
+ public static IntVec3 operator +(IntVec3 a,IntVec3 b)=>new IntVec3(a.x+b.x,0,a.z+b.z);
+ public float DistanceTo(IntVec3 b)=>(float)Math.Sqrt((x-b.x)*(x-b.x)+(z-b.z)*(z-b.z));
 }
-class LordJob_DefendPoint {
- public LordJob_DefendPoint(IntVec3 spot, float wanderRadius, float defendRadius, bool isCaravanSendable, bool addFleeToil) { }
-}
-static class LordMaker {
- public static void MakeNewLord(Faction faction, LordJob_DefendPoint job, object map, List<Pawn> pawns) { }
-}
-static class Log { public static void Error(string text) { } }
+class Map { public IntVec3 Center = new IntVec3(50,0,50); }
+class Thing { public bool Spawned=true,Destroyed; public Map Map; public IntVec3 Position; public IntVec3 DrawPos=>Position; }
+class RaceProps { public bool Humanlike=true; }
+class Kind { public string defName; }
+class Pawn:Thing { public bool Dead,Downed; public Kind kindDef; public Faction Faction; public RaceProps RaceProps=new RaceProps(); }
+class Faction { public static Faction OfPlayer = new Faction(); }
+static class ProfanedEncounterUtility { public static Faction Value=new Faction(); public static Faction GetOrCreateFaction()=>Value; }
+static class GhostDefinitions { KINDS public static bool IsGhost(Pawn p)=>p?.kindDef?.defName.StartsWith("AR_Ghost")==true; }
+class Color { public Color(float a,float b,float c){} }
+static class FleckMaker { public static void ThrowDustPuffThick(IntVec3 p,Map m,float f,Color c){} }
+static class Log { public static void Message(string s){} public static void Error(string s){} }
+class LordJob_DefendPoint { public LordJob_DefendPoint(IntVec3 p,float wanderRadius,float defendRadius,bool isCaravanSendable,bool addFleeToil){} }
+static class LordMaker { public static void MakeNewLord(Faction f,LordJob_DefendPoint j,Map m,List<Pawn> p){} }
+static class AragornText { public static string T(string s)=>s; }
+static class MessageTypeDefOf { public static object ThreatBig; }
+static class AragornNotificationUI { public static void Message(string s,Thing p,object t){} }
 class Harness {
- object trialMap = new object();
- List<Pawn> ghosts = new List<Pawn>();
- int calls; bool fail; bool throws;
- Pawn SpiritForSeal(int index) => ghosts.Find(p => p.Identity == 3 + index);
- Pawn SpawnQuestGhost(int index, IntVec3 spot, Faction faction) {
-  calls++;
-  if (throws) throw new Exception("simulated generation failure");
-  if (fail) return null;
-  var p = new Pawn { Identity = index }; ghosts.Add(p); return p;
+ static readonly int[] TrialBeginnings={0,3,6,8,10,12}, TrialEnds={3,6,8,10,12,13};
+ int trialIndex,trialGravesOpened; bool trialCampaignActive=true,trialSimpleRulesApplied;
+ List<Pawn> trialGhosts=new List<Pawn>(); List<Thing> trialMarkers=new List<Thing>();
+ List<int> trialActivatedSarcophagi=new List<int>(),trialOpenedGraveIndices=new List<int>(),trialDefeatedSpiritIndices=new List<int>();
+ Map trialMap=new Map(); IntVec3 trialFortCenter; Pawn trialDuelChampion,trialDuelEnemy;
+ int spawnCalls; bool failSpawn,throwSpawn;
+ Pawn SpawnQuestGhost(int id,IntVec3 p,Faction f) {
+  spawnCalls++; if(throwSpawn)throw new Exception("generation failed"); if(failSpawn)return null;
+  var g=new Pawn{kindDef=new Kind{defName=GhostDefinitions.PawnKinds[id]},Position=p,Map=trialMap,Faction=f};trialGhosts.Add(g);return g;
  }
- HELPER
- static void Check(bool condition, string name) { if (!condition) throw new Exception(name); }
- static void Main() {
-  var h = new Harness(); var pos = new IntVec3();
-  foreach (int i in new[] {2, 0, 1}) {
-   Check(h.TryAwakenArcher(i, pos), "open in arbitrary order");
-   Check(h.SpiritForSeal(i)?.Identity == i + 3, "correct identity");
-   Check(h.TryAwakenArcher(i, pos), "repeated opening");
+ Thing AddTrialMarker(IntVec3 p) {var t=new Thing{Position=p,Map=trialMap};trialMarkers.Add(t);return t;}
+ METHODS
+ static void Check(bool b,string s){if(!b)throw new Exception(s);}
+ static Harness New(int cls){var h=new Harness{trialIndex=TrialBeginnings[cls]};for(int i=0;i<h.TrialSpiritCount;i++)h.AddTrialMarker(new IntVec3(i*10,0,0));return h;}
+ Pawn ColonistAt(int i)=>new Pawn{Map=trialMap,Faction=Faction.OfPlayer,Position=trialMarkers[i].Position};
+ static void Main(){
+  for(int cls=0;cls<6;cls++) {
+   var h=New(cls); Check(h.MigrateSimpleTrial(),"new map migration");
+   Check(h.trialGhosts.Count==0&&!h.SimpleTrialComplete,"no premature spawn/completion");
+   for(int i=h.TrialSpiritCount-1;i>=0;i--) {
+    var p=h.ColonistAt(i);h.OpenTrialSarcophagus(p);
+    var g=h.SpiritForSeal(i);Check(g!=null&&h.MarkerActivated(i),"open each class in reverse order");
+    Check(g.kindDef.defName==GhostDefinitions.PawnKinds[TrialBeginnings[cls]+i],"correct ghost");
+    Check(h.TrialDamageBlockReason(g,null)==null,"no pawn ward");
+    Check(h.TrialDamageBlockReason(h.trialMarkers[i],g)!=null,"coffin protected");
+    h.OpenTrialSarcophagus(p);Check(h.spawnCalls==h.TrialSpiritCount-i,"repeat opening no duplicate");
+    g.Spawned=false;h.RecordDefeatedTrialSpirits();Check(!h.trialDefeatedSpiritIndices.Contains(i),"despawn is not victory");
+    g.Spawned=true;g.Downed=true;h.RecordDefeatedTrialSpirits();
+   }
+   Check(h.SimpleTrialComplete,"complete all six without guards/waves/duel");
+   // Saved defeat flags survive loss of corpse references and retain completion.
+   string saved=System.Text.Json.JsonSerializer.Serialize(h.trialDefeatedSpiritIndices);
+   h.trialDefeatedSpiritIndices=System.Text.Json.JsonSerializer.Deserialize<List<int>>(saved);h.trialGhosts.Clear();
+   Check(h.SimpleTrialComplete,"defeat ledger survives reload/corpse loss");
+   Check(h.TryAwakenTrialSpirit(0,h.trialMap.Center)&&h.spawnCalls==h.TrialSpiritCount,"no resurrection");
+   var old=New(cls);
+   for(int i=old.TrialSpiritCount-1;i>=0;i--)old.SpawnQuestGhost(TrialBeginnings[cls]+i,old.trialMap.Center,ProfanedEncounterUtility.Value);
+   old.trialGhosts[0].Dead=true;
+   Check(old.TrialDamageBlockReason(old.trialGhosts[0],null)==null,"old sealed pawn immediately damageable");
+   Check(old.MigrateSimpleTrial()&&old.RemainingMarkers==0,"old pawns mark own coffins open");
+   Check(old.spawnCalls==old.TrialSpiritCount,"migration no duplicates");
+   Check(old.MigrateSimpleTrial()&&old.spawnCalls==old.TrialSpiritCount,"migration idempotent");
   }
-  Check(h.calls == 3 && h.ghosts.Count == 3, "no duplicates");
-  var old = new Harness(); old.ghosts.Add(new Pawn { Identity = 4 });
-  Check(old.TryAwakenArcher(1,pos) && old.calls == 0, "reuse dev10 pawn");
-  old.ghosts[0].Dead = true;
-  Check(old.TryAwakenArcher(1,pos) && old.calls == 0, "do not resurrect defeated pawn");
-  var broken = new Harness { fail = true };
-  Check(!broken.TryAwakenArcher(0,pos), "null spawn must not open seal");
-  broken.fail = false; broken.throws = true;
-  Check(!broken.TryAwakenArcher(0,pos), "exception must not open seal");
-  broken.throws = false;
-  Check(broken.TryAwakenArcher(0,pos) && broken.ghosts.Count == 1, "retry succeeds once");
-  ProfanedEncounterUtility.Faction = null;
-  Check(!broken.TryAwakenArcher(1,pos), "missing faction");
-  Check(!broken.TryAwakenArcher(-1,pos) && !broken.TryAwakenArcher(3,pos), "invalid seals");
-  Console.WriteLine("PASS: delayed spawning, identity, arbitrary opening order, duplicate prevention, dev10 reuse, defeated pawn preservation, failure/retry, missing faction and seal bounds.");
+  var failed=New(1);failed.failSpawn=true;failed.OpenTrialSarcophagus(failed.ColonistAt(0));Check(!failed.MarkerActivated(0),"failed spawn preserves seal");
+  failed.failSpawn=false;failed.throwSpawn=true;failed.OpenTrialSarcophagus(failed.ColonistAt(0));Check(!failed.MarkerActivated(0),"exception preserves seal");
+  failed.throwSpawn=false;failed.OpenTrialSarcophagus(failed.ColonistAt(0));Check(failed.MarkerActivated(0),"retry");
+  var partial=New(2);partial.trialMarkers[0]=null;Check(partial.MigrateSimpleTrial()&&partial.trialMarkers.Count==2&&partial.trialMarkers.All(t=>t!=null),"repair missing marker without shifting identity");
+  var extra=New(5);extra.AddTrialMarker(extra.trialMap.Center);extra.AddTrialMarker(extra.trialMap.Center);Check(extra.MigrateSimpleTrial()&&extra.trialMarkers.Count==1,"legacy extra markers");
+  var shortMap=New(1);shortMap.trialMarkers.RemoveAt(2);Check(shortMap.MigrateSimpleTrial()&&shortMap.trialMarkers.Count==3,"legacy missing slot");
+  var invalid=New(3);Check(!invalid.TryAwakenTrialSpirit(-1,invalid.trialMap.Center)&&!invalid.TryAwakenTrialSpirit(2,invalid.trialMap.Center),"bounds");
+  var far=invalid.ColonistAt(0);far.Position=new IntVec3(100,0,100);invalid.OpenTrialSarcophagus(far);Check(invalid.spawnCalls==0,"distance check");
+  var enemy=invalid.ColonistAt(0);enemy.Faction=ProfanedEncounterUtility.Value;invalid.OpenTrialSarcophagus(enemy);Check(invalid.spawnCalls==0,"faction check");
+  ProfanedEncounterUtility.Value=null;Check(!invalid.TryAwakenTrialSpirit(0,invalid.trialMap.Center),"missing faction");
+  Console.WriteLine("PASS: all 6 classes / 13 identities, opening order, normal pawn damage, coffin protection, duplicate prevention, saved defeat ledger, dev10/11 migration, legacy marker repair, spawn failure/retry and action guards.");
  }
 }
-'''.replace('HELPER', helper)
-with tempfile.TemporaryDirectory(prefix='aragorn-archer-test-') as tmp:
- p=Path(tmp)
- (p/'Program.cs').write_text(program)
+'''.replace('KINDS',kinds).replace('METHODS',methods)
+with tempfile.TemporaryDirectory(prefix='aragorn-trial-test-') as tmp:
+ p=Path(tmp);(p/'Program.cs').write_text(program)
  (p/'Test.csproj').write_text('<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><NuGetAudit>false</NuGetAudit></PropertyGroup></Project>')
  (p/'NuGet.Config').write_text('<configuration><packageSources><clear /></packageSources></configuration>')
- subprocess.run([os.environ.get('DOTNET_EXE','dotnet'),'run','--project',str(p/'Test.csproj'),'--configuration','Release','--verbosity','quiet'],check=True)
+ subprocess.run([os.environ.get('DOTNET_EXE','dotnet'),'run','--project',str(p/'Test.csproj'),'-c','Release','--verbosity','quiet'],check=True)

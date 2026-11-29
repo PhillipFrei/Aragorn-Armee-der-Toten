@@ -78,7 +78,7 @@ assert "AragornThreat.ScaleCount" in code, "Danger scaling documentation lost"
 trial_code = (root / "Source" / "AragornClassTrials.cs").read_text(encoding="utf-8")
 assert "trialOpenedGraveIndices" in trial_code, "Independent grave state was removed"
 assert 'Scribe_Collections.Look(ref trialOpenedGraveIndices' in trial_code, "Grave state must survive saves"
-assert "ClosedGraves()" in trial_code, "Openable graves must be selected independently"
+assert "SealedSarcophagi()" in trial_code, "Openable graves must be selected independently"
 assert 'OrderBy(x => x.grave.Position.DistanceTo(pawn.Position))' in trial_code, (
     "Grave action must work at any nearby unopened grave")
 assert "trialGraveGuidanceShown" in trial_code and "trialGravesReadyShown" in trial_code, (

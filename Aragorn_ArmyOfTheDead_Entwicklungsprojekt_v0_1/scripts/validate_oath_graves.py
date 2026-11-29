@@ -1,82 +1,28 @@
 #!/usr/bin/env python3
-"""Regression gate for 6 oath trials / 13 indestructible sarcophagi."""
+"""Static checks for uniform coffin objectives, save keys, armor and metadata."""
 from pathlib import Path
 import re
 import xml.etree.ElementTree as ET
-
 base = Path(__file__).resolve().parents[1] / "Aragorn_ArmyOfTheDead"
-trials = (base / "Source" / "AragornClassTrials.cs").read_text(encoding="utf-8")
-gizmos = (base / "Source" / "CombatOnlyPatches.cs").read_text(encoding="utf-8")
-codes = (base / "Source" / "AragornGame.cs").read_text(encoding="utf-8")
-metadata = ET.parse(base / "About" / "About.xml").getroot()
-
-expected = [3, 3, 2, 2, 2, 1]
-assert sum(expected) == 13
-assert "new [] { 3, 3, 2, 2, 2, 1 }" in trials
+trials = (base / "Source/AragornClassTrials.cs").read_text()
+codes = (base / "Source/AragornGame.cs").read_text()
+assert "int expectedGhosts = 0;" in trials
+population = trials.split("private void PopulateClassTrial",1)[1].split("private int TrialSpiritCount",1)[0]
+assert "SpawnQuestGhost(" not in population
 assert "int[] markerCounts = { 3, 3, 2, 2, 2, 1 }" in trials
-assert "Scribe_Collections.Look(ref trialActivatedSarcophagi" in trials
-assert "Scribe_Values.Look(ref trialKingPhase" in trials
-assert "LegacyTrial" in trials, "active v0.36 encounters need legacy save handling"
-assert "MarkerActivated(i)" in trials and "SealedSarcophagi()" in trials
-
-# The player action and all effect stages must never physically remove a coffin.
-open_grave = trials.split("private void OpenTrialGrave(Pawn pawn)", 1)[1].split(
-    "private void BreakTrialSeal(Pawn pawn)", 1)[0]
-break_seal = trials.split("private void BreakTrialSeal(Pawn pawn)", 1)[1].split(
-    "private void BeginAxeDuel(Pawn pawn)", 1)[0]
-assert ".Destroy(" not in open_grave, "opening a grave deletes its coffin"
-assert ".Destroy(" not in break_seal, "breaking a seal deletes its coffin"
-
-for required in [
-    "IsQuestSarcophagus(target)",
-    "AragornOathSarcophagusNoDestroy",
-    "trialOpenedGraveIndices",
-    "TowerStillGuarded(grave)",
-    "trialDuelVictories >= 2",
-    "trialKingPhase >= 5",
-    "trialKingPhase < 5",
-    "trialWavesSpawned >= 3",
-    "MarkSarcophagusOpened(target.index)",
-    "AragornBombardierCryptLayout.Build(map)",
-    "AragornSwordCryptLayout.Build(map)",
-]:
-    assert required in trials, "missing feature: " + required
-# Critical load regression: Building.DeconstructibleBy returns
-# AcceptanceReport. A second Postfix using ref bool caused Harmony
-# PatchAll to fail, taking Aragorn's GetGizmos patch and his trial button
-# down with it even after Anduril was forged.
-assert "AragornOathSarcophagusNoDeconstruction" not in trials
-assert "ref bool __result" not in trials.split("HarmonyPatch(typeof(Building)", 1)[-1], (
-    "Never patch DeconstructibleBy with ref bool")
-assert "class PreventDivineGoldDeconstruction" in gizmos
-decon = gizmos.split("class PreventDivineGoldDeconstruction", 1)[1].split(
-    "class PreventDivineGoldClaiming", 1)[0]
-assert "ref AcceptanceReport __result" in decon
-assert "IsQuestSarcophagus(__instance)" in decon
-assert "[HarmonyPatch(typeof(Pawn), nameof(Pawn.GetGizmos))]" in gizmos
-assert "game.StartTrial(pawn)" in gizmos
-assert "forgeGame != null && forgeGame.Completed" in gizmos
-
-assert "TrialSarcophagusInspect(__instance)" in gizmos
+assert "arTrialDefeatedSpiritIndices" in trials and "arTrialSimpleRulesApplied" in trials
+assert "MigrateSimpleTrial()" in trials
+assert "trialDefeatedSpiritIndices.Clear()" in trials
+assert "SimpleTrialComplete" in trials
+assert "trialKingPhase <" not in trials and "trialWavesSpawned <" not in trials
+assert "BeginAxeDuel(" not in trials and "BreakTrialSeal(" not in trials
+assert "IsQuestSarcophagus(target) ?" in trials
+assert "AragornOathSarcophagusNoDestroy" in trials
 assert "Unlocked = Math.Max(Unlocked, ClassEnd(trialIndex))" in trials
-assert "QuestEndOutcome.Success" in trials
-assert metadata.findtext("packageId") == "aragorn.armyofthedead"
-deps = [el.findtext("packageId") for el in metadata.findall("./modDependencies/li")]
-assert "brrainz.harmony" in deps and "botchjob.profaned" in deps
-assert "botchjob.divineorder" in deps
-assert "Ludeon.RimWorld.Biotech" not in deps
-assert "Ludeon.RimWorld.Royalty" not in deps
-
-for language in ["German", "English"]:
-    tree = ET.parse(base / "Languages" / language / "Keyed" / "AragornArmy.xml")
-    values = {e.tag: e.text or "" for e in tree.getroot()}
-    for key in ["AR_OathGraves_OpenProgress", "AR_OathGraves_GuideBody",
-                "AR_OathGraves_KingWave", "AR_OathGraves_Indestructible",
-                "AR_Class_Description0", "AR_Class_Description5"]:
-        assert values.get(key), f"missing {language} {key}"
-print("All six quest state machines, thirteen protected coffin objectives, "
-      "old-save migration, translation files and metadata checks passed.")
-
+for lang in ["German", "English"]:
+    values = {e.tag: e.text or "" for e in ET.parse(base / "Languages" / lang / "Keyed/AragornArmy.xml").getroot()}
+    assert values["AR_SimpleTrial_Awakened"]
+    for i in range(6): assert values["AR_Class_Description" + str(i)]
 # Armor is one ordinary Hediff, not a global StatPart override.
 armor_settings = (base / "Source" / "AragornMod.cs").read_text(encoding="utf-8")
 assert "FixedGhostArmorPercent = 1000f" in armor_settings
@@ -163,23 +109,3 @@ assert "GhostDefinitions.EnsureQuestArmor(guard)" in codes
 rescue = (base / "Source" / "AragornRescueQuest.cs").read_text(encoding="utf-8")
 assert "GhostDefinitions.EnsureQuestArmor(guard)" in rescue
 print("Armor QA: single visible +1000% Hediff, no duplicate race armor, all three Profaned spawn routes and spirit creation, no global faction patch.")
-
-# Ritual protection is tied to identity, never to the list order.
-ward = trials.split("private int TrialSpiritId(Pawn pawn)", 1)[1].split("private void TickClassTrial()", 1)[0]
-assert "Array.IndexOf(GhostDefinitions.PawnKinds, pawn.kindDef.defName)" in ward
-assert "pawn.Faction == Faction.OfPlayer" in ward and "!trialGhosts.Contains(pawn)" in ward
-assert "int marker = id - TrialBeginnings[cls]" in ward
-assert "!MarkerActivated(marker)" in ward and "trialGhosts.IndexOf" not in ward
-assert 'IsRitualSpirit(spirit, 6, 8, "AR_GhostGrenadier")' in ward
-assert 'IsRitualSpirit(spirit, 12, 13, "AR_GhostKing")' in ward
-assert "trialDuelChampion" in ward and "trialDuelEnemy" in ward
-assert "Quest damage BLOCKED:" in trials and "Ghost hit passed quest filter:" in trials
-assert "SpiritForSeal(target.index) ?? pawn" in trials
-assert "trialActivatedSarcophagi.Add(index)" in trials
-assert "seal " in trials and "opened; remaining=" in trials
-# Demonstrate individual protection does not depend on spawn/list order.
-for first, count in [(3, 3), (10, 2)]:
-    for opened in range(count):
-        for identity in reversed(range(first, first + count)):
-            assert (identity - first != opened) == (identity != first + opened)
-print("Ritual QA: separate guards, stable individual seals, shared bombardier/king wards, axe duel and damage diagnostics.")

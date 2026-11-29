@@ -1,5 +1,9 @@
 # Development history
 
+## v0.39.9-dev12
+
+All six trials share one opening/spawn path: open each coffin and defeat its spirit. Remove pawn ritual immunity, exclusive axe duels, seal dependencies, timed ritual lightning and reinforcement-wave gates. Initial guards and normal armor remain. Existing spawned spirits are reused and their coffins count as opened; defeat progress is saved independently of corpse references. Quest coffins remain indestructible. In-game macOS validation remains required.
+
 ## v0.39.9-dev11
 
 Spawn each archer spirit only when its own sarcophagus is unsealed. Reuse existing dev10 trial archers by stable PawnKind, including defeated spirits, to avoid duplicates. Leave the seal closed if creation fails; preserve legacy layouts, armor, other class rituals and save keys. Runtime validation on macOS is still required.
