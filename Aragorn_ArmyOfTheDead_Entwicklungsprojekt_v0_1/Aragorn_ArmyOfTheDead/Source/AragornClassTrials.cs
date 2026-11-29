@@ -962,9 +962,11 @@ namespace AragornArmy
             }
             Unlocked = Math.Max(Unlocked, ClassEnd(trialIndex));
             if (trialQuest != null && !trialQuest.Historical)
-                trialQuest.End(QuestEndOutcome.Success, sendLetter: true);
-            AragornNotificationUI.Message(AragornText.F("AR_Class_Completed",
-                cls + 1, Unlocked), trialAragorn, MessageTypeDefOf.PositiveEvent);
+                trialQuest.End(QuestEndOutcome.Success, sendLetter: false);
+            AragornNotificationUI.Letter(AragornText.T("AR_UI_ClassSuccess"),
+                AragornText.F("AR_Class_Completed", cls + 1, Unlocked) + "\n\n" +
+                AragornText.T(Unlocked >= 13 ? "AR_UI_AllTrials" : "AR_UI_NextTrial"),
+                LetterDefOf.PositiveEvent, trialAragorn, trialQuest);
             trialBoss = null;
             trialSite = null;
             trialQuest = null;

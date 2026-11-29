@@ -424,4 +424,40 @@ Cross the bridge and rescue Aragorn.</AR_Rescue_MoatBody>
   <AR_UI_OpenQuest>Open quest</AR_UI_OpenQuest>
   <AR_UI_Later>Read later</AR_UI_Later>
   <AR_UI_Close>Close</AR_UI_Close>
+  <AR_UI_StatusTitle>Chronicle of the Oaths</AR_UI_StatusTitle>
+  <AR_UI_StatusDesc>Open the live mission and spirit army overview. The game continues.</AR_UI_StatusDesc>
+  <AR_UI_Rescue>Rescue Aragorn</AR_UI_Rescue>
+  <AR_UI_Forge>The forging of Andúril</AR_UI_Forge>
+  <AR_UI_Trial>Spirit trial</AR_UI_Trial>
+  <AR_UI_Mech>Machine Silence</AR_UI_Mech>
+  <AR_UI_Accept>Accept the quest in the quest menu.</AR_UI_Accept>
+  <AR_UI_Travel>Travel with your fighters to the marked mission site.</AR_UI_Travel>
+  <AR_UI_Preparing>The encounter is being prepared.</AR_UI_Preparing>
+  <AR_UI_Guards>Enemies able to fight: {0}</AR_UI_Guards>
+  <AR_UI_TrialSpirits>Awakened spirits able to fight: {0}</AR_UI_TrialSpirits>
+  <AR_UI_Seals>Seals broken: {0}/{1}</AR_UI_Seals>
+  <AR_UI_Duels>Duels won: {0}/2</AR_UI_Duels>
+  <AR_UI_Waves>Attack waves arrived: {0}/{1}</AR_UI_Waves>
+  <AR_UI_Next>Next step</AR_UI_Next>
+  <AR_UI_TrialLegacy>Defeat the guards and the spirit.</AR_UI_TrialLegacy>
+  <AR_UI_TrialHint0>Defeat the guards, open all three graves and defeat the sword spirits.</AR_UI_TrialHint0>
+  <AR_UI_TrialHint1>Unseal the oath coffins once their guards are defeated, then defeat the archers.</AR_UI_TrialHint1>
+  <AR_UI_TrialHint2>Break both seals to make the bombardiers vulnerable.</AR_UI_TrialHint2>
+  <AR_UI_TrialHint3>Defeat the ghouls. Challenge the axe spirits in individual duels.</AR_UI_TrialHint3>
+  <AR_UI_TrialHint4>Survive three attack waves. Then unseal both coffins and defeat the captains.</AR_UI_TrialHint4>
+  <AR_UI_TrialHint5>Unseal the king's coffin, survive his three waves and defeat him after the protection ritual ends.</AR_UI_TrialHint5>
+  <AR_UI_RescueHint>Defeat the guards to free Aragorn.</AR_UI_RescueHint>
+  <AR_UI_ForgeRemaining>Forging time remaining: {0} in-game hours</AR_UI_ForgeRemaining>
+  <AR_UI_ForgeHint>Select Aragorn and use the forge guard command. Remain at the guard post and repel the attacks.</AR_UI_ForgeHint>
+  <AR_UI_MechHint>Defeat the machines in the fortress.</AR_UI_MechHint>
+  <AR_UI_NoMission>No active mission</AR_UI_NoMission>
+  <AR_UI_NoMissionHint>Select Aragorn to start the next available trial, or open the quest menu.</AR_UI_NoMissionHint>
+  <AR_UI_Army>Spirit army</AR_UI_Army>
+  <AR_UI_ArmyUnlocked>Unlocked: {0}/13</AR_UI_ArmyUnlocked>
+  <AR_UI_ArmyActive>Active: {0}</AR_UI_ArmyActive>
+  <AR_UI_ArmyDuration>Summon time remaining: {0} in-game hours</AR_UI_ArmyDuration>
+  <AR_UI_ArmyCooldown>Cooldown: {0} in-game hours</AR_UI_ArmyCooldown>
+  <AR_UI_ClassSuccess>An oath fulfilled</AR_UI_ClassSuccess>
+  <AR_UI_AllTrials>All thirteen spirits are freed. Your army is complete.</AR_UI_AllTrials>
+  <AR_UI_NextTrial>Select Aragorn to begin the next trial.</AR_UI_NextTrial>
 </LanguageData>

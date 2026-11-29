@@ -424,4 +424,40 @@ NÄCHSTER SCHRITT
   <AR_UI_OpenQuest>Quest öffnen</AR_UI_OpenQuest>
   <AR_UI_Later>Später lesen</AR_UI_Later>
   <AR_UI_Close>Schließen</AR_UI_Close>
+  <AR_UI_StatusTitle>Chronik der Eide</AR_UI_StatusTitle>
+  <AR_UI_StatusDesc>Öffnet die laufende Missionsübersicht und zeigt die Geisterarmee. Das Spiel läuft weiter.</AR_UI_StatusDesc>
+  <AR_UI_Rescue>Befreiung Aragorns</AR_UI_Rescue>
+  <AR_UI_Forge>Die Schmiede Andúrils</AR_UI_Forge>
+  <AR_UI_Trial>Geisterprüfung</AR_UI_Trial>
+  <AR_UI_Mech>Das Schweigen des Eisens</AR_UI_Mech>
+  <AR_UI_Accept>Nimm die Aufgabe im Questmenü an.</AR_UI_Accept>
+  <AR_UI_Travel>Reise mit deinen Kämpfern zum markierten Missionsort.</AR_UI_Travel>
+  <AR_UI_Preparing>Die Begegnung wird vorbereitet.</AR_UI_Preparing>
+  <AR_UI_Guards>Kampffähige Gegner: {0}</AR_UI_Guards>
+  <AR_UI_TrialSpirits>Kampffähige erwachte Geister: {0}</AR_UI_TrialSpirits>
+  <AR_UI_Seals>Gelöste Siegel: {0}/{1}</AR_UI_Seals>
+  <AR_UI_Duels>Gewonnene Duelle: {0}/2</AR_UI_Duels>
+  <AR_UI_Waves>Eingetroffene Angriffswellen: {0}/{1}</AR_UI_Waves>
+  <AR_UI_Next>Nächster Schritt</AR_UI_Next>
+  <AR_UI_TrialLegacy>Bezwinge die Wächter und den Geist.</AR_UI_TrialLegacy>
+  <AR_UI_TrialHint0>Besiege die Wächter, öffne alle drei Gräber und bezwinge die Schwertgeister.</AR_UI_TrialHint0>
+  <AR_UI_TrialHint1>Entsiegle die Eidsärge, sobald ihre Wächter besiegt sind, und bezwinge die Schützen.</AR_UI_TrialHint1>
+  <AR_UI_TrialHint2>Löse beide Siegel, damit die Bombardiere verwundbar werden.</AR_UI_TrialHint2>
+  <AR_UI_TrialHint3>Besiege die Ghule. Fordere die Axtgeister einzeln im Duell heraus.</AR_UI_TrialHint3>
+  <AR_UI_TrialHint4>Überstehe die drei Angriffswellen. Entsiegle danach die beiden Särge und bezwinge die Hauptleute.</AR_UI_TrialHint4>
+  <AR_UI_TrialHint5>Entsiegle den Sarg des Königs, überstehe seine drei Wellen und bezwinge ihn nach dem Ende des Schutzrituals.</AR_UI_TrialHint5>
+  <AR_UI_RescueHint>Besiege die Wächter, um Aragorn zu befreien.</AR_UI_RescueHint>
+  <AR_UI_ForgeRemaining>Verbleibende Schmiedezeit: {0} Spielstunden</AR_UI_ForgeRemaining>
+  <AR_UI_ForgeHint>Wähle Aragorn und nutze die Schmiedewache. Bleibe auf dem Wachposten und wehre die Angriffe ab.</AR_UI_ForgeHint>
+  <AR_UI_MechHint>Bezwinge die Maschinen der Festung.</AR_UI_MechHint>
+  <AR_UI_NoMission>Keine aktive Mission</AR_UI_NoMission>
+  <AR_UI_NoMissionHint>Wähle Aragorn, um die nächste verfügbare Prüfung zu beginnen, oder öffne das Questmenü.</AR_UI_NoMissionHint>
+  <AR_UI_Army>Geisterarmee</AR_UI_Army>
+  <AR_UI_ArmyUnlocked>Freigeschaltet: {0}/13</AR_UI_ArmyUnlocked>
+  <AR_UI_ArmyActive>Aktiv: {0}</AR_UI_ArmyActive>
+  <AR_UI_ArmyDuration>Verbleibende Beschwörung: {0} Spielstunden</AR_UI_ArmyDuration>
+  <AR_UI_ArmyCooldown>Abklingzeit: {0} Spielstunden</AR_UI_ArmyCooldown>
+  <AR_UI_ClassSuccess>Ein Eid ist erfüllt</AR_UI_ClassSuccess>
+  <AR_UI_AllTrials>Alle dreizehn Geister sind befreit. Deine Armee ist vollständig.</AR_UI_AllTrials>
+  <AR_UI_NextTrial>Wähle Aragorn, um die nächste Prüfung zu beginnen.</AR_UI_NextTrial>
 </LanguageData>

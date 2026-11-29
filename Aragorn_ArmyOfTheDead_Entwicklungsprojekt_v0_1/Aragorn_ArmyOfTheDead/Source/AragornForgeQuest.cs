@@ -93,6 +93,27 @@ namespace AragornArmy
             forge == null ? IntVec3.Invalid : forge.Position + new IntVec3(0, 0, -2);
         private IntVec3 AragornStandCell =>
             forge == null ? IntVec3.Invalid : forge.Position + new IntVec3(0, 0, -5);
+        internal bool ChronicleOnMap(Map map) => map != null && !completed &&
+            site != null && site.HasMap && site.Map == map;
+
+        internal ChronicleStatus Chronicle()
+        {
+            var s = ChronicleStatus.For(quest, site, completed, AragornText.T("AR_UI_Forge"));
+            if (s == null || !s.Ready) return s;
+            if (!built || forge == null)
+            {
+                s.Body = AragornText.T("AR_UI_Preparing");
+                return s;
+            }
+            s.Target = forge;
+            s.Progress = ForgeProgressFraction;
+            s.Body = ForgeProgressLabel + "\n" +
+                AragornText.F("AR_UI_ForgeRemaining",
+                    (Math.Max(0, ForgeTicksRequired - progress) / 2500f).ToString("0.0")) +
+                "\n\n" + AragornText.T("AR_UI_ForgeHint");
+            return s;
+        }
+
         private bool IsForgingNow()
         {
             if (forge == null || !forge.Spawned || smith == null || smith.Dead ||
@@ -571,7 +592,7 @@ namespace AragornArmy
                 return;
             completed = true;
             if (quest != null && !quest.Historical)
-                quest.End(QuestEndOutcome.Success, sendLetter: true);
+                quest.End(QuestEndOutcome.Success, sendLetter: false);
             AragornNotificationUI.Letter(AragornText.T("AR_Forge_FinishedTitle"),
                 AragornText.T("AR_Forge_FinishedBody"),
                 LetterDefOf.PositiveEvent, aragorn, quest);

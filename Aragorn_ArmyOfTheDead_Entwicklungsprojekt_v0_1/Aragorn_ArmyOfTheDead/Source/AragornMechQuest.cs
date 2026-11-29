@@ -95,12 +95,25 @@ namespace AragornArmy
             if (savedCount <= 0) return;
             completed = true;
             if (quest != null && !quest.Historical)
-                quest.End(QuestEndOutcome.Success, sendLetter: true);
+                quest.End(QuestEndOutcome.Success, sendLetter: false);
             AragornNotificationUI.Letter(
                 AragornText.T("AR_Mech_WinTitle"),
                 AragornText.T("AR_Mech_WinBody"),
                 LetterDefOf.PositiveEvent, site, quest);
             Log.Message("[Aragorn] Mechanoid quest completed; Machine Silence unlocked.");
+        }
+
+        internal bool ChronicleOnMap(Map map) => map != null && !completed &&
+            site != null && site.HasMap && site.Map == map;
+
+        internal ChronicleStatus Chronicle()
+        {
+            var s = ChronicleStatus.For(quest, site, completed, AragornText.T("AR_UI_Mech"));
+            if (s == null || !s.Ready) return s;
+            s.Body = !mapPopulated ? AragornText.T("AR_UI_Preparing") :
+                AragornText.F("AR_UI_Guards", ChronicleStatus.Active(defenders)) +
+                "\n\n" + AragornText.T("AR_UI_MechHint");
+            return s;
         }
 
         private void ResetFailedQuest()

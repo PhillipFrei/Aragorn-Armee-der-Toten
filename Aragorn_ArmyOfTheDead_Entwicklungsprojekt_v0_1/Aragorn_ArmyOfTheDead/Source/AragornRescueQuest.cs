@@ -576,6 +576,40 @@ namespace AragornArmy
             }
         }
 
+        internal bool ChronicleOnMap(Map map) => map != null && !completed &&
+            rescueSite != null && rescueSite.HasMap && rescueSite.Map == map;
+
+        internal ChronicleStatus Chronicle()
+        {
+            var s = ChronicleStatus.For(rescueQuest, rescueSite, completed,
+                AragornText.T("AR_UI_Rescue"));
+            if (s == null || !s.Ready) return s;
+            if (!encounterCreated)
+            {
+                s.Body = AragornText.T("AR_UI_Preparing");
+                return s;
+            }
+            s.Body = AragornText.F("AR_UI_Guards", ChronicleStatus.Active(guards));
+            if (moatRequiresPreparation && !moatCrossingPrepared)
+            {
+                s.Body += "\n\n" + AragornText.T("AR_Rescue_PrepareCrossingDesc");
+                var def = DefDatabase<ThingDef>.GetNamedSilentFail("AR_BridgeWorksite");
+                if (def != null)
+                {
+                    var bridge = rescueSite.Map.listerThings.ThingsOfDef(def)
+                        .OfType<Building_AragornBridge>().FirstOrDefault();
+                    if (bridge != null)
+                    {
+                        s.Progress = bridge.Progress;
+                        s.Target = bridge;
+                    }
+                }
+            }
+            else
+                s.Body += "\n\n" + AragornText.T("AR_UI_RescueHint");
+            return s;
+        }
+
         private void Finish(QuestEndOutcome outcome)
         {
             if (rescueQuest != null && !rescueQuest.Historical)
