@@ -96,7 +96,7 @@ namespace AragornArmy
             completed = true;
             if (quest != null && !quest.Historical)
                 quest.End(QuestEndOutcome.Success, sendLetter: true);
-            Find.LetterStack.ReceiveLetter(
+            AragornNotificationUI.Letter(
                 AragornText.T("AR_Mech_WinTitle"),
                 AragornText.T("AR_Mech_WinBody"),
                 LetterDefOf.PositiveEvent, site);
@@ -117,7 +117,7 @@ namespace AragornArmy
             savedCount = 0;
             frozenThreatPoints = 0f;
             abandonedSinceTick = -1;
-            Messages.Message(AragornText.T("AR_Msg_MechAborted"),
+            AragornNotificationUI.Message(AragornText.T("AR_Msg_MechAborted"),
                 MessageTypeDefOf.NeutralEvent);
             Log.Message("[Aragorn] Mech quest site abandoned or cancelled; reoffering.");
         }
@@ -156,7 +156,7 @@ namespace AragornArmy
                 QuestPart_AragornRescueTarget link =
                     quest.GetFirstPartOfType<QuestPart_AragornRescueTarget>();
                 if (link != null) link.site = site;
-                Find.LetterStack.ReceiveLetter(AragornText.T("AR_Mech_ArrivalTitle"),
+                AragornNotificationUI.Letter(AragornText.T("AR_Mech_ArrivalTitle"),
                     AragornText.T("AR_Mech_ArrivalBody"),
                     LetterDefOf.NeutralEvent, site);
             }
@@ -218,7 +218,7 @@ namespace AragornArmy
                     new LordJob_DefendPoint(center, wanderRadius: 12f,
                         defendRadius: 35f, isCaravanSendable: false, addFleeToil: false),
                     map, defenders);
-                Messages.Message(AragornText.F("AR_Mech_Encounter", defenders.Count),
+                AragornNotificationUI.Message(AragornText.F("AR_Mech_Encounter", defenders.Count),
                     defenders[0], MessageTypeDefOf.ThreatBig);
             }
             catch (Exception ex) { Log.Error("[Aragorn] Mech fortress map failed: " + ex); }
@@ -298,7 +298,7 @@ namespace AragornArmy
                     stunned++;
                 }
                 FleckMaker.ThrowLightningGlow(target.Cell.ToVector3Shifted(), aragorn.Map, 2.5f);
-                Messages.Message(AragornText.F("AR_Mech_StunReport", stunned),
+                AragornNotificationUI.Message(AragornText.F("AR_Mech_StunReport", stunned),
                     aragorn, MessageTypeDefOf.PositiveEvent);
             }, target =>
             {

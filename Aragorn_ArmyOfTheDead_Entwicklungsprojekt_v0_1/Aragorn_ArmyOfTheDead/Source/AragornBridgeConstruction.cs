@@ -95,7 +95,7 @@ namespace AragornArmy
                 !pawn.CanReserveAndReach(this, PathEndMode.Touch, Danger.Some)) return;
             if (!paid && AvailableWood(pawn).Sum(t => t.stackCount) < WoodRequired)
             {
-                Messages.Message(AragornText.T("AR_Bridge_NeedWood"), this, MessageTypeDefOf.RejectInput);
+                AragornNotificationUI.Message(AragornText.T("AR_Bridge_NeedWood"), this, MessageTypeDefOf.RejectInput);
                 return;
             }
             pawn.jobs.TryTakeOrderedJob(JobMaker.MakeJob(DefDatabase<JobDef>.GetNamed("AR_BuildMoatBridge"), this), JobTag.Misc);

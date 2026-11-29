@@ -1,38 +1,73 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <AR_Rescue_Title>Der verlorene Erbe</AR_Rescue_Title>
-  <AR_Rescue_Description>Hinter einem Ring aus schwarzem Tiefwasser hält die Profaned-Legion Aragorn im Inneren ihrer Festung gefangen. Kein Steg führt über den Graben: Nimm 500 Holz mit. Am Südufer steht eine Brückenbaustelle: Lade das Holz im Umkreis von fünf Feldern ab und lass einen Kolonisten dort vier Spielstunden bei normaler Baugeschwindigkeit arbeiten. Besiege die Bogenschützen hinter ihren Barrikaden und die Skelette des Bergfrieds, um den Erben aus der innersten Kammer zu befreien.</AR_Rescue_Description>
+  <AR_Rescue_Description>Hinter schwarzem Tiefwasser hält die Profaned-Legion Aragorn gefangen.
+
+DEINE AUFGABEN
+1. Nimm 500 Holz mit und lade es am Südufer im Umkreis von 5 Feldern um die Baustelle ab.
+2. Wähle einen Kolonisten und baue die Brücke per Rechtsklick (4 Spielstunden bei normaler Baugeschwindigkeit).
+3. Besiege die Wachen und befreie Aragorn im Bergfried.
+
+BELOHNUNG
+Aragorn schließt sich deiner Kolonie an.</AR_Rescue_Description>
   <AR_Rescue_Site>Aragorns Gefängnis</AR_Rescue_Site>
   <AR_Rescue_ArrivalTitle>Das Gefängnis entdeckt</AR_Rescue_ArrivalTitle>
-  <AR_Rescue_ArrivalBody>Die Spur führt zu einer Festung, ringsum vom tiefen Wasser umschlossen. Es gibt keine Brücke. Bringe 500 Holz zur Baustelle am Südufer, baue die Holzbrücke per Rechtsklick, überwinde die Profaned-Bogenschützenstellungen und die Skelette im Bergfried.</AR_Rescue_ArrivalBody>
+  <AR_Rescue_ArrivalBody>Die Festung ist auf der Weltkarte markiert.
+
+VORBEREITUNG
+Nimm 500 Holz für die Brücke mit.
+
+ZIEL
+Baue den Übergang am Südufer, besiege die Wachen und befreie Aragorn.</AR_Rescue_ArrivalBody>
   <AR_Rescue_Encounter>Hier wird Aragorn gefangen gehalten. Besiege seine {0} Profaned-Wachen.</AR_Rescue_Encounter>
   <AR_Rescue_Success>Aragorn ist frei und hat sich deiner Kolonie angeschlossen.</AR_Rescue_Success>
   <AR_Forge_Title>Die Klinge neu geschmiedet</AR_Forge_Title>
-  <AR_Forge_Description>Die Bruchstücke eines uralten Schwertes warten erneut auf das Feuer. In den Hallen der Divine Order bewahrt ein Schmied noch das alte Handwerk. Bewache die Esse und harre aus, bis die Klinge wieder ganz ist.
+  <AR_Forge_Description>Die Divine Order bewahrt das Handwerk, Narsils Bruchstücke neu zu schmieden.
 
-Aragorn muss sechs Ingame-Stunden an der Schmiede wachen. Sieben Profaned-Wellen treffen ungefähr alle 51 Ingame-Minuten aktiven Schmiedens ein. Verlässt Aragorn seinen Posten, pausieren Arbeit und neue Wellen. Sobald Andúril vollendet ist, nimm die Klinge und zieh dich zurück.</AR_Forge_Description>
+DEINE AUFGABEN
+1. Reise mit Aragorn zur goldenen Schmiede und sprich mit dem Meister.
+2. Halte mit Aragorn 6 Spielstunden Wache und wehre 7 Angriffswellen ab.
+3. Sobald die Klinge vollendet ist, ziehe dich zurück.
+
+WICHTIG
+Verlässt Aragorn seinen Posten, pausieren Schmieden und neue Wellen. Wellen treffen etwa alle 51 Spielminuten aktiver Arbeit ein.
+
+BELOHNUNG
+Andúril und Zugang zu den Geisterprüfungen.</AR_Forge_Description>
   <AR_Forge_Site>Goldene Schmiede der Divine Order</AR_Forge_Site>
   <AR_Forge_ArrivalTitle>Die goldene Schmiede</AR_Forge_ArrivalTitle>
-  <AR_Forge_ArrivalBody>Die Schmiede der Divine Order wurde gefunden. Bringe Aragorn dorthin und lasse das Werk beginnen.</AR_Forge_ArrivalBody>
+  <AR_Forge_ArrivalBody>Die goldene Schmiede wurde auf der Weltkarte entdeckt.
+
+NÄCHSTER SCHRITT
+Reise mit Aragorn dorthin. Wähle ihn aus und sprich über „Schmiede bewachen“ mit dem Meisterschmied.</AR_Forge_ArrivalBody>
   <AR_Forge_SmithName>Meisterschmied der Divine Order</AR_Forge_SmithName>
   <AR_Forge_Ready>Der Schmied erwartet dich. Wähle Aragorn und sprich mit dem Meister an der Schmiede.</AR_Forge_Ready>
   <AR_Forge_SiegeStart>Die Hämmer erklingen. Die Belagerung beginnt: sechs Stunden, sieben Wellen. Haltet die Schmiede!</AR_Forge_SiegeStart>
   <AR_Forge_Wave>Profaned-Welle {0}/7: {1} neue Feinde. Andúril: {2}% geschmiedet.</AR_Forge_Wave>
-  <AR_Forge_Guarding>Aragorn hält Wache. Sechs Stunden Arbeit liegen vor uns. Fortschritt: {0}%.</AR_Forge_Guarding>
+  <AR_Forge_Guarding>Aragorn übernimmt die Wache. Schmiedefortschritt: {0} %. Noch {1} Spielstunden aktive Arbeit.</AR_Forge_Guarding>
   <AR_Forge_FinishedTitle>Andúril neu geschmiedet</AR_Forge_FinishedTitle>
-  <AR_Forge_FinishedBody>Aus den Bruchstücken Narsils ist Andúril neu erstanden. Aragorn trägt die Klinge, und die eidverpflichteten Geister können nun seinem Ruf folgen. Sammle die Überlebenden und verlasse die goldene Schmiede, solange es noch möglich ist.</AR_Forge_FinishedBody>
+  <AR_Forge_FinishedBody>Andúril wurde neu geschmiedet und Aragorn trägt die Klinge.
+
+FREIGESCHALTET
+Die sechs Klassenprüfungen der Eidverpflichteten. Geister werden erst nach bestandenen Prüfungen beschwörbar.
+
+NÄCHSTER SCHRITT
+Sammle deine Überlebenden und verlasse die Schmiede. Wähle Aragorn und „Nächste Prüfung“, um die Kampagne fortzusetzen.</AR_Forge_FinishedBody>
   <AR_Forge_Failed>Die Neuschmiedung ist gescheitert: {0}. Vielleicht öffnet sich der Weg erneut.</AR_Forge_Failed>
   <AR_Forge_Progress>Andúril: {0}%  |  Welle {1}/7  |  {2}</AR_Forge_Progress>
   <AR_Forge_Running>Schmieden läuft</AR_Forge_Running>
   <AR_Forge_Paused>Pausiert</AR_Forge_Paused>
-  <AR_Forge_GuardTitle>An der Schmiede wachen</AR_Forge_GuardTitle>
-  <AR_Forge_GuardDesc>Führe Aragorn zu seinem Platz vor der Schmiede. Der Schmied der Divine Order schmiedet Andúril neu, während deine Gefährten die Profaned abwehren.</AR_Forge_GuardDesc>
+  <AR_Forge_GuardTitle>Schmiede bewachen</AR_Forge_GuardTitle>
+  <AR_Forge_GuardDesc>Aragorn übernimmt seinen Wachposten vor der Schmiede.
+
+6 Spielstunden aktive Arbeit, 7 Angriffswellen. Verlässt Aragorn seinen Posten, pausieren Schmieden und neue Wellen.</AR_Forge_GuardDesc>
   <AR_Forge_GuardBlocked>Der Platz vor der Schmiede ist blockiert.</AR_Forge_GuardBlocked>
   <AR_Forge_SmithDialogueTitle>Schmied der Divine Order</AR_Forge_SmithDialogueTitle>
-  <AR_Forge_SmithDialogue>Das Feuer ist bereit.
-Stelle Aragorn vor die Schmiede, und ich werde die Klinge neu schmieden.
-Doch wisse: Sobald das Werk beginnt, wird der Feind kommen.</AR_Forge_SmithDialogue>
-  <AR_Forge_SmithBegin>Mit dem Schmieden beginnen</AR_Forge_SmithBegin>
+  <AR_Forge_SmithDialogue>Das Feuer ist bereit. Doch sobald ich die Klinge schmiede, wird der Feind kommen.
+
+DEINE AUFGABE
+Aragorn hält Wache, deine Gefährten wehren 7 Angriffswellen ab. Die Schmiedearbeit dauert 6 Spielstunden. Verlässt Aragorn seinen Posten, pausiert die Arbeit.</AR_Forge_SmithDialogue>
+  <AR_Forge_SmithBegin>Schmieden beginnen</AR_Forge_SmithBegin>
   <AR_Forge_SmithNotYet>Noch nicht</AR_Forge_SmithNotYet>
   <AR_Trial_Title>Ein unerfüllter Eid — Prüfung {0}/13: {1}</AR_Trial_Title>
   <AR_Trial_Description>Unter Stein und Schweigen verweilt einer der Eidbrecher vergangener Tage. Nur Aragorn, Träger Andúrils, kann den Geist bezwingen und ihn erneut an seinen Dienst binden.
@@ -44,12 +79,23 @@ Reise mit Aragorn zur markierten Krypta. Besiege den verfluchten Geist und seine
   <AR_Trial_Encounter>Prüfung {0}/13: Bezwinge den eidverpflichteten Geist und seine Profaned-Wachen.</AR_Trial_Encounter>
   <AR_Trial_Unlocked>Geist befreit: {0} ({1}/13).</AR_Trial_Unlocked>
   <AR_Trial_Failed>Die Prüfung ist verloren. Aragorn muss auf der Kryptenkarte überleben.</AR_Trial_Failed>
-  <AR_Trial_GizmoTitle>Nächste Klassenprüfung entdecken</AR_Trial_GizmoTitle>
-  <AR_Trial_GizmoDesc>Entdecke die nächste der sechs großen Klassenquests. Jede Prüfung schaltet alle Geister ihres Typs auf einmal frei.</AR_Trial_GizmoDesc>
-  <AR_Gizmo_SummonTitle>Eidverpflichtete Geister rufen</AR_Gizmo_SummonTitle>
-  <AR_Gizmo_SummonDesc>Rufe die bereits befreiten Geister. Sie kämpfen an Aragorns Seite, bis du sie zurückrufst.</AR_Gizmo_SummonDesc>
+  <AR_Trial_GizmoTitle>Nächste Prüfung</AR_Trial_GizmoTitle>
+  <AR_Trial_GizmoDesc>Entdecke die nächste der sechs Klassenprüfungen. Nach jeder erfolgreichen Prüfung wird eine ganze Geisterklasse freigeschaltet.</AR_Trial_GizmoDesc>
+  <AR_Gizmo_SummonTitle>Armee beschwören</AR_Gizmo_SummonTitle>
+  <AR_Gizmo_SummonDesc>Rufe alle bisher befreiten Geister an Aragorns Seite.
+
+Freigeschaltete Geister: {0}/13
+Beschwörungsdauer: {1} Spielstunden
+Verbleibende Abklingzeit: {2} Spielstunden
+
+Die Geister verschwinden nach Ablauf der Dauer, bei Aragorns Tod oder durch Rückruf. Die Abklingzeit beträgt 13 Spielstunden ab Beschwörung.</AR_Gizmo_SummonDesc>
   <AR_Gizmo_RecallTitle>Geister zurückrufen</AR_Gizmo_RecallTitle>
-  <AR_Gizmo_RecallDesc>Rufe alle beschworenen Geister zurück, auch jene auf anderen geladenen Karten.</AR_Gizmo_RecallDesc>
+  <AR_Gizmo_RecallDesc>Beende die Beschwörung auf allen geladenen Karten.
+
+Aktive Geister: {0}
+Verbleibende Dauer: {1} Spielstunden
+
+Die laufende Abklingzeit wird nicht zurückgesetzt.</AR_Gizmo_RecallDesc>
   <AR_Gizmo_RecallNone>Es sind keine Geister beschworen.</AR_Gizmo_RecallNone>
   <AR_Gizmo_WhirlTitle>Andúril — Rundumschlag</AR_Gizmo_WhirlTitle>
   <AR_Gizmo_WhirlDesc>Führe einen weiten Rundumschlag mit Andúril gegen nahe Feinde aus. Ein türkisfarbener Schwingbogen macht den Angriff sichtbar.</AR_Gizmo_WhirlDesc>
@@ -61,12 +107,29 @@ Reise mit Aragorn zur markierten Krypta. Besiege den verfluchten Geist und seine
   <AR_Rescue_QuestHint>Unter Aufträge → Verfügbar wartet eine Rettungsquest.</AR_Rescue_QuestHint>
   <AR_KingLightning_DamageReport>Geistersturm: {0}/5 wirksame Treffer, {1} tatsächlich verursachter Schaden.</AR_KingLightning_DamageReport>
   <AR_Mech_QuestTitle>Das Schweigen des Eisens</AR_Mech_QuestTitle>
-  <AR_Mech_QuestDesc>Ein Heer uralter Maschinen bewacht eine vergessene Festung. Aragorn und seine 13 Eidverpflichteten müssen die Mechanoiden besiegen. Belohnung: EMP-Sturm, einstellbarer Schaden und 10 Sekunden Betäubung gegen feindliche Mechanoiden.</AR_Mech_QuestDesc>
+  <AR_Mech_QuestDesc>Ein Heer alter Maschinen bewacht eine vergessene Festung.
+
+DEINE AUFGABE
+Reise zur Festung und besiege ihre Mechanoiden.
+
+BELOHNUNG
+Aragorns EMP-Sturm: einstellbarer Schaden und 10 Sekunden Betäubung gegen feindliche Mechanoiden.</AR_Mech_QuestDesc>
   <AR_Mech_Site>Mechanoidenfestung: Das Schweigen des Eisens</AR_Mech_Site>
   <AR_Mech_ArrivalTitle>Die Maschinenfestung</AR_Mech_ArrivalTitle>
   <AR_Mech_ArrivalBody>Die Festung wurde auf der Weltkarte entdeckt. Besiege ihre Mechanoiden, um den Bann des Königs zu erhalten.</AR_Mech_ArrivalBody>
   <AR_Mech_WinTitle>Der Bann des Königs</AR_Mech_WinTitle>
-  <AR_Mech_WinBody>Die Maschinen schweigen. Aragorn beherrscht nun den EMP-Sturm: 30 Felder Reichweite, 6 Felder Wirkungsradius, einstellbarer Schaden je Mechanoid, 10 Sekunden Betäubung, 60 Sekunden Abklingzeit.</AR_Mech_WinBody>
+  <AR_Mech_WinBody>Die Maschinen schweigen.
+
+FREIGESCHALTET
+EMP-Sturm
+Reichweite: 30 Felder
+Wirkungsradius: 6 Felder
+Betäubung: 10 Sekunden
+Abklingzeit: 60 Sekunden
+Schaden: in den Mod-Einstellungen anpassbar.
+
+NÄCHSTER SCHRITT
+Wähle Aragorn und nutze „EMP-Sturm“ gegen feindliche Mechanoiden.</AR_Mech_WinBody>
   <AR_Mech_Encounter>Mechanoidenfestung: {0} Verteidiger. Besiege sie alle!</AR_Mech_Encounter>
   <AR_Mech_StunTitle>EMP-Sturm</AR_Mech_StunTitle>
   <AR_Mech_StunDesc>Verursacht im Mod-Menü einstellbaren Schaden und betäubt feindliche Mechanoiden 10 Sekunden lang. 30 Felder Reichweite, 6 Felder Wirkungsradius, 60 Sekunden Abklingzeit.</AR_Mech_StunDesc>
@@ -125,7 +188,7 @@ Reise mit Aragorn zur markierten Krypta. Besiege den verfluchten Geist und seine
   <AR_Error_AlreadySummoned>Die Armee der Toten ist bereits beschworen.</AR_Error_AlreadySummoned>
   <AR_Error_SummonCooldown>Beschwörung in {0} Ingame-Stunden wieder möglich.</AR_Error_SummonCooldown>
   <AR_Error_RecallFirst>Rufe zuerst die bereits beschworenen Geister zurück.</AR_Error_RecallFirst>
-  <AR_Msg_Summoned>Armee der Toten: {0} Geister beschworen.</AR_Msg_Summoned>
+  <AR_Msg_Summoned>{0} Geister beschworen. Dauer: {1} Spielstunden.</AR_Msg_Summoned>
   <AR_Msg_Recalled>Die Armee der Toten wurde zurückgerufen.</AR_Msg_Recalled>
   <AR_Error_CompleteForge>Schließe zuerst die Quest zur Neuschmiedung Andúrils ab.</AR_Error_CompleteForge>
   <AR_Error_NeedsAnduril>Aragorn benötigt Andúril.</AR_Error_NeedsAnduril>
@@ -169,13 +232,75 @@ Reise mit Aragorn zur markierten Krypta. Besiege den verfluchten Geist und seine
   <AR_Dev_AndurilFailed>Andúril konnte nach dem Questabschluss nicht ausgerüstet werden.</AR_Dev_AndurilFailed>
   <AR_Class_Site>Prüfung {0}/6: {1}</AR_Class_Site>
   <AR_Class_Title>Die sechs Eide – Prüfung {0}/6: {1}</AR_Class_Title>
-  <AR_Class_ArrivalBody>Klassenprüfung {0}/6: {1}. Reise mit Aragorn zur Festung. Besiege die Profaned und erfülle die jeweilige Prüfung.</AR_Class_ArrivalBody>
-  <AR_Class_Description0>Tief unter dem Berg ruhen drei Krieger, deren Eid gebrochen ward. Vertreibe die Wächter aus ihren Hallen und öffne die drei Gräber in beliebiger Reihenfolge. Bezwinge die Geister, auf dass ihr alter Schwur von Neuem gelte.</AR_Class_Description0>
-  <AR_Class_Description1>Drei verfluchte Schützen bewachen ihre Zinnen, umringt von Profaned-Bogenschützen. Erobere die drei Schützenstellungen und entsiegele jeden ihrer unzerstörbaren Sarkophage. Erst dann verlieren die drei Geister ihren Schutz.</AR_Class_Description1>
-  <AR_Class_Description2>In zwei Seitenkapellen bewachen Fluchkundige uralte Eidsarkophage. Brich die zwei Rituale, auf dass der Blitzsturm verstumme. Im Heiligtum warten zwei Geisterbombardiere auf ihre Erlösung.</AR_Class_Description2>
-  <AR_Class_Description3>In den alten Hallen harren die Ghule der Profaned. Vertreibe sie, betritt allein den Duellring und öffne die beiden Sarkophage einzeln. Im ehrbaren Kampf soll jeder Axtgeist seinen Eid aufs Neue schwören.</AR_Class_Description3>
-  <AR_Class_Description4>Drei Heerscharen der Profaned verteidigen eine verlassene Festung. Überstehe die Angriffswellen, entsiegele die zwei Hauptmannsgräber und bezwinge ihre Hüter. Erst dann mögen ihre Banner ruhen.</AR_Class_Description4>
-  <AR_Class_Description5>Ein vergessener König harrt seines Schwures. Besiege seine Leibgarde und öffne den einzigen königlichen Sarkophag. Überstehe drei weitere Anstürme unter immer stärkeren Blitzen, ehe du dem König selbst gegenübertrittst.</AR_Class_Description5>
+  <AR_Class_ArrivalBody>Klassenprüfung {0}/6: {1}.
+Reise mit Aragorn zur markierten Festung.</AR_Class_ArrivalBody>
+  <AR_Class_Description0>Drei Krieger warten auf die Erneuerung ihres Eides.
+
+DEINE AUFGABEN
+1. Besiege alle Profaned-Wachen in der Krypta.
+2. Wähle einen Kolonisten nahe einem Grab (maximal 3 Felder) und nutze „Grab öffnen“. Öffne alle drei Gräber in beliebiger Reihenfolge.
+3. Bezwinge die drei Schwertgeister.
+
+BELOHNUNG
+3 Schwertgeister.</AR_Class_Description0>
+  <AR_Class_Description1>Drei verfluchte Schützen bewachen ihre Zinnen.
+
+DEINE AUFGABEN
+1. Besiege die Wachen der drei Schützenstellungen.
+2. Entsiegele jeden Sarkophag mit einem Kolonisten in maximal 3 Feldern Entfernung.
+3. Besiege die drei Geisterbogenschützen.
+
+WICHTIG
+Jeder Schütze verliert seinen Schutz erst durch sein eigenes Siegel.
+
+BELOHNUNG
+3 Geisterbogenschützen.</AR_Class_Description1>
+  <AR_Class_Description2>Zwei Rituale halten die Geisterbombardiere unter ihrem Bann.
+
+DEINE AUFGABEN
+1. Besiege die Magier in den beiden Seitenkapellen.
+2. Entsiegele beide Sarkophage aus maximal 3 Feldern Entfernung.
+3. Bezwinge die beiden Geisterbombardiere und verbleibende Wächter.
+
+WICHTIG
+Erst beide gelösten Siegel beenden den Blitzsturm und den Ritualschutz.
+
+BELOHNUNG
+2 Geisterbombardiere.</AR_Class_Description2>
+  <AR_Class_Description3>Zwei Axtgeister fordern einen ehrbaren Kampf.
+
+DEINE AUFGABEN
+1. Besiege alle Profaned-Ghule.
+2. Schicke genau einen Kolonisten in den Duellring, nahe einem Sarkophag, und fordere den Axtgeist heraus.
+3. Gewinne beide Einzelduelle nacheinander. Ein anderer Kolonist darf einen gefallenen Herausforderer ersetzen.
+
+BELOHNUNG
+2 Axtgeister.</AR_Class_Description3>
+  <AR_Class_Description4>Die Banner der Profaned verteidigen eine verlassene Festung.
+
+DEINE AUFGABEN
+1. Besiege alle drei Angriffswellen.
+2. Entsiegele die zwei Hauptmannsgräber im inneren Hof.
+3. Bezwinge beide Hauptleute.
+
+WICHTIG
+Jeder Hauptmann wird erst nach dem Lösen seines eigenen Siegels verwundbar.
+
+BELOHNUNG
+2 Geisterhauptleute.</AR_Class_Description4>
+  <AR_Class_Description5>Ein vergessener König harrt seines Schwures.
+
+DEINE AUFGABEN
+1. Besiege die königliche Leibgarde.
+2. Entsiegele den königlichen Sarkophag.
+3. Besiege drei weitere Elitewellen.
+4. Bezwinge den König im Blitzsturm.
+
+WICHTIG
+Der König bleibt bis zum Ende der drei Elitewellen geschützt.
+
+BELOHNUNG
+Der König der Toten.</AR_Class_Description5>
   <AR_Class_Encounter>Klassenprüfung {0}/6 hat begonnen. Achtung: Jede Klasse hat ein eigenes Missionsziel.</AR_Class_Encounter>
   <AR_Class_OpenGrave>Versiegeltes Grab öffnen</AR_Class_OpenGrave>
   <AR_Class_OpenGraveDesc>Besiege zuerst alle Profaned-Wachen. Stelle dann einen Kolonisten höchstens drei Felder neben EIN beliebiges ungeöffnetes Grab, wähle den Kolonisten aus und nutze diesen Befehl. Die Reihenfolge ist frei.</AR_Class_OpenGraveDesc>
@@ -192,7 +317,7 @@ Reise mit Aragorn zur markierten Krypta. Besiege den verfluchten Geist und seine
   <AR_Class_KingShieldBroken>Alle drei Siegel sind gebrochen! Der König ist jetzt verwundbar.</AR_Class_KingShieldBroken>
   <AR_Class_SealsLeft>Eidsiegel zerbrochen. Noch {0} aktiv.</AR_Class_SealsLeft>
   <AR_Class_DuelRound>Einzelduell {0}/2 beginnt!</AR_Class_DuelRound>
-  <AR_Class_DuelWon>Einzelduell {0}/2 gewonnen. Der nächste Axtgeist wartet.</AR_Class_DuelWon>
+  <AR_Class_DuelWon>Einzelduell {0}/2 gewonnen. Fordere den nächsten Axtgeist heraus.</AR_Class_DuelWon>
   <AR_Class_DuelNeedChampion>Der Herausforderer ist gefallen. Wähle einen neuen Kolonisten für das Duell.</AR_Class_DuelNeedChampion>
   <AR_Class_WaveArrives>Angriffswelle {0}/3: Neue Profaned stürmen die Festung!</AR_Class_WaveArrives>
   <AR_Class_Completed>Klassenprüfung {0}/6 bestanden! Insgesamt {1}/13 Geister freigeschaltet.</AR_Class_Completed>
@@ -207,18 +332,38 @@ Reise mit Aragorn zur markierten Krypta. Besiege den verfluchten Geist und seine
   <AR_Class_Title5>Der letzte Eid</AR_Class_Title5>
   <AR_Class_OpenGraveProgress>Grab öffnen ({0}/3 geöffnet)</AR_Class_OpenGraveProgress>
   <AR_Class_GraveGuideTitle>Die drei Gräber des Eides</AR_Class_GraveGuideTitle>
-  <AR_Class_GraveGuideBody>In der östlichen Grabkammer liegen drei versiegelte Sarkophage. Besiege zuerst die Profaned-Wächter in der gesamten Krypta. Stelle dann einen Kolonisten höchstens drei Felder neben EIN beliebiges ungeöffnetes Grab, wähle ihn aus und klicke auf „Grab öffnen“. Du kannst die Gräber in beliebiger Reihenfolge öffnen.</AR_Class_GraveGuideBody>
+  <AR_Class_GraveGuideBody>Drei Sarkophage liegen in der östlichen Grabkammer.
+
+1. Besiege alle Profaned-Wächter der Krypta.
+2. Wähle einen Kolonisten in höchstens 3 Feldern Entfernung zu einem Grab.
+3. Klicke auf „Grab öffnen“. Wiederhole dies bei den anderen Gräbern in beliebiger Reihenfolge.</AR_Class_GraveGuideBody>
   <AR_Class_GravesReadyTitle>Die Wächter sind gefallen</AR_Class_GravesReadyTitle>
-  <AR_Class_GravesReadyBody>Alle Profaned-Wachen sind besiegt. Du kannst jetzt jedes der drei Gräber zuerst öffnen. Gehe mit einem Kolonisten dicht an einen Sarkophag, wähle den Kolonisten aus und klicke auf „Grab öffnen“. Diese Meldung markiert beispielhaft eines der drei Gräber.</AR_Class_GravesReadyBody>
+  <AR_Class_GravesReadyBody>Alle Profaned-Wachen sind besiegt.
+
+NÄCHSTER SCHRITT
+Wähle einen Kolonisten neben einem der drei Gräber (maximal 3 Felder) und klicke auf „Grab öffnen“. Die Reihenfolge ist frei.</AR_Class_GravesReadyBody>
   <AR_Bombardier_GuideTitle>Die zwei Feuer des Fluchs</AR_Bombardier_GuideTitle>
-  <AR_Bombardier_GuideBody>Die Ritualkrypta besitzt zwei Seitenkapellen, eine im Westen und eine im Osten. Je ein unzerstörbarer Sarkophag bindet dort die Macht des Fluchs. Solange sie versiegelt sind, schützen sie die Geisterbombardiere und rufen Blitze hervor. Vertreibe die Magier, stelle einen Kolonisten höchstens drei Felder neben einen Sarkophag und wähle „Eidsarg entsiegeln“. Beide Reihenfolgen sind möglich; die Särge bleiben erhalten.</AR_Bombardier_GuideBody>
+  <AR_Bombardier_GuideBody>Zwei Seitenkapellen (Westen und Osten) halten den Blitzsturm aufrecht.
+
+DEINE AUFGABEN
+1. Vertreibe die Magier.
+2. Wähle einen Kolonisten höchstens 3 Felder neben einem Sarkophag.
+3. Klicke auf „Eidsarg entsiegeln“ und wiederhole dies in der anderen Kapelle.
+
+Erst danach endet der Blitzsturm und die Bombardiere werden verwundbar.</AR_Bombardier_GuideBody>
   <AR_Bombardier_SealGizmoDesc>In den beiden Magierkapellen stehen unzerstörbare Eidsarkophage. Gehe mit dem ausgewählten Kolonisten bis auf drei Felder an einen davon heran. Entsiegele beide, um den Blitzsturm zu beenden und die Bombardiere verwundbar zu machen.</AR_Bombardier_SealGizmoDesc>
   <AR_Bombardier_OneSealTitle>Das erste Feuer ist erloschen</AR_Bombardier_OneSealTitle>
   <AR_Bombardier_OneSealBody>Der erste Sarkophag ist entsiegelt. Die Blitze werden schwächer. Begib dich zur anderen Kapelle und löse auch deren Bann.</AR_Bombardier_OneSealBody>
   <AR_Bombardier_SealsBrokenTitle>Die Magie des Rituals zerfällt</AR_Bombardier_SealsBrokenTitle>
   <AR_Bombardier_SealsBrokenBody>Beide Sarkophage sind entsiegelt und stehen unversehrt. Der Blitzsturm endet, die zwei Geisterbombardiere im nördlichen Heiligtum sind nun verwundbar. Bezwinge sie und die letzten Wächter.</AR_Bombardier_SealsBrokenBody>
   <AR_OathGraves_GuideTitle>Die unzerbrechlichen Eidsärge</AR_OathGraves_GuideTitle>
-  <AR_OathGraves_GuideBody>Prüfung {1}/6: In dieser Festung stehen {0} magisch geschützte Sarkophage. Sie können weder durch Blitze, Bomben noch durch Waffen zerstört werden. Besiege die jeweiligen Wächter, gehe mit einem Kolonisten höchstens drei Felder an einen noch versiegelten Sarg, wähle ihn aus und betätige „Eidsarg entsiegeln“. Der Sarkophag bleibt stehen; nur sein Fluch wird gelöst.</AR_OathGraves_GuideBody>
+  <AR_OathGraves_GuideBody>Klassenprüfung {1}/6: {0} magisch geschützte Sarkophage.
+
+SO LÖST DU EIN SIEGEL
+Besiege die zuständigen Wachen. Wähle einen Kolonisten höchstens 3 Felder neben einem versiegelten Sarkophag und klicke auf „Eidsarg entsiegeln“. Beim Axtduell gelten die eigenen Duellregeln.
+
+WICHTIG
+Die Sarkophage bleiben stehen. Waffen, Bomben und Blitze können sie nicht zerstören.</AR_OathGraves_GuideBody>
   <AR_OathGraves_OpenProgress>Eidsarg entsiegeln ({0}/{1})</AR_OathGraves_OpenProgress>
   <AR_OathGraves_OpenDescription>Wähle einen Kolonisten nahe einem versiegelten Sarkophag. Nur dessen Ritual wird ausgelöst; der Sarg bleibt stehen und ist unzerstörbar. Andere Gräber können separat geöffnet werden.</AR_OathGraves_OpenDescription>
   <AR_OathGraves_DuelDescription>Vertreibe erst alle Ghule. Schicke genau einen Kolonisten neben einen der zwei Sarkophage im inneren Duellring und fordere den zugehörigen Axtgeist heraus. Nur dieser Kolonist darf kämpfen.</AR_OathGraves_DuelDescription>
@@ -227,7 +372,11 @@ Reise mit Aragorn zur markierten Krypta. Besiege den verfluchten Geist und seine
   <AR_OathGraves_CaptainsWait>Die drei Angriffswellen müssen zuerst vollständig besiegt werden.</AR_OathGraves_CaptainsWait>
   <AR_OathGraves_RoyalGuards>Zuerst die königliche Profaned-Leibgarde besiegen.</AR_OathGraves_RoyalGuards>
   <AR_OathGraves_ArcherFreedTitle>Der Schwur des Schützen erwacht</AR_OathGraves_ArcherFreedTitle>
-  <AR_OathGraves_ArcherFreedBody>Der Sarkophag {0}/3 ist entsiegelt. Sein Geisterbogenschütze kann jetzt besiegt und erlöst werden. Zwei andere Schützenstellungen bleiben zu erobern.</AR_OathGraves_ArcherFreedBody>
+  <AR_OathGraves_ArcherFreedBody>Sarkophag {0} ist entsiegelt. Der zugehörige Geisterbogenschütze ist jetzt verwundbar.
+
+Noch versiegelte Sarkophage: {1}/3.
+
+Besiege alle drei Geister und öffne alle verbleibenden Sarkophage.</AR_OathGraves_ArcherFreedBody>
   <AR_OathGraves_CaptainAwakesTitle>Ein Hauptmann legt den Eid ab</AR_OathGraves_CaptainAwakesTitle>
   <AR_OathGraves_CaptainAwakesBody>Der Sarkophag {0}/2 ist entsiegelt. Der zugehörige Hauptmann ist nun verwundbar. Beide Hauptleute müssen bezwungen werden.</AR_OathGraves_CaptainAwakesBody>
   <AR_OathGraves_CaptainsReadyTitle>Die Banner der Verdammten sinken</AR_OathGraves_CaptainsReadyTitle>
@@ -241,7 +390,15 @@ Reise mit Aragorn zur markierten Krypta. Besiege den verfluchten Geist und seine
   <AR_OathGraves_Sealed>Versiegelt</AR_OathGraves_Sealed>
   <AR_OathGraves_Indestructible>Unzerstörbarer Eidsarkophag</AR_OathGraves_Indestructible>
   <AR_Rescue_MoatTitle>Das Wassergefängnis der Profaned</AR_Rescue_MoatTitle>
-  <AR_Rescue_MoatBody>Die Festung ist von Tiefwasser umgeben. Am Südufer steht die Brückenbaustelle. Bringe 500 Holz mit, lade es im Umkreis von 5 Feldern ab und schicke einen Kolonisten zur Baustelle. Rechtsklick: Brücke bauen. Nach vier Spielstunden Arbeit bei normaler Baugeschwindigkeit ist der Übergang fertig.</AR_Rescue_MoatBody>
+  <AR_Rescue_MoatBody>Die Festung ist von Tiefwasser umgeben.
+
+SO BAUST DU DIE BRÜCKE
+1. Lade 500 Holz innerhalb von 5 Feldern um die Baustelle am Südufer ab.
+2. Wähle einen Kolonisten und klicke mit der rechten Maustaste auf die Baustelle.
+3. Wähle „Brücke bauen / fortsetzen“. Bei normaler Baugeschwindigkeit dauert die Arbeit 4 Spielstunden.
+
+NÄCHSTER SCHRITT
+Überquere die Brücke und befreie Aragorn.</AR_Rescue_MoatBody>
   <AR_Rescue_PrepareCrossing>Holzbrücke bauen</AR_Rescue_PrepareCrossing>
   <AR_Rescue_PrepareCrossingDesc>Am Südufer stehen Bauhinweise. 500 Holz dort ablegen und mit 4 Spielstunden Arbeit die Brücke errichten.</AR_Rescue_PrepareCrossingDesc>
   <AR_Rescue_GoToSouthBank>Gehe mit diesem Kolonisten zum südlichen Ufer des Wassergrabens (bei der markierten Stelle).</AR_Rescue_GoToSouthBank>
@@ -253,4 +410,10 @@ Reise mit Aragorn zur markierten Krypta. Besiege den verfluchten Geist und seine
   <AR_Bridge_Instructions>500 Holz im Umkreis von 5 Feldern ablegen (auch von Packtieren entladen). Kolonisten auswählen und Rechtsklick auf diese Baustelle: Brücke bauen. Arbeitszeit: 4 Spielstunden bei 100 % Baugeschwindigkeit. Arbeit kann fortgesetzt werden.</AR_Bridge_Instructions>
   <AR_Bridge_Build>Brücke bauen / fortsetzen</AR_Bridge_Build>
   <AR_Bridge_NeedWood>Lege zuerst 500 nicht verbotenes, erreichbares Holz im Umkreis von 5 Feldern um die Baustelle ab.</AR_Bridge_NeedWood>
+  <AR_Msg_SummonExpired>Die Beschwörungsdauer ist abgelaufen. Die Geister ziehen sich zurück.</AR_Msg_SummonExpired>
+  <AR_Msg_SummonerLost>Aragorn ist gefallen. Die Geister kehren in die Schatten zurück.</AR_Msg_SummonerLost>
+  <AR_Class_DuelReplacement>Der neue Herausforderer übernimmt das laufende Duell.</AR_Class_DuelReplacement>
+  <AR_Class_DuelFinalWon>Einzelduell {0}/2 gewonnen. Beide Axtgeister sind bezwungen.</AR_Class_DuelFinalWon>
+  <AR_Error_ForgeJobMissing>Die Schmiedeaktion konnte nicht geladen werden. Prüfe die Mod-Installation und Player.log.</AR_Error_ForgeJobMissing>
+  <AR_UI_Chronicle>Die Chronik der Eide</AR_UI_Chronicle>
 </LanguageData>

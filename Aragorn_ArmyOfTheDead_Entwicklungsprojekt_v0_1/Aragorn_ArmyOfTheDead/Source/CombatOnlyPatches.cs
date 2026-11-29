@@ -391,7 +391,7 @@ namespace AragornArmy
             Command_Action recall = new Command_Action {
                 defaultLabel = AragornText.T("AR_Gizmo_RecallTitle"),
                         icon = Icon("RecallGhosts"),
-                defaultDesc = AragornText.T("AR_Gizmo_RecallDesc"),
+                defaultDesc = AragornText.F("AR_Gizmo_RecallDesc", game.ActiveSpiritCount, (game.SummonDurationRemaining / 2500f).ToString("0.0")),
                 action = () => game.RecallAll()
             };
             if (!game.HasSummonedGhosts) recall.Disable(AragornText.T("AR_Gizmo_RecallNone"));
@@ -414,7 +414,7 @@ namespace AragornArmy
             AragornCooldownCommand summon = new AragornCooldownCommand {
                 defaultLabel = AragornText.T("AR_Gizmo_SummonTitle"),
                 icon = Icon("SummonGhosts"),
-                defaultDesc = AragornText.T("AR_Gizmo_SummonDesc"),
+                defaultDesc = AragornText.F("AR_Gizmo_SummonDesc", game.Unlocked, AragornMod.Config.summonHours, (game.SummonCooldownRemaining / 2500f).ToString("0.0")),
                 action = () => game.Summon(pawn),
                 RemainingTicks = () => game.SummonCooldownRemaining
             };

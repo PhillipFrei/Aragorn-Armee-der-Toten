@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ModMetaData>
-  <name>Aragorn – Armee der Toten (v0.39.9-dev3)</name>
+  <name>Aragorn – Armee der Toten (v0.39.9-dev4)</name>
   <author>Aragorn Mod Project</author>
   <packageId>aragorn.armyofthedead</packageId>
   <description>DEUTSCH — Aragorn – Armee der Toten
@@ -10,6 +10,8 @@ Rette Aragorn, schmiede Andúril neu und befreie 13 Geisterkrieger in einer zusa
 ENGLISH — Aragorn – Army of the Dead
 
 Rescue Aragorn, reforge Andúril, and release 13 spectral warriors in a connected quest campaign. Summon an army across six classes and wield the King's Command, devastating lightning strikes, Andúril's sweeping attack, and Aragorn's EMP Storm. Adjust quest difficulty and abilities in the mod settings. All spirits and spawned Profaned quest enemies receive a visible armor Hediff adding 1000 percentage points of natural armor.
+
+v0.39.9-dev4: Chronicle UI foundation; structured mission objectives, localized dynamic spirit and duel feedback, forge guidance and ability tooltips. Native letters and quest navigation retained. Development test build.
 
 v0.39.9-dev3: Shared abstract race and PawnKind definitions for all thirteen spirits, unchanged concrete IDs and role stats. Scope Scourge Knight aura suppression to mission combatants; preserve original equipment and shared switchable armor. Restored Anduril graphic from v0.26 design. Development test build.
 

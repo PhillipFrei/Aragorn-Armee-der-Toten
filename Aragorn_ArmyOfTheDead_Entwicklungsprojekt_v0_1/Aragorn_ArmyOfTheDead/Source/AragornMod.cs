@@ -15,7 +15,7 @@ namespace AragornArmy
             var harmony = new Harmony("aragorn.armyofthedead.patch");
             harmony.PatchAll();
             GhostDefinitions.InstallQuestAuraPatch(harmony);
-            Log.Message("[Aragorn] v0.39.9-dev3 loaded (shared spirit base; scoped quest aura suppression).");
+            Log.Message("[Aragorn] v0.39.9-dev4 loaded (Chronicle UI, mission guidance and dynamic feedback).");
         }
 
         public override string SettingsCategory() => AragornText.T("AR_Mod_Name");
@@ -63,13 +63,13 @@ namespace AragornArmy
                 ls.Label(AragornText.T("AR_Settings_SectionDev"));
                 var rescue = Current.Game?.GetComponent<AragornRescueGame>();
                 if (ls.ButtonText(AragornText.T("AR_Settings_OfferRescue")))
-                    Messages.Message(rescue == null
+                    AragornNotificationUI.Message(rescue == null
                         ? AragornText.T("AR_Settings_NoQuestComponent")
                         : rescue.ForceOfferQuest(), MessageTypeDefOf.NeutralEvent);
                 var forge = Current.Game?.GetComponent<AragornForgeGame>();
                 if (forge != null && forge.Completed &&
                     ls.ButtonText(AragornText.T("AR_Settings_RetryForge")))
-                    Messages.Message(forge.RestartForTesting(), MessageTypeDefOf.NeutralEvent);
+                    AragornNotificationUI.Message(forge.RestartForTesting(), MessageTypeDefOf.NeutralEvent);
             }
             ls.End();
         }

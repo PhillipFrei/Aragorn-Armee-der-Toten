@@ -304,7 +304,7 @@ namespace AragornArmy
             if (siegeStartTick < 0)
             {
                 siegeStartTick = now;
-                Messages.Message(AragornText.T("AR_Forge_SiegeStart"),
+                AragornNotificationUI.Message(AragornText.T("AR_Forge_SiegeStart"),
                     forge, MessageTypeDefOf.ThreatBig);
             }
             while (waves < TotalWaves && progress >= waves * WaveIntervalTicks)
@@ -342,7 +342,7 @@ namespace AragornArmy
                 site = found;
                 QuestPart_AragornRescueTarget target = quest.GetFirstPartOfType<QuestPart_AragornRescueTarget>();
                 if (target != null) target.site = found;
-                Find.LetterStack.ReceiveLetter(
+                AragornNotificationUI.Letter(
                     AragornText.T("AR_Forge_ArrivalTitle"),
                     AragornText.T("AR_Forge_ArrivalBody"),
                     LetterDefOf.NeutralEvent, found);
@@ -443,7 +443,7 @@ namespace AragornArmy
                     smith.jobs.StartJob(JobMaker.MakeJob(smithJob, forge, SmithStandCell),
                         JobCondition.InterruptForced);
                 built = true;
-                Messages.Message(AragornText.T("AR_Forge_Ready"),
+                AragornNotificationUI.Message(AragornText.T("AR_Forge_Ready"),
                     forge, MessageTypeDefOf.PositiveEvent);
                 Log.Message("[Aragorn] Golden forge site generated, Divine Order smith at " + smithCell);
             }
@@ -479,7 +479,7 @@ namespace AragornArmy
                     new LordJob_AragornSiegeNoRetreat(),
                     map, attackers);
                 // Messages never forcibly pause combat like ThreatBig letters.
-                Messages.Message(
+                AragornNotificationUI.Message(
                     AragornText.F("AR_Forge_Wave", index + 1, attackers.Count, ProgressPercent),
                     forge, MessageTypeDefOf.ThreatBig);
                 Log.Message("[Aragorn] Forge assault wave " + (index + 1) +
@@ -508,7 +508,7 @@ namespace AragornArmy
             divine.TryAffectGoodwillWith(Faction.OfPlayer, -20, canSendMessage: true,
                 canSendHostilityLetter: true, reason: HistoryEventDefOf.AttackedBuilding,
                 lookTarget: property);
-            Messages.Message(AragornText.T("AR_Msg_ForgeSacrilege"), property,
+            AragornNotificationUI.Message(AragornText.T("AR_Msg_ForgeSacrilege"), property,
                 MessageTypeDefOf.NegativeEvent);
             Log.Warning("[Aragorn] Divine Order golden property attacked by player: " + property);
         }
@@ -543,7 +543,7 @@ namespace AragornArmy
                 return;
             }
             Find.WindowStack.Add(new Dialog_MessageBox(
-                AragornText.T("AR_Forge_SmithDialogue"),
+                AragornNotificationUI.FormatBody(AragornText.T("AR_Forge_SmithDialogue")),
                 AragornText.T("AR_Forge_SmithBegin"),
                 () => StartGuarding(pawn),
                 AragornText.T("AR_Forge_SmithNotYet"),
@@ -556,12 +556,12 @@ namespace AragornArmy
             if (!CanWaitAtForge(pawn, out string reason))
             { AragornGame.Reject(reason); return; }
             JobDef jobDef = DefDatabase<JobDef>.GetNamedSilentFail("AR_WaitForAnduril");
-            if (jobDef == null) { AragornGame.Reject("AR_WaitForAnduril JobDef fehlt."); return; }
+            if (jobDef == null) { AragornGame.Reject(AragornText.T("AR_Error_ForgeJobMissing")); return; }
             aragorn = pawn;
             if (pawn.drafter != null && pawn.drafter.Drafted) pawn.drafter.Drafted = false;
             pawn.jobs.StartJob(JobMaker.MakeJob(jobDef, forge, AragornStandCell),
                 JobCondition.InterruptForced);
-            Messages.Message(AragornText.F("AR_Forge_Guarding", ProgressPercent),
+            AragornNotificationUI.Message(AragornText.F("AR_Forge_Guarding", ProgressPercent, (Math.Max(0, ForgeTicksRequired - progress) / 2500f).ToString("0.0")),
                 pawn, MessageTypeDefOf.PositiveEvent);
         }
 
@@ -573,7 +573,7 @@ namespace AragornArmy
             completed = true;
             if (quest != null && !quest.Historical)
                 quest.End(QuestEndOutcome.Success, sendLetter: true);
-            Find.LetterStack.ReceiveLetter(AragornText.T("AR_Forge_FinishedTitle"),
+            AragornNotificationUI.Letter(AragornText.T("AR_Forge_FinishedTitle"),
                 AragornText.T("AR_Forge_FinishedBody"),
                 LetterDefOf.PositiveEvent, aragorn);
             Log.Message("[Aragorn] Anduril reforged successfully; ghost trials unlocked.");
@@ -584,7 +584,7 @@ namespace AragornArmy
             Log.Warning("[Aragorn] Anduril quest failed: " + reason);
             if (quest != null && !quest.Historical)
                 quest.End(QuestEndOutcome.Fail, sendLetter: true);
-            Messages.Message(AragornText.F("AR_Forge_Failed", reason),
+            AragornNotificationUI.Message(AragornText.F("AR_Forge_Failed", reason),
                 MessageTypeDefOf.NegativeEvent);
             quest = null;
             site = null;

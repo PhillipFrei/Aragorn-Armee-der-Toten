@@ -164,7 +164,7 @@ namespace AragornArmy
                 if (rescueQuest.State == QuestState.NotYetAccepted)
                 {
                     QuestUtility.SendLetterQuestAvailable(rescueQuest);
-                    Messages.Message(AragornText.T("AR_Msg_RescueAvailable"),
+                    AragornNotificationUI.Message(AragornText.T("AR_Msg_RescueAvailable"),
                         MessageTypeDefOf.PositiveEvent);
                 }
                 rescueOfferLetterSent = true;
@@ -243,7 +243,7 @@ namespace AragornArmy
             moatCrossingPrepared = false;
             moatExteriorVisibilityUpdated = false;
             nextRetryTick = Find.TickManager.TicksGame + 600;
-            Messages.Message(AragornText.T("AR_Msg_RescueAborted"),
+            AragornNotificationUI.Message(AragornText.T("AR_Msg_RescueAborted"),
                 MessageTypeDefOf.NeutralEvent);
         }
 
@@ -306,7 +306,7 @@ namespace AragornArmy
                 siteCreated = true;
                 var link = rescueQuest.GetFirstPartOfType<QuestPart_AragornRescueTarget>();
                 if (link != null) link.site = created;
-                Find.LetterStack.ReceiveLetter(AragornText.T("AR_Rescue_ArrivalTitle"),
+                AragornNotificationUI.Letter(AragornText.T("AR_Rescue_ArrivalTitle"),
                     AragornText.T("AR_Rescue_ArrivalBody"),
                     LetterDefOf.NeutralEvent, created);
                 Log.Message("[Aragorn] Rettungsort auf Weltkarte erstellt: " + tile);
@@ -464,9 +464,9 @@ namespace AragornArmy
                 Log.Message("[Aragorn] Rescue map stage 4: " +
                     guards.Count + " Profaned bowmen/skeletons spawned.");
                 encounterCreated = true;
-                Messages.Message(AragornText.F("AR_Rescue_Encounter", guards.Count),
+                AragornNotificationUI.Message(AragornText.F("AR_Rescue_Encounter", guards.Count),
                     prisoner, MessageTypeDefOf.ThreatBig);
-                Find.LetterStack.ReceiveLetter(
+                AragornNotificationUI.Letter(
                     AragornText.T("AR_Rescue_MoatTitle"),
                     AragornText.T("AR_Rescue_MoatBody"),
                     LetterDefOf.NeutralEvent,
@@ -532,7 +532,7 @@ namespace AragornArmy
                     throw new InvalidOperationException(
                         "The rescue crossing did not become walkable.");
                 moatCrossingPrepared = true;
-                Find.LetterStack.ReceiveLetter(
+                AragornNotificationUI.Letter(
                     AragornText.T("AR_Rescue_CrossingReadyTitle"),
                     AragornText.T("AR_Rescue_CrossingReadyBody"),
                     LetterDefOf.PositiveEvent,
@@ -541,7 +541,7 @@ namespace AragornArmy
             catch (Exception ex)
             {
                 Log.Error("[Aragorn] Rescue crossing could not be prepared: " + ex);
-                Messages.Message(AragornText.T("AR_Rescue_CrossingFailed"),
+                AragornNotificationUI.Message(AragornText.T("AR_Rescue_CrossingFailed"),
                     pawn, MessageTypeDefOf.RejectInput);
             }
         }
@@ -567,7 +567,7 @@ namespace AragornArmy
                 if (anesthetic != null) captive.health.RemoveHediff(anesthetic);
                 captive.SetFaction(Faction.OfPlayer);
                 Finish(QuestEndOutcome.Success);
-                Messages.Message(AragornText.T("AR_Rescue_Success"),
+                AragornNotificationUI.Message(AragornText.T("AR_Rescue_Success"),
                     captive, MessageTypeDefOf.PositiveEvent);
             }
             catch (Exception ex)

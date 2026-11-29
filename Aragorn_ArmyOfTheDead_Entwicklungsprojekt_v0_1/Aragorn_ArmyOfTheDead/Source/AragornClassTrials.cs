@@ -385,7 +385,7 @@ namespace AragornArmy
                 if (cls == 0 && !trialGraveGuidanceShown)
                 {
                     Thing target = trialMarkers.FirstOrDefault(t => t != null && t.Spawned);
-                    Find.LetterStack.ReceiveLetter(AragornText.T("AR_Class_GraveGuideTitle"),
+                    AragornNotificationUI.Letter(AragornText.T("AR_Class_GraveGuideTitle"),
                         AragornText.T("AR_Class_GraveGuideBody"),
                         LetterDefOf.NeutralEvent, target);
                     trialGraveGuidanceShown = true;
@@ -393,21 +393,21 @@ namespace AragornArmy
                 if (cls == 2)
                 {
                     Thing firstSeal = trialMarkers.FirstOrDefault(t => t != null && t.Spawned);
-                    Find.LetterStack.ReceiveLetter(
+                    AragornNotificationUI.Letter(
                         AragornText.T("AR_Bombardier_GuideTitle"),
                         AragornText.T("AR_Bombardier_GuideBody"),
                         LetterDefOf.NeutralEvent, firstSeal);
                 }
                 if (cls != 0 && !trialSarcophagusGuideShown)
                 {
-                    Find.LetterStack.ReceiveLetter(
+                    AragornNotificationUI.Letter(
                         AragornText.T("AR_OathGraves_GuideTitle"),
                         AragornText.F("AR_OathGraves_GuideBody",
                             expectedMarkers, cls + 1),
                         LetterDefOf.NeutralEvent, trialMarkers[0]);
                     trialSarcophagusGuideShown = true;
                 }
-                Messages.Message(AragornText.F("AR_Class_Encounter", cls + 1),
+                AragornNotificationUI.Message(AragornText.F("AR_Class_Encounter", cls + 1),
                     MessageTypeDefOf.ThreatBig);
                 Log.Message("[Aragorn] Class trial " + (cls + 1) +
                     "/6: " + trialGhosts.Count + " ghosts, " + trialGuards.Count +
@@ -553,7 +553,7 @@ namespace AragornArmy
             {
                 FleckMaker.ThrowDustPuffThick(candidate.grave.DrawPos, trialMap,
                     2.4f, new Color(.15f, .9f, .75f));
-                Messages.Message(AragornText.F("AR_Class_GraveAwakes", trialGravesOpened),
+                AragornNotificationUI.Message(AragornText.F("AR_Class_GraveAwakes", trialGravesOpened),
                     pawn, MessageTypeDefOf.ThreatBig);
             }
         }
@@ -581,7 +581,7 @@ namespace AragornArmy
                 {
                     trialNextMagicTick = int.MaxValue;
                     Pawn spirit = trialGhosts.FirstOrDefault(p => p != null && p.Spawned);
-                    Find.LetterStack.ReceiveLetter(
+                    AragornNotificationUI.Letter(
                         AragornText.T("AR_Bombardier_SealsBrokenTitle"),
                         AragornText.T("AR_Bombardier_SealsBrokenBody"),
                         LetterDefOf.PositiveEvent, spirit);
@@ -591,7 +591,7 @@ namespace AragornArmy
                     trialNextMagicTick = Ticks + 780;
                     Thing remaining = SealedSarcophagi().Select(x => x.grave)
                         .FirstOrDefault();
-                    Find.LetterStack.ReceiveLetter(
+                    AragornNotificationUI.Letter(
                         AragornText.T("AR_Bombardier_OneSealTitle"),
                         AragornText.T("AR_Bombardier_OneSealBody"),
                         LetterDefOf.NeutralEvent, remaining);
@@ -604,25 +604,25 @@ namespace AragornArmy
                     trialKingPhase = 1;
                     trialKingPhaseTick = Ticks + 300;
                     trialNextMagicTick = Ticks + 220;
-                    Find.LetterStack.ReceiveLetter(
+                    AragornNotificationUI.Letter(
                         AragornText.T("AR_OathGraves_KingAwakesTitle"),
                         AragornText.T("AR_OathGraves_KingAwakesBody"),
                         LetterDefOf.ThreatBig, trialBoss);
                 }
                 else if (RemainingMarkers == 0)
-                    Messages.Message(AragornText.T("AR_Class_KingShieldBroken"),
+                    AragornNotificationUI.Message(AragornText.T("AR_Class_KingShieldBroken"),
                         pawn, MessageTypeDefOf.PositiveEvent);
             }
             else if (cls == 1)
             {
-                Find.LetterStack.ReceiveLetter(
+                AragornNotificationUI.Letter(
                     AragornText.T("AR_OathGraves_ArcherFreedTitle"),
-                    AragornText.F("AR_OathGraves_ArcherFreedBody", target.index + 1),
+                    AragornText.F("AR_OathGraves_ArcherFreedBody", target.index + 1, RemainingMarkers),
                     LetterDefOf.ThreatBig, SpiritForSeal(target.index) ?? pawn);
             }
             else if (cls == 4)
             {
-                Find.LetterStack.ReceiveLetter(
+                AragornNotificationUI.Letter(
                     AragornText.T("AR_OathGraves_CaptainAwakesTitle"),
                     AragornText.F("AR_OathGraves_CaptainAwakesBody", target.index + 1),
                     LetterDefOf.ThreatBig, SpiritForSeal(target.index) ?? pawn);
@@ -648,7 +648,7 @@ namespace AragornArmy
                 if (trialDuelChampion != null && trialDuelChampion.Spawned &&
                     !trialDuelChampion.Dead && !trialDuelChampion.Downed) return;
                 trialDuelChampion = pawn;
-                Messages.Message(AragornText.T("AR_Class_DuelNeedChampion"),
+                AragornNotificationUI.Message(AragornText.T("AR_Class_DuelReplacement"),
                     pawn, MessageTypeDefOf.ThreatBig);
                 return;
             }
@@ -680,7 +680,7 @@ namespace AragornArmy
                     wanderRadius: 3f, defendRadius: 8f,
                     isCaravanSendable: false, addFleeToil: false),
                 trialMap, new List<Pawn> { ghost });
-            Messages.Message(AragornText.F("AR_Class_DuelRound", trialDuelVictories + 1),
+            AragornNotificationUI.Message(AragornText.F("AR_Class_DuelRound", trialDuelVictories + 1),
                 pawn, MessageTypeDefOf.ThreatBig);
         }
 
@@ -781,7 +781,7 @@ namespace AragornArmy
                     trialGravesOpened < 3)
                 {
                     Thing target = ClosedGraves().Select(x => x.grave).FirstOrDefault();
-                    Find.LetterStack.ReceiveLetter(
+                    AragornNotificationUI.Letter(
                         AragornText.T("AR_Class_GravesReadyTitle"),
                         AragornText.T("AR_Class_GravesReadyBody"),
                         LetterDefOf.PositiveEvent, target);
@@ -809,7 +809,7 @@ namespace AragornArmy
                     trialDuelEnemy = null;
                     trialDuelChampion = null;
                     trialCurrentDuelGrave = -1;
-                    Messages.Message(AragornText.F("AR_Class_DuelWon", trialDuelVictories),
+                    AragornNotificationUI.Message(AragornText.F(trialDuelVictories >= 2 ? "AR_Class_DuelFinalWon" : "AR_Class_DuelWon", trialDuelVictories),
                         MessageTypeDefOf.PositiveEvent);
                 }
                 else if (!trialDuelEnemy.Spawned)
@@ -826,7 +826,7 @@ namespace AragornArmy
                     trialDuelChampion.Downed || !trialDuelChampion.Spawned)
                 {
                     if (trialDuelChampion != null)
-                        Messages.Message(AragornText.T("AR_Class_DuelNeedChampion"),
+                        AragornNotificationUI.Message(AragornText.T("AR_Class_DuelNeedChampion"),
                             MessageTypeDefOf.RejectInput);
                     trialDuelChampion = null; // one warning only; new challenger can enter
                 }
@@ -844,7 +844,7 @@ namespace AragornArmy
                         trialWavesSpawned % 2 == 0 ? -14 : 14, 0, -13);
                     AddDefenders(gate, hostile, 8 + trialWavesSpawned * 2, "elite");
                     GuardMission(hostile, includeGhosts: false);
-                    Messages.Message(AragornText.F("AR_Class_WaveArrives", trialWavesSpawned),
+                    AragornNotificationUI.Message(AragornText.F("AR_Class_WaveArrives", trialWavesSpawned),
                         MessageTypeDefOf.ThreatBig);
                 }
             }
@@ -853,7 +853,7 @@ namespace AragornArmy
                 !trialCaptainsReadyShown)
             {
                 trialCaptainsReadyShown = true;
-                Find.LetterStack.ReceiveLetter(
+                AragornNotificationUI.Letter(
                     AragornText.T("AR_OathGraves_CaptainsReadyTitle"),
                     AragornText.T("AR_OathGraves_CaptainsReadyBody"),
                     LetterDefOf.PositiveEvent,
@@ -882,13 +882,13 @@ namespace AragornArmy
                         return;
                     }
                     GuardMission(kingHostile, includeGhosts: false);
-                    Messages.Message(AragornText.F(
+                    AragornNotificationUI.Message(AragornText.F(
                         "AR_OathGraves_KingWave", trialKingPhase - 1),
                         MessageTypeDefOf.ThreatBig);
                 }
                 else
                 {
-                    Find.LetterStack.ReceiveLetter(
+                    AragornNotificationUI.Letter(
                         AragornText.T("AR_OathGraves_KingVulnerableTitle"),
                         AragornText.T("AR_OathGraves_KingVulnerableBody"),
                         LetterDefOf.PositiveEvent, trialBoss);
@@ -963,7 +963,7 @@ namespace AragornArmy
             Unlocked = Math.Max(Unlocked, ClassEnd(trialIndex));
             if (trialQuest != null && !trialQuest.Historical)
                 trialQuest.End(QuestEndOutcome.Success, sendLetter: true);
-            Messages.Message(AragornText.F("AR_Class_Completed",
+            AragornNotificationUI.Message(AragornText.F("AR_Class_Completed",
                 cls + 1, Unlocked), trialAragorn, MessageTypeDefOf.PositiveEvent);
             trialBoss = null;
             trialSite = null;
