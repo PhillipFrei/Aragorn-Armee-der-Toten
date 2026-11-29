@@ -1,47 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ModMetaData>
-  <name>Aragorn – Armee der Toten (v0.39.9-dev7)</name>
+  <name>ARAGORN – ARMY OF THE DEAD</name>
   <author>Aragorn Mod Project</author>
   <packageId>aragorn.armyofthedead</packageId>
-  <description>DEUTSCH — Aragorn – Armee der Toten
+  <description>Rescue Aragorn, reforge Andúril and lead the Army of the Dead. Complete nine missions, unlock 13 spectral warriors across six combat classes, and wield unique abilities. Follow your progress in the Chronicle of the Oaths and customize difficulty, armor, summoning and abilities.
 
-Rette Aragorn, schmiede Andúril neu und befreie 13 Geisterkrieger in einer zusammenhängenden Questreihe. Beschwöre eine Geisterarmee mit sechs Klassen, nutze den Königlichen Befehl, mächtige Blitze, Andúrils Rundumschlag und Aragorns EMP-Sturm. Gegnerstärke und Fähigkeiten sind einstellbar. Alle Geister und erzeugten Profaned-Questgegner erhalten den sichtbaren Rüstungseffekt mit +1000 Prozentpunkten natürlicher Rüstung.
-
-ENGLISH — Aragorn – Army of the Dead
-
-Rescue Aragorn, reforge Andúril, and release 13 spectral warriors in a connected quest campaign. Summon an army across six classes and wield the King's Command, devastating lightning strikes, Andúril's sweeping attack, and Aragorn's EMP Storm. Adjust quest difficulty and abilities in the mod settings. All spirits and spawned Profaned quest enemies receive a visible armor Hediff adding 1000 percentage points of natural armor.
-
-v0.39.9-dev7: Themed single-page scrollable settings, shared Chronicle palette, localized value readouts and range labels, existing settings and developer tools retained. Development test build.
-
-v0.39.9-dev6: Live Chronicle mission and spirit army overview, consolidated completion notifications. Development test build.
-
-v0.39.9-dev5: Themed Chronicle windows for mod-owned standard letters and smith confirmation; scrollable mission text, map/quest navigation, native archive and letter severity retained. Development test build.
-
-v0.39.9-dev4: Chronicle UI foundation; structured mission objectives, localized dynamic spirit and duel feedback, forge guidance and ability tooltips. Native letters and quest navigation retained. Development test build.
-
-v0.39.9-dev3: Shared abstract race and PawnKind definitions for all thirteen spirits, unchanged concrete IDs and role stats. Scope Scourge Knight aura suppression to mission combatants; preserve original equipment and shared switchable armor. Restored Anduril graphic from v0.26 design. Development test build.
-
-v0.39.9-dev2: Persistent on/off checkbox for quest armor; inactive Hediff has no stat offsets, existing marked combatants follow the setting, armor wear is preserved. Removed obsolete armor slider settings; apply armor after ghost health initialization. Development test build.
-
-v0.39.9-dev1: Shared AR_QuestArmor Hediff for all spirits and explicitly spawned Profaned quest combatants; ordinary stat offsets, no custom armor override, no ritual invulnerability. Native Profaned armor is retained. Development test build.
-
-v0.39.8-dev2: Stable PawnKind-to-seal mapping for individual spirits, explicit shared ritual and duel protection, diagnostic logging of blocked and admitted hits. Natural 1000% base armor is defined in all 13 spirit races so armor wear is not overwritten. Removed obsolete bridge JobDef field. Development test build.
-
-v0.39.8-dev1: Set fixed natural armor to 1000% for all allied and hostile spirits; remove armor slider while preserving legacy settings and quest seal protection. Development test build.
-
-v0.39.7-dev2: Direct deep-water bridge placement with a hidden solid foundation fallback confined to the 21 crossing cells; verify wooden surface and traversability. Development test build.
-
-v0.39.7-dev1: Dedicated south-bank sign, 500 wood in pretravel quest notice, persisted material and work, construction-speed-scaled work, wooden-only 3x7 crossing with rollback on failure. Development test build.
-
-v0.39.6-dev1: Shape sword crypt terrain separately from obstacle clearance, verify constructed roof cells and keep roof supports away from sword graves; scope rescue fog to keep, reveal moat and crossing, stop bridge worksite from refogging or rebuilding roofs on old maps. Development test build.
-
-v0.39.5-dev3: Preserve already built rescue sites, generated guard groups and existing smithy; never bypass protected-object clearance with fallback builders.
-
-v0.39.5-dev2: Protected-object clearance checks and staged mech fortress recovery. Development test build.
-
-v0.39.5-dev1: Structural priority over optional cover in archer and king trials; quest enemy relation generation disabled; startup version log. Development test build.
-
-v0.39.4: Wooden bridge construction costs 500 wood and four in-game hours; persistent worksite, supported roofs, corrected interior fog and shaped sword-crypt terrain. | RimWorld 1.6 | HOTFIX: indestructible SteamGeyser map objects are despawned during trial/fortress footprint preparation so quest construction does not abort and leave an empty map. Previous v0.39.2 recovery logic is retained.  resolves empty quest maps after terrain/roof exceptions. Rescue-map construction now logs stages, generates a basic but usable two-ring emergency prison if the deep-water fortress builder fails, and automatically retries unfinished rescue encounters on already-generated maps instead of leaving a permanent empty clearing. An existing captive Aragorn is reused. The Anduril forge likewise recovers missing workbenches or smiths on existing sites, clears its mountain-obstructed construction footprint, validates the workstation and retries unfinished construction automatically. Existing rescue and forge quest state, six ghost classes, 13 indestructible sarcophagi, Profaned danger scaling, saved Gizmos and all graphics remain unchanged.</description>
+RimWorld 1.6 | English and German.</description>
   <supportedVersions><li>1.6</li></supportedVersions>
   <modDependencies>
     <li><packageId>brrainz.harmony</packageId><displayName>Harmony</displayName><steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl><downloadUrl>https://github.com/pardeike/HarmonyRimWorld/releases/latest</downloadUrl></li>

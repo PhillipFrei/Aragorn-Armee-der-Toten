@@ -1,0 +1,43 @@
+# Development history
+
+## v0.39.9-dev9
+
+GitHub-built workshop-ready package. Restore the exact approved dev8 cover; retain workshop item 3841061855 and package ID aragorn.armyofthedead; use the existing English workshop title and concise English in-game mod description. Enforce identity, preview integrity, size, version and package structure at build time. No gameplay or settings changes.
+
+## v0.39.9-dev8
+
+Local presentation package based on the dev7 DLL: new square title artwork and durable design guide. Reconciled into GitHub in dev9.
+
+## Archived About.xml development notes (dev7 and earlier)
+
+v0.39.9-dev7: Themed single-page scrollable settings, shared Chronicle palette, localized value readouts and range labels, existing settings and developer tools retained. Development test build.
+
+v0.39.9-dev6: Live Chronicle mission and spirit army overview, consolidated completion notifications. Development test build.
+
+v0.39.9-dev5: Themed Chronicle windows for mod-owned standard letters and smith confirmation; scrollable mission text, map/quest navigation, native archive and letter severity retained. Development test build.
+
+v0.39.9-dev4: Chronicle UI foundation; structured mission objectives, localized dynamic spirit and duel feedback, forge guidance and ability tooltips. Native letters and quest navigation retained. Development test build.
+
+v0.39.9-dev3: Shared abstract race and PawnKind definitions for all thirteen spirits, unchanged concrete IDs and role stats. Scope Scourge Knight aura suppression to mission combatants; preserve original equipment and shared switchable armor. Restored Anduril graphic from v0.26 design. Development test build.
+
+v0.39.9-dev2: Persistent on/off checkbox for quest armor; inactive Hediff has no stat offsets, existing marked combatants follow the setting, armor wear is preserved. Removed obsolete armor slider settings; apply armor after ghost health initialization. Development test build.
+
+v0.39.9-dev1: Shared AR_QuestArmor Hediff for all spirits and explicitly spawned Profaned quest combatants; ordinary stat offsets, no custom armor override, no ritual invulnerability. Native Profaned armor is retained. Development test build.
+
+v0.39.8-dev2: Stable PawnKind-to-seal mapping for individual spirits, explicit shared ritual and duel protection, diagnostic logging of blocked and admitted hits. Natural 1000% base armor is defined in all 13 spirit races so armor wear is not overwritten. Removed obsolete bridge JobDef field. Development test build.
+
+v0.39.8-dev1: Set fixed natural armor to 1000% for all allied and hostile spirits; remove armor slider while preserving legacy settings and quest seal protection. Development test build.
+
+v0.39.7-dev2: Direct deep-water bridge placement with a hidden solid foundation fallback confined to the 21 crossing cells; verify wooden surface and traversability. Development test build.
+
+v0.39.7-dev1: Dedicated south-bank sign, 500 wood in pretravel quest notice, persisted material and work, construction-speed-scaled work, wooden-only 3x7 crossing with rollback on failure. Development test build.
+
+v0.39.6-dev1: Shape sword crypt terrain separately from obstacle clearance, verify constructed roof cells and keep roof supports away from sword graves; scope rescue fog to keep, reveal moat and crossing, stop bridge worksite from refogging or rebuilding roofs on old maps. Development test build.
+
+v0.39.5-dev3: Preserve already built rescue sites, generated guard groups and existing smithy; never bypass protected-object clearance with fallback builders.
+
+v0.39.5-dev2: Protected-object clearance checks and staged mech fortress recovery. Development test build.
+
+v0.39.5-dev1: Structural priority over optional cover in archer and king trials; quest enemy relation generation disabled; startup version log. Development test build.
+
+v0.39.4: Wooden bridge construction costs 500 wood and four in-game hours; persistent worksite, supported roofs, corrected interior fog and shaped sword-crypt terrain. | RimWorld 1.6 | HOTFIX: indestructible SteamGeyser map objects are despawned during trial/fortress footprint preparation so quest construction does not abort and leave an empty map. Previous v0.39.2 recovery logic is retained.  resolves empty quest maps after terrain/roof exceptions. Rescue-map construction now logs stages, generates a basic but usable two-ring emergency prison if the deep-water fortress builder fails, and automatically retries unfinished rescue encounters on already-generated maps instead of leaving a permanent empty clearing. An existing captive Aragorn is reused. The Anduril forge likewise recovers missing workbenches or smiths on existing sites, clears its mountain-obstructed construction footprint, validates the workstation and retries unfinished construction automatically. Existing rescue and forge quest state, six ghost classes, 13 indestructible sarcophagi, Profaned danger scaling, saved Gizmos and all graphics remain unchanged.
