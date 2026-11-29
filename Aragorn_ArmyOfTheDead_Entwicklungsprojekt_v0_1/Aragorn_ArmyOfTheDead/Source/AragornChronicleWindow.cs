@@ -130,6 +130,16 @@ namespace AragornArmy
             return AragornText.T("AR_UI_Mission");
         }
 
+        internal static void DrawLabel(Rect rect, string text)
+        {
+            // Listing_Standard avoids the GUIContent overload of Widgets.Label,
+            // keeping the existing CoreModule-only Unity compile references.
+            var listing = new Listing_Standard();
+            listing.Begin(rect);
+            listing.Label(text);
+            listing.End();
+        }
+
         private bool Button(Rect rect, string label, bool primary = false)
         {
             return Widgets.CustomButtonText(ref rect, label, primary ? Primary : Secondary,
@@ -145,30 +155,33 @@ namespace AragornArmy
                 Text.WordWrap = true;
                 Text.Font = GameFont.Small;
                 Widgets.DrawBoxSolidWithOutline(rect, Background, Border, 1);
-                Widgets.DrawBoxSolid(new Rect(rect.x + 1, rect.y + 1, rect.width - 2, 94), Header);
-
                 float x = rect.x + Pad;
                 float width = rect.width - Pad * 2;
-                Widgets.Label(new Rect(x, rect.y + 8, width, 24),
+                Text.Font = GameFont.Medium;
+                float titleHeight = Mathf.Max(30f, Text.CalcHeight(titleText, width) + 2f);
+                float headerHeight = 62f + titleHeight;
+                Text.Font = GameFont.Small;
+                Widgets.DrawBoxSolid(new Rect(rect.x + 1, rect.y + 1, rect.width - 2, headerHeight), Header);
+                DrawLabel(new Rect(x, rect.y + 8, width, 24),
                     AragornNotificationUI.Accent(AragornText.T("AR_UI_Chronicle"), AragornNotificationUI.Gold));
                 Text.Font = GameFont.Medium;
-                Widgets.Label(new Rect(x, rect.y + 30, width, 36), titleText);
+                DrawLabel(new Rect(x, rect.y + 30, width, titleHeight), titleText);
                 Text.Font = GameFont.Small;
                 string category = Category(out string categoryColor);
-                Widgets.Label(new Rect(x, rect.y + 67, width, 24),
+                DrawLabel(new Rect(x, rect.y + 32 + titleHeight, width, 24),
                     AragornNotificationUI.Accent(category, categoryColor));
 
                 // Measure wrapped body at the actual viewport width; long
                 // translations and small screens are scrollable, not clipped.
                 float footer = 88f;
-                Rect view = new Rect(x, rect.y + 105, width, Mathf.Max(30f, rect.height - 105 - footer));
+                Rect view = new Rect(x, rect.y + headerHeight + 10, width, Mathf.Max(30f, rect.height - headerHeight - 10 - footer));
                 float contentWidth = view.width - 20;
                 float contentHeight = Mathf.Max(view.height - 1,
                     Text.CalcHeight(bodyText, contentWidth) + 10);
                 Widgets.BeginScrollView(view, ref scroll, new Rect(0, 0, contentWidth, contentHeight));
                 try
                 {
-                    Widgets.Label(new Rect(0, 0, contentWidth, contentHeight), bodyText);
+                    DrawLabel(new Rect(0, 0, contentWidth, contentHeight), bodyText);
                 }
                 finally { Widgets.EndScrollView(); }
 
