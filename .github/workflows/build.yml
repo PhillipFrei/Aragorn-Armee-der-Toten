@@ -37,6 +37,8 @@ jobs:
         run: python "Aragorn_ArmyOfTheDead_Entwicklungsprojekt_v0_1/scripts/validate_empty_quest_recovery.py"
       - name: Validate roof coverage and shaped crypt ground
         run: python "Aragorn_ArmyOfTheDead_Entwicklungsprojekt_v0_1/scripts/validate_roof_coverage.py"
+      - name: Test delayed archer awakening and existing save reuse
+        run: python "Aragorn_ArmyOfTheDead_Entwicklungsprojekt_v0_1/scripts/test_archer_awakening.py"
       - name: Compile RimWorld 1.6 assembly
         run: dotnet build "Aragorn_ArmyOfTheDead_Entwicklungsprojekt_v0_1/Aragorn_ArmyOfTheDead/Source/Aragorn_ArmyOfTheDead.csproj" -c Release --nologo
       - name: Package complete installable mod with original folder
@@ -45,6 +47,6 @@ jobs:
         if: success()
         uses: actions/upload-artifact@v4
         with:
-          name: Aragorn_Armee_der_Toten_v0.39.9-dev10_Komplettmod
-          path: Aragorn_ArmyOfTheDead_Entwicklungsprojekt_v0_1/dist/Aragorn_Armee_der_Toten_v0.39.9-dev10_Komplettmod.zip
+          name: Aragorn_Armee_der_Toten_v0.39.9-dev11_Komplettmod
+          path: Aragorn_ArmyOfTheDead_Entwicklungsprojekt_v0_1/dist/Aragorn_Armee_der_Toten_v0.39.9-dev11_Komplettmod.zip
           if-no-files-found: error

@@ -1,5 +1,9 @@
 # Development history
 
+## v0.39.9-dev11
+
+Spawn each archer spirit only when its own sarcophagus is unsealed. Reuse existing dev10 trial archers by stable PawnKind, including defeated spirits, to avoid duplicates. Leave the seal closed if creation fails; preserve legacy layouts, armor, other class rituals and save keys. Runtime validation on macOS is still required.
+
 ## v0.39.9-dev10
 
 Improve Chronicle UI clarity with RimWorld's native pixel-aligned text rendering, larger setting labels/value readouts and single-pass native sliders. Extend Chronicle styling to mod-owned quest offers and native completion/failure letters; tint compact messages by urgency, organize all mod-owned gizmo descriptions and disabled reasons, and align progress and inspect displays. Keep quest acceptance, message targets, native archive behavior, all setting values, save keys, gameplay, Workshop identity and cover unchanged. Runtime UI validation on macOS is still required.

@@ -293,10 +293,8 @@ namespace AragornArmy
                         {
                             int laneX = (i - 1) * 20;
                             IntVec3 post = trialFortCenter + new IntVec3(laneX, 0, 9);
-                            IntVec3 tower = trialFortCenter + new IntVec3(laneX, 0, 15);
                             AddTrialMarker(trialFortCenter + new IntVec3(laneX, 0, 20),
                                 fixedPosition: true);
-                            Pawn archer = SpawnQuestGhost(3 + i, tower, hostile);
                             List<Pawn> bowmen = ProfanedEncounterUtility.SpawnThemedGuards(
                                 trialMap, post, hostile, 9, "archers",
                                 AragornCryptInteriors.HoldBehindRow(
@@ -307,13 +305,7 @@ namespace AragornArmy
                                     new LordJob_DefendPoint(post, wanderRadius: 2f,
                                         defendRadius: 18f, isCaravanSendable: false, addFleeToil: false),
                                     trialMap, bowmen);
-                            // The ghost itself stays behind the door, in
-                            // the still-undiscovered roofed burial chamber.
-                            if (archer != null)
-                                LordMaker.MakeNewLord(hostile,
-                                    new LordJob_DefendPoint(tower, wanderRadius: 1.5f,
-                                        defendRadius: 13f, isCaravanSendable: false, addFleeToil: false),
-                                    trialMap, new List<Pawn> { archer });
+                            // The spirit remains in its coffin until its seal is opened.
                         }
                         break;
                     case 2: // True ritual crypt: two guarded side chapels
@@ -371,8 +363,8 @@ namespace AragornArmy
                 }
                 // Every quest must have its intended targets; a partial map
                 // must never grant free spirits or trap a save in an unwinnable site.
-                int expectedGhosts = cls == 0 || cls == 3 ? 0 :
-                    cls == 1 ? 3 : cls == 5 ? 1 : 2;
+                int expectedGhosts = cls == 0 || cls == 1 || cls == 3 ? 0 :
+                    cls == 5 ? 1 : 2;
                 int[] markerCounts = { 3, 3, 2, 2, 2, 1 };
                 int expectedMarkers = markerCounts[cls];
                 if (trialGhosts.Count != expectedGhosts ||
@@ -560,6 +552,32 @@ namespace AragornArmy
             }
         }
 
+        // dev10 saves already contain the three archers. Reuse the exact
+        // PawnKind (including a defeated pawn) rather than creating duplicates.
+        private bool TryAwakenArcher(int sealIndex, IntVec3 spot)
+        {
+            if (sealIndex < 0 || sealIndex >= 3) return false;
+            if (SpiritForSeal(sealIndex) != null) return true;
+            Faction hostile = ProfanedEncounterUtility.GetOrCreateFaction();
+            if (hostile == null) return false;
+            try
+            {
+                Pawn archer = SpawnQuestGhost(3 + sealIndex, spot, hostile);
+                if (archer == null) return false;
+                LordMaker.MakeNewLord(hostile,
+                    new LordJob_DefendPoint(spot, wanderRadius: 1.5f,
+                        defendRadius: 13f, isCaravanSendable: false, addFleeToil: false),
+                    trialMap, new List<Pawn> { archer });
+                return true;
+            }
+            catch (Exception ex)
+            {
+                Log.Error("[Aragorn] Could not awaken archer for seal " +
+                    (sealIndex + 1) + ": " + ex);
+                return false;
+            }
+        }
+
         private void BreakTrialSeal(Pawn pawn)
         {
             if (pawn == null || !pawn.Spawned || pawn.Map != trialMap ||
@@ -573,6 +591,12 @@ namespace AragornArmy
             if (cls == 4 && !LegacyTrial &&
                 (trialWavesSpawned < 3 || !Cleared(trialGuards))) return;
             if (cls == 5 && !LegacyTrial && !Cleared(trialGuards)) return;
+
+            // Create/reuse the correct spirit before committing the opening.
+            // Failure leaves the seal available for another attempt. Old layouts
+            // keep their original pre-spawned spirits and shared progression.
+            if (cls == 1 && !LegacyTrial &&
+                !TryAwakenArcher(target.index, grave.Position)) return;
 
             // Unlike v0.36, ritual markers are never physically removed.
             MarkSarcophagusOpened(target.index);
