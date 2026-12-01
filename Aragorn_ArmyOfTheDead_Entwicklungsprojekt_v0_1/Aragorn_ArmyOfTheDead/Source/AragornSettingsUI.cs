@@ -4,12 +4,16 @@ using Verse;
 
 namespace AragornArmy
 {
-    // A single responsive scroll page. Only the six pre-existing settings are
-    // edited. The measuring pass never writes settings or invokes game actions.
+    // A single responsive scroll page for the eight existing options.
+    // The measuring pass never writes settings or invokes game actions.
     internal sealed class AragornSettingsUI
     {
         private Vector2 scroll;
-        private const float Pad = 14f;
+        private const float Pad = AragornUITheme.Inset;
+        private const float RowGap = AragornUITheme.RowGap;
+        private const float ParagraphGap = AragornUITheme.ParagraphGap;
+        private const float SectionGap = AragornUITheme.SectionGap;
+        private const float ButtonGap = AragornUITheme.ButtonGap;
         private float width, y;
         private bool paint;
         private static string T(string key) => AragornText.T(key);
@@ -22,17 +26,21 @@ namespace AragornArmy
         {
             GameFont oldFont = Text.Font;
             bool oldWrap = Text.WordWrap;
+            TextAnchor oldAnchor = Text.Anchor;
             try
             {
                 Text.Font = GameFont.Small;
                 Text.WordWrap = true;
-                Widgets.DrawBoxSolidWithOutline(rect, AragornUITheme.Background, AragornUITheme.Border, 1);
-                Rect view = rect.ContractedBy(2f);
-                width = Mathf.Max(60f, view.width - 18f);
+                Text.Anchor = TextAnchor.UpperLeft;
+                AragornUITheme.Panel(rect, AragornUITheme.Background);
+                Rect view = AragornUITheme.PixelRect(rect.ContractedBy(2f));
+                if (view.width < 80f || view.height < 30f) return;
+                width = view.width - 18f; // fixed scrollbar reserve, no horizontal scroll
                 paint = false;
                 y = 0;
                 Layout(config);
                 float height = Mathf.Max(view.height - 1f, y + Pad);
+                scroll.x = 0f;
                 scroll.y = Mathf.Clamp(scroll.y, 0f, Mathf.Max(0f, height - view.height));
                 Widgets.BeginScrollView(view, ref scroll, new Rect(0, 0, width, height));
                 try
@@ -47,6 +55,7 @@ namespace AragornArmy
             {
                 Text.Font = oldFont;
                 Text.WordWrap = oldWrap;
+                Text.Anchor = oldAnchor;
             }
         }
 
@@ -55,79 +64,91 @@ namespace AragornArmy
         {
             if (paint) AragornUITheme.DrawLabel(rect, text);
         }
-        private void Paragraph(string text, string color, float gap = 8f)
+        private void Paragraph(string text, string color, float gap = ParagraphGap)
         {
-            float h = Mathf.Max(22f, Text.CalcHeight(text, ContentWidth) + 2f);
-            Label(new Rect(Pad, y, ContentWidth, h), ColorText(text, color));
+            Text.Font = GameFont.Small;
+            string styled = ColorText(text, color);
+            float h = AragornUITheme.LabelHeight(styled, ContentWidth, 22f);
+            Label(new Rect(Pad, y, ContentWidth, h), styled);
             y += h + gap;
         }
+
         private void Header()
         {
-            string title = T("AR_Settings_Header");
-            string subtitle = T("AR_Settings_Subtitle");
+            string title = ColorText(T("AR_Settings_Header"), AragornUITheme.GoldHex);
+            string subtitle = ColorText(T("AR_Settings_Subtitle"), AragornUITheme.SpiritHex);
+            float textWidth = Mathf.Max(1f, ContentWidth - 2f * RowGap);
             Text.Font = GameFont.Medium;
-            float titleHeight = Mathf.Max(30f, Text.CalcHeight(title, ContentWidth - 8f) + 2f);
+            float titleHeight = AragornUITheme.LabelHeight(title, textWidth, 30f);
             Text.Font = GameFont.Small;
-            float subHeight = Mathf.Max(24f, Text.CalcHeight(subtitle, ContentWidth - 8f) + 2f);
-            float h = 16f + titleHeight + subHeight + 8f;
-            if (paint) Widgets.DrawBoxSolidWithOutline(new Rect(6f, y + 6f, width - 12f, h),
-                AragornUITheme.Header, AragornUITheme.Border, 1);
-            y += 14f;
+            float subHeight = AragornUITheme.LabelHeight(subtitle, textWidth, 22f);
+            float h = Pad + titleHeight + RowGap + subHeight + Pad;
+            if (paint) AragornUITheme.Panel(new Rect(Pad, y + Pad, ContentWidth, h),
+                AragornUITheme.Header);
+            y += 2f * Pad;
             Text.Font = GameFont.Medium;
-            Label(new Rect(Pad + 4f, y, ContentWidth - 8f, titleHeight),
-                ColorText(title, AragornUITheme.GoldHex));
-            y += titleHeight;
+            Label(new Rect(Pad + RowGap, y, textWidth, titleHeight), title);
+            y += titleHeight + RowGap;
             Text.Font = GameFont.Small;
-            Label(new Rect(Pad + 4f, y, ContentWidth - 8f, subHeight),
-                ColorText(subtitle, AragornUITheme.SpiritHex));
-            y += subHeight + 20f;
+            Label(new Rect(Pad + RowGap, y, textWidth, subHeight), subtitle);
+            y += subHeight + Pad;
         }
+
         private void Section(string key, string iconName, bool first = false)
         {
-            if (!first)
-            {
-                if (paint) Widgets.DrawLineHorizontal(Pad, y + 3f, ContentWidth, AragornUITheme.Border);
-                y += 16f;
-            }
-            string title = T(key);
-            Text.Font = GameFont.Medium;
-            float h = Mathf.Max(38f, Text.CalcHeight(title, Mathf.Max(20f, ContentWidth - 40f)) + 6f);
+            // Gap is shared by all sections, not dependent on language or icon.
+            if (paint && !first)
+                Widgets.DrawLineHorizontal(Pad, y + SectionGap / 2f, ContentWidth, AragornUITheme.Border);
+            y += SectionGap;
+            Text.Font = GameFont.Small;
+            string title = ColorText("<b>" + T(key) + "</b>", AragornUITheme.GoldHex);
+            bool showIcon = ContentWidth >= 120f;
+            float offset = showIcon ? AragornUITheme.IconSize + ButtonGap : 0f;
+            float labelWidth = Mathf.Max(1f, ContentWidth - offset);
+            float titleHeight = AragornUITheme.LabelHeight(title, labelWidth, 22f);
+            float h = Mathf.Max(showIcon ? AragornUITheme.IconSize : 0f, titleHeight);
             if (paint)
             {
-                var icon = ContentFinder<Texture2D>.Get("Aragorn/Gizmos/" + iconName, false);
-                if (icon != null) Widgets.DrawTextureFitted(new Rect(Pad, y, 30f, 30f), icon, 1f);
-                Label(new Rect(Pad + 40f, y + 3f, ContentWidth - 40f, h),
-                    ColorText(title, AragornUITheme.GoldHex));
+                if (showIcon)
+                {
+                    var icon = AragornUITheme.Icon(iconName);
+                    if (icon != null) Widgets.DrawTextureFitted(AragornUITheme.PixelRect(
+                        new Rect(Pad, y, AragornUITheme.IconSize, AragornUITheme.IconSize)), icon, 1f);
+                }
+                Label(new Rect(Pad + offset, y + (h - titleHeight) / 2f, labelWidth, titleHeight), title);
             }
-            Text.Font = GameFont.Small;
-            y += h + 10f;
+            y += h + RowGap;
         }
 
         private float Slider(string labelKey, string helpKey, float value, float min,
             float max, float step, System.Func<float, string> format)
         {
             Text.Font = GameFont.Medium;
-            // Reserve width using both ends so the label does not reflow
-            // when the displayed value changes during dragging.
             string current = format(value);
             string left = format(min), right = format(max);
             float vw = Mathf.Max(Text.CalcSize(current).x,
-                Mathf.Max(Text.CalcSize(left).x, Text.CalcSize(right).x)) + 10f;
+                Mathf.Max(Text.CalcSize(left).x, Text.CalcSize(right).x)) + RowGap;
             vw = Mathf.Min(ContentWidth, Mathf.Max(60f, vw));
-            string label = T(labelKey);
-            float lw = ContentWidth - vw - 8f;
+            string label = ColorText(T(labelKey), AragornUITheme.LightHex);
+            string styledValue = ColorText(current, AragornUITheme.SpiritHex);
+            float lw = ContentWidth - vw - ButtonGap;
             if (lw < 90f)
             {
-                Paragraph(label, AragornUITheme.LightHex, 0f);
-                Label(new Rect(Pad + ContentWidth - vw, y, vw, 32f), ColorText(current, AragornUITheme.SpiritHex));
-                y += 34f;
+                // Both text runs retain Medium font even in the stacked layout.
+                float h = AragornUITheme.LabelHeight(label, ContentWidth, 30f);
+                Label(new Rect(Pad, y, ContentWidth, h), label);
+                y += h + RowGap;
+                float vh = AragornUITheme.LabelHeight(styledValue, ContentWidth, 30f);
+                Label(new Rect(Pad, y, ContentWidth, vh), styledValue);
+                y += vh + RowGap;
             }
             else
             {
-                float h = Mathf.Max(32f, Text.CalcHeight(label, lw) + 4f);
-                Label(new Rect(Pad, y, lw, h), ColorText(label, AragornUITheme.LightHex));
-                Label(new Rect(Pad + ContentWidth - vw, y, vw, h), ColorText(current, AragornUITheme.SpiritHex));
-                y += h + 3f;
+                float h = Mathf.Max(AragornUITheme.LabelHeight(label, lw, 30f),
+                    AragornUITheme.LabelHeight(styledValue, vw, 30f));
+                Label(new Rect(Pad, y, lw, h), label);
+                Label(new Rect(Pad + ContentWidth - vw, y, vw, h), styledValue);
+                y += h + RowGap;
             }
 
             Text.Font = GameFont.Small;
@@ -135,76 +156,88 @@ namespace AragornArmy
             float result = value;
             if (paint)
             {
-                // One native draw and input path; no second track or thumb
-                // painted over the vanilla control at fractional UI scales.
+                // Exactly one native slider draws and handles input.
                 float raw = Widgets.HorizontalSlider(sliderRect, value, min, max, true);
                 result = Mathf.Clamp(min + Mathf.Round((raw - min) / step) * step, min, max);
             }
-            y += 30f;
-            Label(new Rect(Pad, y, ContentWidth / 2f, 24f), ColorText(left, AragornUITheme.MutedHex));
-            float rw = Mathf.Min(ContentWidth / 2f, Text.CalcSize(right).x + 4f);
-            Label(new Rect(Pad + ContentWidth - rw, y, rw, 24f), ColorText(right, AragornUITheme.MutedHex));
-            y += 24f;
-            Paragraph(T(helpKey), AragornUITheme.LightHex, 18f);
+            y += 28f + RowGap;
+            string low = ColorText(left, AragornUITheme.MutedHex);
+            string high = ColorText(right, AragornUITheme.MutedHex);
+            float half = Mathf.Max(1f, (ContentWidth - ButtonGap) / 2f);
+            float rw = Mathf.Min(half, Text.CalcSize(right).x + 4f);
+            float boundsHeight = Mathf.Max(AragornUITheme.LabelHeight(low, half, 22f),
+                AragornUITheme.LabelHeight(high, rw, 22f));
+            Label(new Rect(Pad, y, half, boundsHeight), low);
+            Label(new Rect(Pad + ContentWidth - rw, y, rw, boundsHeight), high);
+            y += boundsHeight + RowGap;
+            Paragraph(T(helpKey), AragornUITheme.LightHex);
             return result;
         }
 
         private void Armor(AragornSettings config)
         {
             bool before = config.questArmorEnabled;
-            string label = T("AR_Settings_NameArmor");
             Text.Font = GameFont.Medium;
-            float h = Mathf.Max(34f, Text.CalcHeight(label, Mathf.Max(20f, ContentWidth - 32f)) + 4f);
+            string label = ColorText(T("AR_Settings_NameArmor"), AragornUITheme.LightHex);
+            float h = AragornUITheme.LabelHeight(label, ContentWidth - 32f, 34f);
             if (paint)
             {
                 var ls = new Listing_Standard();
-                ls.Begin(new Rect(Pad, y, ContentWidth, h));
-                ls.CheckboxLabeled(ColorText(label, AragornUITheme.LightHex), ref config.questArmorEnabled);
+                ls.Begin(AragornUITheme.PixelRect(new Rect(Pad, y, ContentWidth, h)));
+                ls.CheckboxLabeled(label, ref config.questArmorEnabled);
                 ls.End();
                 if (before != config.questArmorEnabled)
                     GhostDefinitions.RefreshQuestArmorOnLoadedMaps();
             }
             Text.Font = GameFont.Small;
-            y += h + 4f;
-            string enabled = AragornText.F("AR_Settings_ArmorOn", AragornSettings.FixedGhostArmorPercent.ToString("0"));
-            string disabled = T("AR_Settings_ArmorOff");
-            float stateHeight = Mathf.Max(24f, Mathf.Max(Text.CalcHeight(enabled, ContentWidth),
-                Text.CalcHeight(disabled, ContentWidth)) + 2f);
-            Label(new Rect(Pad, y, ContentWidth, stateHeight),
-                ColorText(config.questArmorEnabled ? enabled : disabled,
-                    config.questArmorEnabled ? AragornUITheme.SpiritHex : AragornUITheme.MutedHex));
-            y += stateHeight + 3f;
-            Paragraph(T("AR_Settings_ArmorFullHelp"), AragornUITheme.LightHex, 18f);
+            y += h + RowGap;
+            string enabled = ColorText(AragornText.F("AR_Settings_ArmorOn", AragornSettings.FixedGhostArmorPercent.ToString("0")),
+                AragornUITheme.SpiritHex);
+            string disabled = ColorText(T("AR_Settings_ArmorOff"), AragornUITheme.MutedHex);
+            float stateHeight = Mathf.Max(AragornUITheme.LabelHeight(enabled, ContentWidth, 24f),
+                AragornUITheme.LabelHeight(disabled, ContentWidth, 24f));
+            Label(new Rect(Pad, y, ContentWidth, stateHeight), config.questArmorEnabled ? enabled : disabled);
+            y += stateHeight + RowGap;
+            Paragraph(T("AR_Settings_ArmorFullHelp"), AragornUITheme.LightHex);
         }
 
         private bool DevButton(string key)
         {
+            Text.Font = GameFont.Small;
             string title = T(key);
-            float height = Mathf.Max(36f, Text.CalcHeight(title, ContentWidth - 12f) + 12f);
+            float height = Mathf.Max(36f, AragornUITheme.LabelHeight(title, ContentWidth - 2f * RowGap) + 2f * RowGap);
             bool clicked = paint && AragornUITheme.Button(new Rect(Pad, y, ContentWidth, height), title, true);
-            y += height + 8f;
+            y += height + ButtonGap;
             return clicked;
         }
 
         private void NotificationCheckbox(string key, string help, ref bool enabled)
         {
-            string title = T(key);
-            float h = Mathf.Max(30f, Text.CalcHeight(title, Mathf.Max(20f, ContentWidth - 32f)) + 6f);
+            Text.Font = GameFont.Medium;
+            string title = ColorText(T(key), AragornUITheme.LightHex);
+            float h = AragornUITheme.LabelHeight(title, ContentWidth - 32f, 34f);
             if (paint)
             {
                 var ls = new Listing_Standard();
-                ls.Begin(new Rect(Pad, y, ContentWidth, h));
+                ls.Begin(AragornUITheme.PixelRect(new Rect(Pad, y, ContentWidth, h)));
                 ls.CheckboxLabeled(title, ref enabled);
                 ls.End();
             }
-            y += h + 4f;
-            Paragraph(T(help), AragornUITheme.LightHex, 16f);
+            Text.Font = GameFont.Small;
+            y += h + RowGap;
+            string on = ColorText(T("AR_Settings_OptionOn"), AragornUITheme.SpiritHex);
+            string off = ColorText(T("AR_Settings_OptionOff"), AragornUITheme.MutedHex);
+            float stateHeight = Mathf.Max(AragornUITheme.LabelHeight(on, ContentWidth, 22f),
+                AragornUITheme.LabelHeight(off, ContentWidth, 22f));
+            Label(new Rect(Pad, y, ContentWidth, stateHeight), enabled ? on : off);
+            y += stateHeight + RowGap;
+            Paragraph(T(help), AragornUITheme.LightHex);
         }
 
         private void Layout(AragornSettings c)
         {
             Header();
-            Section("AR_Settings_SectionQuests", "GhostTrial", true);
+            Section("AR_Settings_SectionQuests", "QuestBook", true);
             float danger = Slider("AR_Settings_NameDanger", "AR_Settings_HelpDanger", c.questDangerMultiplier,
                 .5f, 5f, .25f, v => Mult(v, "0.00"));
             if (paint) c.questDangerMultiplier = danger;
@@ -226,7 +259,7 @@ namespace AragornArmy
                 5f, 100f, 5f, Number);
             if (paint) c.kingLightningDamage = lightning;
 
-            Section("AR_Settings_SectionNotifications", "GhostTrial");
+            Section("AR_Settings_SectionNotifications", "Notifications");
             NotificationCheckbox("AR_Settings_NotifyOffers", "AR_Settings_NotifyOffersHelp", ref c.notifyOffers);
             NotificationCheckbox("AR_Settings_NotifyProgress", "AR_Settings_NotifyProgressHelp", ref c.notifyProgress);
             if (Prefs.DevMode)

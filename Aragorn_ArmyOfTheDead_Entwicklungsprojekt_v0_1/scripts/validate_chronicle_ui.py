@@ -99,6 +99,20 @@ assert settings.count("Widgets.HorizontalSlider(") == 1
 assert "DrawBoxSolid(sliderRect" not in settings
 assert "GameFont.Medium" in settings and "AragornUITheme.LightHex" in settings
 assert "ref c.notifyOffers" in settings and "ref c.notifyProgress" in settings
+for name, value in (("Inset", 16), ("RowGap", 6), ("ParagraphGap", 12), ("SectionGap", 24), ("ButtonGap", 8)):
+    assert f"const float {name} = {value}f;" in theme
+    assert "AragornUITheme." + name in settings
+assert 'LightHex = "#E5E9EF"' in theme
+assert "scroll.x = 0f" in settings and "Text.Anchor = oldAnchor" in settings
+assert "Text.Anchor = previousAnchor" in forge
+assert "AragornUITheme.LabelHeight" in settings and "AragornUITheme.LabelHeight" in forge
+assert "AragornUITheme.ProgressHeight" in forge and "UI.screenWidth - pad - width" in forge
+assert "float.IsNaN(fraction)" in theme and "Mathf.Clamp01(fraction)" in theme
+assert "AragornUITheme.Icon(name)" in gizmos
+assert 'Icon("QuestBook") ?? TexButton.Info' in gizmos
+for icon in ("QuestBook", "Notifications"):
+    assert (mod / f"Textures/Aragorn/Gizmos/{icon}.png").read_bytes().startswith(b"\x89PNG\r\n\x1a\n")
+    assert '"' + icon + '"' in settings
 assert "MapComponentOnGUI()" in forge and "AragornUITheme.Progress(" in forge
 assert "forge.ForgeProgressFraction" in forge and "forge.ForgeProgressLabel" in forge
 assert "SimpleSolidColorMaterial" not in forge and "GenDraw.DrawFillableBar" not in forge

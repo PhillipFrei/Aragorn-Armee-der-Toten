@@ -160,16 +160,16 @@ Den Schaden kannst du in den Mod-Einstellungen anpassen.</AR_Mech_StunDesc>
   <!-- Shared user-interface, gameplay feedback and developer localization -->
   <AR_Mod_Name>Aragorn – Armee der Toten</AR_Mod_Name>
   <AR_Settings_SectionQuests>Kampagne und Schwierigkeit</AR_Settings_SectionQuests>
-  <AR_Settings_QuestDanger>Globale Questgefahr: x{0} (alle Aragorn-Quests, höchstens 100 Feinde gleichzeitig)</AR_Settings_QuestDanger>
+  <AR_Settings_QuestDanger>Questgefahr: ×{0}</AR_Settings_QuestDanger>
   <AR_Settings_DangerHelp>Gilt für Rettung, Schmiedewellen, Geisterprüfungen und Mechanoidenfestung.</AR_Settings_DangerHelp>
   <AR_Settings_SectionSpirits>Geisterarmee</AR_Settings_SectionSpirits>
   <AR_Settings_SummonDuration>Beschwörungsdauer: {0} Ingame-Stunden (13 Stunden Abklingzeit)</AR_Settings_SummonDuration>
   <AR_Settings_Armor>Quest-Rüstungsbuff aktiv (+{0} Prozentpunkte)</AR_Settings_Armor>
-  <AR_Settings_ArmorHelp>Gilt für eigene Geister und Profaned-Missionsgegner, auch bereits erzeugte. Aus: Der Hediff bleibt als inaktive Markierung ohne Rüstungsbonus. Natürliche Rüstung, Verschleiß und Ritualschutz bleiben unverändert.</AR_Settings_ArmorHelp>
+  <AR_Settings_ArmorHelp>Gilt für Geister und markierte Profaned-Questgegner, auch bereits vorhandene. Aus: Der Rüstungsbonus entfällt; die Markierung bleibt erhalten. Ursprüngliche Rüstung und Verschleiß bleiben unverändert.</AR_Settings_ArmorHelp>
   <AR_Settings_KingBuff>Königsbuff: x{0} (schnellere Bewegung, kürzere Angriffs-/Zielzeit)</AR_Settings_KingBuff>
   <AR_Settings_SectionAbilities>Besondere Fähigkeiten</AR_Settings_SectionAbilities>
-  <AR_Settings_Emp>Aragorns EMP-Sturm: {0} Schaden je Mechanoid (+10 s Betäubung)</AR_Settings_Emp>
-  <AR_Settings_Lightning>Blitze des Königs: {0} Brandschaden je Treffer (5 Blitze)</AR_Settings_Lightning>
+  <AR_Settings_Emp>Aragorns EMP-Sturm: {0} Grundschaden je Mechanoid; Betäubungsversuch</AR_Settings_Emp>
+  <AR_Settings_Lightning>Blitze des Königs: {0} Grund-Brandschaden je Treffer (5 Blitze)</AR_Settings_Lightning>
   <AR_Settings_SectionDev>Entwicklerwerkzeuge</AR_Settings_SectionDev>
   <AR_Settings_OfferRescue>Aragorn-Rettungsquest jetzt anbieten</AR_Settings_OfferRescue>
   <AR_Settings_NoQuestComponent>Keine Quest-Komponente: Bitte Spielstand laden.</AR_Settings_NoQuestComponent>
@@ -477,19 +477,19 @@ NÄCHSTER SCHRITT
   <AR_Settings_Header>ARAGORN – ARMEE DER TOTEN</AR_Settings_Header>
   <AR_Settings_Subtitle>Kampagneneinstellungen</AR_Settings_Subtitle>
   <AR_Settings_NameDanger>Questgefahr</AR_Settings_NameDanger>
-  <AR_Settings_HelpDanger>Passt die Schwierigkeit aller Kampagnenbegegnungen an (höchstens 100 Feinde gleichzeitig).</AR_Settings_HelpDanger>
+  <AR_Settings_HelpDanger>Passt die Gegnerzahl in der Kampagne an. Die mod-eigene Gegnerberechnung berücksichtigt bis zu 100 kampffähige Gegner pro Karte und Fraktion. Normale Überfälle bleiben unverändert.</AR_Settings_HelpDanger>
   <AR_Settings_NameDuration>Beschwörungsdauer</AR_Settings_NameDuration>
-  <AR_Settings_HelpDuration>Bestimmt, wie lange beschworene Geister aktiv bleiben. Die Abklingzeit beträgt weiterhin 13 Spielstunden.</AR_Settings_HelpDuration>
+  <AR_Settings_HelpDuration>Vorgesehene Dauer der Beschwörung. Abklingzeit: 13 Spielstunden ab Beschwörung.</AR_Settings_HelpDuration>
   <AR_Settings_NameArmor>Quest-Rüstung</AR_Settings_NameArmor>
-  <AR_Settings_ArmorOn>Aktiviert · +{0} Prozentpunkte natürlicher Rüstung.</AR_Settings_ArmorOn>
+  <AR_Settings_ArmorOn>Aktiviert · +{0} Prozentpunkte Rüstungsbonus.</AR_Settings_ArmorOn>
   <AR_Settings_ArmorOff>Deaktiviert · Kein zusätzlicher Rüstungsbonus.</AR_Settings_ArmorOff>
-  <AR_Settings_ArmorFullHelp>Gilt für eigene und feindliche Geister sowie ausdrücklich erzeugte Profaned-Questgegner, auch bereits vorhandene. Die ursprüngliche Rüstung, ihr Verschleiß und der Ritualschutz bleiben erhalten. Aus: Der Hediff bleibt als inaktive Markierung ohne Bonus bestehen.</AR_Settings_ArmorFullHelp>
+  <AR_Settings_ArmorFullHelp>Gilt für eigene und feindliche Geister sowie ausdrücklich erzeugte Profaned-Questgegner, auch bereits vorhandene. Aus: Nur der Zusatzbonus entfällt; die inaktive Markierung bleibt erhalten. Ursprüngliche Rüstung und Verschleiß bleiben unverändert.</AR_Settings_ArmorFullHelp>
   <AR_Settings_NameKing>Königlicher Befehl</AR_Settings_NameKing>
-  <AR_Settings_HelpKing>Steigert die Kampfeffizienz der anderen beschworenen Geister, solange der König aktiv ist (schnellere Bewegung, kürzere Angriffs- und Zielzeit).</AR_Settings_HelpKing>
+  <AR_Settings_HelpKing>Solange der beschworene König kampffähig ist: schnellere Bewegung sowie kürzere Angriffs- und Zielzeiten der anderen beschworenen Geister.</AR_Settings_HelpKing>
   <AR_Settings_NameEmp>EMP-Sturm-Schaden</AR_Settings_NameEmp>
-  <AR_Settings_HelpEmp>Schaden von Aragorns EMP-Sturm je feindlichem Mechanoid. Betäubung: 10 Sekunden.</AR_Settings_HelpEmp>
+  <AR_Settings_HelpEmp>Grund-Brandschaden je feindlichem Mechanoid. Normale Rüstung wird ignoriert. Angeforderte Betäubung: 10 Sekunden bei Normaltempo; Resistenzen können die Wirkung verändern.</AR_Settings_HelpEmp>
   <AR_Settings_NameLightning>Königlicher Blitzschaden</AR_Settings_NameLightning>
-  <AR_Settings_HelpLightning>Brandschaden pro Treffer der Blitzfähigkeit des Königs der Toten (5 Blitze).</AR_Settings_HelpLightning>
+  <AR_Settings_HelpLightning>Grund-Brandschaden je gezieltem Treffer. Fünf Blitze, normale Rüstung wird ignoriert; andere Resistenzen bleiben wirksam.</AR_Settings_HelpLightning>
   <AR_UI_QuestOffer>Neuer Auftrag</AR_UI_QuestOffer>
   <AR_UI_Failure>Auftrag gescheitert</AR_UI_Failure>
   <AR_Forge_QuestCancelled>Der Auftrag wurde abgebrochen</AR_Forge_QuestCancelled>
@@ -505,9 +505,9 @@ NÄCHSTER SCHRITT
   <AR_Notify_GuardsArrived>Eingetroffene Gegner: {0}</AR_Notify_GuardsArrived>
   <AR_Settings_SectionNotifications>Benachrichtigungen</AR_Settings_SectionNotifications>
   <AR_Settings_NotifyOffers>Neue Auftragsangebote melden</AR_Settings_NotifyOffers>
-  <AR_Settings_NotifyOffersHelp>Zeigt native Angebotsbriefe für dauerhaft verfügbare Kampagnenaufträge. Auch ausgeschaltet bleiben die Aufträge im Questbuch annehmbar. Ein ausdrücklich angefordertes Entwicklerangebot wird weiterhin angezeigt.</AR_Settings_NotifyOffersHelp>
+  <AR_Settings_NotifyOffersHelp>Native Angebotsbriefe für dauerhafte Kampagnenaufträge. Die Aufträge bleiben auch ohne Brief im Questbuch annehmbar.</AR_Settings_NotifyOffersHelp>
   <AR_Settings_NotifyProgress>Optionale Fortschrittsmeldungen</AR_Settings_NotifyProgress>
-  <AR_Settings_NotifyProgressHelp>Meldet gewöhnliche Fortschritte, etwa die Bereitschaft der Schmiede. Wiederholungen pro Auftrag und Ereignistyp werden innerhalb einer Spielstunde gesammelt. Angriffe, direkte Aktionsfehler, Entscheidungen, Sanktionen und Abschlussberichte bleiben sichtbar.</AR_Settings_NotifyProgressHelp>
+  <AR_Settings_NotifyProgressHelp>Freiwillige Fortschrittsmeldungen, je Auftrag und Ereignistyp innerhalb einer Spielstunde gesammelt. Wichtige Warnungen, Entscheidungen und Abschlüsse bleiben sichtbar.</AR_Settings_NotifyProgressHelp>
   <AR_Notify_GroupedProgress>{0} weitere gleichartige Fortschrittsmeldungen zusammengefasst. Letzter Stand zum Ereigniszeitpunkt: {1}</AR_Notify_GroupedProgress>
   <AR_Notify_SanctionTitle>Beschädigung goldener Bauten</AR_Notify_SanctionTitle>
   <AR_Notify_SanctionBody>Goldenes Eigentum der Divine Order wurde beschädigt.
@@ -634,4 +634,6 @@ Vermeide weitere Schäden an den goldenen Bauten.</AR_Notify_SanctionBody>
   <AR_Ability_SpinResult>Rundumschlag: {0}/{1} Gegner erlitten Schaden ({2} insgesamt); {3} zurückgestoßen.</AR_Ability_SpinResult>
   <AR_Ability_LightningResult>Geistersturm: {0}/5 gezielte Treffer mit Schaden, {1} unterschiedliche Gegner, {2} gezielter Gesamtschaden.</AR_Ability_LightningResult>
   <AR_Ability_EmpResult>EMP-Sturm: {0} Ziele; {1} neu betäubt, {2} weiterhin betäubt (direkt nach Betäubungsversuch); {3} mit Schaden ({4} insgesamt).</AR_Ability_EmpResult>
+  <AR_Settings_OptionOn>Aktiviert</AR_Settings_OptionOn>
+  <AR_Settings_OptionOff>Deaktiviert</AR_Settings_OptionOff>
 </LanguageData>

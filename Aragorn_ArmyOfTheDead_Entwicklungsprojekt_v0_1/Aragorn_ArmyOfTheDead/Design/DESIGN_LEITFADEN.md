@@ -1,6 +1,6 @@
 # Aragorn – Armee der Toten | Design-Leitfaden
 
-**Geltung:** v0.39.9-dev18 (RimWorld 1.6), auf der dev14-Spielbasis. Verbindliche Gestaltungsreferenz; aktuelle Spielmechanik ergibt sich aus Code, Defs und Übersetzungen. Die Nachrichtenvorgaben des Nutzers vom 01.12.2026 ersetzen frühere Regeln zu eigenen Chronik-Fenstern.
+**Geltung:** v0.39.9-dev19 (RimWorld 1.6), auf der dev14-Spielbasis. Verbindliche Gestaltungsreferenz; aktuelle Spielmechanik ergibt sich aus Code, Defs und Übersetzungen. Die Nachrichtenvorgaben des Nutzers vom 01.12.2026 ersetzen frühere Regeln zu eigenen Chronik-Fenstern.
 
 ## 1. Leitidee
 
@@ -17,11 +17,11 @@ Eine zusammenhängende Fantasy-Kampagne mit Aragorn, Andúril und dreizehn türk
 | Sekundäre Schaltflächen | #293530 |
 | Geisterakzent, aktive Werte und Regler | #97CFBB |
 | Titel und Belohnungen | #E1CF9D |
-| Heller Text | #E3EFE7 |
+| Heller Text | #E5E9EF |
 | Sekundärtext | #B1C2B9 |
 | Warnung/Gefahr | #C77770 |
 
-Quelle der UI-Farben: `Source/AragornUITheme.cs`. Neue UI-Komponenten greifen auf diese zentrale Klasse zu. Keine eigenen abweichenden Farbkonstanten; vorhandene Briefmarkierungen beim Ändern der Palette rückwärtskompatibel halten. Native RimWorld-Schrift (Small für Fließtext, Medium für Überschriften, Einstellungsnamen und Werte), klare Abstände, dezente Linien, verständliche Beschriftung. Die native Widgets.Label(Rect,string)-Methode übernimmt die Korrektur bei gebrochener UI-Skalierung; keine unnötigen verschachtelten Listing-Gruppen für Einzeltexte. Regler werden genau einmal nativ gezeichnet; die türkisen Werte und Bereichsakzente tragen das Design, keine übermalte zweite Schiene. Farbe nicht als alleinigen Statusindikator verwenden. Lange Texte bei DE/EN, kleinen Fenstern und UI-Skalierung umbrechen; bei Bedarf scrollen.
+Quelle der UI-Farben: `Source/AragornUITheme.cs`. Neue UI-Komponenten greifen auf diese zentrale Klasse zu. Keine eigenen abweichenden Farbkonstanten; vorhandene Briefmarkierungen beim Ändern der Palette rückwärtskompatibel halten. Native RimWorld-Schrift (Small für Fließtext, Medium für Fenstertitel, Einstellungsnamen und Werte; Small für Abschnittsüberschriften), klare Abstände, dezente Linien, verständliche Beschriftung. Die native Widgets.Label(Rect,string)-Methode übernimmt die Korrektur bei gebrochener UI-Skalierung; keine unnötigen verschachtelten Listing-Gruppen für Einzeltexte. Regler werden genau einmal nativ gezeichnet; die türkisen Werte und Bereichsakzente tragen das Design, keine übermalte zweite Schiene. Farbe nicht als alleinigen Statusindikator verwenden. Lange Texte bei DE/EN, kleinen Fenstern und UI-Skalierung umbrechen; bei Bedarf scrollen.
 
 ## 3. Nachrichten, Dialoge und Status (verbindlicher Standard ab dev15)
 
@@ -49,7 +49,7 @@ Zentrale Klasse `AragornNotificationUI.cs` verwaltet Typ, Priorität, Texte und 
 
 ## 4. Mod-Einstellungen
 
-Eine gemeinsame scrollbare Seite mit Kopfzeile ARAGORN – ARMY OF THE DEAD / Campaign Settings (lokalisiert). Vier Bereiche (Kampagne, Geisterarmee, Fähigkeiten, Benachrichtigungen), goldene Überschriften, Original-Gizmo-Symbole, native Regler mit türkisen Werten, aktueller Wert rechts, Grenzen darunter, kurze Erklärung, klare Checkbox. Keine zusätzlichen Speichern-, Anwenden- oder Zurücksetzen-Schaltflächen.
+Eine gemeinsame scrollbare Seite mit Kopfzeile ARAGORN – ARMY OF THE DEAD / Campaign Settings (lokalisiert). Vier Bereiche (Kampagne, Geisterarmee, Fähigkeiten, Benachrichtigungen), goldene Überschriften in Small, einheitliche Gizmo-Symbole, native Regler mit türkisen Werten, aktueller Wert rechts, Grenzen darunter, kurze Erklärung, klare Checkbox. Keine zusätzlichen Speichern-, Anwenden- oder Zurücksetzen-Schaltflächen.
 
 | Bereich | Einstellung / gespeicherter Schlüssel | Standard | Grenzen | Schritt |
 |---|---|---:|---|---|
@@ -137,3 +137,9 @@ Aktive eigene Quests zeigen während des nativen Zeichnens eine aktuelle, lokali
 Native Fähigkeitstooltips verwenden `AragornAbilityUI` mit einheitlichen Wertezeilen, goldenen tatsächlichen/eingestellten Werten, Reichweite, Grundschaden, Wirkungsradius, Abklingzeit und Restzeit. Zeitangaben basieren auf den vorhandenen Ticks (2500 je Spielstunde, 60 pro Sekunde bei Normaltempo); Restzeiten werden nach oben gerundet, auf dem Gizmo kompakt. Keine Änderungen der Timer. Vorhandene Sperrbedingungen und native Zielwahl bleiben bestehen. EMP erhält ein eigenes Originalsymbol `Textures/Aragorn/Gizmos/EmpStorm.png` (mechanischer Helm und Impulsringe, 128×128, in der bestehenden Grün-Gold-Palette); alle anderen Grafiken bleiben unverändert.
 
 Beschwörungsbericht: tatsächlich anwesende, lebende Geister statt angenommener Anzahl; unvollständiges Ergebnis als Warnung. Rückruf: vor dem vorhandenen Cleanup erfassen, ob Geist/Leichnam anwesend war; danach tatsächliches Verschwinden prüfen, verbleibende Anzahl und Grund melden. Kein neuer Cleanup-Mechanismus oder veränderter Speicherzustand. Rundumschlag: `DamageResult.totalDamageDealt`, Anzahl geschädigter Ziele und tatsächliche Positionsänderungen. Königliche Blitze: wirksame gezielte Treffer, unterschiedliche geschädigte Gegner und Summe der direkten Schadensresultate; Wettereffekte nicht zugerechnet. EMP: Betäubungszustand vor und unmittelbar nach dem unveränderten `StunFor`-Aufruf beobachten; neue und bestehende Betäubung trennen, keine Wirkdauer/Verlängerung garantieren; wirklichen Schaden aus `DamageResult` berichten. Anzeige des Königsbuffs kennzeichnet zurückgerechnete Vergleichswerte als Näherungen. Alle Gameplay-Konstanten und Aufrufe unverändert; keine Prüfung der tatsächlichen Grafik, Tooltip-Umbrüche oder Fremdmod-Interaktionen im laufenden Spiel. Paket 4 übernimmt Layout und Schrift.
+
+## 13. Paket 4 – visuelles Design (dev19)
+
+`AragornUITheme` definiert die verbindlichen logischen GUI-Abstände: Inset 16, RowGap 6, ParagraphGap 12, SectionGap 24, ButtonGap 8. Normale Textfarbe #E5E9EF, Gold und Türkis sowie dunkelgrüne Panel-Palette bleiben erhalten. Native Textdarstellung ohne zusätzliche Texturen oder GUI-Transformationen, Medium für Fenstertitel/Einstellungsnamen/Werte, Small für Abschnittsüberschriften und Erklärung. Text wird in beiden Layoutdurchläufen mit der gleichen Schrift und Breite gemessen. Bei schmalen Fenstern Wert unter Bezeichnung; vertikaler Scrollbereich, reservierte Scrollbarbreite; keine doppelt gezeichneten Regler. Checkboxzustände stehen zusätzlich als Text da. Font, WordWrap und Anchor werden nach dem Zeichnen wiederhergestellt. Einstellungen, Grenzen, Schritte, Defaults, Scribe-Keys und Quest-Rüstungsaktualisierung unverändert. Beschreibungen präzisieren die modbezogene Gegnerberechnung, die Quest-Rüstung ohne abgeschafften Ritualschutz und die Grundwerte/Resistenzen der Fähigkeiten.
+
+Die Schmiedefortschrittsanzeige bleibt ein natives GUI-Element (keine Weltmaterialien). Dynamische Texthöhe, Goldbalken mit exakt geklemmtem tatsächlichem Fortschritt, Panel an sichtbare Bildschirmgrenzen angepasst. Native Job-Fortschrittsanzeige für Brückenbau und natives Questbuch bleiben unverändert; keine zusätzlichen Overlays oder eigenen Nachrichtenfenster. Einheitliche Symbolauflösung über `AragornUITheme.Icon`; `QuestBook.png` (offenes Buch) für Kampagnenbereich und Questbuch-Gizmo, `Notifications.png` (Glocke) für Benachrichtigungseinstellungen. Beide 128×128, grün-goldene geometrische Originalsymbole; vorhandene Geister-, Waffen- und Fähigkeitstexturen bleiben unverändert. Workshop-ID und Titelbild unverändert. Mac-M3-Ingame-Abnahme von Schrift, Scrollbarkeit, Reglern, Symbolen und HUD bei mehreren UI-Skalierungen bleibt erforderlich.

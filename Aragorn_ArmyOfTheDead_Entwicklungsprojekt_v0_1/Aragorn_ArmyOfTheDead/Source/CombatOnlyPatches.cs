@@ -283,8 +283,7 @@ namespace AragornArmy
     [HarmonyPatch(typeof(Pawn), nameof(Pawn.GetGizmos))]
     internal static class AragornAndGhostGizmos
     {
-        private static Texture2D Icon(string name) =>
-            ContentFinder<Texture2D>.Get("Aragorn/Gizmos/" + name, false);
+        private static Texture2D Icon(string name) => AragornUITheme.Icon(name);
 
         private static void Postfix(Pawn __instance, ref IEnumerable<Gizmo> __result)
         {
@@ -344,7 +343,7 @@ namespace AragornArmy
                 yield return new Command_Action {
                     defaultLabel = AragornText.T("AR_UI_StatusTitle"),
                     defaultDesc = AragornNotificationUI.Tooltip(AragornText.T("AR_UI_StatusDesc")),
-                    icon = TexButton.Info,
+                    icon = Icon("QuestBook") ?? TexButton.Info,
                     action = () => AragornQuestBook.Open(pawn)
                 };
             if (game == null || !GhostDefinitions.IsAragorn(pawn)) yield break;

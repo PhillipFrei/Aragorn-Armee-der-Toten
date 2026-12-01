@@ -8,13 +8,13 @@ import xml.etree.ElementTree as ET
 
 root = Path(__file__).resolve().parents[1]
 mod = root / "Aragorn_ArmyOfTheDead"
-name = "Aragorn_Armee_der_Toten_v0.39.9-dev18_Komplettmod.zip"
+name = "Aragorn_Armee_der_Toten_v0.39.9-dev19_Komplettmod.zip"
 out = root / "dist" / name
 meta = ET.parse(mod / "About" / "About.xml").getroot()
 assert meta.findtext("name") == "ARAGORN – ARMY OF THE DEAD"
 assert len(meta.findtext("description")) < 500
 assert "Rescue Aragorn" in meta.findtext("description")
-assert (mod / "Design" / "VERSION.txt").read_text(encoding="utf-8").strip() == "v0.39.9-dev18"
+assert (mod / "Design" / "VERSION.txt").read_text(encoding="utf-8").strip() == "v0.39.9-dev19"
 workshop_id = b"3841061855"
 assert (mod / "About" / "PublishedFileId.txt").read_bytes() == workshop_id
 preview = (mod / "About" / "Preview.png").read_bytes()
@@ -31,7 +31,7 @@ required += [f"Textures/Aragorn/Spirits/AR_Ghost_{i:02d}_{direction}.png"
              for i in range(1,14) for direction in ("east","north","south")]
 required += [f"Textures/Aragorn/Gizmos/{icon}.png" for icon in
              ("BeginReforging","DevComplete","GhostTrial","GuardForge",
-              "KingsLightning","RecallGhosts","SummonGhosts","SwordWhirl","EmpStorm")]
+              "KingsLightning","RecallGhosts","SummonGhosts","SwordWhirl","EmpStorm","QuestBook","Notifications")]
 required += ["Textures/Aragorn/Buildings/BridgeWorksite.png", "About/ModIcon.png", "About/Preview.png", "Textures/Aragorn/Weapons/Anduril_Reforged.png",
              "Textures/Things/Weapons/AR_KingSpectralStaff.png"]
 for rel in required:
@@ -54,7 +54,7 @@ with zipfile.ZipFile(out) as z:
     assert all(n.startswith("Aragorn_ArmyOfTheDead/") for n in names)
     assert "Aragorn_ArmyOfTheDead/1.6/Assemblies/Aragorn_ArmyOfTheDead.dll" in names
     assert "Aragorn_ArmyOfTheDead/About/About.xml" in names
-    assert z.read("Aragorn_ArmyOfTheDead/Design/VERSION.txt").strip() == b"v0.39.9-dev18"
+    assert z.read("Aragorn_ArmyOfTheDead/Design/VERSION.txt").strip() == b"v0.39.9-dev19"
     assert z.read("Aragorn_ArmyOfTheDead/About/PublishedFileId.txt") == workshop_id
     assert z.read("Aragorn_ArmyOfTheDead/About/Preview.png") == preview
     assert z.read("Aragorn_ArmyOfTheDead/About/About.xml") == (mod / "About" / "About.xml").read_bytes()

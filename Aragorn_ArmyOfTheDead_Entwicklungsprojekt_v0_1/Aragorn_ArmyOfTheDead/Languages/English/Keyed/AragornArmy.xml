@@ -160,16 +160,16 @@ Adjust the damage in the mod settings.</AR_Mech_StunDesc>
   <!-- Shared user-interface, gameplay feedback and developer localization -->
   <AR_Mod_Name>Aragorn – Army of the Dead</AR_Mod_Name>
   <AR_Settings_SectionQuests>Campaign &amp; Difficulty</AR_Settings_SectionQuests>
-  <AR_Settings_QuestDanger>Global quest danger: x{0} (all Aragorn quests, at most 100 enemies at once)</AR_Settings_QuestDanger>
+  <AR_Settings_QuestDanger>Quest danger: ×{0}</AR_Settings_QuestDanger>
   <AR_Settings_DangerHelp>Applies to rescue, forge waves, spirit trials and the mechanoid fortress.</AR_Settings_DangerHelp>
   <AR_Settings_SectionSpirits>Spirit Army</AR_Settings_SectionSpirits>
   <AR_Settings_SummonDuration>Summon duration: {0} in-game hours (13-hour cooldown)</AR_Settings_SummonDuration>
   <AR_Settings_Armor>Enable quest armor buff (+{0} percentage points)</AR_Settings_Armor>
-  <AR_Settings_ArmorHelp>Applies to spirits and Profaned mission combatants, including existing ones. Off: the Hediff remains as an inactive marker without armor offsets. Native armor, wear and ritual protection are unchanged.</AR_Settings_ArmorHelp>
+  <AR_Settings_ArmorHelp>Applies to spirits and marked Profaned quest combatants, including existing ones. Off: removes the armor bonus but retains the marker. Original armor and wear remain unchanged.</AR_Settings_ArmorHelp>
   <AR_Settings_KingBuff>King's command: x{0} (faster movement, shorter attack and aiming time)</AR_Settings_KingBuff>
   <AR_Settings_SectionAbilities>Special Abilities</AR_Settings_SectionAbilities>
-  <AR_Settings_Emp>Aragorn's EMP storm: {0} damage per mechanoid (+10 s stun)</AR_Settings_Emp>
-  <AR_Settings_Lightning>King's lightning: {0} burn damage per hit (5 bolts)</AR_Settings_Lightning>
+  <AR_Settings_Emp>Aragorn's EMP storm: {0} base damage per mechanoid; stun attempt</AR_Settings_Emp>
+  <AR_Settings_Lightning>King's lightning: {0} base burn damage per hit (5 bolts)</AR_Settings_Lightning>
   <AR_Settings_SectionDev>Developer Tools</AR_Settings_SectionDev>
   <AR_Settings_OfferRescue>Offer Aragorn's rescue quest now</AR_Settings_OfferRescue>
   <AR_Settings_NoQuestComponent>No quest component: load a saved game.</AR_Settings_NoQuestComponent>
@@ -477,19 +477,19 @@ Cross the bridge and rescue Aragorn.</AR_Rescue_MoatBody>
   <AR_Settings_Header>ARAGORN – ARMY OF THE DEAD</AR_Settings_Header>
   <AR_Settings_Subtitle>Campaign Settings</AR_Settings_Subtitle>
   <AR_Settings_NameDanger>Quest Danger</AR_Settings_NameDanger>
-  <AR_Settings_HelpDanger>Adjusts the difficulty of campaign encounters (at most 100 enemies at once).</AR_Settings_HelpDanger>
+  <AR_Settings_HelpDanger>Adjusts enemy numbers in the campaign. The mod's enemy calculation allows up to 100 combat-capable enemies per map and faction. Normal raids are unchanged.</AR_Settings_HelpDanger>
   <AR_Settings_NameDuration>Summon Duration</AR_Settings_NameDuration>
-  <AR_Settings_HelpDuration>Determines how long summoned spirits remain active. Cooldown remains 13 in-game hours.</AR_Settings_HelpDuration>
+  <AR_Settings_HelpDuration>Scheduled summon duration. Cooldown: 13 in-game hours from summoning.</AR_Settings_HelpDuration>
   <AR_Settings_NameArmor>Quest Armor</AR_Settings_NameArmor>
-  <AR_Settings_ArmorOn>Enabled · +{0} percentage points of natural armor.</AR_Settings_ArmorOn>
+  <AR_Settings_ArmorOn>Enabled · +{0} percentage points of armor.</AR_Settings_ArmorOn>
   <AR_Settings_ArmorOff>Disabled · No additional armor bonus.</AR_Settings_ArmorOff>
-  <AR_Settings_ArmorFullHelp>Applies to allied and hostile spirits and explicitly spawned Profaned quest combatants, including existing ones. Native armor, wear and ritual protection are retained. When disabled, the Hediff remains an inactive marker without armor offsets.</AR_Settings_ArmorFullHelp>
+  <AR_Settings_ArmorFullHelp>Applies to allied and hostile spirits and explicitly spawned Profaned quest combatants, including existing ones. Off: removes only the extra armor bonus; the inactive marker remains. Original armor and wear remain unchanged.</AR_Settings_ArmorFullHelp>
   <AR_Settings_NameKing>King’s Command</AR_Settings_NameKing>
-  <AR_Settings_HelpKing>Increases the combat efficiency of other summoned spirits while the king is active (faster movement, shorter attack and aiming time).</AR_Settings_HelpKing>
+  <AR_Settings_HelpKing>While the summoned king is combat-capable: faster movement and shorter attack and aiming times for other summoned spirits.</AR_Settings_HelpKing>
   <AR_Settings_NameEmp>EMP Storm Damage</AR_Settings_NameEmp>
-  <AR_Settings_HelpEmp>Damage dealt by Aragorn’s EMP storm to each hostile mechanoid. Stun: 10 seconds.</AR_Settings_HelpEmp>
+  <AR_Settings_HelpEmp>Base burn damage per hostile mechanoid. Normal armor is ignored. Requested stun: 10 seconds at normal speed; resistances may change the effects.</AR_Settings_HelpEmp>
   <AR_Settings_NameLightning>Royal Lightning Damage</AR_Settings_NameLightning>
-  <AR_Settings_HelpLightning>Burn damage per hit dealt by the King of the Dead’s lightning ability (5 bolts).</AR_Settings_HelpLightning>
+  <AR_Settings_HelpLightning>Base burn damage per targeted hit. Five bolts; normal armor is ignored, but other resistances still apply.</AR_Settings_HelpLightning>
   <AR_UI_QuestOffer>New quest</AR_UI_QuestOffer>
   <AR_UI_Failure>Quest failed</AR_UI_Failure>
   <AR_Forge_QuestCancelled>The quest was cancelled</AR_Forge_QuestCancelled>
@@ -505,9 +505,9 @@ Cross the bridge and rescue Aragorn.</AR_Rescue_MoatBody>
   <AR_Notify_GuardsArrived>Enemies arrived: {0}</AR_Notify_GuardsArrived>
   <AR_Settings_SectionNotifications>Notifications</AR_Settings_SectionNotifications>
   <AR_Settings_NotifyOffers>Notify about new quest offers</AR_Settings_NotifyOffers>
-  <AR_Settings_NotifyOffersHelp>Show native offer letters for permanently available campaign quests. Quests remain available in the quest log even when disabled. An explicitly requested developer offer is still displayed.</AR_Settings_NotifyOffersHelp>
+  <AR_Settings_NotifyOffersHelp>Native offer letters for permanent campaign quests. Quests remain available to accept in the quest log without the letter.</AR_Settings_NotifyOffersHelp>
   <AR_Settings_NotifyProgress>Optional progress messages</AR_Settings_NotifyProgress>
-  <AR_Settings_NotifyProgressHelp>Report ordinary progress, such as the forge being ready. Repeated events of the same kind for a quest are grouped within one in-game hour. Attacks, direct action errors, decisions, sanctions and completion reports remain visible.</AR_Settings_NotifyProgressHelp>
+  <AR_Settings_NotifyProgressHelp>Optional progress messages, grouped by quest and event type within one in-game hour. Important warnings, decisions and completion reports remain visible.</AR_Settings_NotifyProgressHelp>
   <AR_Notify_GroupedProgress>{0} further similar progress messages grouped. Last status at the time of the event: {1}</AR_Notify_GroupedProgress>
   <AR_Notify_SanctionTitle>Golden property damaged</AR_Notify_SanctionTitle>
   <AR_Notify_SanctionBody>Golden property of the Divine Order was damaged.
@@ -634,4 +634,6 @@ Avoid further damage to the golden buildings.</AR_Notify_SanctionBody>
   <AR_Ability_SpinResult>Sweep: {0}/{1} enemies took damage ({2} total); {3} knocked back.</AR_Ability_SpinResult>
   <AR_Ability_LightningResult>Spirit storm: {0}/5 targeted damaging hits, {1} distinct enemies, {2} total targeted damage.</AR_Ability_LightningResult>
   <AR_Ability_EmpResult>EMP storm: {0} targets; {1} newly stunned, {2} still stunned (immediately after stun attempt); {3} damaged ({4} total).</AR_Ability_EmpResult>
+  <AR_Settings_OptionOn>Enabled</AR_Settings_OptionOn>
+  <AR_Settings_OptionOff>Disabled</AR_Settings_OptionOff>
 </LanguageData>

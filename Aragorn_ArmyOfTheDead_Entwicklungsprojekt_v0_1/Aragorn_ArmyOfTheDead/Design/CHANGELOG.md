@@ -1,5 +1,9 @@
 # Development history
 
+## v0.39.9-dev19 – Design package 4
+
+Shared layout spacing, native typography and responsive settings geometry, explicit notification toggle states and corrected setting descriptions. Forge progress panel uses dynamic text height, shared fill styling and screen bounds. Distinct book and notification icons; shared icon lookup. All gameplay settings, save keys, quest mechanics and Workshop identity unchanged. Native game UI retained. Mac runtime visual verification pending.
+
 ## v0.39.9-dev18 – Design package 3
 
 Unified native ability tooltips and cooldown formatting; own EMP icon. Summon and recall report observed presence/removal. Sword sweep and targeted lightning report actual damage results; EMP distinguishes new and existing stun immediately after the attempt and reports actual direct damage, without promising stun duration. King buff comparison estimates labeled as such. Existing damage, cooldowns, targeting, reward logic and save state unchanged. Ingame verification required.
