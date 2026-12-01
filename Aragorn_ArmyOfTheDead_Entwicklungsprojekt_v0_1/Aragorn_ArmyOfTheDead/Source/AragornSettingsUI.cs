@@ -186,6 +186,21 @@ namespace AragornArmy
             return clicked;
         }
 
+        private void NotificationCheckbox(string key, string help, ref bool enabled)
+        {
+            string title = T(key);
+            float h = Mathf.Max(30f, Text.CalcHeight(title, Mathf.Max(20f, ContentWidth - 32f)) + 6f);
+            if (paint)
+            {
+                var ls = new Listing_Standard();
+                ls.Begin(new Rect(Pad, y, ContentWidth, h));
+                ls.CheckboxLabeled(title, ref enabled);
+                ls.End();
+            }
+            y += h + 4f;
+            Paragraph(T(help), AragornUITheme.LightHex, 16f);
+        }
+
         private void Layout(AragornSettings c)
         {
             Header();
@@ -211,6 +226,9 @@ namespace AragornArmy
                 5f, 100f, 5f, Number);
             if (paint) c.kingLightningDamage = lightning;
 
+            Section("AR_Settings_SectionNotifications", "GhostTrial");
+            NotificationCheckbox("AR_Settings_NotifyOffers", "AR_Settings_NotifyOffersHelp", ref c.notifyOffers);
+            NotificationCheckbox("AR_Settings_NotifyProgress", "AR_Settings_NotifyProgressHelp", ref c.notifyProgress);
             if (Prefs.DevMode)
             {
                 Section("AR_Settings_SectionDev", "DevComplete");

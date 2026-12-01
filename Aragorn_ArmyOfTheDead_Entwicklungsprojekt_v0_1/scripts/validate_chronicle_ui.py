@@ -1,48 +1,55 @@
 #!/usr/bin/env python3
-"""Static guardrails for mod-owned Chronicle UI entry points (not a runtime test)."""
+"""Static guardrails for native mod-owned notifications, not a runtime UI test."""
 from pathlib import Path
 import re
 import xml.etree.ElementTree as ET
-
 mod = Path(__file__).resolve().parents[1] / "Aragorn_ArmyOfTheDead"
 sources = {p.name: p.read_text(encoding="utf-8-sig") for p in (mod / "Source").glob("*.cs")}
 notification = sources["AragornNotificationUI.cs"]
-letter = sources["AragornChronicleWindow.cs"]
+status = sources["AragornChronicleStatusWindow.cs"]
 theme = sources["AragornUITheme.cs"]
 settings = sources["AragornSettingsUI.cs"]
-
+forge = sources["AndurilForgeProgressHUD.cs"]
 for name, text in sources.items():
     if name != "AragornNotificationUI.cs":
         assert not re.search(r"(?<![\w.])Messages\.Message\(", text), name + " bypasses message theme"
         assert not re.search(r"LetterStack\.ReceiveLetter\(", text), name + " bypasses letter theme"
         assert "QuestUtility.SendLetterQuestAvailable(" not in text, name + " bypasses quest-offer entry point"
+    assert not re.search(r"class Aragorn\w+\s*:\s*Window\b", text), name + " custom overlay"
+    assert "nameof(ChoiceLetter.OpenLetter)" not in text
+    assert "nameof(NewQuestLetter.OpenLetter)" not in text
     for m in re.finditer(r"defaultDesc\s*=\s*", text):
-        assert text[m.end():].startswith("AragornNotificationUI.Tooltip("), name + " unthemed mod gizmo description"
+        assert text[m.end():].startswith("AragornNotificationUI.Tooltip("), name
     for m in re.finditer(r"\.Disable\(\s*", text):
-        assert text[m.end():].startswith("AragornNotificationUI.Unavailable("), name + " unthemed mod gizmo reason"
+        assert text[m.end():].startswith("AragornNotificationUI.Unavailable("), name
 assert "Messages.Message(FormatMessage(body, type), type)" in notification
 assert "Messages.Message(FormatMessage(body, type), targets, type)" in notification
 assert "QuestUtility.SendLetterQuestAvailable(quest)" in notification
+assert "notifyOffers != false" in notification and "notifyProgress != false" in notification
+assert "Dialog_MessageBox" in notification
+assert "LetterDefOf.ThreatBig" in notification
+assert "AragornNotificationUI.Confirm(" in sources["AragornForgeQuest.cs"]
 for root in ("AR_RescueAragornQuest", "AR_ReforgeAndurilQuest", "AR_GhostTrialQuest", "AR_MechSilenceQuest"):
     assert 'case "' + root + '":' in notification
-assert "typeof(StandardLetter)" in letter
-assert "typeof(NewQuestLetter), nameof(NewQuestLetter.OpenLetter)" in letter
-assert "AragornNotificationUI.OwnsQuest(letter.quest)" in letter
-assert "Find.MainTabsRoot.SetCurrentTab(MainButtonDefOf.Quests)" in letter
-assert "?.Select(letter.quest)" in letter
-assert "if (questOffer && Find.LetterStack.LettersListForReading.Contains(letter))" in letter
-assert "quest.Accept(" not in letter
+assert "AragornNotificationUI.OwnsQuest(status.Quest)" in status
+assert "MainTabWindow_Quests.DoWindowContents" in status
+assert "Find.MainTabsRoot.SetCurrentTab(MainButtonDefOf.Quests)" in status
+assert "?.Select(selected.Quest)" in status
+assert "pair.Key.description = pair.Value" in status and "Finalizer(" in status
+assert "AragornQuestBook.Open(pawn)" in sources["CombatOnlyPatches.cs"]
+assert "quest.Accept(" not in status
 assert 'GetMethod("Label", new[] { typeof(Rect), typeof(string) })' in theme
 assert "NativeLabel(rect, text)" in theme and "Prefs.UIScale" in theme
 assert settings.count("Widgets.HorizontalSlider(") == 1
 assert "DrawBoxSolid(sliderRect" not in settings
 assert "GameFont.Medium" in settings and "AragornUITheme.LightHex" in settings
-assert "AragornUITheme.Progress(" in sources["AragornChronicleStatusWindow.cs"]
-assert "AragornUITheme.Gold" in sources["AndurilForgeProgressHUD.cs"]
+assert "ref c.notifyOffers" in settings and "ref c.notifyProgress" in settings
+assert "MapComponentOnGUI()" in forge and "AragornUITheme.Progress(" in forge
+assert "forge.ForgeProgressFraction" in forge and "forge.ForgeProgressLabel" in forge
+assert "SimpleSolidColorMaterial" not in forge and "GenDraw.DrawFillableBar" not in forge
 for language in ("German", "English"):
     strings = ET.parse(mod / "Languages" / language / "Keyed" / "AragornArmy.xml").getroot()
-    for key in ("AR_UI_QuestOffer", "AR_UI_Failure", "AR_Forge_QuestCancelled", "AR_Gizmo_StormDesc", "AR_Mech_StunDesc"):
+    for key in ("AR_Notify_Accepted", "AR_Notify_Attack", "AR_Notify_CurrentStatus", "AR_Notify_ProgressPercent",
+                "AR_Settings_NotifyOffers", "AR_Settings_NotifyProgress", "AR_UI_StatusTitle"):
         assert strings.findtext(key), (language, key)
-    assert "{0}" in strings.findtext("AR_Gizmo_StormDesc")
-    assert "{0}" in strings.findtext("AR_Mech_StunDesc")
-print("Chronicle UI coverage and native rendering guardrails OK.")
+print("Native notification, quest-book, optional settings, and forge-rendering guardrails OK.")

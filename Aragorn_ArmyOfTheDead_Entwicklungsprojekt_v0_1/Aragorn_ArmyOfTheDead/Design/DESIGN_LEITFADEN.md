@@ -1,6 +1,6 @@
 # Aragorn – Armee der Toten | Design-Leitfaden
 
-**Geltung:** v0.39.9-dev10 auf unveränderter dev7-Spielmechanik (RimWorld 1.6). Dieses Dokument ist die verbindliche Gestaltungsreferenz für künftige Erweiterungen, nicht der Nachweis eines Ingame-Tests. Bei Konflikten über tatsächliche Mechanik sind der aktuelle Code, die Defs und die Übersetzungen maßgeblich; Änderungen an Mechanik bedürfen eines eigenen Auftrags.
+**Geltung:** v0.39.9-dev15 (RimWorld 1.6), auf der dev14-Spielbasis. Verbindliche Gestaltungsreferenz; aktuelle Spielmechanik ergibt sich aus Code, Defs und Übersetzungen. Die Nachrichtenvorgaben des Nutzers vom 01.12.2026 ersetzen frühere Regeln zu eigenen Chronik-Fenstern.
 
 ## 1. Leitidee
 
@@ -23,22 +23,33 @@ Eine zusammenhängende Fantasy-Kampagne mit Aragorn, Andúril und dreizehn türk
 
 Quelle der UI-Farben: `Source/AragornUITheme.cs`. Neue UI-Komponenten greifen auf diese zentrale Klasse zu. Keine eigenen abweichenden Farbkonstanten; vorhandene Briefmarkierungen beim Ändern der Palette rückwärtskompatibel halten. Native RimWorld-Schrift (Small für Fließtext, Medium für Überschriften, Einstellungsnamen und Werte), klare Abstände, dezente Linien, verständliche Beschriftung. Die native Widgets.Label(Rect,string)-Methode übernimmt die Korrektur bei gebrochener UI-Skalierung; keine unnötigen verschachtelten Listing-Gruppen für Einzeltexte. Regler werden genau einmal nativ gezeichnet; die türkisen Werte und Bereichsakzente tragen das Design, keine übermalte zweite Schiene. Farbe nicht als alleinigen Statusindikator verwenden. Lange Texte bei DE/EN, kleinen Fenstern und UI-Skalierung umbrechen; bei Bedarf scrollen.
 
-## 3. Nachrichten, Dialoge und Status
+## 3. Nachrichten, Dialoge und Status (verbindlicher Standard ab dev15)
 
-- Missionsbrief: Titel, kurzer erzählerischer Einstieg, Aufgaben, Voraussetzungen/Schutzmechanik, Belohnung und nächster Schritt. Gold für Titel/Belohnungen, Türkis für Aufgaben, Rot sparsam für Gefahren. Kontextbuttons nur bei gültigem Ziel: Ziel anzeigen, Quest öffnen, Später lesen, Schließen.
-- Kampfmeldung: kurze native RimWorld-Meldung mit farbigem Aragorn-Präfix (Gold: Erfolg; Türkis: Hinweis; Warnrot: Gefahr/Fehler). Kein erzwungenes Pausieren durch zusätzliche Pop-ups. Native Meldungsart, Geräusch, Ziel und Archiv bleiben erhalten. Handlungsrelevante Hinweise, keine redundanten Meldungen.
-- Erfolg: klar benennen, was freigeschaltet wurde, wie es weitergeht; doppelte Abschlussmeldungen vermeiden.
-- Fehler: Grund und Lösung nennen, keine rohen technischen Begriffe ohne Erklärung. Diagnose bleibt im Log.
-- Schmiedegespräch: explizite Bestätigung und Abbruch. Keine versehentliche Annahme mit Enter. Native Questannahme, Briefhistorie, Dringlichkeit und Zielverknüpfungen bleiben erhalten.
-- Live-Chronik: freiwillig geöffnet, pausiert nicht; aktuelle Mission und Aufgabe, Brücken-/Schmiedefortschritt, Gegner, Siegel, Duelle, Wellen, aktive/freigeschaltete Geister, Restdauer und Abklingzeit aus dem tatsächlichen Spielzustand. Zielnavigation, Quest und Rückruf nur bei passenden Voraussetzungen.
-- Gizmos: kurze eindeutige Namen, Originalsymbole, Tooltip mit Chronik-Kopf und Wirkung, Voraussetzungen, Dauer/Abklingzeit und verständlichem Sperrgrund in Warnrot. Einstellbare Schadenswerte von EMP und Königsblitzen werden aus den aktuellen Einstellungen gelesen. Beschwörungsablauf, manueller Rückruf und Aragorns Tod unterscheiden.
-- Keine Änderung an Quests, Kampf, Balancing oder Speicherlogik allein aus UI-Gründen.
+**Native RimWorld-Bedienung mit mod-eigener visueller Identität.** Ausschließlich native Nachrichtenleiste, Briefsymbole, Briefe, Entscheidungsdialoge und Kurznachrichten. Keine eigenen überlagernden Nachrichtenfenster, kein Austausch der nativen Brieföffnung. Nur mod-eigene Nachrichten formatieren. Andere Mods und Vanilla bleiben unverändert.
 
-Implementierung: `AragornNotificationUI.cs`, `AragornChronicleWindow.cs`, `AragornChronicleStatusWindow.cs`, `CombatOnlyPatches.cs`, `AragornUITheme.cs` (unter `Source/`). Native Questangebote sind bewusst nicht durch eine eigene Annahmelogik ersetzt. Übersetzungen in `Languages/German/Keyed/AragornArmy.xml` und `Languages/English/Keyed/AragornArmy.xml` synchron halten; DefInjected ebenfalls paarig. Dynamische Werte nicht als feste Workshop-Beispielzahlen in den Code übernehmen.
+| Kategorie | Native Darstellung |
+|---|---|
+| Information | Kurznachricht für gewöhnliche Fortschritte; optionales natives Angebot für dauerhaft verfügbare Quests |
+| Erfolg | Positiver Brief oder kurze Erfolgsmeldung, tatsächliche Freischaltung/Belohnung |
+| Warnung | Negativer/neutraler Brief oder kurzer Hinweis je nach Anlass |
+| Kritisch | Dringlicher Brief bei Angriffswellen, schwerwiegenden Ereignissen; Sanktionen mit nativer Gunst-/Feindseligkeitsmeldung |
+| Entscheidung | Nativer Entscheidungsbrief oder Dialog mit tatsächlichen Aktionen |
+
+Ausführlicher Brief: aussagekräftiger Ereignistitel, kurze Beschreibung, Ursache und Betroffene, tatsächliche Auswirkungen, nur relevante Belohnungen/Verluste/Fristen, nächster Schritt, native gültige Zielaktionen. Kein redundanter Chronik-Kopf. Fristen in Briefen als Momentaufnahme kennzeichnen. Fehlerdiagnose ins Log, technische Fehler nicht als reguläre Niederlage ausgeben.
+
+Die native Fensterschale, Schriftgrößen, dynamische Texthöhen, Scrollbereiche und Buttons bleiben RimWorld überlassen. Mod-Farben im Inhalt: Türkis #97CFBB für Abschnittsüberschriften, Gold #E1CF9D für Titel/Werte, helle positive #A9E9B9, Warnung #FFE09A, negative #FFC0C3. Referenz UN Peacekeepers: #253646, #354B60, #9DD6FF, #E5E9EF, #FFFFFF, #A9E9B9, #FFE09A, #FFC0C3; Aragorn behält seine eigene Farbidentität. Für eigene Nicht-Nachrichten-UI: Medium für Titel/Werte, Small für Abschnittsüberschriften/Text; Innenabstand 16, Zeilenabstand zusätzlich 6, Absätze 12, Abschnitte 24, Buttons 8. Native Container nicht künstlich durch eigene Fenster ersetzen.
+
+Native Aktionen und Ziele erhalten: springen, betroffene Person/Ort, Questbuch, Belohnung, annehmen, ablehnen, später entscheiden, schließen, ausschließlich wenn die native Aktion gültig ist. Schmiedegespräch ist ein nativer Dialog mit expliziter Bestätigung/Abbruch. Die Mission selbst wird niemals durch ein Benachrichtigungselement verändert.
+
+Questbuch ist zentral: bei Annahme eine kurze native Meldung statt wiederholtem Brief. Nur beim Zeichnen des nativen Questbuchs wird für eigene aktive Quests der aktuelle Status aus den vorhandenen Komponenten ergänzt. Originalbeschreibung sofort wiederherstellen (auch bei Fehler). Keine Speicherung von transienten UI-Texten. Native Questziele und Fristen bleiben erhalten. Fortschritte, Gegner und nächste Schritte anhand der echten Zustände. Gizmo öffnet das native Questbuch; Beschwörung/Rückruf bleiben eigenständige vorhandene Fähigkeiten. Keine alte Live-Chronik als überlagerndes Fenster.
+
+Spam vermeiden: pro real erzeugter Angriffswelle ein Bericht mit tatsächlicher Anzahl statt Einzelmeldungen, vorhandene gespeicherte Angebots-/Wellen-/Questzustände verhindern erneute Meldungen nach Laden. Doppelte Annahme-/Abschlussberichte entfernen. Gleichartige wiederholte Ereignisse innerhalb geeigneter Zeitfenster zusammenfassen (bei bestehenden zeitgesteuerten Sanktionen die gespeicherte Ein-Stunden-Sperre beachten); kritische Entscheidungen und Abschlüsse nie durch optionale Einstellungen verlieren. Optionales Angebot und gewöhnlicher Fortschritt separat speicherbar, unabhängig von Gameplay.
+
+Zentrale Klasse `AragornNotificationUI.cs` verwaltet Typ, Priorität, Texte und native Zielverknüpfungen. `AragornChronicleStatusWindow.cs` enthält nur Statusdaten und native Questbuch-Integration, keine Window-Klasse. `AndurilForgeProgressHUD.cs` zeichnet den tatsächlichen gespeicherten Arbeitsfortschritt mit nativen GUI-Widgets, nicht mit Weltshadern. Alle Spieltexte DE/EN lokalisieren. Keine erfundenen Belohnungen oder Werte; Gunständerungen nur tatsächlich verbucht melden. Keine Änderung von Schaden, Belohnungen, Diplomatie, Questzuständen oder gespeicherten Gameplay-IDs durch UI.
 
 ## 4. Mod-Einstellungen
 
-Eine gemeinsame scrollbare Seite mit Kopfzeile ARAGORN – ARMY OF THE DEAD / Campaign Settings (lokalisiert). Drei Bereiche, goldene Überschriften, Original-Gizmo-Symbole, native Regler mit türkisen Werten, aktueller Wert rechts, Grenzen darunter, kurze Erklärung, klare Checkbox. Keine zusätzlichen Speichern-, Anwenden- oder Zurücksetzen-Schaltflächen.
+Eine gemeinsame scrollbare Seite mit Kopfzeile ARAGORN – ARMY OF THE DEAD / Campaign Settings (lokalisiert). Vier Bereiche (Kampagne, Geisterarmee, Fähigkeiten, Benachrichtigungen), goldene Überschriften, Original-Gizmo-Symbole, native Regler mit türkisen Werten, aktueller Wert rechts, Grenzen darunter, kurze Erklärung, klare Checkbox. Keine zusätzlichen Speichern-, Anwenden- oder Zurücksetzen-Schaltflächen.
 
 | Bereich | Einstellung / gespeicherter Schlüssel | Standard | Grenzen | Schritt |
 |---|---|---:|---|---|
@@ -48,6 +59,8 @@ Eine gemeinsame scrollbare Seite mit Kopfzeile ARAGORN – ARMY OF THE DEAD / Ca
 | Geisterarmee | Königlicher Befehl / kingBuff | 2 | 1,5–3 | 0,5 |
 | Fähigkeiten | EMP-Schaden / empDamage | 100 | 0–300 | 10 |
 | Fähigkeiten | Königlicher Blitzschaden / kingLightningDamage | 20 | 5–100 | 5 |
+| Benachrichtigungen | Auftragsangebote / notifyOffers | an | an/aus | Checkbox |
+| Benachrichtigungen | Freiwilliger Fortschritt / notifyProgress | an | an/aus | Checkbox |
 
 Quest-Rüstung: +1000 Prozentpunkte natürlicher Rüstung bei eigenen/feindlichen Geistern und explizit erzeugten Profaned-Missionsgegnern; native Rüstung, Verschleiß und Ritualschutz bleiben erhalten. Aus: inaktive Hediff-Markierung ohne Bonus. Sofortige Aktualisierung geladener markierter Pawns über bestehende Refresh-Routine. Beschwörungs-Cooldown 13 Spielstunden; Questgefahr-Limit 100 Gegner in den betroffenen Erzeugungsroutinen. Entwicklerwerkzeuge nur bei Prefs.DevMode; bestehende Voraussetzungen unverändert. Legacy-Feld profanedCount, Speicherschlüssel, Defaults und Schrittweiten erhalten.
 
@@ -63,13 +76,13 @@ Neun Abschnitte, sechs Klassenprüfungen, 13 Geister. Keine Umstellung auf dreiz
 | 02 | The Blade Reforged | Goldene Schmiede bewachen, Andúril neu schmieden |
 | 03 | The Three Graves of the Oath | Drei Gräber öffnen, 3 Schwertgeister |
 | 04 | The Shadowed Battlements | Drei Stellungen entsiegeln, 3 Bogenschützen |
-| 05 | The Fires of the Curse | Beide Ritualsiegel lösen, 2 Bombardiere |
-| 06 | The Axes of the Forsworn | Zwei Einzelduelle, 2 Axtgeister |
+| 05 | The Fires of the Curse | Profaned besiegen, 2 Sarkophage öffnen, 2 Bombardiere besiegen |
+| 06 | The Axes of the Forsworn | Profaned besiegen, 2 Sarkophage öffnen, 2 Axtgeister besiegen |
 | 07 | The Banners of the Lost | Drei Wellen, 2 Hauptleute |
-| 08 | The Final Oath | Königliches Ritual brechen, König der Toten |
+| 08 | The Final Oath | Leibgarde und 3 Wellen besiegen, König erwecken und besiegen |
 | 09 | The Silence of Iron | Mechanoiden besiegen, EMP-Sturm |
 
-Für die Details sind die vorhandenen `QuestDesign/`-Dateien, aktuellen Generatoren und Validatoren maßgeblich. Historische Entwürfe nicht unbesehen als aktuelle Mechanik übernehmen. Rettung: Tiefwassergraben, südliche Brückenbaustelle (500 Holz, 3×7 Felder), verschachteltes Gefängnis; Schmiede bewusst offen, goldene Divine-Order-Ruine; Krypten individuell, taktische Deckung, überdachte geschlossene Räume, sichtbare Freiflächen. Pflichtwände/Türen vor optionaler Deckung, keine zerstörerische Erneuerung bestehender Karten. Sarkophage unzerstörbar, durch Aktion entsiegeln statt zerstören; individuelle Siegel, gemeinsamer Bombardier-Schutz und Duellregeln getrennt halten. Stabile Race-/PawnKind-/Def-IDs und gespeicherter Fortschritt bleiben erhalten.
+Für die Details sind die vorhandenen `QuestDesign/`-Dateien, aktuellen Generatoren und Validatoren maßgeblich. Historische Entwürfe nicht unbesehen als aktuelle Mechanik übernehmen. Rettung: Tiefwassergraben, südliche Brückenbaustelle (500 Holz, 3×7 Felder), verschachteltes Gefängnis; Schmiede bewusst offen, goldene Divine-Order-Ruine; Krypten individuell, taktische Deckung, überdachte geschlossene Räume, sichtbare Freiflächen. Pflichtwände/Türen vor optionaler Deckung, keine zerstörerische Erneuerung bestehender Karten. Sarkophage unzerstörbar, durch Aktion entsiegeln statt zerstören; seit dev11–14 gemeinsame Vorbedingungen: Profaned besiegen, bei Hauptleuten/König die vorgesehenen Wellen vollständig besiegen, dann den jeweiligen Geist durch Öffnen des Sarkophags erzeugen; keine zusätzliche Unverwundbarkeit von Geistern, normale Rüstung bleibt wirksam. Stabile Race-/PawnKind-/Def-IDs und gespeicherter Fortschritt bleiben erhalten.
 
 ## 6. Grafik und Assets
 
@@ -101,9 +114,6 @@ RimWorld liest `About/Preview.png` als Mod-/Workshop-Vorschaubild; Steam verlang
 
 **Quellenbasis:** tatsächliche dev7-Moddateien, ursprüngliche neutrale Modbeschreibung dev3 und dortige Questdesign-/Build-Dokumente, freigegebene UI-Entscheidungen dev4–dev7, bereitgestellte Settings-UI-Anleitung und vier Workshop-Referenzbilder, aktuelles Titelbild. Ältere Unterlagen sind historische Referenzen, keine Garantie der Laufzeit.
 
-## 9. Ergänzung dev10: vollständige modbezogene Benachrichtigungswege
+## 9. Versionsabgrenzung
 
-- `AragornNotificationUI` ist der gemeinsame Einstieg für kurze Meldungen, eigene Briefe, Questangebote und Tooltips. Standardbriefe mit der bisherigen Chronik-Kennung oder einer der vier exakt benannten Mod-Questwurzeln sowie `NewQuestLetter.OpenLetter` für diese Questwurzeln öffnen die Chronik. Das native Questangebot wird über die Schaltfläche Quest öffnen an das normale Questmenü übergeben; es wird nicht automatisch angenommen. Standardbriefe anderer Mods und andere native Brieftypen werden nicht ersetzt.
-- Native Abschluss-/Fehlerbriefe von `Quest.End` bleiben in ihrer nativen Briefklasse und tragen den Bezug zur Quest. Keine globale Änderung von Briefdefinitionen, Nachrichten, Questannahme, Tooltip-Hintergründen oder anderen Mods.
-- Fortschritt (Chronik und Weltbalken der Schmiede) verwendet Gold auf dunklem Hintergrund. Modbezogene Inspektionszusätze und Sperrgründe verwenden dieselben Akzente. Standard-RimWorld-Menüs, Objektinspektion und Tooltip-Hintergründe bleiben native Container.
-- `scripts/validate_chronicle_ui.py` kontrolliert bei jedem Build die zentralen modbezogenen Aufrufpfade, beide Briefarten, die native Schrift-/Reglerdarstellung und die gemeinsamen Farben. Die bestehende Spielmechanik und Workshop-ID bleiben unverändert. Tatsächliche Schärfe und Briefinteraktionen müssen ingame bei den verwendeten UI-Skalierungen auf Mac M3 geprüft werden.
+Die früheren dev5–dev10-Entwürfe eigener Chronik-Briefe und Live-Fenster sind historisch, seit dev15 nicht mehr die Gestaltungsgrundlage. Workshop-UI-Mockups müssen vor Verwendung gegen echte Screenshots der nativen Oberfläche ausgetauscht werden.

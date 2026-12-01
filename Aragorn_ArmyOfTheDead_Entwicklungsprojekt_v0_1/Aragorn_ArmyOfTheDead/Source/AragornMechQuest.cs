@@ -130,8 +130,8 @@ namespace AragornArmy
             savedCount = 0;
             frozenThreatPoints = 0f;
             abandonedSinceTick = -1;
-            AragornNotificationUI.Message(AragornText.T("AR_Msg_MechAborted"),
-                MessageTypeDefOf.NeutralEvent);
+            AragornNotificationUI.Letter(AragornText.T("AR_UI_Failure"),
+                AragornText.T("AR_Msg_MechAborted"), LetterDefOf.NegativeEvent, null);
             Log.Message("[Aragorn] Mech quest site abandoned or cancelled; reoffering.");
         }
 
@@ -169,9 +169,7 @@ namespace AragornArmy
                 QuestPart_AragornRescueTarget link =
                     quest.GetFirstPartOfType<QuestPart_AragornRescueTarget>();
                 if (link != null) link.site = site;
-                AragornNotificationUI.Letter(AragornText.T("AR_Mech_ArrivalTitle"),
-                    AragornText.T("AR_Mech_ArrivalBody"),
-                    LetterDefOf.NeutralEvent, site, quest);
+                AragornNotificationUI.Accepted(quest, site);
             }
             catch (Exception e) { Log.Error("[Aragorn] Mech fortress creation: " + e); }
         }
@@ -231,8 +229,8 @@ namespace AragornArmy
                     new LordJob_DefendPoint(center, wanderRadius: 12f,
                         defendRadius: 35f, isCaravanSendable: false, addFleeToil: false),
                     map, defenders);
-                AragornNotificationUI.Message(AragornText.F("AR_Mech_Encounter", defenders.Count),
-                    defenders[0], MessageTypeDefOf.ThreatBig);
+                AragornNotificationUI.Attack(AragornText.F("AR_Mech_Encounter", defenders.Count),
+                    defenders[0], quest);
             }
             catch (Exception ex) { Log.Error("[Aragorn] Mech fortress map failed: " + ex); }
         }

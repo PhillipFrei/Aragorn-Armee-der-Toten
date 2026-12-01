@@ -373,33 +373,13 @@ namespace AragornArmy
                 if (cls != 0 && cls != 1 && cls != 2 && cls != 3) GuardMission(hostile);
                 // Sword crypt, archer towers and ritual-crypt chambers have
                 // separate defenders, so they must keep their own Lords.
-                if (cls == 0 && !trialGraveGuidanceShown)
-                {
-                    Thing target = trialMarkers.FirstOrDefault(t => t != null && t.Spawned);
-                    AragornNotificationUI.Letter(AragornText.T("AR_Class_GraveGuideTitle"),
-                        AragornText.T("AR_Class_GraveGuideBody"),
-                        LetterDefOf.NeutralEvent, target, trialQuest);
-                    trialGraveGuidanceShown = true;
-                }
-                if (cls == 2)
-                {
-                    Thing firstSeal = trialMarkers.FirstOrDefault(t => t != null && t.Spawned);
-                    AragornNotificationUI.Letter(
-                        AragornText.T("AR_Bombardier_GuideTitle"),
-                        AragornText.T("AR_Bombardier_GuideBody"),
-                        LetterDefOf.NeutralEvent, firstSeal, trialQuest);
-                }
-                if (cls != 0 && !trialSarcophagusGuideShown)
-                {
-                    AragornNotificationUI.Letter(
-                        AragornText.T("AR_OathGraves_GuideTitle"),
-                        AragornText.F("AR_OathGraves_GuideBody",
-                            expectedMarkers, cls + 1),
-                        LetterDefOf.NeutralEvent, trialMarkers[0], trialQuest);
-                    trialSarcophagusGuideShown = true;
-                }
-                AragornNotificationUI.Message(AragornText.F("AR_Class_Encounter", cls + 1),
-                    MessageTypeDefOf.ThreatBig);
+                // One encounter report. The opening instructions remain in the native quest book.
+                // Keep old save flags so existing save migration remains intact.
+                if (cls == 0) trialGraveGuidanceShown = true;
+                else trialSarcophagusGuideShown = true;
+                Thing target = trialMarkers.FirstOrDefault(t => t != null && t.Spawned);
+                AragornNotificationUI.Attack(AragornText.F("AR_Class_Encounter", cls + 1) +
+                    "\n\n" + TrialOpeningRequirement, target, trialQuest);
                 Log.Message("[Aragorn] Class trial " + (cls + 1) +
                     "/6: " + trialGhosts.Count + " ghosts, " + trialGuards.Count +
                     " Profaned defenders, " + trialMarkers.Count + " objectives.");
@@ -465,8 +445,9 @@ namespace AragornArmy
             trialWavesSpawned = wave;
             trialNextWaveTick = 0;
             GuardMission(hostile, includeGhosts: false);
-            AragornNotificationUI.Message(AragornText.F("AR_Trial_PreparationWave", wave, 3),
-                MessageTypeDefOf.ThreatBig);
+            AragornNotificationUI.Attack(AragornText.F("AR_Trial_PreparationWave", wave, 3) +
+                "\n" + AragornText.F("AR_Notify_GuardsArrived", trialGuards.Count),
+                trialGuards[0], trialQuest);
         }
 
         public IEnumerable<Gizmo> GetClassTrialGizmos(Pawn pawn)

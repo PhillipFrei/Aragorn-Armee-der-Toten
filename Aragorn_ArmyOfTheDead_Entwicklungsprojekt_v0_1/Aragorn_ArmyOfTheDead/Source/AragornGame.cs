@@ -498,10 +498,7 @@ namespace AragornArmy
                 trialBoss = null;
                 trialGuards.Clear();
                 ResetCampaignTrial();
-                AragornNotificationUI.Letter(
-                    AragornText.T("AR_Trial_ArrivalTitle"),
-                    AragornText.F("AR_Class_ArrivalBody", groupIndex + 1, GhostDefinitions.Names[firstGhost]) + "\n\n" + quest.description,
-                    LetterDefOf.NeutralEvent, site, trialQuest);
+                AragornNotificationUI.Accepted(trialQuest, site);
                 Log.Message("[Aragorn] Class trial " + (groupIndex + 1) + "/6 at " + tile);
             }
             catch (Exception ex)
@@ -590,15 +587,17 @@ namespace AragornArmy
             {
                 Unlocked++;
                 if (trialQuest != null && !trialQuest.Historical)
-                    trialQuest.End(QuestEndOutcome.Success, sendLetter: true);
-                AragornNotificationUI.Message(AragornText.F("AR_Trial_Unlocked", GhostDefinitions.Names[trialIndex], Unlocked),
-                    MessageTypeDefOf.PositiveEvent);
+                    trialQuest.End(QuestEndOutcome.Success, sendLetter: false);
+                AragornNotificationUI.Letter(AragornText.T("AR_UI_Success"),
+                    AragornText.F("AR_Trial_Unlocked", GhostDefinitions.Names[trialIndex], Unlocked),
+                    LetterDefOf.PositiveEvent, trialAragorn, trialQuest);
             }
             else
             {
                 if (trialQuest != null && !trialQuest.Historical)
-                    trialQuest.End(QuestEndOutcome.Fail, sendLetter: true);
-                AragornNotificationUI.Message(AragornText.T("AR_Trial_Failed"), MessageTypeDefOf.RejectInput);
+                    trialQuest.End(QuestEndOutcome.Fail, sendLetter: false);
+                AragornNotificationUI.Letter(AragornText.T("AR_UI_Failure"),
+                    AragornText.T("AR_Trial_Failed"), LetterDefOf.NegativeEvent, trialAragorn, trialQuest);
                 if (trialAragorn != null && !trialAragorn.Dead && !trialAragorn.Destroyed)
                 {
                     pendingTrialRetryAragorn = trialAragorn;

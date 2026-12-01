@@ -428,8 +428,8 @@ Cross the bridge and rescue Aragorn.</AR_Rescue_MoatBody>
   <AR_UI_OpenQuest>Open quest</AR_UI_OpenQuest>
   <AR_UI_Later>Read later</AR_UI_Later>
   <AR_UI_Close>Close</AR_UI_Close>
-  <AR_UI_StatusTitle>Chronicle of the Oaths</AR_UI_StatusTitle>
-  <AR_UI_StatusDesc>Open the live mission and spirit army overview. The game continues.</AR_UI_StatusDesc>
+  <AR_UI_StatusTitle>Open quest log</AR_UI_StatusTitle>
+  <AR_UI_StatusDesc>Open the native quest log with the current mission objectives and progress.</AR_UI_StatusDesc>
   <AR_UI_Rescue>Rescue Aragorn</AR_UI_Rescue>
   <AR_UI_Forge>The forging of Andúril</AR_UI_Forge>
   <AR_UI_Trial>Spirit trial</AR_UI_Trial>
@@ -487,4 +487,15 @@ Cross the bridge and rescue Aragorn.</AR_Rescue_MoatBody>
   <AR_Trial_ClearAllProfaned>Defeat all remaining Profaned units first.</AR_Trial_ClearAllProfaned>
   <AR_Trial_WaitForWaves>Wait for the next wave. Waves arrived: {0}/{1}.</AR_Trial_WaitForWaves>
   <AR_Trial_PreparationWave>Profaned wave {0}/{1} has materialized inside the complex. Defeat all enemies before opening the coffins.</AR_Trial_PreparationWave>
+  <AR_Notify_Accepted>Quest accepted: {0}. The site is marked on the world map.</AR_Notify_Accepted>
+  <AR_Notify_Attack>Enemy attack</AR_Notify_Attack>
+  <AR_Notify_ProgressPercent>Progress: {0}%</AR_Notify_ProgressPercent>
+  <AR_Notify_CurrentStatus>Current status</AR_Notify_CurrentStatus>
+  <AR_Notify_RescueNext>Open the quest log to continue with the reforging of Andúril.</AR_Notify_RescueNext>
+  <AR_Notify_GuardsArrived>Enemies arrived: {0}</AR_Notify_GuardsArrived>
+  <AR_Settings_SectionNotifications>Notifications</AR_Settings_SectionNotifications>
+  <AR_Settings_NotifyOffers>Notify about new quest offers</AR_Settings_NotifyOffers>
+  <AR_Settings_NotifyOffersHelp>Show native offer letters for permanently available campaign quests. Quests remain available in the quest log even when disabled.</AR_Settings_NotifyOffersHelp>
+  <AR_Settings_NotifyProgress>Optional progress messages</AR_Settings_NotifyProgress>
+  <AR_Settings_NotifyProgressHelp>Report ordinary progress, such as the forge being ready. Attacks, decisions, failures and completion reports remain visible.</AR_Settings_NotifyProgressHelp>
 </LanguageData>

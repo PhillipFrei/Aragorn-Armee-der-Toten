@@ -428,8 +428,8 @@ NÄCHSTER SCHRITT
   <AR_UI_OpenQuest>Quest öffnen</AR_UI_OpenQuest>
   <AR_UI_Later>Später lesen</AR_UI_Later>
   <AR_UI_Close>Schließen</AR_UI_Close>
-  <AR_UI_StatusTitle>Chronik der Eide</AR_UI_StatusTitle>
-  <AR_UI_StatusDesc>Öffnet die laufende Missionsübersicht und zeigt die Geisterarmee. Das Spiel läuft weiter.</AR_UI_StatusDesc>
+  <AR_UI_StatusTitle>Questbuch öffnen</AR_UI_StatusTitle>
+  <AR_UI_StatusDesc>Öffnet das native Questbuch mit den aktuellen Missionszielen und dem Fortschritt.</AR_UI_StatusDesc>
   <AR_UI_Rescue>Befreiung Aragorns</AR_UI_Rescue>
   <AR_UI_Forge>Die Schmiede Andúrils</AR_UI_Forge>
   <AR_UI_Trial>Geisterprüfung</AR_UI_Trial>
@@ -487,4 +487,15 @@ NÄCHSTER SCHRITT
   <AR_Trial_ClearAllProfaned>Besiege zuerst alle verbleibenden Profaned-Einheiten.</AR_Trial_ClearAllProfaned>
   <AR_Trial_WaitForWaves>Warte auf die nächste Welle. Bisher erschienen: {0}/{1}.</AR_Trial_WaitForWaves>
   <AR_Trial_PreparationWave>Profaned-Welle {0}/{1} ist im Inneren der Anlage erschienen. Besiege alle Gegner, bevor du die Särge öffnest.</AR_Trial_PreparationWave>
+  <AR_Notify_Accepted>Auftrag angenommen: {0}. Der Einsatzort ist auf der Weltkarte markiert.</AR_Notify_Accepted>
+  <AR_Notify_Attack>Feindlicher Angriff</AR_Notify_Attack>
+  <AR_Notify_ProgressPercent>Fortschritt: {0} %</AR_Notify_ProgressPercent>
+  <AR_Notify_CurrentStatus>Aktueller Stand</AR_Notify_CurrentStatus>
+  <AR_Notify_RescueNext>Öffne das Questbuch für die Neuschmiedung von Andúril.</AR_Notify_RescueNext>
+  <AR_Notify_GuardsArrived>Eingetroffene Gegner: {0}</AR_Notify_GuardsArrived>
+  <AR_Settings_SectionNotifications>Benachrichtigungen</AR_Settings_SectionNotifications>
+  <AR_Settings_NotifyOffers>Neue Auftragsangebote melden</AR_Settings_NotifyOffers>
+  <AR_Settings_NotifyOffersHelp>Zeigt native Angebotsbriefe für dauerhaft verfügbare Kampagnenaufträge. Auch ausgeschaltet bleiben die Aufträge im Questbuch annehmbar.</AR_Settings_NotifyOffersHelp>
+  <AR_Settings_NotifyProgress>Optionale Fortschrittsmeldungen</AR_Settings_NotifyProgress>
+  <AR_Settings_NotifyProgressHelp>Meldet gewöhnliche Fortschritte, etwa die Bereitschaft der Schmiede. Angriffe, Entscheidungen, Fehlschläge und Abschlussberichte bleiben sichtbar.</AR_Settings_NotifyProgressHelp>
 </LanguageData>

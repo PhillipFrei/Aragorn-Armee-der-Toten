@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using HarmonyLib;
 using RimWorld;
 using RimWorld.Planet;
 using UnityEngine;
@@ -29,31 +30,9 @@ namespace AragornArmy
         }
     }
 
-    internal sealed class AragornChronicleStatusWindow : Window
+    // The existing status readers feed the native quest book. No overlay window.
+    internal static class AragornQuestBook
     {
-        private readonly Pawn viewer;
-        private ChronicleStatus status;
-        private string body;
-        private float refreshAt = -1f;
-        private Vector2 scroll;
-        private static readonly Color Bg = AragornUITheme.Background;
-        private static readonly Color Border = AragornUITheme.Border;
-        public override Vector2 InitialSize => new Vector2(
-            Mathf.Min(460f, UI.screenWidth - 40f), Mathf.Min(480f, UI.screenHeight - 40f));
-
-        internal AragornChronicleStatusWindow(Pawn pawn)
-        {
-            viewer = pawn;
-            forcePause = false;
-            absorbInputAroundWindow = false;
-            closeOnAccept = false;
-            closeOnCancel = true;
-            draggable = true;
-            doCloseX = true;
-            layer = WindowLayer.GameUI;
-            onlyOneOfTypeAllowed = true;
-        }
-
         internal static bool IsMissionMap(Map map)
         {
             if (map == null || Current.Game == null) return false;
@@ -63,91 +42,79 @@ namespace AragornArmy
                 Current.Game.GetComponent<AragornMechQuestGame>()?.ChronicleOnMap(map) == true;
         }
 
-        private void Refresh()
+        internal static IEnumerable<ChronicleStatus> CurrentStatuses()
         {
-            if (Time.realtimeSinceStartup < refreshAt) return;
-            refreshAt = Time.realtimeSinceStartup + .5f;
-            var rescue = Current.Game.GetComponent<AragornRescueGame>();
-            var forge = Current.Game.GetComponent<AragornForgeGame>();
-            var army = Current.Game.GetComponent<AragornGame>();
-            var mech = Current.Game.GetComponent<AragornMechQuestGame>();
-            Map map = viewer?.Map ?? Find.CurrentMap;
-            status = rescue?.ChronicleOnMap(map) == true ? rescue.Chronicle() :
-                forge?.ChronicleOnMap(map) == true ? forge.Chronicle() :
-                army?.ChronicleOnMap(map) == true ? army.ChronicleTrial() :
-                mech?.ChronicleOnMap(map) == true ? mech.Chronicle() : null;
-            if (status == null) status = rescue?.Chronicle() ?? forge?.Chronicle() ??
-                army?.ChronicleTrial() ?? mech?.Chronicle();
-            body = AragornNotificationUI.Accent(status?.Title ??
-                AragornText.T("AR_UI_NoMission"), AragornUITheme.SpiritHex) + "\n\n" +
-                (status?.Body ?? AragornText.T("AR_UI_NoMissionHint"));
-            if (army != null)
-                body += "\n\n" + AragornNotificationUI.Accent(AragornText.T("AR_UI_Army"), AragornUITheme.GoldHex) +
-                    "\n" + AragornText.F("AR_UI_ArmyUnlocked", army.Unlocked) +
-                    "\n" + AragornText.F("AR_UI_ArmyActive", army.ActiveSpiritCount) +
-                    "\n" + AragornText.F("AR_UI_ArmyDuration", (army.SummonDurationRemaining / 2500f).ToString("0.0")) +
-                    "\n" + AragornText.F("AR_UI_ArmyCooldown", (army.SummonCooldownRemaining / 2500f).ToString("0.0"));
+            if (Current.Game == null) yield break;
+            var rescue = Current.Game.GetComponent<AragornRescueGame>()?.Chronicle();
+            var forge = Current.Game.GetComponent<AragornForgeGame>()?.Chronicle();
+            var trial = Current.Game.GetComponent<AragornGame>()?.ChronicleTrial();
+            var mech = Current.Game.GetComponent<AragornMechQuestGame>()?.Chronicle();
+            foreach (var status in new[] { rescue, forge, trial, mech })
+                if (status?.Quest != null && AragornNotificationUI.OwnsQuest(status.Quest))
+                    yield return status;
         }
 
-        private static bool Button(Rect rect, string key) =>
-            AragornUITheme.Button(rect, AragornText.T(key), key != "AR_UI_Close");
-
-        public override void DoWindowContents(Rect rect)
+        internal static void Open(Pawn viewer)
         {
-            Refresh();
-            var oldFont = Text.Font;
-            bool oldWrap = Text.WordWrap;
+            var statuses = CurrentStatuses().ToList();
+            Map map = viewer?.Map;
+            var rescue = Current.Game?.GetComponent<AragornRescueGame>();
+            var forge = Current.Game?.GetComponent<AragornForgeGame>();
+            var trial = Current.Game?.GetComponent<AragornGame>();
+            var mech = Current.Game?.GetComponent<AragornMechQuestGame>();
+            var selected = rescue?.ChronicleOnMap(map) == true ? rescue.Chronicle() :
+                forge?.ChronicleOnMap(map) == true ? forge.Chronicle() :
+                trial?.ChronicleOnMap(map) == true ? trial.ChronicleTrial() :
+                mech?.ChronicleOnMap(map) == true ? mech.Chronicle() : statuses.FirstOrDefault();
+            Find.MainTabsRoot.SetCurrentTab(MainButtonDefOf.Quests);
+            if (selected != null)
+                (MainButtonDefOf.Quests.TabWindow as MainTabWindow_Quests)?.Select(selected.Quest);
+        }
+    }
+
+    // Only during native Quest tab rendering: append current values to the
+    // owned quest's description, then restore it even if rendering throws.
+    // No serialized quest description or game state is changed.
+    [HarmonyPatch(typeof(MainTabWindow_Quests), nameof(MainTabWindow_Quests.DoWindowContents))]
+    internal static class AragornQuestBookLivePatch
+    {
+        private static void Prefix(out Dictionary<Quest, string> __state)
+        {
+            __state = new Dictionary<Quest, string>();
             try
             {
-                Text.Font = GameFont.Small;
-                Text.WordWrap = true;
-                Widgets.DrawBoxSolidWithOutline(rect, Bg, Border, 1);
-                float x = rect.x + 12, w = rect.width - 24;
-                Text.Font = GameFont.Medium;
-                string heading = AragornText.T("AR_UI_StatusTitle");
-                float headingHeight = Mathf.Max(32f, Text.CalcHeight(heading, w) + 2f);
-                AragornChronicleWindow.DrawLabel(new Rect(x, rect.y + 8, w, headingHeight),
-                    AragornNotificationUI.Accent(heading, AragornUITheme.GoldHex));
-                Text.Font = GameFont.Small;
-                float top = rect.y + headingHeight + 18f;
-                if (status != null && status.Progress >= 0)
+                foreach (var status in AragornQuestBook.CurrentStatuses())
                 {
-                    AragornUITheme.Progress(new Rect(x, top, w, 12), status.Progress);
-                    AragornChronicleWindow.DrawLabel(new Rect(x, top + 16, w, 22),
-                        AragornUITheme.Accent(Mathf.RoundToInt(status.Progress * 100) + "%",
-                            AragornUITheme.GoldHex));
-                    top += 44;
+                    Quest quest = status.Quest;
+                    if (quest.Historical || __state.ContainsKey(quest)) continue;
+                    __state.Add(quest, quest.description);
+                    string progress = status.Progress >= 0f ?
+                        "\n" + AragornText.F("AR_Notify_ProgressPercent",
+                            Mathf.RoundToInt(status.Progress * 100f)) : "";
+                    quest.description = AragornNotificationUI.Accent(
+                        AragornText.T("AR_Notify_CurrentStatus"), AragornNotificationUI.Gold) +
+                        "\n" + status.Body + progress + "\n\n" +
+                        AragornNotificationUI.FormatBody(quest.description);
                 }
-                Rect view = new Rect(x, top, w, Mathf.Max(30, rect.yMax - top - 88));
-                float contentW = w - 20;
-                float contentH = Mathf.Max(view.height - 1, Text.CalcHeight(body, contentW) + 10);
-                Widgets.BeginScrollView(view, ref scroll, new Rect(0, 0, contentW, contentH));
-                try { AragornChronicleWindow.DrawLabel(new Rect(0, 0, contentW, contentH), body); }
-                finally { Widgets.EndScrollView(); }
-
-                float y = rect.yMax - 76;
-                float half = (w - 6) / 2;
-                if (status?.Target != null && status.Target.IsValid &&
-                    CameraJumper.CanJump(status.Target.PrimaryTarget) &&
-                    Button(new Rect(x, y, half, 31), "AR_UI_ShowTarget"))
-                    CameraJumper.TryJumpAndSelect(status.Target.PrimaryTarget);
-                if (status?.Quest != null && Button(new Rect(x + half + 6, y, half, 31), "AR_UI_OpenQuest"))
-                {
-                    Find.MainTabsRoot.SetCurrentTab(MainButtonDefOf.Quests);
-                    (MainButtonDefOf.Quests.TabWindow as MainTabWindow_Quests)?.Select(status.Quest);
-                }
-                var army = Current.Game.GetComponent<AragornGame>();
-                if (viewer != null && !viewer.Dead && viewer.Spawned &&
-                    viewer.Faction == Faction.OfPlayer && GhostDefinitions.IsAragorn(viewer) &&
-                    army != null && army.HasSummonedGhosts &&
-                    Button(new Rect(x, y + 37, half, 31), "AR_Gizmo_RecallTitle"))
-                {
-                    army.RecallAll();
-                    refreshAt = -1f;
-                }
-                if (Button(new Rect(x + half + 6, y + 37, half, 31), "AR_UI_Close")) Close();
             }
-            finally { Text.Font = oldFont; Text.WordWrap = oldWrap; }
+            catch (System.Exception ex)
+            {
+                Restore(__state);
+                Log.WarningOnce("[Aragorn] Native quest status unavailable: " + ex.Message, 197512);
+            }
+        }
+
+        private static System.Exception Finalizer(System.Exception __exception, Dictionary<Quest, string> __state)
+        {
+            Restore(__state);
+            return __exception;
+        }
+
+        private static void Restore(Dictionary<Quest, string> saved)
+        {
+            if (saved == null) return;
+            foreach (var pair in saved) pair.Key.description = pair.Value;
+            saved.Clear();
         }
     }
 }

@@ -340,12 +340,12 @@ namespace AragornArmy
                 foreach (Gizmo questGizmo in game.GetClassTrialGizmos(pawn))
                     yield return questGizmo;
             if (game != null && pawn.Faction == Faction.OfPlayer && pawn.RaceProps.Humanlike &&
-                (GhostDefinitions.IsAragorn(pawn) || AragornChronicleStatusWindow.IsMissionMap(pawn.Map)))
+                (GhostDefinitions.IsAragorn(pawn) || AragornQuestBook.IsMissionMap(pawn.Map)))
                 yield return new Command_Action {
                     defaultLabel = AragornText.T("AR_UI_StatusTitle"),
                     defaultDesc = AragornNotificationUI.Tooltip(AragornText.T("AR_UI_StatusDesc")),
                     icon = TexButton.Info,
-                    action = () => Find.WindowStack.Add(new AragornChronicleStatusWindow(pawn))
+                    action = () => AragornQuestBook.Open(pawn)
                 };
             if (game == null || !GhostDefinitions.IsAragorn(pawn)) yield break;
 

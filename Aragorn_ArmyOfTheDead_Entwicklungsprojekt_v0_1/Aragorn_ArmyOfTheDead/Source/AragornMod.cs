@@ -15,7 +15,7 @@ namespace AragornArmy
             var harmony = new Harmony("aragorn.armyofthedead.patch");
             harmony.PatchAll();
             GhostDefinitions.InstallQuestAuraPatch(harmony);
-            Log.Message("[Aragorn] v0.39.9-dev14 loaded (captain and king waves materialize inside the quest complex).");
+            Log.Message("[Aragorn] v0.39.9-dev15 loaded (native notifications, quest book and forge progress).");
         }
 
         public override string SettingsCategory() => AragornText.T("AR_Mod_Name");
@@ -37,6 +37,8 @@ namespace AragornArmy
         public float kingBuff = 2f;
         public float empDamage = 100f;
         public float kingLightningDamage = 20f;
+        public bool notifyOffers = true;
+        public bool notifyProgress = true;
 
         public override void ExposeData()
         {
@@ -47,6 +49,8 @@ namespace AragornArmy
             Scribe_Values.Look(ref kingBuff, "kingBuff", 2f);
             Scribe_Values.Look(ref empDamage, "empDamage", 100f);
             Scribe_Values.Look(ref kingLightningDamage, "kingLightningDamage", 20f);
+            Scribe_Values.Look(ref notifyOffers, "notifyOffers", true);
+            Scribe_Values.Look(ref notifyProgress, "notifyProgress", true);
             base.ExposeData();
         }
 

@@ -4,33 +4,37 @@ using Verse;
 
 namespace AragornArmy
 {
-    // Chronicle gold-and-dark progress bar floating above the vanilla forge.
-    // Using world rendering avoids UI toolkit dependencies and zoom interference.
+    // A native IMGUI bar attached to the forge's projected map position.
+    // No world material or shader; read the actual saved work fraction every draw.
     public sealed class AndurilForgeProgressHUD : MapComponent
     {
-        private static readonly Material FillMaterial =
-            SolidColorMaterials.SimpleSolidColorMaterial(AragornUITheme.Gold);
-        private static readonly Material EmptyMaterial =
-            SolidColorMaterials.SimpleSolidColorMaterial(AragornUITheme.Background);
-
         public AndurilForgeProgressHUD(Map map) : base(map) { }
 
-        public override void MapComponentDraw()
+        public override void MapComponentOnGUI()
         {
+            if (Find.CurrentMap != map) return;
             AragornForgeGame forge = Current.Game?.GetComponent<AragornForgeGame>();
             if (forge == null || !forge.ShowForgeProgress(map)) return;
-            if (Find.CurrentMap != map) return;
             Thing bench = forge.ForgeBuilding;
-            if (bench == null || !bench.Spawned) return;
-            GenDraw.DrawFillableBar(new GenDraw.FillableBarRequest {
-                center = bench.DrawPos + new Vector3(0f, 0.5f, 1.1f),
-                size = new Vector2(2.9f, .28f),
-                fillPercent = forge.ForgeProgressFraction,
-                filledMat = FillMaterial,
-                unfilledMat = EmptyMaterial,
-                margin = .12f,
-                rotation = Rot4.North
-            });
+            if (bench == null || !bench.Spawned || bench.Position.Fogged(map)) return;
+            Vector2 point = GenMapUI.LabelDrawPosFor(bench, 1.1f);
+            if (point.x < 0f || point.x > UI.screenWidth || point.y < 0f || point.y > UI.screenHeight) return;
+            var previousFont = Text.Font;
+            bool previousWrap = Text.WordWrap;
+            try
+            {
+                Text.Font = GameFont.Small;
+                Text.WordWrap = false;
+                string label = forge.ForgeProgressLabel;
+                float width = Mathf.Max(160f, Text.CalcSize(label).x + 16f);
+                Rect outer = AragornUITheme.PixelRect(new Rect(point.x - width / 2f, point.y - 42f, width, 42f));
+                Widgets.DrawBoxSolidWithOutline(outer, AragornUITheme.Background, AragornUITheme.Border, 1);
+                AragornUITheme.DrawLabel(new Rect(outer.x + 8f, outer.y + 2f, outer.width - 16f, 24f),
+                    AragornNotificationUI.Accent(label, AragornNotificationUI.Gold));
+                AragornUITheme.Progress(new Rect(outer.x + 8f, outer.y + 27f, outer.width - 16f, 9f),
+                    forge.ForgeProgressFraction);
+            }
+            finally { Text.Font = previousFont; Text.WordWrap = previousWrap; }
         }
     }
 }

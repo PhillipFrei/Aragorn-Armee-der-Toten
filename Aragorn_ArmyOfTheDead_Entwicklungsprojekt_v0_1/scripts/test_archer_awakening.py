@@ -56,13 +56,13 @@ class LordJob_DefendPoint { public LordJob_DefendPoint(IntVec3 p,float wanderRad
 static class LordMaker { public static void MakeNewLord(Faction f,LordJob_DefendPoint j,Map m,List<Pawn> p){} }
 static class AragornText { public static string T(string s)=>s; public static string F(string s,params object[] values)=>s; }
 static class MessageTypeDefOf { public static object ThreatBig; }
-static class AragornNotificationUI { public static void Message(string s,Thing p,object t){} public static void Message(string s,object t){} }
+static class AragornNotificationUI { public static void Message(string s,Thing p,object t){} public static void Message(string s,object t){} public static void Attack(string s,Thing p,object q){} }
 class Harness {
  static readonly int[] TrialBeginnings={0,3,6,8,10,12}, TrialEnds={3,6,8,10,12,13};
  int trialIndex,trialGravesOpened; bool trialCampaignActive=true,trialSimpleRulesApplied;
  List<Pawn> trialGhosts=new List<Pawn>(); List<Thing> trialMarkers=new List<Thing>();
  List<int> trialActivatedSarcophagi=new List<int>(),trialOpenedGraveIndices=new List<int>(),trialDefeatedSpiritIndices=new List<int>();
- Map trialMap=new Map(); IntVec3 trialFortCenter; Pawn trialDuelChampion,trialDuelEnemy;
+ object trialQuest; Map trialMap=new Map(); IntVec3 trialFortCenter; Pawn trialDuelChampion,trialDuelEnemy;
  int spawnCalls; bool failSpawn,throwSpawn;
  int Ticks,trialWavesSpawned=3,trialNextWaveTick;
  bool trialPreparationComplete,retry; public bool failGuards;

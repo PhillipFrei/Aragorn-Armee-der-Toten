@@ -86,7 +86,8 @@ assert "wanderRadius: 2f" in layout
 
 assert "AragornBombardierCryptLayout.Build(map)" in trials
 assert "AragornBombardierCryptLayout.SpawnMages(map, hostile)" in trials
-assert "AR_Bombardier_GuideBody" in trials
+assert "AragornNotificationUI.Attack" in trials and "TrialOpeningRequirement" in trials
+assert "AR_Class_Description2" in (mod / "Source" / "AragornGame.cs").read_text(encoding="utf-8") or "AR_Class_Description" in (mod / "Source" / "AragornGame.cs").read_text(encoding="utf-8")
 assert "int expectedGhosts = 0;" in trials
 assert "TryAwakenTrialSpirit" in trials
 assert "WeatherEvent_LightningStrike" not in trials
