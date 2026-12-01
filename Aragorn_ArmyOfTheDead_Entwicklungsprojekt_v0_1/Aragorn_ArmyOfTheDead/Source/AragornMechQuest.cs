@@ -96,10 +96,9 @@ namespace AragornArmy
             completed = true;
             if (quest != null && !quest.Historical)
                 quest.End(QuestEndOutcome.Success, sendLetter: false);
-            AragornNotificationUI.Letter(
+            AragornNotificationUI.Success(
                 AragornText.T("AR_Mech_WinTitle"),
-                AragornText.T("AR_Mech_WinBody"),
-                LetterDefOf.PositiveEvent, site, quest);
+                AragornText.T("AR_Mech_WinBody"), site, quest);
             Log.Message("[Aragorn] Mechanoid quest completed; Machine Silence unlocked.");
         }
 
@@ -119,6 +118,9 @@ namespace AragornArmy
         private void ResetFailedQuest()
         {
             if (completed) return;
+            Quest previousQuest = quest;
+            Site previousSite = site;
+            bool report = previousQuest != null && !previousQuest.Historical;
             if (quest != null && !quest.Historical)
                 quest.End(QuestEndOutcome.Fail, sendLetter: false);
             quest = null;
@@ -130,8 +132,11 @@ namespace AragornArmy
             savedCount = 0;
             frozenThreatPoints = 0f;
             abandonedSinceTick = -1;
-            AragornNotificationUI.Letter(AragornText.T("AR_UI_Failure"),
-                AragornText.T("AR_Msg_MechAborted"), LetterDefOf.NegativeEvent, null);
+            if (report)
+                AragornNotificationUI.Failure(AragornText.T("AR_UI_Failure"),
+                    AragornNotificationUI.Body(AragornText.T("AR_Notify_MechAbortIntro"),
+                        AragornNotificationUI.Next(AragornText.T("AR_Notify_RetryOffer"))),
+                    previousSite, previousQuest);
             Log.Message("[Aragorn] Mech quest site abandoned or cancelled; reoffering.");
         }
 
@@ -229,8 +234,8 @@ namespace AragornArmy
                     new LordJob_DefendPoint(center, wanderRadius: 12f,
                         defendRadius: 35f, isCaravanSendable: false, addFleeToil: false),
                     map, defenders);
-                AragornNotificationUI.Attack(AragornText.F("AR_Mech_Encounter", defenders.Count),
-                    defenders[0], quest);
+                AragornNotificationUI.Encounter(AragornText.T("AR_Notify_MechEncounterTitle"),
+                    AragornText.F("AR_Mech_Encounter", defenders.Count), defenders[0], quest);
             }
             catch (Exception ex) { Log.Error("[Aragorn] Mech fortress map failed: " + ex); }
         }
@@ -309,8 +314,8 @@ namespace AragornArmy
                     stunned++;
                 }
                 FleckMaker.ThrowLightningGlow(target.Cell.ToVector3Shifted(), aragorn.Map, 2.5f);
-                AragornNotificationUI.Message(AragornText.F("AR_Mech_StunReport", stunned),
-                    aragorn, MessageTypeDefOf.PositiveEvent);
+                AragornNotificationUI.SuccessFeedback(AragornText.F("AR_Mech_StunReport", stunned),
+                    aragorn);
             }, target =>
             {
                 if (!aragorn.Spawned) return;

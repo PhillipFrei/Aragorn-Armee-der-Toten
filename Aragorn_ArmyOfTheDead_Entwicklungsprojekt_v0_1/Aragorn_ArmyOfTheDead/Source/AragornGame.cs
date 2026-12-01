@@ -262,13 +262,12 @@ namespace AragornArmy
                     + " (" + aragorn.equipment.Primary.def.graphicData?.texPath + ")");
                 Log.Message("[Aragorn] Dev only: rescue, Anduril forge, 13 ghost trials "
                     + "and Mechanoid fortress quest completed in this save.");
-                AragornNotificationUI.Message(AragornText.T("AR_Msg_DevComplete"), aragorn, MessageTypeDefOf.PositiveEvent);
+                AragornNotificationUI.SuccessFeedback(AragornText.T("AR_Msg_DevComplete"), aragorn);
             }
             catch (Exception ex)
             {
                 Log.Error("[Aragorn] Dev quest completion failed: " + ex);
-                AragornNotificationUI.Message(AragornText.F("AR_Msg_DevFailed", ex.Message),
-                    MessageTypeDefOf.RejectInput);
+                AragornNotificationUI.Reject(AragornText.F("AR_Msg_DevFailed", ex.Message));
             }
         }
 
@@ -281,8 +280,8 @@ namespace AragornArmy
             lastKingLightning = -1000000;
             lastSpinTick = -1000000;
             Current.Game?.GetComponent<AragornMechQuestGame>()?.DevResetCooldown();
-            AragornNotificationUI.Message(AragornText.T("AR_Msg_CooldownsReset"),
-                pawn, MessageTypeDefOf.PositiveEvent);
+            AragornNotificationUI.SuccessFeedback(AragornText.T("AR_Msg_CooldownsReset"),
+                pawn);
         }
 
         public bool CanSummon(Pawn pawn, out string reason)
@@ -330,7 +329,7 @@ namespace AragornArmy
             lastSummonTick = Ticks;
             summonedUntil = Ticks + AragornMod.Config.summonHours * 2500;
             RefreshKinglyCommand();
-            AragornNotificationUI.Message(AragornText.F("AR_Msg_Summoned", ghosts.Count, AragornMod.Config.summonHours), MessageTypeDefOf.PositiveEvent);
+            AragornNotificationUI.SuccessFeedback(AragornText.F("AR_Msg_Summoned", ghosts.Count, AragornMod.Config.summonHours));
         }
 
         public void RecallAll(string reasonKey = "AR_Msg_Recalled")
@@ -354,7 +353,10 @@ namespace AragornArmy
                 Log.Message("[Aragorn] Rückruf: " + targets.Count + " Spieler-Geister erfasst.");
             }
             finally { cleanUpInProgress = false; }
-            AragornNotificationUI.Message(AragornText.T(reasonKey), MessageTypeDefOf.NeutralEvent);
+            if (reasonKey == "AR_Msg_SummonerLost" || reasonKey == "AR_Msg_SummonExpired")
+                AragornNotificationUI.Warn(AragornText.T(reasonKey));
+            else
+                AragornNotificationUI.Feedback(AragornText.T(reasonKey));
         }
 
         // Called from Pawn.Kill as well as the periodic safety check.
@@ -537,9 +539,11 @@ namespace AragornArmy
                 QueueTrialRetry();
         }
 
-        private void QueueTrialRetry()
+        private void QueueTrialRetry(bool technical = false)
         {
             Pawn hero = trialAragorn;
+            Quest previousQuest = trialQuest;
+            bool needsReport = previousQuest != null && !previousQuest.Historical;
             if (trialQuest != null && !trialQuest.Historical)
                 trialQuest.End(QuestEndOutcome.Fail, sendLetter: false);
             trialQuest = null;
@@ -555,8 +559,17 @@ namespace AragornArmy
             {
                 pendingTrialRetryAragorn = hero;
                 nextTrialReofferTick = Ticks + 600;
-                AragornNotificationUI.Message(AragornText.T("AR_Msg_TrialAborted"),
-                    MessageTypeDefOf.NeutralEvent);
+            }
+            if (needsReport)
+            {
+                bool retry = hero != null && !hero.Dead && !hero.Destroyed;
+                string detail = AragornNotificationUI.Body(
+                    AragornText.T(technical ? "AR_Notify_TrialTechnical" : "AR_Notify_TrialAbortIntro"),
+                    retry ? AragornNotificationUI.Next(AragornText.T("AR_Notify_RetryOffer")) : "");
+                if (technical)
+                    AragornNotificationUI.Technical(AragornText.T("AR_Notify_TechnicalTitle"), detail, hero, previousQuest);
+                else
+                    AragornNotificationUI.Failure(AragornText.T("AR_UI_Failure"), detail, hero, previousQuest);
             }
         }
 
@@ -594,16 +607,15 @@ namespace AragornArmy
                 Unlocked++;
                 if (trialQuest != null && !trialQuest.Historical)
                     trialQuest.End(QuestEndOutcome.Success, sendLetter: false);
-                AragornNotificationUI.Letter(AragornText.T("AR_UI_Success"),
-                    AragornText.F("AR_Trial_Unlocked", GhostDefinitions.Names[trialIndex], Unlocked),
-                    LetterDefOf.PositiveEvent, trialAragorn, trialQuest);
+                AragornNotificationUI.Success(AragornText.T("AR_UI_Success"),
+                    AragornText.F("AR_Trial_Unlocked", GhostDefinitions.Names[trialIndex], Unlocked), trialAragorn, trialQuest);
             }
             else
             {
                 if (trialQuest != null && !trialQuest.Historical)
                     trialQuest.End(QuestEndOutcome.Fail, sendLetter: false);
-                AragornNotificationUI.Letter(AragornText.T("AR_UI_Failure"),
-                    AragornText.T("AR_Trial_Failed"), LetterDefOf.NegativeEvent, trialAragorn, trialQuest);
+                AragornNotificationUI.Failure(AragornText.T("AR_UI_Failure"),
+                    AragornText.T("AR_Trial_Failed"), trialAragorn, trialQuest);
                 if (trialAragorn != null && !trialAragorn.Dead && !trialAragorn.Destroyed)
                 {
                     pendingTrialRetryAragorn = trialAragorn;
@@ -771,15 +783,15 @@ namespace AragornArmy
                 + "/5 damaging hits, " + actualDamage.ToString("0.0")
                 + " actual damage (center " + center + ").");
             if (king.Faction == Faction.OfPlayer)
-                AragornNotificationUI.Message(
+                AragornNotificationUI.Feedback(
                     AragornText.F("AR_KingLightning_DamageReport", damagingHits,
                         actualDamage.ToString("0.0")),
-                    king, MessageTypeDefOf.NeutralEvent);
+                    king);
         }
 
         public static void Reject(string text)
         {
-            AragornNotificationUI.Message(text, MessageTypeDefOf.RejectInput);
+            AragornNotificationUI.Reject(text);
         }
 
         private static readonly string[] AragornGenes = {
@@ -811,9 +823,8 @@ namespace AragornArmy
             }
             // After rescue, Aragorn must visit the Divine Order smith.
             // Never give the sword here: the reforging quest is now the real unlock.
-            if (showMessage)
-                AragornNotificationUI.Message(AragornText.T("AR_Msg_AragornRescued"),
-                    MessageTypeDefOf.PositiveEvent);
+            if (showMessage && Current.Game?.GetComponent<AragornRescueGame>()?.RescueCompleted != true)
+                AragornNotificationUI.Progress("aragorn.initialized", AragornText.T("AR_Notify_AragornReady"), pawn, null);
         }
 
         private static void EnsureAragornAppearance(Pawn pawn)

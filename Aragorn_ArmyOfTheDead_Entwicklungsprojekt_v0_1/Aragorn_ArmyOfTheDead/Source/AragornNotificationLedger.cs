@@ -40,10 +40,11 @@ namespace AragornArmy
 
         internal void Record(string key, string body, Thing target, Quest quest)
         {
-            if (quest == null || quest.Historical || AragornMod.Config?.notifyProgress == false) return;
+            if (quest == null || quest.Historical || string.IsNullOrEmpty(key) ||
+                string.IsNullOrWhiteSpace(body) || AragornMod.Config?.notifyProgress == false) return;
             int now = Find.TickManager.TicksGame;
             Flush(now);
-            var batch = batches.FirstOrDefault(b => b.quest == quest && b.key == key);
+            var batch = batches.FirstOrDefault(b => b != null && b.quest == quest && b.key == key);
             if (batch == null)
             {
                 batches.Add(new AragornNotificationBatch {

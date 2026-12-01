@@ -496,8 +496,13 @@ namespace AragornArmy
                     new LordJob_AragornSiegeNoRetreat(),
                     map, attackers);
                 // One native threat letter per actual wave, not per attacker.
-                AragornNotificationUI.Attack(
-                    AragornText.F("AR_Forge_Wave", index + 1, attackers.Count, ProgressPercent),
+                AragornNotificationUI.Attack(AragornNotificationUI.Body(
+                    AragornText.T("AR_Notify_ForgeAttackIntro"),
+                    AragornNotificationUI.Section(AragornText.T("AR_Notify_EventStatus"),
+                        AragornNotificationUI.Value(AragornText.T("AR_Notify_Wave"), (index + 1) + "/" + TotalWaves) + "\n" +
+                        AragornNotificationUI.Value(AragornText.T("AR_Notify_Enemies"), attackers.Count.ToString()) + "\n" +
+                        AragornNotificationUI.Value(AragornText.T("AR_Notify_Forging"), ProgressPercent + "%")),
+                    AragornNotificationUI.Next(AragornText.T("AR_Notify_ForgeAttackNext"))),
                     attackers[0], quest);
                 Log.Message("[Aragorn] Forge assault wave " + (index + 1) +
                     " spawned: " + attackers.Count + " Profaned.");
@@ -529,10 +534,16 @@ namespace AragornArmy
             int after = divine.GoodwillWith(Faction.OfPlayer);
             // Report the observed delta, not the requested -20. Native hostility
             // transitions are still reported by RimWorld itself.
-            AragornNotificationUI.Letter(AragornText.T("AR_Notify_SanctionTitle"),
-                AragornText.F("AR_Notify_SanctionBody", divine.Name, before, after,
-                    (after - before).ToString("+0;-0;0")),
-                after < before ? LetterDefOf.NegativeEvent : LetterDefOf.NeutralEvent, property, quest);
+            int delta = after - before;
+            AragornNotificationUI.Sanction(AragornText.T("AR_Notify_SanctionTitle"),
+                AragornNotificationUI.Body(AragornText.T("AR_Notify_SanctionIntro"),
+                    AragornNotificationUI.Section(AragornText.T("AR_Notify_Effects"),
+                        AragornNotificationUI.Value(AragornText.T("AR_Notify_Faction"), divine.Name) + "\n" +
+                        AragornNotificationUI.Value(AragornText.T("AR_Notify_GoodwillBefore"), before.ToString()) + "\n" +
+                        AragornNotificationUI.Value(AragornText.T("AR_Notify_GoodwillAfter"), after.ToString()) + "\n" +
+                        AragornNotificationUI.Value(AragornText.T("AR_Notify_GoodwillDelta"), delta.ToString("+0;-0;0"),
+                            delta < 0 ? AragornNotificationUI.Negative : delta > 0 ? AragornNotificationUI.Positive : AragornNotificationUI.Gold)),
+                    AragornNotificationUI.Next(AragornText.T("AR_Notify_SanctionNext"))), property, quest, delta);
             Log.Warning("[Aragorn] Divine Order golden property attacked by player: " + property);
         }
 
@@ -594,9 +605,8 @@ namespace AragornArmy
             completed = true;
             if (quest != null && !quest.Historical)
                 quest.End(QuestEndOutcome.Success, sendLetter: false);
-            AragornNotificationUI.Letter(AragornText.T("AR_Forge_FinishedTitle"),
-                AragornText.T("AR_Forge_FinishedBody"),
-                LetterDefOf.PositiveEvent, aragorn, quest);
+            AragornNotificationUI.Success(AragornText.T("AR_Forge_FinishedTitle"),
+                AragornText.T("AR_Forge_FinishedBody"), aragorn, quest);
             Log.Message("[Aragorn] Anduril reforged successfully; ghost trials unlocked.");
         }
 
@@ -605,8 +615,10 @@ namespace AragornArmy
             Log.Warning("[Aragorn] Anduril quest failed: " + reason);
             if (quest != null && !quest.Historical)
                 quest.End(QuestEndOutcome.Fail, sendLetter: false);
-            AragornNotificationUI.Letter(AragornText.T("AR_UI_Failure"),
-                AragornText.F("AR_Forge_Failed", reason), LetterDefOf.NegativeEvent, forge, quest);
+            AragornNotificationUI.Failure(AragornText.T("AR_UI_Failure"),
+                AragornNotificationUI.Body(AragornText.T("AR_Notify_ForgeFailIntro"),
+                    AragornNotificationUI.Section(AragornText.T("AR_Notify_Cause"), reason, AragornNotificationUI.Negative),
+                    AragornNotificationUI.Next(AragornText.T("AR_Notify_ForgeRetry"))), forge, quest);
             quest = null;
             site = null;
             smith = null;

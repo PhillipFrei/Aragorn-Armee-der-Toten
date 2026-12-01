@@ -56,18 +56,76 @@ namespace AragornArmy
         public static string Unavailable(string reason) =>
             string.IsNullOrEmpty(reason) ? reason : Accent(reason, Negative);
 
-        // These are permanent offers: disabling their alert does not hide,
-        // decline or accept the quest. The native quest book remains available.
-        public static void Offer(Quest quest)
+        // Semantic entry points own delivery policy. Gameplay supplies facts,
+        // never a LetterDef or MessageTypeDef. Only offers and ordinary progress
+        // are optional; decisions, warnings, attacks and outcomes are mandatory.
+        private enum Category { Information, Success, Warning, Rejected, Critical, Failure, Sanction }
+
+        private static LookTargets ValidTarget(LookTargets target) =>
+            target != null && target.IsValid ? target : null;
+
+        private static MessageTypeDef MessageType(Category category)
         {
-            if (AragornMod.Config?.notifyOffers != false)
+            switch (category)
+            {
+                case Category.Success: return MessageTypeDefOf.PositiveEvent;
+                case Category.Warning:
+                case Category.Failure:
+                case Category.Sanction: return MessageTypeDefOf.NegativeEvent;
+                case Category.Rejected: return MessageTypeDefOf.RejectInput;
+                case Category.Critical: return MessageTypeDefOf.ThreatBig;
+                default: return MessageTypeDefOf.NeutralEvent;
+            }
+        }
+
+        private static string CategoryColor(Category category)
+        {
+            switch (category)
+            {
+                case Category.Success: return Positive;
+                case Category.Warning:
+                case Category.Critical: return Warning;
+                case Category.Rejected:
+                case Category.Failure:
+                case Category.Sanction: return Negative;
+                default: return Spirit;
+            }
+        }
+
+        // Sections are built from real event data. No fabricated headings or
+        // empty blocks; the native letter already supplies a title and actions.
+        internal static string Section(string heading, string body, string color = Spirit)
+        {
+            if (string.IsNullOrWhiteSpace(body)) return "";
+            return Accent(heading, color) + "\n" + body;
+        }
+
+        internal static string Value(string label, string value, string color = Gold) =>
+            label + ": " + Accent(value, color);
+
+        internal static string Body(params string[] paragraphs) =>
+            string.Join("\n\n", Array.FindAll(paragraphs, x => !string.IsNullOrWhiteSpace(x)));
+
+        internal static string Next(string body) =>
+            Section(AragornText.T("AR_UI_Next"), body);
+
+        private static string Title(string title, Quest quest)
+        {
+            if (string.IsNullOrWhiteSpace(quest?.name) || title == quest.name) return title;
+            return quest.name + " — " + title;
+        }
+
+        public static void Offer(Quest quest, bool manual = false)
+        {
+            if (quest == null || quest.State != QuestState.NotYetAccepted) return;
+            if (manual || AragornMod.Config?.notifyOffers != false)
                 QuestUtility.SendLetterQuestAvailable(quest);
         }
 
         public static void Accepted(Quest quest, LookTargets target)
         {
-            if (quest == null) return;
-            Message(AragornText.F("AR_Notify_Accepted", quest.name), target, MessageTypeDefOf.NeutralEvent);
+            if (quest != null)
+                Feedback(AragornText.F("AR_Notify_Accepted", quest.name), target);
         }
 
         public static void Progress(string key, string body, Thing target, Quest quest)
@@ -83,44 +141,62 @@ namespace AragornArmy
         internal static void ProgressNow(string body, Thing target)
         {
             if (AragornMod.Config?.notifyProgress == false) return;
-            if (target != null && target.Spawned && !target.Destroyed)
-                Message(body, target, MessageTypeDefOf.NeutralEvent);
-            else
-                Message(body, MessageTypeDefOf.NeutralEvent);
+            Feedback(body, target != null && target.Spawned && !target.Destroyed ?
+                (LookTargets)target : null);
         }
 
-        public static void Letter(string title, string body, LetterDef type, LookTargets targets, Quest quest = null)
+        public static void Feedback(string body, LookTargets target = null) =>
+            Message(body, target, Category.Information);
+        public static void SuccessFeedback(string body, LookTargets target = null) =>
+            Message(body, target, Category.Success);
+        public static void Warn(string body, LookTargets target = null) =>
+            Message(body, target, Category.Warning);
+        public static void Reject(string body, LookTargets target = null) =>
+            Message(body, target, Category.Rejected);
+        // An explicitly triggered, already visible combat event is a short
+        // threat notification. Independent attack waves use a threat letter.
+        public static void CombatFeedback(string body, LookTargets target = null) =>
+            Message(body, target, Category.Critical);
+
+        public static void Success(string title, string body, LookTargets target, Quest quest = null) =>
+            Report(title, body, target, quest, Category.Success);
+        public static void Failure(string title, string body, LookTargets target, Quest quest = null) =>
+            Report(title, body, target, quest, Category.Failure);
+        public static void Technical(string title, string body, LookTargets target, Quest quest = null) =>
+            Report(title, body, target, quest, Category.Warning);
+        public static void Attack(string body, LookTargets target, Quest quest) =>
+            Report(AragornText.T("AR_Notify_Attack"), body, target, quest, Category.Critical);
+        public static void Encounter(string title, string body, LookTargets target, Quest quest) =>
+            Report(title, body, target, quest, Category.Critical);
+
+        public static void Sanction(string title, string body, LookTargets target, Quest quest, int delta) =>
+            Report(title, body, target, quest, delta < 0 ? Category.Sanction : Category.Information);
+
+        private static void Report(string title, string body, LookTargets target, Quest quest, Category category)
         {
-            Find.LetterStack.ReceiveLetter(title, FormatBody(body), type, targets, quest: quest);
+            LetterDef type = category == Category.Critical ? LetterDefOf.ThreatBig :
+                category == Category.Success ? LetterDefOf.PositiveEvent :
+                category == Category.Failure || category == Category.Sanction ? LetterDefOf.NegativeEvent :
+                LetterDefOf.NeutralEvent;
+            Find.LetterStack.ReceiveLetter(Title(title, quest), FormatBody(body), type,
+                ValidTarget(target), quest: quest);
         }
 
-        public static void Attack(string body, LookTargets target, Quest quest)
+        private static string FormatMessage(string body, Category category)
         {
-            string title = AragornText.T("AR_Notify_Attack");
-            if (!string.IsNullOrEmpty(quest?.name)) title = quest.name + " — " + title;
-            Letter(title, body, LetterDefOf.ThreatBig, target, quest);
-        }
-
-        internal static string FormatMessage(string body, MessageTypeDef type)
-        {
-            if (string.IsNullOrEmpty(body)) return body;
-            string color = type == MessageTypeDefOf.PositiveEvent ? Positive :
-                type == MessageTypeDefOf.RejectInput || type == MessageTypeDefOf.NegativeEvent ? Negative :
-                type == MessageTypeDefOf.ThreatBig || type == MessageTypeDefOf.ThreatSmall ? Warning : Spirit;
+            if (string.IsNullOrWhiteSpace(body)) return "";
             const string prefix = "Aragorn:";
             if (body.StartsWith(prefix, StringComparison.OrdinalIgnoreCase))
                 body = body.Substring(prefix.Length).TrimStart();
-            return Accent("Aragorn", color) + " · " + body;
+            return Accent("Aragorn", CategoryColor(category)) + " · " + body;
         }
 
-        public static void Message(string body, MessageTypeDef type)
+        private static void Message(string body, LookTargets target, Category category)
         {
-            Messages.Message(FormatMessage(body, type), type);
-        }
-
-        public static void Message(string body, LookTargets targets, MessageTypeDef type)
-        {
-            Messages.Message(FormatMessage(body, type), targets, type);
+            if (string.IsNullOrWhiteSpace(body)) return;
+            var valid = ValidTarget(target);
+            if (valid == null) Messages.Message(FormatMessage(body, category), MessageType(category));
+            else Messages.Message(FormatMessage(body, category), valid, MessageType(category));
         }
 
         public static void Confirm(string title, string body, string accept, Action action, string cancel)

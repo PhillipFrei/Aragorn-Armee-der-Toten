@@ -15,6 +15,7 @@ for name, text in sources.items():
         assert not re.search(r"(?<![\w.])Messages\.Message\(", text), name + " bypasses message theme"
         assert not re.search(r"LetterStack\.ReceiveLetter\(", text), name + " bypasses letter theme"
         assert "QuestUtility.SendLetterQuestAvailable(" not in text, name + " bypasses quest-offer entry point"
+        assert not re.search(r"AragornNotificationUI\.(Message|Letter)\(", text), name + " raw category bypass"
     assert not re.search(r"class Aragorn\w+\s*:\s*Window\b", text), name + " custom overlay"
     assert "nameof(ChoiceLetter.OpenLetter)" not in text
     assert "nameof(NewQuestLetter.OpenLetter)" not in text
@@ -22,8 +23,21 @@ for name, text in sources.items():
         assert text[m.end():].startswith("AragornNotificationUI.Tooltip("), name
     for m in re.finditer(r"\.Disable\(\s*", text):
         assert text[m.end():].startswith("AragornNotificationUI.Unavailable("), name
-assert "Messages.Message(FormatMessage(body, type), type)" in notification
-assert "Messages.Message(FormatMessage(body, type), targets, type)" in notification
+assert "Messages.Message(FormatMessage(body, category), MessageType(category))" in notification
+assert "Messages.Message(FormatMessage(body, category), valid, MessageType(category))" in notification
+assert "target != null && target.IsValid" in notification
+assert "ValidTarget(target), quest: quest" in notification
+assert "private enum Category" in notification
+assert "private static void Message(" in notification and "private static void Report(" in notification
+assert "Array.FindAll(paragraphs" in notification
+assert "manual || AragornMod.Config?.notifyOffers != false" in notification
+for method in ("Feedback", "SuccessFeedback", "Warn", "Reject", "CombatFeedback", "Success", "Failure", "Technical", "Attack", "Encounter", "Sanction", "Confirm"):
+    assert "public static void " + method + "(" in notification
+assert notification.count("notifyProgress == false") == 2
+assert "AragornNotificationUI.Technical(" in sources["AragornGame.cs"]
+assert "QueueTrialRetry(technical: true)" in sources["AragornClassTrials.cs"]
+assert "AR_Notify_AwakeningFailed" in sources["AragornClassTrials.cs"]
+assert "RescueCompleted != true" in sources["AragornGame.cs"]
 assert "QuestUtility.SendLetterQuestAvailable(quest)" in notification
 assert "notifyOffers != false" in notification
 assert "notifyProgress == false) return;" in notification
@@ -34,7 +48,9 @@ ledger = sources["AragornNotificationLedger.cs"]
 assert "GroupTicks = 2500" in ledger and "Scribe_Collections.Look" in ledger
 assert "b.repeats" in ledger and "b.quest.Historical" in ledger
 assert "GoodwillWith(Faction.OfPlayer)" in sources["AragornForgeQuest.cs"]
-assert "(after - before)" in sources["AragornForgeQuest.cs"]
+assert "int delta = after - before;" in sources["AragornForgeQuest.cs"]
+assert "AragornNotificationUI.Sanction(" in sources["AragornForgeQuest.cs"]
+assert "delta < 0 ? AragornNotificationUI.Negative" in sources["AragornForgeQuest.cs"]
 assert "canSendHostilityLetter: true" in sources["AragornForgeQuest.cs"]
 assert "LetterDefOf.ThreatBig" in notification
 assert "AragornNotificationUI.Confirm(" in sources["AragornForgeQuest.cs"]

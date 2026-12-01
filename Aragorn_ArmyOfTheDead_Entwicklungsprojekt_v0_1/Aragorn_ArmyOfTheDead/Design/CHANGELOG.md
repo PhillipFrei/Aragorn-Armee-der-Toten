@@ -1,5 +1,9 @@
 # Development history
 
+## v0.39.9-dev16 – Design package 1
+
+Semantic native notification policy, structured event sections and actual highlighted values, valid native targets, grouped optional progress, dedicated technical/regular failure paths, no redundant rescue initialization or already-reported trial termination. Native explicit developer offer remains available even when automatic offers are disabled. No changes to mission objectives, combat, reward logic, balance, quest-book UI, graphics or Workshop identity. Runtime validation still required.
+
 ## v0.39.9-dev15
 
 Native RimWorld notification and quest-book redesign on dev14. Remove custom letter and status windows; native decision dialogue and letter targets; concise accepted confirmations; consolidate encounter and completion reports; attack letters per real wave; optional permanent quest-offer and routine progress notifications with separate settings. Quest descriptions are augmented during native quest rendering and restored. Forge progress is rendered by native GUI widgets without the old world materials, using the existing saved progress and paused/running state. No change to combat rules, rewards, quest timing or Workshop identity. Saved one-hour optional progress grouping, actual goodwill delta reports, and state-specific quest-book objectives. Runtime validation required.

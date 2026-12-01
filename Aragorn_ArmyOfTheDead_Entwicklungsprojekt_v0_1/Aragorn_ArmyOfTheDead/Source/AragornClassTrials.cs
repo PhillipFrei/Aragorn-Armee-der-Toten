@@ -378,8 +378,9 @@ namespace AragornArmy
                 if (cls == 0) trialGraveGuidanceShown = true;
                 else trialSarcophagusGuideShown = true;
                 Thing target = trialMarkers.FirstOrDefault(t => t != null && t.Spawned);
-                AragornNotificationUI.Attack(AragornText.F("AR_Class_Encounter", cls + 1) +
-                    "\n\n" + TrialOpeningRequirement, target, trialQuest);
+                AragornNotificationUI.Encounter(AragornText.T("AR_Notify_TrialEncounterTitle"),
+                    AragornNotificationUI.Body(AragornText.F("AR_Class_Encounter", cls + 1),
+                        AragornNotificationUI.Next(TrialOpeningRequirement)), target, trialQuest);
                 Log.Message("[Aragorn] Class trial " + (cls + 1) +
                     "/6: " + trialGhosts.Count + " ghosts, " + trialGuards.Count +
                     " Profaned defenders, " + trialMarkers.Count + " objectives.");
@@ -389,7 +390,7 @@ namespace AragornArmy
                 Log.Error("[Aragorn] Failed to populate six-class trial: " + ex);
                 // Reset persistent references immediately. A partially generated
                 // encounter cannot count as a victory or remain stuck forever.
-                QueueTrialRetry();
+                QueueTrialRetry(technical: true);
             }
         }
 
@@ -424,7 +425,7 @@ namespace AragornArmy
             if (trialNextWaveTick <= 0) trialNextWaveTick = Ticks + 240;
             if (Ticks < trialNextWaveTick) return;
             Faction hostile = ProfanedEncounterUtility.GetOrCreateFaction();
-            if (hostile == null) { QueueTrialRetry(); return; }
+            if (hostile == null) { QueueTrialRetry(technical: true); return; }
             int wave = trialWavesSpawned + 1;
             IntVec3 center = trialFortCenter.IsValid ? trialFortCenter : trialMap.Center;
             // Materialize inside the quest complex, not at its entrances.
@@ -436,7 +437,7 @@ namespace AragornArmy
             trialGuards.Clear();
             trialGuards.AddRange(ProfanedEncounterUtility.SpawnThemedGuards(
                 trialMap, center, hostile, 8 + wave * 2, "elite", arrivalCells));
-            if (trialGuards.Count == 0) { QueueTrialRetry(); return; }
+            if (trialGuards.Count == 0) { QueueTrialRetry(technical: true); return; }
             foreach (Pawn guard in trialGuards)
                 if (guard != null && guard.Spawned)
                     FleckMaker.ThrowDustPuffThick(guard.DrawPos, trialMap,
@@ -445,8 +446,10 @@ namespace AragornArmy
             trialWavesSpawned = wave;
             trialNextWaveTick = 0;
             GuardMission(hostile, includeGhosts: false);
-            AragornNotificationUI.Attack(AragornText.F("AR_Trial_PreparationWave", wave, 3) +
-                "\n" + AragornText.F("AR_Notify_GuardsArrived", trialGuards.Count),
+            AragornNotificationUI.Attack(AragornNotificationUI.Body(
+                AragornText.F("AR_Trial_PreparationWave", wave, 3),
+                AragornNotificationUI.Section(AragornText.T("AR_Notify_EventStatus"),
+                    AragornNotificationUI.Value(AragornText.T("AR_Notify_Enemies"), trialGuards.Count.ToString()))),
                 trialGuards[0], trialQuest);
         }
 
@@ -521,11 +524,15 @@ namespace AragornArmy
             if (!TrialReadyToOpen) return;
             var target = SealedSarcophagi().OrderBy(x => x.grave.Position.DistanceTo(pawn.Position)).FirstOrDefault();
             if (target.grave == null || pawn.Position.DistanceTo(target.grave.Position) > 3f) return;
-            if (!TryAwakenTrialSpirit(target.index, target.grave.Position)) return;
+            if (!TryAwakenTrialSpirit(target.index, target.grave.Position))
+            {
+                AragornNotificationUI.Reject(AragornText.T("AR_Notify_AwakeningFailed"), target.grave);
+                return;
+            }
             trialPreparationComplete = true;
             MarkSarcophagusOpened(target.index);
-            AragornNotificationUI.Message(AragornText.T("AR_SimpleTrial_Awakened"),
-                SpiritForSeal(target.index) ?? pawn, MessageTypeDefOf.ThreatBig);
+            AragornNotificationUI.CombatFeedback(AragornText.T("AR_SimpleTrial_Awakened"),
+                SpiritForSeal(target.index) ?? pawn);
         }
 
         // Only the coffin itself is protected. No pawn, attacker, wave, duel,
@@ -608,17 +615,21 @@ namespace AragornArmy
                 trialAragorn.Dead || trialAragorn.Map != trialMap)
             {
                 if (trialQuest != null && !trialQuest.Historical)
-                    trialQuest.End(QuestEndOutcome.Fail, sendLetter: true);
+                {
+                    trialQuest.End(QuestEndOutcome.Fail, sendLetter: false);
+                    AragornNotificationUI.Failure(AragornText.T("AR_UI_Failure"),
+                        AragornText.T("AR_Notify_TrialHeroAbsent"), trialSite, trialQuest);
+                }
                 QueueTrialRetry();
                 return;
             }
             Unlocked = Math.Max(Unlocked, ClassEnd(trialIndex));
             if (trialQuest != null && !trialQuest.Historical)
                 trialQuest.End(QuestEndOutcome.Success, sendLetter: false);
-            AragornNotificationUI.Letter(AragornText.T("AR_UI_ClassSuccess"),
-                AragornText.F("AR_Class_Completed", cls + 1, Unlocked) + "\n\n" +
-                AragornText.T(Unlocked >= 13 ? "AR_UI_AllTrials" : "AR_UI_NextTrial"),
-                LetterDefOf.PositiveEvent, trialAragorn, trialQuest);
+            AragornNotificationUI.Success(AragornText.T("AR_UI_ClassSuccess"),
+                AragornNotificationUI.Body(AragornText.F("AR_Class_Completed", cls + 1, Unlocked),
+                    AragornNotificationUI.Next(AragornText.T(Unlocked >= 13 ? "AR_UI_AllTrials" : "AR_UI_NextTrial"))),
+                trialAragorn, trialQuest);
             trialBoss = null;
             trialSite = null;
             trialQuest = null;

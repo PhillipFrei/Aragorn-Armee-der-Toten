@@ -34,6 +34,7 @@ namespace AragornArmy
         private bool moatExteriorVisibilityUpdated;
 
         public AragornRescueGame(Game game) { }
+        internal bool RescueCompleted => completed;
 
         public void DevCompleteForTesting(Pawn hero)
         {
@@ -97,7 +98,7 @@ namespace AragornArmy
 
                 if (rescueQuest.State == QuestState.NotYetAccepted)
                 {
-                    AragornNotificationUI.Offer(rescueQuest);
+                    AragornNotificationUI.Offer(rescueQuest, manual: true);
                     rescueOfferLetterSent = true;
                     return AragornText.T("AR_RescueStatus_Offered");
                 }
@@ -225,6 +226,9 @@ namespace AragornArmy
         {
             if (completed) return;
             Log.Message("[Aragorn] Rescue map left/quest aborted; fresh rescue offer queued.");
+            Quest previousQuest = rescueQuest;
+            Site previousSite = rescueSite;
+            bool report = previousQuest != null && !previousQuest.Historical;
             if (rescueQuest != null && !rescueQuest.Historical)
                 rescueQuest.End(QuestEndOutcome.Fail, sendLetter: false);
             rescueQuest = null;
@@ -241,8 +245,11 @@ namespace AragornArmy
             moatCrossingPrepared = false;
             moatExteriorVisibilityUpdated = false;
             nextRetryTick = Find.TickManager.TicksGame + 600;
-            AragornNotificationUI.Letter(AragornText.T("AR_UI_Failure"),
-                AragornText.T("AR_Msg_RescueAborted"), LetterDefOf.NegativeEvent, null);
+            if (report)
+                AragornNotificationUI.Failure(AragornText.T("AR_UI_Failure"),
+                    AragornNotificationUI.Body(AragornText.T("AR_Notify_RescueAbortIntro"),
+                        AragornNotificationUI.Next(AragornText.T("AR_Notify_RetryOffer"))),
+                    previousSite, previousQuest);
         }
 
         private void OfferQuest()
@@ -460,8 +467,9 @@ namespace AragornArmy
                 Log.Message("[Aragorn] Rescue map stage 4: " +
                     guards.Count + " Profaned bowmen/skeletons spawned.");
                 encounterCreated = true;
-                AragornNotificationUI.Attack(AragornText.F("AR_Rescue_Encounter", guards.Count) +
-                    "\n\n" + AragornText.T("AR_Rescue_MoatBody"),
+                AragornNotificationUI.Encounter(AragornText.T("AR_Notify_RescueEncounterTitle"),
+                    AragornNotificationUI.Body(AragornText.F("AR_Rescue_Encounter", guards.Count),
+                        AragornText.T("AR_Rescue_MoatBody")),
                     new TargetInfo(AragornRescueMoatFortress.SouthBank(map), map), rescueQuest);
                 Log.Message("[Aragorn] Rettungsmission gestartet: " + guards.Count + " Wachen.");
             }
@@ -524,14 +532,14 @@ namespace AragornArmy
                     throw new InvalidOperationException(
                         "The rescue crossing did not become walkable.");
                 moatCrossingPrepared = true;
-                AragornNotificationUI.Message(AragornText.T("AR_Rescue_CrossingReadyTitle") + " — " +
-                    AragornText.T("AR_UI_RescueHint"), new TargetInfo(bank, map), MessageTypeDefOf.PositiveEvent);
+                AragornNotificationUI.SuccessFeedback(AragornText.T("AR_Rescue_CrossingReadyTitle") + " — " +
+                    AragornText.T("AR_UI_RescueHint"), new TargetInfo(bank, map));
             }
             catch (Exception ex)
             {
                 Log.Error("[Aragorn] Rescue crossing could not be prepared: " + ex);
-                AragornNotificationUI.Message(AragornText.T("AR_Rescue_CrossingFailed"),
-                    pawn, MessageTypeDefOf.RejectInput);
+                AragornNotificationUI.Reject(AragornText.T("AR_Rescue_CrossingFailed"),
+                    pawn);
             }
         }
 
@@ -556,9 +564,9 @@ namespace AragornArmy
                 if (anesthetic != null) captive.health.RemoveHediff(anesthetic);
                 captive.SetFaction(Faction.OfPlayer);
                 Finish(QuestEndOutcome.Success);
-                AragornNotificationUI.Letter(AragornText.T("AR_UI_Success"),
-                    AragornText.T("AR_Rescue_Success") + "\n\n" + AragornText.T("AR_Notify_RescueNext"),
-                    LetterDefOf.PositiveEvent, captive, rescueQuest);
+                AragornNotificationUI.Success(AragornText.T("AR_Notify_RescueSuccessTitle"),
+                    AragornNotificationUI.Body(AragornText.T("AR_Rescue_Success"),
+                        AragornNotificationUI.Next(AragornText.T("AR_Notify_RescueNext"))), captive, rescueQuest);
             }
             catch (Exception ex)
             {
@@ -604,7 +612,14 @@ namespace AragornArmy
         private void Finish(QuestEndOutcome outcome)
         {
             if (rescueQuest != null && !rescueQuest.Historical)
-                rescueQuest.End(outcome, sendLetter: outcome != QuestEndOutcome.Success);
+            {
+                rescueQuest.End(outcome, sendLetter: false);
+                if (outcome != QuestEndOutcome.Success)
+                    AragornNotificationUI.Failure(AragornText.T("AR_UI_Failure"),
+                        AragornText.T(captive != null && captive.Dead ?
+                            "AR_Notify_RescueCaptiveDead" : "AR_Notify_RescueCaptiveMissing"),
+                        rescueSite, rescueQuest);
+            }
             completed = outcome == QuestEndOutcome.Success;
             if (outcome != QuestEndOutcome.Success)
             {

@@ -56,7 +56,7 @@ class LordJob_DefendPoint { public LordJob_DefendPoint(IntVec3 p,float wanderRad
 static class LordMaker { public static void MakeNewLord(Faction f,LordJob_DefendPoint j,Map m,List<Pawn> p){} }
 static class AragornText { public static string T(string s)=>s; public static string F(string s,params object[] values)=>s; }
 static class MessageTypeDefOf { public static object ThreatBig; }
-static class AragornNotificationUI { public static void Message(string s,Thing p,object t){} public static void Message(string s,object t){} public static void Attack(string s,Thing p,object q){} }
+static class AragornNotificationUI { public static void CombatFeedback(string s,Thing p){} public static void Reject(string s,Thing p){} public static void Attack(string s,Thing p,object q){} public static string Body(params string[] p)=>string.Join("\n",p); public static string Section(string a,string b)=>a+b; public static string Value(string a,string b)=>a+b; }
 class Harness {
  static readonly int[] TrialBeginnings={0,3,6,8,10,12}, TrialEnds={3,6,8,10,12,13};
  int trialIndex,trialGravesOpened; bool trialCampaignActive=true,trialSimpleRulesApplied;
@@ -67,7 +67,7 @@ class Harness {
  int Ticks,trialWavesSpawned=3,trialNextWaveTick;
  bool trialPreparationComplete,retry; public bool failGuards;
  List<Pawn> trialGuards=new List<Pawn>();
- void QueueTrialRetry(){retry=true;trialCampaignActive=false;}
+ void QueueTrialRetry(bool technical=false){retry=true;trialCampaignActive=false;}
  void AddDefenders(IntVec3 p,Faction f,int amount,string role){if(!failGuards)AddGuard();}
  void GuardMission(Faction f,bool includeGhosts){}
  public Pawn AddGuard(bool registered=true){var p=new Pawn{Map=trialMap,Faction=ProfanedEncounterUtility.Value,kindDef=new Kind{defName="ProfanedGuard"}};trialMap.mapPawns.AllPawnsSpawned.Add(p);if(registered)trialGuards.Add(p);return p;}

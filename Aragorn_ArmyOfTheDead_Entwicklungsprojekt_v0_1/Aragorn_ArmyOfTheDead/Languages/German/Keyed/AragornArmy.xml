@@ -495,9 +495,9 @@ NÄCHSTER SCHRITT
   <AR_Notify_GuardsArrived>Eingetroffene Gegner: {0}</AR_Notify_GuardsArrived>
   <AR_Settings_SectionNotifications>Benachrichtigungen</AR_Settings_SectionNotifications>
   <AR_Settings_NotifyOffers>Neue Auftragsangebote melden</AR_Settings_NotifyOffers>
-  <AR_Settings_NotifyOffersHelp>Zeigt native Angebotsbriefe für dauerhaft verfügbare Kampagnenaufträge. Auch ausgeschaltet bleiben die Aufträge im Questbuch annehmbar.</AR_Settings_NotifyOffersHelp>
+  <AR_Settings_NotifyOffersHelp>Zeigt native Angebotsbriefe für dauerhaft verfügbare Kampagnenaufträge. Auch ausgeschaltet bleiben die Aufträge im Questbuch annehmbar. Ein ausdrücklich angefordertes Entwicklerangebot wird weiterhin angezeigt.</AR_Settings_NotifyOffersHelp>
   <AR_Settings_NotifyProgress>Optionale Fortschrittsmeldungen</AR_Settings_NotifyProgress>
-  <AR_Settings_NotifyProgressHelp>Meldet gewöhnliche Fortschritte, etwa die Bereitschaft der Schmiede. Angriffe, Entscheidungen, Fehlschläge und Abschlussberichte bleiben sichtbar.</AR_Settings_NotifyProgressHelp>
+  <AR_Settings_NotifyProgressHelp>Meldet gewöhnliche Fortschritte, etwa die Bereitschaft der Schmiede. Wiederholungen pro Auftrag und Ereignistyp werden innerhalb einer Spielstunde gesammelt. Angriffe, direkte Aktionsfehler, Entscheidungen, Sanktionen und Abschlussberichte bleiben sichtbar.</AR_Settings_NotifyProgressHelp>
   <AR_Notify_GroupedProgress>{0} weitere gleichartige Fortschrittsmeldungen zusammengefasst. Letzter Stand zum Ereigniszeitpunkt: {1}</AR_Notify_GroupedProgress>
   <AR_Notify_SanctionTitle>Beschädigung goldener Bauten</AR_Notify_SanctionTitle>
   <AR_Notify_SanctionBody>Goldenes Eigentum der Divine Order wurde beschädigt.
@@ -513,4 +513,35 @@ Vermeide weitere Schäden an den goldenen Bauten.</AR_Notify_SanctionBody>
   <AR_Notify_OpenRemaining>Öffne die verbleibenden Sarkophage aus höchstens 3 Feldern Entfernung und besiege die erwachten Geister.</AR_Notify_OpenRemaining>
   <AR_Notify_DefeatSpirits>Alle Sarkophage sind geöffnet. Besiege die verbleibenden Geister.</AR_Notify_DefeatSpirits>
   <AR_Notify_AwaitCompletion>Alle Geister sind bezwungen. Halte Aragorn auf der Missionskarte, bis der Abschluss verbucht wird.</AR_Notify_AwaitCompletion>
+  <AR_Notify_EventStatus>Stand beim Ereignis</AR_Notify_EventStatus>
+  <AR_Notify_Wave>Angriffswelle</AR_Notify_Wave>
+  <AR_Notify_Enemies>Neue Gegner</AR_Notify_Enemies>
+  <AR_Notify_Forging>Schmiedefortschritt</AR_Notify_Forging>
+  <AR_Notify_ForgeAttackIntro>Die Profaned greifen die goldene Schmiede an.</AR_Notify_ForgeAttackIntro>
+  <AR_Notify_ForgeAttackNext>Wehre die Angreifer ab. Setze den Wachauftrag fort, sobald Aragorn und der Schmied ihre Plätze sicher halten können.</AR_Notify_ForgeAttackNext>
+  <AR_Notify_SanctionIntro>Goldenes Eigentum der Divine Order wurde beschädigt.</AR_Notify_SanctionIntro>
+  <AR_Notify_Effects>Tatsächliche Auswirkungen</AR_Notify_Effects>
+  <AR_Notify_Faction>Betroffene Fraktion</AR_Notify_Faction>
+  <AR_Notify_GoodwillBefore>Gunst davor</AR_Notify_GoodwillBefore>
+  <AR_Notify_GoodwillAfter>Gunst danach</AR_Notify_GoodwillAfter>
+  <AR_Notify_GoodwillDelta>Verbuchte Änderung</AR_Notify_GoodwillDelta>
+  <AR_Notify_SanctionNext>Vermeide weitere Schäden an den goldenen Bauten.</AR_Notify_SanctionNext>
+  <AR_Notify_ForgeFailIntro>Die Neuschmiedung wurde beendet, ohne Andúril fertigzustellen.</AR_Notify_ForgeFailIntro>
+  <AR_Notify_Cause>Ursache</AR_Notify_Cause>
+  <AR_Notify_ForgeRetry>Prüfe das Questbuch auf einen neuen Schmiedeauftrag.</AR_Notify_ForgeRetry>
+  <AR_Notify_RescueEncounterTitle>Bewachte Festung erreicht</AR_Notify_RescueEncounterTitle>
+  <AR_Notify_RescueSuccessTitle>Aragorn befreit</AR_Notify_RescueSuccessTitle>
+  <AR_Notify_TrialEncounterTitle>Prüfungsstätte erreicht</AR_Notify_TrialEncounterTitle>
+  <AR_Notify_MechEncounterTitle>Maschinenfestung erreicht</AR_Notify_MechEncounterTitle>
+  <AR_Notify_AragornReady>Aragorn ist Teil deiner Kolonie. Prüfe das Questbuch für die Kampagne.</AR_Notify_AragornReady>
+  <AR_Notify_RescueAbortIntro>Der laufende Rettungsauftrag wurde abgebrochen.</AR_Notify_RescueAbortIntro>
+  <AR_Notify_RescueCaptiveDead>Der gefangene Aragorn ist gestorben. Die Rettung konnte nicht abgeschlossen werden.</AR_Notify_RescueCaptiveDead>
+  <AR_Notify_RescueCaptiveMissing>Der Gefangene ist nicht mehr verfügbar. Die Rettung konnte nicht abgeschlossen werden.</AR_Notify_RescueCaptiveMissing>
+  <AR_Notify_RetryOffer>Ein neuer Auftrag wird vorbereitet. Prüfe das Questbuch.</AR_Notify_RetryOffer>
+  <AR_Notify_TrialTechnical>Die Prüfungsstätte oder ihre Gegner konnten nicht vollständig erzeugt werden. Der Auftrag wurde technisch zurückgesetzt.</AR_Notify_TrialTechnical>
+  <AR_Notify_TrialAbortIntro>Die laufende Geisterprüfung wurde abgebrochen.</AR_Notify_TrialAbortIntro>
+  <AR_Notify_TechnicalTitle>Technisches Problem</AR_Notify_TechnicalTitle>
+  <AR_Notify_AwakeningFailed>Der Geist konnte nicht erzeugt werden. Der Sarkophag bleibt ungeöffnet. Versuche es erneut.</AR_Notify_AwakeningFailed>
+  <AR_Notify_TrialHeroAbsent>Aragorn war beim Abschluss der Prüfung nicht lebend auf der Missionskarte. Der Auftrag konnte nicht abgeschlossen werden.</AR_Notify_TrialHeroAbsent>
+  <AR_Notify_MechAbortIntro>Der laufende Auftrag an der Maschinenfestung wurde abgebrochen.</AR_Notify_MechAbortIntro>
 </LanguageData>

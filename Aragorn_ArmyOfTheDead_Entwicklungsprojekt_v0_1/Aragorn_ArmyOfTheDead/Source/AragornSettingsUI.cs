@@ -234,12 +234,12 @@ namespace AragornArmy
                 Section("AR_Settings_SectionDev", "DevComplete");
                 var rescue = Current.Game?.GetComponent<AragornRescueGame>();
                 if (DevButton("AR_Settings_OfferRescue"))
-                    AragornNotificationUI.Message(rescue == null
+                    AragornNotificationUI.Feedback(rescue == null
                         ? T("AR_Settings_NoQuestComponent")
-                        : rescue.ForceOfferQuest(), MessageTypeDefOf.NeutralEvent);
+                        : rescue.ForceOfferQuest());
                 var forge = Current.Game?.GetComponent<AragornForgeGame>();
                 if (forge != null && forge.Completed && DevButton("AR_Settings_RetryForge"))
-                    AragornNotificationUI.Message(forge.RestartForTesting(), MessageTypeDefOf.NeutralEvent);
+                    AragornNotificationUI.Feedback(forge.RestartForTesting());
             }
         }
     }

@@ -1,6 +1,6 @@
 # Aragorn – Armee der Toten | Design-Leitfaden
 
-**Geltung:** v0.39.9-dev15 (RimWorld 1.6), auf der dev14-Spielbasis. Verbindliche Gestaltungsreferenz; aktuelle Spielmechanik ergibt sich aus Code, Defs und Übersetzungen. Die Nachrichtenvorgaben des Nutzers vom 01.12.2026 ersetzen frühere Regeln zu eigenen Chronik-Fenstern.
+**Geltung:** v0.39.9-dev16 (RimWorld 1.6), auf der dev14-Spielbasis. Verbindliche Gestaltungsreferenz; aktuelle Spielmechanik ergibt sich aus Code, Defs und Übersetzungen. Die Nachrichtenvorgaben des Nutzers vom 01.12.2026 ersetzen frühere Regeln zu eigenen Chronik-Fenstern.
 
 ## 1. Leitidee
 
@@ -117,3 +117,13 @@ RimWorld liest `About/Preview.png` als Mod-/Workshop-Vorschaubild; Steam verlang
 ## 9. Versionsabgrenzung
 
 Die früheren dev5–dev10-Entwürfe eigener Chronik-Briefe und Live-Fenster sind historisch, seit dev15 nicht mehr die Gestaltungsgrundlage. Workshop-UI-Mockups müssen vor Verwendung gegen echte Screenshots der nativen Oberfläche ausgetauscht werden.
+
+## 10. Paket 1 – verbindliche Ereigniswege (dev16)
+
+Gameplay übergibt Fakten über die semantischen Methoden von `AragornNotificationUI`: `Offer` (automatisches optionales Dauerangebot; bewusst angefordertes Dev-Angebot bleibt möglich), `Accepted` (kurze Annahmebestätigung), `Progress` (optional), `Feedback`/`SuccessFeedback` (direkte Spieler-Rückmeldung), `Warn`/`Reject` (immer sichtbare Warnung/Aktionsfehler), `CombatFeedback` (bereits sichtbares, unmittelbar ausgelöstes Kampfereignis), `Encounter`/`Attack` (dringlicher nativer Brief), `Success`/`Failure` (Abschluss), `Technical` (technischer Abbruch, keine fälschliche Kampf-Niederlage), `Sanction` (tatsächliche Auswirkung) und `Confirm` (nativer Entscheidungsdialog). Keine frei gewählte LetterDef/MessageTypeDef außerhalb des zentralen Zustellwegs. Native End- und Gunstzustände unverändert; für einen bereits gemeldeten Questabschluss keine zweite Abbruchmeldung. Zielvalidierung vor Zustellung, native Brief- und Questaktionen unverändert.
+
+Struktur: `Body` verbindet ausschließlich nichtleere Absätze; `Section` setzt türkisfarbene Abschnittsüberschriften; `Value` hebt tatsächliche Werte goldfarben hervor, negative/positive Gunständerungen je nach Vorzeichen rot/grün; `Next` zeigt den nächsten Handlungsschritt. Titel mit Bezug zum konkreten Auftrag. Keine eigene Fensterschale und kein zusätzlicher Chronik-Kopf. Status in Angriffsmeldungen ist die Momentaufnahme bei Erzeugung. Bereits vorhandene Abschnitte in DE/EN bleiben unterstützt. Historische native Briefe werden nicht umgeschrieben.
+
+Gespeicherte Bündelung: nur gewöhnliche freiwillige Questfortschritte (Schmiede bereit / Wachauftrag erteilt) werden je Quest und Ereignisschlüssel innerhalb 2500 Ticks zusammengefasst. Einmalige Initialisierung eines anderweitig rekrutierten Aragorn optional; keine doppelte Rettungsmeldung nach Questabschluss. Brückenerfolg, ausgelöste Fähigkeiten, Erwecken von Gegnern und direkte Aktionsfehler bleiben unmittelbare Rückmeldungen. Angebote, Angriffswellen, Abschluss- und Sanktionsereignisse verwenden ihre vorhandenen gespeicherten Zustände statt einer globalen Zeitunterdrückung. Alte gespeicherte Fortschrittsbündel bleiben lesbar. Keine Benachrichtigungseinstellung verändert den Spielablauf.
+
+Dieses Paket betrifft nur den Nachrichtenweg und die strukturelle Gestaltung. Vollständige inhaltliche Überarbeitung jeder Mission, Questbuch, Fähigkeitswerte/-symbole, Einstellungen-Layout und Workshop-Assets folgen separat. Ingame-Abnahme und tatsächliche native Aktionsverfügbarkeit offen.

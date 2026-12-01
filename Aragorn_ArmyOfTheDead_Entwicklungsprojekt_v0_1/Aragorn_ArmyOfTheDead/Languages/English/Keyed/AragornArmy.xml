@@ -495,9 +495,9 @@ Cross the bridge and rescue Aragorn.</AR_Rescue_MoatBody>
   <AR_Notify_GuardsArrived>Enemies arrived: {0}</AR_Notify_GuardsArrived>
   <AR_Settings_SectionNotifications>Notifications</AR_Settings_SectionNotifications>
   <AR_Settings_NotifyOffers>Notify about new quest offers</AR_Settings_NotifyOffers>
-  <AR_Settings_NotifyOffersHelp>Show native offer letters for permanently available campaign quests. Quests remain available in the quest log even when disabled.</AR_Settings_NotifyOffersHelp>
+  <AR_Settings_NotifyOffersHelp>Show native offer letters for permanently available campaign quests. Quests remain available in the quest log even when disabled. An explicitly requested developer offer is still displayed.</AR_Settings_NotifyOffersHelp>
   <AR_Settings_NotifyProgress>Optional progress messages</AR_Settings_NotifyProgress>
-  <AR_Settings_NotifyProgressHelp>Report ordinary progress, such as the forge being ready. Attacks, decisions, failures and completion reports remain visible.</AR_Settings_NotifyProgressHelp>
+  <AR_Settings_NotifyProgressHelp>Report ordinary progress, such as the forge being ready. Repeated events of the same kind for a quest are grouped within one in-game hour. Attacks, direct action errors, decisions, sanctions and completion reports remain visible.</AR_Settings_NotifyProgressHelp>
   <AR_Notify_GroupedProgress>{0} further similar progress messages grouped. Last status at the time of the event: {1}</AR_Notify_GroupedProgress>
   <AR_Notify_SanctionTitle>Golden property damaged</AR_Notify_SanctionTitle>
   <AR_Notify_SanctionBody>Golden property of the Divine Order was damaged.
@@ -513,4 +513,35 @@ Avoid further damage to the golden buildings.</AR_Notify_SanctionBody>
   <AR_Notify_OpenRemaining>Open the remaining sarcophagi from within 3 tiles and defeat the awakened spirits.</AR_Notify_OpenRemaining>
   <AR_Notify_DefeatSpirits>All sarcophagi are open. Defeat the remaining spirits.</AR_Notify_DefeatSpirits>
   <AR_Notify_AwaitCompletion>All spirits are defeated. Keep Aragorn on the mission map until completion is recorded.</AR_Notify_AwaitCompletion>
+  <AR_Notify_EventStatus>Status at the time of the event</AR_Notify_EventStatus>
+  <AR_Notify_Wave>Attack wave</AR_Notify_Wave>
+  <AR_Notify_Enemies>New enemies</AR_Notify_Enemies>
+  <AR_Notify_Forging>Forging progress</AR_Notify_Forging>
+  <AR_Notify_ForgeAttackIntro>The Profaned are attacking the golden forge.</AR_Notify_ForgeAttackIntro>
+  <AR_Notify_ForgeAttackNext>Repel the attackers. Resume guard duty when Aragorn and the smith can safely hold their posts.</AR_Notify_ForgeAttackNext>
+  <AR_Notify_SanctionIntro>Golden property of the Divine Order was damaged.</AR_Notify_SanctionIntro>
+  <AR_Notify_Effects>Actual effects</AR_Notify_Effects>
+  <AR_Notify_Faction>Affected faction</AR_Notify_Faction>
+  <AR_Notify_GoodwillBefore>Goodwill before</AR_Notify_GoodwillBefore>
+  <AR_Notify_GoodwillAfter>Goodwill after</AR_Notify_GoodwillAfter>
+  <AR_Notify_GoodwillDelta>Recorded change</AR_Notify_GoodwillDelta>
+  <AR_Notify_SanctionNext>Avoid further damage to the golden buildings.</AR_Notify_SanctionNext>
+  <AR_Notify_ForgeFailIntro>Reforging ended without completing Andúril.</AR_Notify_ForgeFailIntro>
+  <AR_Notify_Cause>Cause</AR_Notify_Cause>
+  <AR_Notify_ForgeRetry>Check the quest log for a new forging quest.</AR_Notify_ForgeRetry>
+  <AR_Notify_RescueEncounterTitle>Guarded fortress reached</AR_Notify_RescueEncounterTitle>
+  <AR_Notify_RescueSuccessTitle>Aragorn freed</AR_Notify_RescueSuccessTitle>
+  <AR_Notify_TrialEncounterTitle>Trial site reached</AR_Notify_TrialEncounterTitle>
+  <AR_Notify_MechEncounterTitle>Machine fortress reached</AR_Notify_MechEncounterTitle>
+  <AR_Notify_AragornReady>Aragorn is part of your colony. Check the quest log for the campaign.</AR_Notify_AragornReady>
+  <AR_Notify_RescueAbortIntro>The ongoing rescue quest was abandoned.</AR_Notify_RescueAbortIntro>
+  <AR_Notify_RescueCaptiveDead>The captive Aragorn has died. The rescue could not be completed.</AR_Notify_RescueCaptiveDead>
+  <AR_Notify_RescueCaptiveMissing>The captive is no longer available. The rescue could not be completed.</AR_Notify_RescueCaptiveMissing>
+  <AR_Notify_RetryOffer>A new quest is being prepared. Check the quest log.</AR_Notify_RetryOffer>
+  <AR_Notify_TrialTechnical>The trial site or its enemies could not be generated completely. The quest was reset due to a technical problem.</AR_Notify_TrialTechnical>
+  <AR_Notify_TrialAbortIntro>The ongoing spirit trial was abandoned.</AR_Notify_TrialAbortIntro>
+  <AR_Notify_TechnicalTitle>Technical problem</AR_Notify_TechnicalTitle>
+  <AR_Notify_AwakeningFailed>The spirit could not be generated. The sarcophagus remains unopened. Try again.</AR_Notify_AwakeningFailed>
+  <AR_Notify_TrialHeroAbsent>Aragorn was not alive and present on the mission map when the trial ended. The quest could not be completed.</AR_Notify_TrialHeroAbsent>
+  <AR_Notify_MechAbortIntro>The ongoing machine fortress quest was abandoned.</AR_Notify_MechAbortIntro>
 </LanguageData>
