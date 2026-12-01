@@ -27,6 +27,12 @@ assert "Messages.Message(FormatMessage(body, type), targets, type)" in notificat
 assert "QuestUtility.SendLetterQuestAvailable(quest)" in notification
 assert "notifyOffers != false" in notification and "notifyProgress != false" in notification
 assert "Dialog_MessageBox" in notification
+ledger = sources["AragornNotificationLedger.cs"]
+assert "GroupTicks = 2500" in ledger and "Scribe_Collections.Look" in ledger
+assert "b.repeats" in ledger and "b.quest.Historical" in ledger
+assert "GoodwillWith(Faction.OfPlayer)" in sources["AragornForgeQuest.cs"]
+assert "(after - before)" in sources["AragornForgeQuest.cs"]
+assert "canSendHostilityLetter: true" in sources["AragornForgeQuest.cs"]
 assert "LetterDefOf.ThreatBig" in notification
 assert "AragornNotificationUI.Confirm(" in sources["AragornForgeQuest.cs"]
 for root in ("AR_RescueAragornQuest", "AR_ReforgeAndurilQuest", "AR_GhostTrialQuest", "AR_MechSilenceQuest"):

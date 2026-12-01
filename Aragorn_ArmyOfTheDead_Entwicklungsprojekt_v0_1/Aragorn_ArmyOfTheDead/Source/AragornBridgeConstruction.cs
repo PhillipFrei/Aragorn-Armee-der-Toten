@@ -60,6 +60,9 @@ namespace AragornArmy
         private float fractionalWork;
         public bool finished;
         public float Progress => finished ? 1f : Math.Min(1f, (work + fractionalWork) / WorkRequired);
+        internal string ChronicleProgress => AragornText.F("AR_Bridge_Status",
+            paid ? WoodRequired : 0, WoodRequired, (int)(Progress * 100f), NearbyWood);
+
         private int NearbyWood => Map == null ? 0 : Map.listerThings.ThingsOfDef(ThingDefOf.WoodLog)
             .Where(t => t.Spawned && t.Position.DistanceTo(Position) <= 5f).Sum(t => t.stackCount);
 

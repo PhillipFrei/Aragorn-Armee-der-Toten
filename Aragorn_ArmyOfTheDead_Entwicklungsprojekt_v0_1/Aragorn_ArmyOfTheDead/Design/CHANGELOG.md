@@ -2,7 +2,7 @@
 
 ## v0.39.9-dev15
 
-Native RimWorld notification and quest-book redesign on dev14. Remove custom letter and status windows; native decision dialogue and letter targets; concise accepted confirmations; consolidate encounter and completion reports; attack letters per real wave; optional permanent quest-offer and routine progress notifications with separate settings. Quest descriptions are augmented during native quest rendering and restored. Forge progress is rendered by native GUI widgets without the old world materials, using the existing saved progress and paused/running state. No change to combat rules, rewards, quest timing or Workshop identity. Runtime validation required.
+Native RimWorld notification and quest-book redesign on dev14. Remove custom letter and status windows; native decision dialogue and letter targets; concise accepted confirmations; consolidate encounter and completion reports; attack letters per real wave; optional permanent quest-offer and routine progress notifications with separate settings. Quest descriptions are augmented during native quest rendering and restored. Forge progress is rendered by native GUI widgets without the old world materials, using the existing saved progress and paused/running state. No change to combat rules, rewards, quest timing or Workshop identity. Saved one-hour optional progress grouping, actual goodwill delta reports, and state-specific quest-book objectives. Runtime validation required.
 
 ## v0.39.9-dev14
 

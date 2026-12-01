@@ -592,6 +592,7 @@ namespace AragornArmy
                     {
                         s.Progress = bridge.Progress;
                         s.Target = bridge;
+                        s.Body += "\n" + bridge.ChronicleProgress;
                     }
                 }
             }

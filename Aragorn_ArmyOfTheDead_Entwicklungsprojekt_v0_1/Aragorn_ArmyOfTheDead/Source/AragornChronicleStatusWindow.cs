@@ -90,7 +90,7 @@ namespace AragornArmy
                     __state.Add(quest, quest.description);
                     string progress = status.Progress >= 0f ?
                         "\n" + AragornText.F("AR_Notify_ProgressPercent",
-                            Mathf.RoundToInt(status.Progress * 100f)) : "";
+                            Mathf.FloorToInt(status.Progress * 100f)) : "";
                     quest.description = AragornNotificationUI.Accent(
                         AragornText.T("AR_Notify_CurrentStatus"), AragornNotificationUI.Gold) +
                         "\n" + status.Body + progress + "\n\n" +

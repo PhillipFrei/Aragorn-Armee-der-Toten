@@ -70,10 +70,23 @@ namespace AragornArmy
             Message(AragornText.F("AR_Notify_Accepted", quest.name), target, MessageTypeDefOf.NeutralEvent);
         }
 
-        public static void Progress(string body, LookTargets target)
+        public static void Progress(string key, string body, Thing target, Quest quest)
         {
-            if (AragornMod.Config?.notifyProgress != false)
+            if (AragornMod.Config?.notifyProgress == false) return;
+            var ledger = Current.Game?.GetComponent<AragornNotificationLedger>();
+            if (ledger != null && quest != null)
+                ledger.Record(key, body, target, quest);
+            else
+                ProgressNow(body, target);
+        }
+
+        internal static void ProgressNow(string body, Thing target)
+        {
+            if (AragornMod.Config?.notifyProgress == false) return;
+            if (target != null && target.Spawned && !target.Destroyed)
                 Message(body, target, MessageTypeDefOf.NeutralEvent);
+            else
+                Message(body, MessageTypeDefOf.NeutralEvent);
         }
 
         public static void Letter(string title, string body, LetterDef type, LookTargets targets, Quest quest = null)
@@ -83,7 +96,9 @@ namespace AragornArmy
 
         public static void Attack(string body, LookTargets target, Quest quest)
         {
-            Letter(AragornText.T("AR_Notify_Attack"), body, LetterDefOf.ThreatBig, target, quest);
+            string title = AragornText.T("AR_Notify_Attack");
+            if (!string.IsNullOrEmpty(quest?.name)) title = quest.name + " — " + title;
+            Letter(title, body, LetterDefOf.ThreatBig, target, quest);
         }
 
         internal static string FormatMessage(string body, MessageTypeDef type)

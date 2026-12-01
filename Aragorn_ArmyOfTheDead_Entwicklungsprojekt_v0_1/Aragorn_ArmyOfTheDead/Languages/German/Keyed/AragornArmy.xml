@@ -44,7 +44,7 @@ Reise mit Aragorn dorthin. Wähle ihn aus und sprich über „Schmiede bewachen�
   <AR_Forge_Ready>Der Schmied erwartet dich. Wähle Aragorn und sprich mit dem Meister an der Schmiede.</AR_Forge_Ready>
   <AR_Forge_SiegeStart>Die Hämmer erklingen. Die Belagerung beginnt: sechs Stunden, sieben Wellen. Haltet die Schmiede!</AR_Forge_SiegeStart>
   <AR_Forge_Wave>Profaned-Welle {0}/7: {1} neue Feinde. Andúril: {2}% geschmiedet.</AR_Forge_Wave>
-  <AR_Forge_Guarding>Aragorn übernimmt die Wache. Schmiedefortschritt: {0} %. Noch {1} Spielstunden aktive Arbeit.</AR_Forge_Guarding>
+  <AR_Forge_Guarding>Wachauftrag erteilt. Schmiedefortschritt: {0} %. Noch {1} Spielstunden aktive Arbeit.</AR_Forge_Guarding>
   <AR_Forge_FinishedTitle>Andúril neu geschmiedet</AR_Forge_FinishedTitle>
   <AR_Forge_FinishedBody>Andúril wurde neu geschmiedet und Aragorn trägt die Klinge.
 
@@ -498,4 +498,19 @@ NÄCHSTER SCHRITT
   <AR_Settings_NotifyOffersHelp>Zeigt native Angebotsbriefe für dauerhaft verfügbare Kampagnenaufträge. Auch ausgeschaltet bleiben die Aufträge im Questbuch annehmbar.</AR_Settings_NotifyOffersHelp>
   <AR_Settings_NotifyProgress>Optionale Fortschrittsmeldungen</AR_Settings_NotifyProgress>
   <AR_Settings_NotifyProgressHelp>Meldet gewöhnliche Fortschritte, etwa die Bereitschaft der Schmiede. Angriffe, Entscheidungen, Fehlschläge und Abschlussberichte bleiben sichtbar.</AR_Settings_NotifyProgressHelp>
+  <AR_Notify_GroupedProgress>{0} weitere gleichartige Fortschrittsmeldungen zusammengefasst. Letzter Stand zum Ereigniszeitpunkt: {1}</AR_Notify_GroupedProgress>
+  <AR_Notify_SanctionTitle>Beschädigung goldener Bauten</AR_Notify_SanctionTitle>
+  <AR_Notify_SanctionBody>Goldenes Eigentum der Divine Order wurde beschädigt.
+
+Betroffene Fraktion: {0}
+Gunst vor dem Ereignis: {1}
+Gunst danach: {2}
+Tatsächliche Änderung: {3}
+
+Vermeide weitere Schäden an den goldenen Bauten.</AR_Notify_SanctionBody>
+  <AR_Notify_ForgeAwaitReward>Arbeit beendet; Übergabe ausstehend</AR_Notify_ForgeAwaitReward>
+  <AR_Notify_DefeatedSpirits>Besiegte Geister: {0}/{1}</AR_Notify_DefeatedSpirits>
+  <AR_Notify_OpenRemaining>Öffne die verbleibenden Sarkophage aus höchstens 3 Feldern Entfernung und besiege die erwachten Geister.</AR_Notify_OpenRemaining>
+  <AR_Notify_DefeatSpirits>Alle Sarkophage sind geöffnet. Besiege die verbleibenden Geister.</AR_Notify_DefeatSpirits>
+  <AR_Notify_AwaitCompletion>Alle Geister sind bezwungen. Halte Aragorn auf der Missionskarte, bis der Abschluss verbucht wird.</AR_Notify_AwaitCompletion>
 </LanguageData>

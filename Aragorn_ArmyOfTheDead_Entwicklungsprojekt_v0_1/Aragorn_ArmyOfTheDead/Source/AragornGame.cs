@@ -106,22 +106,28 @@ namespace AragornArmy
                 trialCampaignActive ? AragornText.T("AR_Class_Title" + cls) :
                     AragornText.T("AR_UI_Trial"));
             if (s == null || !s.Ready || trialMap == null) return s;
-            s.Body = AragornText.F("AR_UI_Guards", ChronicleStatus.Active(trialGuards));
+            var guards = trialGuards.Concat(trialMap.mapPawns.AllPawnsSpawned.Where(p =>
+                p != null && !GhostDefinitions.IsGhost(p) && p.Faction != Faction.OfPlayer &&
+                p.Faction?.def?.defName == "BotchJob_ProfanedFaction")).Distinct();
+            s.Body = AragornText.F("AR_UI_Guards", ChronicleStatus.Active(guards));
             if (!trialCampaignActive)
             {
                 s.Body += "\n" + AragornText.T("AR_UI_TrialLegacy");
                 return s;
             }
-            if (TrialHasWaves && !trialPreparationComplete)
+            if (TrialHasWaves)
                 s.Body += "\n" + AragornText.F("AR_UI_Waves", trialWavesSpawned, 3);
-            if (!TrialReadyToOpen)
-                s.Body += "\n" + TrialOpeningRequirement;
             int spirits = ChronicleStatus.Active(trialGhosts);
+            int defeated = Enumerable.Range(0, TrialSpiritCount).Count(i => trialDefeatedSpiritIndices.Contains(i));
             s.Body += "\n" + AragornText.F("AR_UI_TrialSpirits", spirits);
             s.Body += "\n" + AragornText.F("AR_UI_Seals", trialMarkers.Count - RemainingMarkers, trialMarkers.Count);
-            s.Body += "\n\n" + AragornText.T("AR_UI_Next") + "\n" +
-                AragornText.T(new[] { "AR_UI_TrialHint0", "AR_UI_TrialHint1", "AR_UI_TrialHint2",
-                    "AR_UI_TrialHint3", "AR_UI_TrialHint4", "AR_UI_TrialHint5" }[cls]);
+            s.Body += "\n" + AragornText.F("AR_Notify_DefeatedSpirits", defeated, TrialSpiritCount);
+            string next = !TrialReadyToOpen ? TrialOpeningRequirement :
+                RemainingMarkers > 0 ? AragornText.T("AR_Notify_OpenRemaining") :
+                defeated < TrialSpiritCount ? AragornText.T("AR_Notify_DefeatSpirits") :
+                AragornText.T("AR_Notify_AwaitCompletion");
+            s.Body += "\n\n" + AragornNotificationUI.Accent(AragornText.T("AR_UI_Next"), AragornNotificationUI.Spirit) +
+                "\n" + next;
             return s;
         }
 

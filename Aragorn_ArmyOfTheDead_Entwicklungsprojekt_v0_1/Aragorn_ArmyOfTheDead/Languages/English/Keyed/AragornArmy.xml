@@ -44,7 +44,7 @@ Travel there with Aragorn. Select him and use “Guard the forge” to speak to 
   <AR_Forge_Ready>The smith awaits. Select Aragorn and speak with the master at the forge.</AR_Forge_Ready>
   <AR_Forge_SiegeStart>The hammers ring. The siege begins: six hours, seven waves. Hold the forge!</AR_Forge_SiegeStart>
   <AR_Forge_Wave>Profaned Wave {0}/7: {1} new foes. Andúril: {2}% forged.</AR_Forge_Wave>
-  <AR_Forge_Guarding>Aragorn takes his post. Forging progress: {0}%. Active work remaining: {1} in-game hours.</AR_Forge_Guarding>
+  <AR_Forge_Guarding>Guard order issued. Forging progress: {0}%. Active work remaining: {1} in-game hours.</AR_Forge_Guarding>
   <AR_Forge_FinishedTitle>Andúril Reforged</AR_Forge_FinishedTitle>
   <AR_Forge_FinishedBody>Andúril has been reforged and Aragorn wields the blade.
 
@@ -498,4 +498,19 @@ Cross the bridge and rescue Aragorn.</AR_Rescue_MoatBody>
   <AR_Settings_NotifyOffersHelp>Show native offer letters for permanently available campaign quests. Quests remain available in the quest log even when disabled.</AR_Settings_NotifyOffersHelp>
   <AR_Settings_NotifyProgress>Optional progress messages</AR_Settings_NotifyProgress>
   <AR_Settings_NotifyProgressHelp>Report ordinary progress, such as the forge being ready. Attacks, decisions, failures and completion reports remain visible.</AR_Settings_NotifyProgressHelp>
+  <AR_Notify_GroupedProgress>{0} further similar progress messages grouped. Last status at the time of the event: {1}</AR_Notify_GroupedProgress>
+  <AR_Notify_SanctionTitle>Golden property damaged</AR_Notify_SanctionTitle>
+  <AR_Notify_SanctionBody>Golden property of the Divine Order was damaged.
+
+Affected faction: {0}
+Goodwill before the event: {1}
+Goodwill afterwards: {2}
+Actual change: {3}
+
+Avoid further damage to the golden buildings.</AR_Notify_SanctionBody>
+  <AR_Notify_ForgeAwaitReward>Work complete; reward pending</AR_Notify_ForgeAwaitReward>
+  <AR_Notify_DefeatedSpirits>Defeated spirits: {0}/{1}</AR_Notify_DefeatedSpirits>
+  <AR_Notify_OpenRemaining>Open the remaining sarcophagi from within 3 tiles and defeat the awakened spirits.</AR_Notify_OpenRemaining>
+  <AR_Notify_DefeatSpirits>All sarcophagi are open. Defeat the remaining spirits.</AR_Notify_DefeatSpirits>
+  <AR_Notify_AwaitCompletion>All spirits are defeated. Keep Aragorn on the mission map until completion is recorded.</AR_Notify_AwaitCompletion>
 </LanguageData>

@@ -79,7 +79,7 @@ namespace AragornArmy
             Log.Message("[Aragorn] Dev completed Divine Order forging quest.");
         }
         public bool Completed => completed;
-        public int ProgressPercent => Mathf.Clamp(Mathf.RoundToInt(progress * 100f / ForgeTicksRequired), 0, 100);
+        public int ProgressPercent => Mathf.Clamp(Mathf.FloorToInt(progress * 100f / ForgeTicksRequired), 0, 100);
         public Thing ForgeBuilding => forge;
         public bool IsForgeMap(Map map) => site != null && site.HasMap && site.Map == map && forge != null;
         public bool ShowForgeProgress(Map map) =>
@@ -87,7 +87,8 @@ namespace AragornArmy
             quest != null && quest.State == QuestState.Ongoing;
         public string ForgeProgressLabel =>
             AragornText.F("AR_Forge_Progress", ProgressPercent, waves,
-                AragornText.T(IsForgingNow() ? "AR_Forge_Running" : "AR_Forge_Paused"));
+                AragornText.T(progress >= ForgeTicksRequired ? "AR_Notify_ForgeAwaitReward" :
+                    IsForgingNow() ? "AR_Forge_Running" : "AR_Forge_Paused"));
         public float ForgeProgressFraction => Mathf.Clamp01(progress / (float)ForgeTicksRequired);
         private IntVec3 SmithStandCell =>
             forge == null ? IntVec3.Invalid : forge.Position + new IntVec3(0, 0, -2);
@@ -460,7 +461,7 @@ namespace AragornArmy
                     smith.jobs.StartJob(JobMaker.MakeJob(smithJob, forge, SmithStandCell),
                         JobCondition.InterruptForced);
                 built = true;
-                AragornNotificationUI.Progress(AragornText.T("AR_Forge_Ready"), forge);
+                AragornNotificationUI.Progress("forge.ready", AragornText.T("AR_Forge_Ready"), forge, quest);
                 Log.Message("[Aragorn] Golden forge site generated, Divine Order smith at " + smithCell);
             }
             catch (Exception ex)
@@ -521,11 +522,17 @@ namespace AragornArmy
             Faction divine = Find.FactionManager.AllFactionsListForReading.FirstOrDefault(
                 f => f != null && f.def == site.Faction.def && !f.Hidden && !f.defeated);
             divine = divine ?? site.Faction;
-            divine.TryAffectGoodwillWith(Faction.OfPlayer, -20, canSendMessage: true,
+            int before = divine.GoodwillWith(Faction.OfPlayer);
+            divine.TryAffectGoodwillWith(Faction.OfPlayer, -20, canSendMessage: false,
                 canSendHostilityLetter: true, reason: HistoryEventDefOf.AttackedBuilding,
                 lookTarget: property);
-            // Native goodwill/hostility reporting above records the actual change.
-            // Its existing saved one-hour penalty throttle is unchanged.
+            int after = divine.GoodwillWith(Faction.OfPlayer);
+            // Report the observed delta, not the requested -20. Native hostility
+            // transitions are still reported by RimWorld itself.
+            AragornNotificationUI.Letter(AragornText.T("AR_Notify_SanctionTitle"),
+                AragornText.F("AR_Notify_SanctionBody", divine.Name, before, after,
+                    (after - before).ToString("+0;-0;0")),
+                after < before ? LetterDefOf.NegativeEvent : LetterDefOf.NeutralEvent, property, quest);
             Log.Warning("[Aragorn] Divine Order golden property attacked by player: " + property);
         }
 
@@ -576,7 +583,7 @@ namespace AragornArmy
             if (pawn.drafter != null && pawn.drafter.Drafted) pawn.drafter.Drafted = false;
             pawn.jobs.StartJob(JobMaker.MakeJob(jobDef, forge, AragornStandCell),
                 JobCondition.InterruptForced);
-            AragornNotificationUI.Progress(AragornText.F("AR_Forge_Guarding", ProgressPercent, (Math.Max(0, ForgeTicksRequired - progress) / 2500f).ToString("0.0")), pawn);
+            AragornNotificationUI.Progress("forge.guard", AragornText.F("AR_Forge_Guarding", ProgressPercent, (Math.Max(0, ForgeTicksRequired - progress) / 2500f).ToString("0.0")), pawn, quest);
         }
 
         private void CompleteForge()
