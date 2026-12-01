@@ -26,12 +26,10 @@ namespace AragornArmy
         {
             GameFont oldFont = Text.Font;
             bool oldWrap = Text.WordWrap;
-            TextAnchor oldAnchor = Text.Anchor;
             try
             {
                 Text.Font = GameFont.Small;
                 Text.WordWrap = true;
-                Text.Anchor = TextAnchor.UpperLeft;
                 AragornUITheme.Panel(rect, AragornUITheme.Background);
                 Rect view = AragornUITheme.PixelRect(rect.ContractedBy(2f));
                 if (view.width < 80f || view.height < 30f) return;
@@ -55,7 +53,6 @@ namespace AragornArmy
             {
                 Text.Font = oldFont;
                 Text.WordWrap = oldWrap;
-                Text.Anchor = oldAnchor;
             }
         }
 

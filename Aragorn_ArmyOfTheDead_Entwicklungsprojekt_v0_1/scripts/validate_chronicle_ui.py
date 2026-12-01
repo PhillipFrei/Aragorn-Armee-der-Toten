@@ -103,8 +103,9 @@ for name, value in (("Inset", 16), ("RowGap", 6), ("ParagraphGap", 12), ("Sectio
     assert f"const float {name} = {value}f;" in theme
     assert "AragornUITheme." + name in settings
 assert 'LightHex = "#E5E9EF"' in theme
-assert "scroll.x = 0f" in settings and "Text.Anchor = oldAnchor" in settings
-assert "Text.Anchor = previousAnchor" in forge
+assert "scroll.x = 0f" in settings and "Text.Font = oldFont" in settings and "Text.WordWrap = oldWrap" in settings
+assert "Text.Font = previousFont" in forge and "Text.WordWrap = previousWrap" in forge
+assert "Text.Anchor =" not in settings and "Text.Anchor =" not in forge
 assert "AragornUITheme.LabelHeight" in settings and "AragornUITheme.LabelHeight" in forge
 assert "AragornUITheme.ProgressHeight" in forge and "UI.screenWidth - pad - width" in forge
 assert "float.IsNaN(fraction)" in theme and "Mathf.Clamp01(fraction)" in theme

@@ -21,12 +21,10 @@ namespace AragornArmy
             if (point.x < 0f || point.x > UI.screenWidth || point.y < 0f || point.y > UI.screenHeight) return;
             var previousFont = Text.Font;
             bool previousWrap = Text.WordWrap;
-            TextAnchor previousAnchor = Text.Anchor;
             try
             {
                 Text.Font = GameFont.Medium;
                 Text.WordWrap = true;
-                Text.Anchor = TextAnchor.UpperLeft;
                 float pad = AragornUITheme.Inset;
                 float gap = AragornUITheme.RowGap;
                 string label = AragornNotificationUI.Accent(forge.ForgeProgressLabel, AragornNotificationUI.Gold);
@@ -49,7 +47,6 @@ namespace AragornArmy
             {
                 Text.Font = previousFont;
                 Text.WordWrap = previousWrap;
-                Text.Anchor = previousAnchor;
             }
         }
     }
