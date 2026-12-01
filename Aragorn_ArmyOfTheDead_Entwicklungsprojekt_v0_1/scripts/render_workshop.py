@@ -108,12 +108,12 @@ def save(im,name):
 missions=[
  ("RESCUE",keys["AR_Rescue_Title"],"Build the crossing. Defeat the guards.","Free Aragorn.","Textures/Aragorn/Buildings/BridgeWorksite.png"),
  ("REFORGE",keys["AR_Forge_Title"],"Guard the forge through seven attack waves.","Reforge Andúril.","Textures/Aragorn/Weapons/Anduril_Reforged.png"),
- ("CLASS TRIAL",keys["AR_Class_Title0"],"Defeat the Profaned. Open three coffins.","Unlock 3 swordsmen.",spirit(1)),
- ("CLASS TRIAL",keys["AR_Class_Title1"],"Defeat the Profaned. Open three coffins.","Unlock 3 archers.",spirit(4)),
- ("CLASS TRIAL",keys["AR_Class_Title2"],"Defeat the Profaned. Open two coffins.","Unlock 2 bombardiers.",spirit(7)),
- ("CLASS TRIAL",keys["AR_Class_Title3"],"Defeat the Profaned. Open two coffins.","Unlock 2 axemen.",spirit(9)),
- ("CLASS TRIAL",keys["AR_Class_Title4"],"Clear guards and three waves. Open two coffins.","Unlock 2 captains.",spirit(11)),
- ("CLASS TRIAL",keys["AR_Class_Title5"],"Clear guards and three waves. Open the king's coffin.","Unlock the King of the Dead.",spirit(13)),
+ ("CLASS TRIAL",keys["AR_Class_Title0"],"Clear guards. Open 3 coffins. Defeat spirits.","Unlock 3 swordsmen.",spirit(1)),
+ ("CLASS TRIAL",keys["AR_Class_Title1"],"Clear guards. Open 3 coffins. Defeat spirits.","Unlock 3 archers.",spirit(4)),
+ ("CLASS TRIAL",keys["AR_Class_Title2"],"Clear guards. Open 2 coffins. Defeat spirits.","Unlock 2 bombardiers.",spirit(7)),
+ ("CLASS TRIAL",keys["AR_Class_Title3"],"Clear guards. Open 2 coffins. Defeat spirits.","Unlock 2 axemen.",spirit(9)),
+ ("CLASS TRIAL",keys["AR_Class_Title4"],"Clear guards and 3 waves. Open 2 coffins; defeat spirits.","Unlock 2 captains.",spirit(11)),
+ ("CLASS TRIAL",keys["AR_Class_Title5"],"Clear guards and 3 waves. Open coffin; defeat king.","Unlock the King of the Dead.",spirit(13)),
  ("FINALE",keys["AR_Mech_QuestTitle"],"Defeat the mechanoid defenders.","Unlock the EMP storm.",icon("EmpStorm")),
 ]
 im,d=board("THE CAMPAIGN","Nine missions  ·  Six class trials  ·  One spectral army")
@@ -123,7 +123,7 @@ for i,(category,title,goal,reward,picture) in enumerate(missions):
     panel(d,(x,y,x+576,y+244),f"{i+1:02d}   {category}")
     text(d,(x+18,y+63),title,29,LIGHT,"bold",540)
     d.line((x+18,y+104,x+558,y+104),fill="#3C554A",width=1)
-    paragraph(d,(x+18,y+120),goal,400,24,MUTED,3)
+    paragraph(d,(x+18,y+120),goal,400,22,MUTED,3)
     text(d,(x+18,y+209),reward,25,GOLD,"bold",422)
     asset(im,picture,(x+446,y+115,112,112))
 save(im,"01_The_Campaign.png")
@@ -147,7 +147,7 @@ for i,(title,picture,rows) in enumerate(groups):
     x=72+(i%2)*900
     y=198+(i//2)*390
     panel(d,(x,y,x+876,y+372),title)
-    asset(im,icon(picture),(x+772,y+8,78,78))
+    asset(im,icon(picture),(x+820,y+6,38,38))
     yy=y+70
     for j,(name,value,help) in enumerate(rows):
         if j: d.line((x+23,yy-9,x+850,yy-9),fill="#3C554A",width=1)
