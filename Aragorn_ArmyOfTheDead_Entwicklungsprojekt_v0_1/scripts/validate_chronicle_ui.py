@@ -25,7 +25,10 @@ for name, text in sources.items():
 assert "Messages.Message(FormatMessage(body, type), type)" in notification
 assert "Messages.Message(FormatMessage(body, type), targets, type)" in notification
 assert "QuestUtility.SendLetterQuestAvailable(quest)" in notification
-assert "notifyOffers != false" in notification and "notifyProgress != false" in notification
+assert "notifyOffers != false" in notification
+assert "notifyProgress == false) return;" in notification
+assert 'Scribe_Values.Look(ref notifyOffers, "notifyOffers", true)' in sources["AragornMod.cs"]
+assert 'Scribe_Values.Look(ref notifyProgress, "notifyProgress", true)' in sources["AragornMod.cs"]
 assert "Dialog_MessageBox" in notification
 ledger = sources["AragornNotificationLedger.cs"]
 assert "GroupTicks = 2500" in ledger and "Scribe_Collections.Look" in ledger
