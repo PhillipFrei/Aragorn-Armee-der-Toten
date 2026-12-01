@@ -1,4 +1,6 @@
 # Sechs Eidesprüfungen – v0.37
+
+> **Historische Designreferenz – nicht die aktuelle Spielmechanik.** Erhalten für Architektur und ursprüngliche Entscheidungen. Aktuelle Questabläufe, Gegnerzahlen, Bedienung und Schutzregeln ergeben sich aus `../Design/MOD_BESCHREIBUNG.md`, `../Design/DESIGN_LEITFADEN.md`, C# und Defs. Insbesondere Ritualschutz und verpflichtende Einzelduelle wurden ab dev11 durch gemeinsame Vorbedingungen ersetzt. Keine alten Mechaniken anhand dieses Entwurfs wieder einführen.
 ## Verbindlicher Quest- und Testplan
 
 **Gleichbleibende Regeln:** 13 Geister behalten ihre bisherigen Waffen/Grafiken. Der globale Gefahr-Regler bestimmt Anzahl der Profaned-Verteidiger. Freischaltstand und begonnene Quests bleiben in Saves gespeichert. Jede der sechs Klassenquests verwendet ausschließlich **unzerstörbare Sarkophage**. Ein Sarkophag wird durch die zugehörige Kolonistenaktion **entsiegelt, nicht physisch zerstört**. Sein Status erscheint in der Inspektionsanzeige. Questbrief beim Betreten erklärt Anzahl, Aktion und Abstand. Alte bereits begonnene Karten aus v0.36 werden über die frühere Missionslogik zu Ende geführt.

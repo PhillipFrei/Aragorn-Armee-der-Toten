@@ -1,10 +1,10 @@
 # Aragorn – Armee der Toten | Design-Leitfaden
 
-**Geltung:** v0.39.9-dev19 (RimWorld 1.6), auf der dev14-Spielbasis. Verbindliche Gestaltungsreferenz; aktuelle Spielmechanik ergibt sich aus Code, Defs und Übersetzungen. Die Nachrichtenvorgaben des Nutzers vom 01.12.2026 ersetzen frühere Regeln zu eigenen Chronik-Fenstern.
+**Geltung:** v0.39.9-dev20 (RimWorld 1.6), auf der dev14-Spielbasis mit den Designpaketen dev15–20. Verbindliche Gestaltungsreferenz; aktuelle Spielmechanik ergibt sich aus Code, Defs und Übersetzungen. Die Nachrichtenvorgaben des Nutzers vom 01.12.2026 ersetzen frühere Regeln zu eigenen Chronik-Fenstern.
 
 ## 1. Leitidee
 
-Eine zusammenhängende Fantasy-Kampagne mit Aragorn, Andúril und dreizehn türkis leuchtenden Eidbrechern. Das UI heißt „Die Chronik der Eide“ / „Chronicle of the Oaths“. Hochwertig, dunkel, ruhig, schlicht, lesbar und in RimWorld integriert. Atmosphäre in Geschichte und Bildsprache; Spielanweisungen eindeutig, kurz, konkret. Kein überladener Fantasy-Rahmen im Spiel, keine zusätzlichen Menüs ohne Bedarf. Die Workshop-Grafik darf dagegen ornamentales Gold, geisterhaften Nebel und Fantasy-Typografie verwenden.
+Eine zusammenhängende Fantasy-Kampagne mit Aragorn, Andúril und dreizehn türkis leuchtenden Eidbrechern. Die frühere „Chronik der Eide“ war ein Konzeptname für eigene Fenster; seit dev15 ist das native RimWorld-Questbuch die zentrale Oberfläche. Kein eigenes Chronik-Nachrichtenfenster. Hochwertig, dunkel, ruhig, schlicht, lesbar und in RimWorld integriert. Atmosphäre in Geschichte und Bildsprache; Spielanweisungen eindeutig, kurz, konkret. Kein überladener Fantasy-Rahmen im Spiel, keine zusätzlichen Menüs ohne Bedarf. Die Workshop-Grafik darf dagegen ornamentales Gold, geisterhaften Nebel und Fantasy-Typografie verwenden.
 
 ## 2. Gemeinsame Farbpalette
 
@@ -19,9 +19,12 @@ Eine zusammenhängende Fantasy-Kampagne mit Aragorn, Andúril und dreizehn türk
 | Titel und Belohnungen | #E1CF9D |
 | Heller Text | #E5E9EF |
 | Sekundärtext | #B1C2B9 |
-| Warnung/Gefahr | #C77770 |
+| Positive Auswirkung | #A9E9B9 |
+| Warnung | #FFE09A |
+| Negative Auswirkung | #FFC0C3 |
+| Historischer dunkler Warnakzent (nicht für wesentliche Textmeldungen) | #C77770 |
 
-Quelle der UI-Farben: `Source/AragornUITheme.cs`. Neue UI-Komponenten greifen auf diese zentrale Klasse zu. Keine eigenen abweichenden Farbkonstanten; vorhandene Briefmarkierungen beim Ändern der Palette rückwärtskompatibel halten. Native RimWorld-Schrift (Small für Fließtext, Medium für Fenstertitel, Einstellungsnamen und Werte; Small für Abschnittsüberschriften), klare Abstände, dezente Linien, verständliche Beschriftung. Die native Widgets.Label(Rect,string)-Methode übernimmt die Korrektur bei gebrochener UI-Skalierung; keine unnötigen verschachtelten Listing-Gruppen für Einzeltexte. Regler werden genau einmal nativ gezeichnet; die türkisen Werte und Bereichsakzente tragen das Design, keine übermalte zweite Schiene. Farbe nicht als alleinigen Statusindikator verwenden. Lange Texte bei DE/EN, kleinen Fenstern und UI-Skalierung umbrechen; bei Bedarf scrollen.
+Quelle der UI-Farben: `Source/AragornUITheme.cs`; semantische Nachrichtenfarben in `Source/AragornNotificationUI.cs`. Neue UI-Komponenten greifen auf diese zentrale Klasse zu. Keine eigenen abweichenden Farbkonstanten; vorhandene Briefmarkierungen beim Ändern der Palette rückwärtskompatibel halten. Native RimWorld-Schrift (Small für Fließtext, Medium für Fenstertitel, Einstellungsnamen und Werte; Small für Abschnittsüberschriften), klare Abstände, dezente Linien, verständliche Beschriftung. Die native Widgets.Label(Rect,string)-Methode übernimmt die Korrektur bei gebrochener UI-Skalierung; keine unnötigen verschachtelten Listing-Gruppen für Einzeltexte. Regler werden genau einmal nativ gezeichnet; die türkisen Werte und Bereichsakzente tragen das Design, keine übermalte zweite Schiene. Farbe nicht als alleinigen Statusindikator verwenden. Lange Texte bei DE/EN, kleinen Fenstern und UI-Skalierung umbrechen; bei Bedarf scrollen.
 
 ## 3. Nachrichten, Dialoge und Status (verbindlicher Standard ab dev15)
 
@@ -62,7 +65,7 @@ Eine gemeinsame scrollbare Seite mit Kopfzeile ARAGORN – ARMY OF THE DEAD / Ca
 | Benachrichtigungen | Auftragsangebote / notifyOffers | an | an/aus | Checkbox |
 | Benachrichtigungen | Freiwilliger Fortschritt / notifyProgress | an | an/aus | Checkbox |
 
-Quest-Rüstung: +1000 Prozentpunkte natürlicher Rüstung bei eigenen/feindlichen Geistern und explizit erzeugten Profaned-Missionsgegnern; native Rüstung, Verschleiß und Ritualschutz bleiben erhalten. Aus: inaktive Hediff-Markierung ohne Bonus. Sofortige Aktualisierung geladener markierter Pawns über bestehende Refresh-Routine. Beschwörungs-Cooldown 13 Spielstunden; Questgefahr-Limit 100 Gegner in den betroffenen Erzeugungsroutinen. Entwicklerwerkzeuge nur bei Prefs.DevMode; bestehende Voraussetzungen unverändert. Legacy-Feld profanedCount, Speicherschlüssel, Defaults und Schrittweiten erhalten.
+Quest-Rüstung: +1000 Prozentpunkte Zusatzrüstung bei eigenen/feindlichen Geistern und explizit erzeugten Profaned-Missionsgegnern; native Rüstung und Verschleiß bleiben erhalten. Die heutigen Klassenprüfungen haben keinen zusätzlichen Ritualschutz für erwachte Geister. Aus: inaktive Hediff-Markierung ohne Bonus. Sofortige Aktualisierung geladener markierter Pawns über bestehende Refresh-Routine. Beschwörungs-Cooldown 13 Spielstunden; Questgefahr: die betreffenden mod-eigenen Erzeugungsroutinen berücksichtigen bis zu 100 kampffähige Gegner pro Karte und Fraktion; kein globales Limit für normale Überfälle. Entwicklerwerkzeuge nur bei Prefs.DevMode; bestehende Voraussetzungen unverändert. Legacy-Feld profanedCount, Speicherschlüssel, Defaults und Schrittweiten erhalten.
 
 Implementierung: `Source/AragornSettingsUI.cs` und `Source/AragornMod.cs`. Mess-/Layoutdurchlauf darf keine Werte schreiben oder Aktionen auslösen.
 
@@ -74,15 +77,15 @@ Neun Abschnitte, sechs Klassenprüfungen, 13 Geister. Keine Umstellung auf dreiz
 |---|---|---|
 | 01 | The Lost Heir | 500 Holz für den Übergang, Wachen überwinden, Aragorn befreien |
 | 02 | The Blade Reforged | Goldene Schmiede bewachen, Andúril neu schmieden |
-| 03 | The Three Graves of the Oath | Drei Gräber öffnen, 3 Schwertgeister |
-| 04 | The Shadowed Battlements | Drei Stellungen entsiegeln, 3 Bogenschützen |
+| 03 | The Three Graves of the Oath | Profaned besiegen, 3 Sarkophage öffnen und Geister besiegen, 3 Schwertgeister |
+| 04 | The Shadowed Battlements | Profaned besiegen, 3 Sarkophage öffnen und Geister besiegen, 3 Bogenschützen |
 | 05 | The Fires of the Curse | Profaned besiegen, 2 Sarkophage öffnen, 2 Bombardiere besiegen |
 | 06 | The Axes of the Forsworn | Profaned besiegen, 2 Sarkophage öffnen, 2 Axtgeister besiegen |
-| 07 | The Banners of the Lost | Drei Wellen, 2 Hauptleute |
+| 07 | The Banners of the Lost | Wachen und 3 Wellen besiegen, 2 Sarkophage öffnen und Geister besiegen, 2 Hauptleute |
 | 08 | The Final Oath | Leibgarde und 3 Wellen besiegen, König erwecken und besiegen |
 | 09 | The Silence of Iron | Mechanoiden besiegen, EMP-Sturm |
 
-Für die Details sind die vorhandenen `QuestDesign/`-Dateien, aktuellen Generatoren und Validatoren maßgeblich. Historische Entwürfe nicht unbesehen als aktuelle Mechanik übernehmen. Rettung: Tiefwassergraben, südliche Brückenbaustelle (500 Holz, 3×7 Felder), verschachteltes Gefängnis; Schmiede bewusst offen, goldene Divine-Order-Ruine; Krypten individuell, taktische Deckung, überdachte geschlossene Räume, sichtbare Freiflächen. Pflichtwände/Türen vor optionaler Deckung, keine zerstörerische Erneuerung bestehender Karten. Sarkophage unzerstörbar, durch Aktion entsiegeln statt zerstören; seit dev11–14 gemeinsame Vorbedingungen: Profaned besiegen, bei Hauptleuten/König die vorgesehenen Wellen vollständig besiegen, dann den jeweiligen Geist durch Öffnen des Sarkophags erzeugen; keine zusätzliche Unverwundbarkeit von Geistern, normale Rüstung bleibt wirksam. Stabile Race-/PawnKind-/Def-IDs und gespeicherter Fortschritt bleiben erhalten.
+Für aktuelle Details sind C#, Defs, Übersetzungen und Validatoren maßgeblich. `MOD_BESCHREIBUNG.md` ist die neutrale aktuelle Übersicht. `QuestDesign/` ist historisches Architektur- und Entwurfsarchiv; auch der genehmigte 52×32-Kernplan der Schwertkrypta beschreibt einen früheren Gegnerstand. Den Grundriss als Layoutreferenz erhalten, nicht alte Gegnerzahlen übernehmen. Rettung: Tiefwassergraben, südliche Brückenbaustelle (500 Holz, 3×7 Felder), verschachteltes Gefängnis; Schmiede bewusst offen, goldene Divine-Order-Ruine; Krypten individuell, taktische Deckung, überdachte geschlossene Räume, sichtbare Freiflächen. Pflichtwände/Türen vor optionaler Deckung, keine zerstörerische Erneuerung bestehender Karten. Sarkophage unzerstörbar, durch Aktion entsiegeln statt zerstören; seit dev11–14 gemeinsame Vorbedingungen: Profaned besiegen, bei Hauptleuten/König die vorgesehenen Wellen vollständig besiegen, dann den jeweiligen Geist durch Öffnen des Sarkophags erzeugen; keine zusätzliche Unverwundbarkeit von Geistern, normale Rüstung bleibt wirksam. Stabile Race-/PawnKind-/Def-IDs und gespeicherter Fortschritt bleiben erhalten.
 
 ## 6. Grafik und Assets
 
@@ -97,8 +100,8 @@ Original-SHA256: 7a9ff5b02cac81eb9694de582737c2e58209da14d718ae5b3f5bff051c88112
 
 Workshop-Referenzen (Entwicklungsarchiv, nicht automatisch öffentliche Mod-Assets):
 - The Campaign: 3×3 Missionskarten mit Nummer, Typ, Titel, Ziel, goldener Belohnung und Originalsymbol.
-- Customizable Gameplay: drei Bereiche Kampagne, Geisterarmee, Fähigkeiten; tatsächliche Grenzen und Defaults. Endgültige Fassung mit echtem englischem Screenshot der neuen Einstellungen.
-- Chronicle of Oaths UI Preview: Missionsbrief und Live-Fortschritt im gemeinsamen Stil. Konzeptgrafik, kein Nachweis echter Spieloberfläche.
+- Customizable Gameplay: vier Bereiche Kampagne, Geisterarmee, Fähigkeiten, Benachrichtigungen; tatsächliche Grenzen und Defaults. Neue englische Informationsgrafik als eigenständige Präsentation, nicht als UI-Screenshot.
+- Chronicle of Oaths UI Preview: **historisch und zu ersetzen**. Zeigt entfernte eigene Fenster. Neue UI-Präsentation ausschließlich mit echten englischen Ingame-Aufnahmen nach der Abnahme; kein Nachbau als angeblicher Screenshot.
 - The Army of the Dead: alle 13 Originalgeister nach sechs Klassen; tatsächliche Anzahl korrekt.
 - Originale Einstellungsanleitung IMPLEMENTIERUNG.md und Settings_UI_Entwurf.html: Entwurf als Referenz, nicht Spielcode.
 
@@ -112,7 +115,7 @@ RimWorld liest `About/Preview.png` als Mod-/Workshop-Vorschaubild; Steam verlang
 - Alle Validatoren, DE/EN-Schlüssel und Platzhalter, DLL-Kompilierung, Paketstruktur, Versionskennung und PNG-Größe prüfen. Installierbare Komplettmod als ZIP mit unverändertem Ordner `Aragorn_ArmyOfTheDead`. Keine Referenz-DLLs, Fremdmods, private Logs, Arbeitsbilder oder historischen ZIPs in die öffentliche Mod packen.
 - Ingame-Abnahme auf Mac M3 / RimWorld 1.6: UI-Fenster und Buttons, DE/EN, UI-Skalierung, Einstellungen speichern/neu öffnen, Quest-Rüstung und Dev-Bedingungen, Briefhistorie und laufende Missionen. Build-Erfolg ist kein Laufzeittest.
 
-**Quellenbasis:** tatsächliche dev7-Moddateien, ursprüngliche neutrale Modbeschreibung dev3 und dortige Questdesign-/Build-Dokumente, freigegebene UI-Entscheidungen dev4–dev7, bereitgestellte Settings-UI-Anleitung und vier Workshop-Referenzbilder, aktuelles Titelbild. Ältere Unterlagen sind historische Referenzen, keine Garantie der Laufzeit.
+**Quellenbasis:** tatsächlicher dev19-Quellcode und installierbare dev19-Komplettmod, aktuelle C#/XML/DE-EN-Übersetzungen, freigegebene Designregeln und Pakete 1–5. Die bisherigen Workshop-Referenzbilder und ältere Entwürfe sind historische Referenzen; die freigegebene Vorschaugrafik bleibt unverändert. Technische Abnahme: `ABNAHME_DE.md`. Englische Workshop-Texte: `WORKSHOP_EN.md`.
 
 ## 9. Versionsabgrenzung
 
@@ -143,3 +146,7 @@ Beschwörungsbericht: tatsächlich anwesende, lebende Geister statt angenommener
 `AragornUITheme` definiert die verbindlichen logischen GUI-Abstände: Inset 16, RowGap 6, ParagraphGap 12, SectionGap 24, ButtonGap 8. Normale Textfarbe #E5E9EF, Gold und Türkis sowie dunkelgrüne Panel-Palette bleiben erhalten. Native Textdarstellung ohne zusätzliche Texturen oder GUI-Transformationen, Medium für Fenstertitel/Einstellungsnamen/Werte, Small für Abschnittsüberschriften und Erklärung. Text wird in beiden Layoutdurchläufen mit der gleichen Schrift und Breite gemessen. Bei schmalen Fenstern Wert unter Bezeichnung; vertikaler Scrollbereich, reservierte Scrollbarbreite; keine doppelt gezeichneten Regler. Checkboxzustände stehen zusätzlich als Text da. Font und WordWrap werden nach dem Zeichnen wiederhergestellt. Die native Textausrichtung wird nicht verändert. Einstellungen, Grenzen, Schritte, Defaults, Scribe-Keys und Quest-Rüstungsaktualisierung unverändert. Beschreibungen präzisieren die modbezogene Gegnerberechnung, die Quest-Rüstung ohne abgeschafften Ritualschutz und die Grundwerte/Resistenzen der Fähigkeiten.
 
 Die Schmiedefortschrittsanzeige bleibt ein natives GUI-Element (keine Weltmaterialien). Dynamische Texthöhe, Goldbalken mit exakt geklemmtem tatsächlichem Fortschritt, Panel an sichtbare Bildschirmgrenzen angepasst. Native Job-Fortschrittsanzeige für Brückenbau und natives Questbuch bleiben unverändert; keine zusätzlichen Overlays oder eigenen Nachrichtenfenster. Einheitliche Symbolauflösung über `AragornUITheme.Icon`; `QuestBook.png` (offenes Buch) für Kampagnenbereich und Questbuch-Gizmo, `Notifications.png` (Glocke) für Benachrichtigungseinstellungen. Beide 128×128, grün-goldene geometrische Originalsymbole; vorhandene Geister-, Waffen- und Fähigkeitstexturen bleiben unverändert. Workshop-ID und Titelbild unverändert. Mac-M3-Ingame-Abnahme von Schrift, Scrollbarkeit, Reglern, Symbolen und HUD bei mehreren UI-Skalierungen bleibt erforderlich.
+
+## 14. Paket 5 – Dokumentation, Workshop und Abschlussprüfung (dev20)
+
+Aktuelle Übersicht `MOD_BESCHREIBUNG.md`, Installationshinweise `README_v0.39_DE.txt` (historischer Dateiname, aktueller Inhalt), `WORKSHOP_EN.md` und `ABNAHME_DE.md`. Frühere Konzeptdokumente ausdrücklich archiviert bzw. markiert. Priorität: aktuelle Spielregeln in C#/Defs und bestätigte Nutzeranforderungen, nicht alte Werbegrafiken. Der englische About-Text verweist auf das native Questbuch. `scripts/render_workshop.py` erstellt separate englische Infografiken aus den unveränderten produktiven PNGs und aktuellen Kampagnen-/Einstellungsdaten. Kein gerendertes Konzept als Ingame-Screenshot ausgeben. Das neue Workshop-Paket enthält keine Spiel-DLL oder privaten Referenzen; echte Screenshots und Veröffentlichung mit dem Steam-Eigentümerkonto bleiben offen. `scripts/validate_release_docs.py` prüft Version, Identität, Dokumente, aktuelle Workshop-Aussagen, historische Kennzeichnung und unveränderte Quellreferenzen der Grafik. Abschluss der fünf Entwicklungspakete ist kein Nachweis einer Ingame-Abnahme und kein stabiler Release. Abnahmeplan gilt vor öffentlicher Freigabe.

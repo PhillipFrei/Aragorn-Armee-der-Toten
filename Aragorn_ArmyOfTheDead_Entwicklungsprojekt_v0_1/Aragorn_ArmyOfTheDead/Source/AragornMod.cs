@@ -15,7 +15,7 @@ namespace AragornArmy
             var harmony = new Harmony("aragorn.armyofthedead.patch");
             harmony.PatchAll();
             GhostDefinitions.InstallQuestAuraPatch(harmony);
-            Log.Message("[Aragorn] v0.39.9-dev19 loaded (package 4: shared visual layout and settings clarity).");
+            Log.Message("[Aragorn] v0.39.9-dev20 loaded (package 5: documentation and final technical review).");
         }
 
         public override string SettingsCategory() => AragornText.T("AR_Mod_Name");

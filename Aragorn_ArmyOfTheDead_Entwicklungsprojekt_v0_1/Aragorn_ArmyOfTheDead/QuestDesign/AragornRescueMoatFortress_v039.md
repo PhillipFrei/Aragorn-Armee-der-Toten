@@ -1,5 +1,7 @@
 # Aragorn-Rettungsmission – Wassergraben und verschachteltes Gefängnis (v0.39.1)
 
+> **Historische Designreferenz – nicht die aktuelle Spielmechanik.** Erhalten für Architektur und ursprüngliche Entscheidungen. Aktuelle Questabläufe, Gegnerzahlen, Bedienung und Schutzregeln ergeben sich aus `../Design/MOD_BESCHREIBUNG.md`, `../Design/DESIGN_LEITFADEN.md`, C# und Defs. Insbesondere Ritualschutz und verpflichtende Einzelduelle wurden ab dev11 durch gemeinsame Vorbedingungen ersetzt. Keine alten Mechaniken anhand dieses Entwurfs wieder einführen.
+
 **Größe:** 77 × 65 Felder. Ein 6–7 Felder tiefer, anfangs ununterbrochener `WaterDeep`-Ring umgibt einen äußeren Mauerring von 53 × 41 Feldern.
 
 ## Grundriss, schematisch

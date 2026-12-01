@@ -1,0 +1,32 @@
+# ARAGORN – ARMY OF THE DEAD
+**English Workshop copy · v0.39.9-dev20**
+
+## Description (ready to paste)
+
+Rescue the lost heir, reforge Andúril and command the Army of the Dead. A nine-mission campaign takes you from a flooded prison fortress and a besieged golden forge to six distinct spirit trials and a final mechanoid stronghold.
+
+**Features**
+- Nine missions with individual encounter layouts and live objectives in RimWorld's native quest log.
+- Thirteen summonable spectral warriors: 3 swordsmen, 3 archers, 2 bombardiers, 2 axemen, 2 captains and the King of the Dead.
+- Defeat the Profaned, open the sarcophagi and defeat the awakened spirits. In the captain and king trials, clear three additional waves before opening the coffins. All fighters may help.
+- Reforge Andúril, unleash its sweeping attack, summon and recall the spectral army, command royal lightning and unlock Aragorn's EMP storm in the final mission.
+- Customize campaign danger, summon duration, quest armor, King's Command, EMP damage, lightning damage and optional notifications.
+- Native RimWorld letters, decision dialogs and quest navigation, with a coherent gold-and-turquoise identity.
+- English and German localization. RimWorld 1.6.
+
+**Required mods (declared in About.xml)**
+Harmony, The Profaned, The Divine Order, Vanilla Expanded Framework.
+
+**Update note**
+The five design packages revise notifications, live quest objectives, ability descriptions and results, settings layout, and documentation. No new combat rebalance is introduced by these design packages. Existing campaign state is intended to be preserved; back up your save before upgrading. In-game verification of this development version remains pending.
+
+## Presentation files
+- Keep the approved `About/Preview.png` unchanged.
+- `01_The_Campaign.png`: current nine missions, actual rewards and original assets.
+- `02_Customizable_Gameplay.png`: all eight options and actual ranges/defaults.
+- `03_The_Army_of_the_Dead.png`: thirteen original south-facing sprites, six classes.
+- Remove the old Chronicle UI concept from the current gallery. Replace it only with genuine game captures (native quest book, native attack letter, settings and forge progress). The three generated information graphics are presentation graphics, not screenshots.
+- Use English language in captures, ensure UI text is readable, do not claim a runtime test or compatibility without evidence. See ABNAHME_DE.md.
+
+Workshop item: https://steamcommunity.com/sharedfiles/filedetails/?id=3841061855
+No publication or modification of the live Workshop page is performed by the GitHub build.

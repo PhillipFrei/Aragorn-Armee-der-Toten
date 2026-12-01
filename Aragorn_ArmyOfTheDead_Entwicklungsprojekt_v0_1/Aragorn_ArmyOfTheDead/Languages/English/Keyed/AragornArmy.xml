@@ -128,7 +128,7 @@ YOUR OBJECTIVE
 Travel to the fortress and defeat its mechanoids.
 
 REWARD
-Aragorn's EMP storm: adjustable damage and 10 seconds of stun against hostile mechanoids.</AR_Mech_QuestDesc>
+Aragorn's EMP storm against hostile mechanoids: adjustable base damage and a requested stun of 10 seconds at normal speed. Resistances may change the effects.</AR_Mech_QuestDesc>
   <AR_Mech_Site>Mechanoid Fortress: The Silence of Iron</AR_Mech_Site>
   <AR_Mech_ArrivalTitle>The Machine Fortress</AR_Mech_ArrivalTitle>
   <AR_Mech_ArrivalBody>The fortress has been discovered on the world map. Defeat its mechanoids to claim the King's Bane.</AR_Mech_ArrivalBody>

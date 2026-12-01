@@ -128,7 +128,7 @@ DEINE AUFGABE
 Reise zur Festung und besiege ihre Mechanoiden.
 
 BELOHNUNG
-Aragorns EMP-Sturm: einstellbarer Schaden und 10 Sekunden Betäubung gegen feindliche Mechanoiden.</AR_Mech_QuestDesc>
+Aragorns EMP-Sturm gegen feindliche Mechanoiden: einstellbarer Grundschaden und angeforderte Betäubung von 10 Sekunden bei Normaltempo. Resistenzen können die Wirkung verändern.</AR_Mech_QuestDesc>
   <AR_Mech_Site>Mechanoidenfestung: Das Schweigen des Eisens</AR_Mech_Site>
   <AR_Mech_ArrivalTitle>Die Maschinenfestung</AR_Mech_ArrivalTitle>
   <AR_Mech_ArrivalBody>Die Festung wurde auf der Weltkarte entdeckt. Besiege ihre Mechanoiden, um den Bann des Königs zu erhalten.</AR_Mech_ArrivalBody>

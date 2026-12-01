@@ -1,24 +1,32 @@
-ARAGORN – ARMEE DER TOTEN v0.39.4 (RimWorld 1.6)
+ARAGORN – ARMY OF THE DEAD | v0.39.9-dev20 | RimWorld 1.6
+(Der Dateiname ist historisch; dieser Inhalt ist aktuell.)
 
-Mac: RimWorld beenden. ZIP entpacken. Den alten Ordner Aragorn_ArmyOfTheDead
-vollständig durch den gleichnamigen Ordner aus der ZIP ersetzen.
-Der Downloadname bleibt absichtlich konstant; die interne Version ist v0.39.4.
+INSTALLATION AUF MAC
+RimWorld beenden und Spielstand / bisherigen Modordner sichern.
+In Steam: RimWorld > Zahnrad > Verwalten > Lokale Dateien durchsuchen.
+ZIP entpacken und den alten lokalen Ordner Aragorn_ArmyOfTheDead unter Mods
+vollständig durch den gleichnamigen neuen Ordner ersetzen. Kein zweiter
+Modordner derselben Package-ID und keine zusätzliche Ordner-Ebene.
+Spiel starten, deklarierte Abhängigkeiten aktivieren und Mod laden:
+Harmony, The Profaned, The Divine Order, Vanilla Expanded Framework.
 
-Wasserquest: Am Südufer steht eine auswählbare Brückenbaustelle.
-500 Holz mitbringen und innerhalb von fünf Feldern abladen, auch von Packtieren.
-Kolonisten auswählen, Baustelle rechtsklicken, Brücke bauen.
-Vier Spielstunden Bauarbeit. Material und Arbeitsfortschritt bleiben bei
-Unterbrechung und Speichern/Laden erhalten. Bereits fertige Übergänge bleiben offen.
-Die Baustelle und Sichtbarkeitskorrektur werden auch auf laufenden Wasserquests
-beim Weiterlaufen der Simulation nachgerüstet.
+MOD-INFORMATIONEN
+Neun Missionen, sechs Klassenprüfungen, 13 beschwörbare Geister.
+Native Briefe, Dialoge und Questbuch. Deutsch und Englisch.
+Aktueller Stand: Design/MOD_BESCHREIBUNG.md
+Gestaltung: Design/DESIGN_LEITFADEN.md
+Versionshistorie: Design/CHANGELOG.md
+Ingame-Abnahme: Design/ABNAHME_DE.md
+Englische Workshop-Beschreibung: Design/WORKSHOP_EN.md
 
-Neue Questkarten: geschlossene Dächer einschließlich Türen; fehlende Stützen
-werden ergänzt. Innenräume werden mit der passenden RimWorld-1.6-Funktion
-verdeckt. Wasser und Ufer bleiben sichtbar.
-Die erste Krypta räumt nur noch ihren eigenen Grundriss samt schmalem
-Felsrand frei. Keine rechteckige Erdplattform mehr. Dafür eine NEUE
-Kryptenkarte betreten; alte Karten werden nicht zerstörerisch neu gebaut.
+WORKSHOP
+Ordner Aragorn_ArmyOfTheDead, Package-ID aragorn.armyofthedead.
+Titel ARAGORN – ARMY OF THE DEAD, bestehende Workshop-ID 3841061855.
+About/PublishedFileId.txt und About/Preview.png unverändert lassen.
+Mit Eigentümerkonto in RimWorld die lokale Mod wählen: Mods > Erweitert >
+bestehende Workshop-Veröffentlichung aktualisieren. Nicht neu veröffentlichen.
+Weitere Bilder und Beschreibung auf der Workshop-Seite aktualisieren.
+GitHub veröffentlicht nicht automatisch auf Steam.
 
-Die goldene Schmiede ist eine offene Ruine; ihre Wandlücken bleiben erhalten.
-Die Mechanoidenfestung besitzt jetzt ein gestütztes Dach.
-Ingame-Tests auf Mac M3 bleiben erforderlich.
+Die ZIP enthält die kompilierte Mod-DLL. Keine manuelle Kompilierung nötig.
+Automatisierte Prüfungen ersetzen keine Spielabnahme.

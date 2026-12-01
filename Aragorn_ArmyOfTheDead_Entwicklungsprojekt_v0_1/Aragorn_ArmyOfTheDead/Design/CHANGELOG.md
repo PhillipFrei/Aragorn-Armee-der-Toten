@@ -1,5 +1,9 @@
 # Development history
 
+## v0.39.9-dev20 – Design package 5
+
+Current English mod description, neutral gameplay reference, installation guide, workshop copy and explicit Mac acceptance checklist. Historical quest drafts marked as such, old README/test plan superseded. Current native UI supersedes the former Chronicle concept; new separate campaign, settings and army infographics use shipped artwork. No gameplay or asset changes to the playable mod (except version log and corrected EMP briefing wording). Existing Workshop identity and cover unchanged. Full technical validation in Actions; runtime acceptance and actual Workshop publication remain pending.
+
 ## v0.39.9-dev19 – Design package 4
 
 Shared layout spacing, native typography and responsive settings geometry, explicit notification toggle states and corrected setting descriptions. Forge progress panel uses dynamic text height, shared fill styling and screen bounds. Distinct book and notification icons; shared icon lookup. All gameplay settings, save keys, quest mechanics and Workshop identity unchanged. Native game UI retained. Mac runtime visual verification pending.

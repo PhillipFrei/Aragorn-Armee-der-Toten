@@ -1,5 +1,7 @@
 # v0.38 – Überdachte große Krypten und taktische Profaned-Stellungen
 
+> **Historische Designreferenz – nicht die aktuelle Spielmechanik.** Erhalten für Architektur und ursprüngliche Entscheidungen. Aktuelle Questabläufe, Gegnerzahlen, Bedienung und Schutzregeln ergeben sich aus `../Design/MOD_BESCHREIBUNG.md`, `../Design/DESIGN_LEITFADEN.md`, C# und Defs. Insbesondere Ritualschutz und verpflichtende Einzelduelle wurden ab dev11 durch gemeinsame Vorbedingungen ersetzt. Keine alten Mechaniken anhand dieses Entwurfs wieder einführen.
+
 **Ziel:** Nicht mehr bloß rechteckige Arenen. Neue Karten werden VOR Gegnern und Sarkophagen vollständig freigeräumt; dann entstehen geschlossene Räumlichkeiten, tragende Wände, Türen, Innenüberdachung und nach Möglichkeit neu aufgebaute Kartenvernebelung. Geisterfreischaltung und die sechs Questabläufe bleiben unverändert.
 
 | Klassenquest | Kartenfläche | Geschlossene Bereiche | Taktische Besonderheit |

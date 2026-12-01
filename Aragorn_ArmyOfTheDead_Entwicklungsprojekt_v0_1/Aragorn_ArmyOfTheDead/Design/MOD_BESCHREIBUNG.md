@@ -1,0 +1,33 @@
+# Aragorn – Army of the Dead | Aktueller Modstand
+**v0.39.9-dev20 · RimWorld 1.6 · Deutsch / Englisch**
+
+Diese neutrale Übersicht beschreibt den implementierten Stand, nicht eine Garantie der Spielbarkeit. Die aktuellen Quellen und Definitionen haben bei Abweichungen Vorrang. Spieltests auf Mac M3 stehen aus.
+
+## Kampagne
+| Nr. | Mission | Ziele / Freischaltung |
+|---|---|---|
+| 1 | The Lost Heir | Aragorn aus der Profaned-Festung befreien. 500 Holz im Umkreis von fünf Feldern zur Brückenbaustelle am Südufer, 10.000 Arbeit bei Baugeschwindigkeit 100 % (vier Spielstunden). Wachen überwinden; Aragorn schließt sich an. |
+| 2 | The Blade Reforged | Goldene Schmiede der Divine Order. Aragorn bewacht, Schmied arbeitet, sechs aktive Spielstunden, sieben ausgelöste Wellen. Unterbrechung pausiert Arbeit und weitere Wellen. Bei erfolgreicher Übergabe Andúril und Zugang zu den Prüfungen. |
+| 3 | The Three Graves of the Oath | Profaned besiegen, drei Sarkophage öffnen, drei Schwertgeister besiegen. |
+| 4 | The Shadowed Battlements | Profaned besiegen, drei Sarkophage öffnen, drei Bogenschützen besiegen. |
+| 5 | The Fires of the Curse | Profaned besiegen, zwei Sarkophage öffnen, zwei Bombardiere besiegen. |
+| 6 | The Axes of the Forsworn | Profaned besiegen, zwei Sarkophage öffnen, zwei Axtgeister besiegen. |
+| 7 | The Banners of the Lost | Wachen und drei zusätzliche Wellen besiegen, zwei Sarkophage öffnen, zwei Hauptleute besiegen. |
+| 8 | The Final Oath | Leibgarde und drei zusätzliche Wellen besiegen, Sarkophag des Königs öffnen und den König besiegen. |
+| 9 | The Silence of Iron | Maschinenfestung nach allen 13 Geistern, feindliche Mechanoiden besiegen, EMP-Sturm freischalten. |
+
+Sarkophage werden aus höchstens drei Feldern Entfernung per Kolonistenaktion geöffnet, nicht zerstört. In den heutigen sechs Klassenprüfungen sind die erwachten Geister sofort verletzbar und alle Kämpfer dürfen helfen; normale Rüstung und Fremdmodeffekte bleiben wirksam. Kein erzwungenes Einzelduell oder zusätzlicher Ritualschutz für erwachte Geister. Aragorn muss zur Verbuchung einer Klassenprüfung lebend auf der Missionskarte sein. Alte Einzelprüfungen und gespeicherte Migrationszustände bleiben unterstützt. Geschlossene Kryptenräume, Fog, individuelle Karten, offene Schmiederuine und Brückenlogik bleiben erhalten.
+
+## Geister und Fähigkeiten
+13 Geister: 3 Schwert, 3 Bogen, 2 Bombardiere, 2 Axt, 2 Hauptleute, 1 König. Die bestehenden 13 PawnKind-IDs, Waffen und 39 Originaltexturen bleiben bestehen. Der König trägt den mod-eigenen Geisterstab. Beschwörung mit ausgerüstetem Andúril; 6–13 Spielstunden, 13 Spielstunden Abklingzeit ab Einsatz, Rückruf über geladene Karten. Die Fähigkeitstooltips zeigen Grundwerte und verbleibende Zeit; Berichte zeigen beobachtete Ergebnisse statt garantierter Wirkung.
+
+Andúrils Rundumschlag: Radius 3, 60 Grund-Schnittschaden, 150 % AP, 25 Sekunden Abklingzeit bei Normaltempo. Königliche Blitze: fünf, Zielreichweite 15, Radius 6, konfigurierter Grund-Brandschaden 5–100 (Standard 20), 62,5 s Abklingzeit. EMP: feindliche Mechanoiden, Reichweite 30, Radius 6, Grund-Brandschaden 0–300 (Standard 100), angeforderte 10 s Betäubung, 60 s Abklingzeit. Königlicher Befehl: Faktor 1,5–3 (Standard 2) für die anderen beschworenen Geister, solange der König kampffähig ist. Schadensresistenzen und tatsächliche Betäubungsdauer können abweichen.
+
+## Einstellungen und Bedienung
+Vier Bereiche: Kampagne (Questgefahr 0,5–5, Standard 2, Schritt 0,25), Geisterarmee (Dauer, Quest-Rüstung an/aus, Königsbuff), Fähigkeiten (EMP- und Blitzschaden), Benachrichtigungen (Angebote und freiwilliger Fortschritt standardmäßig an). Zusatzrüstung +1000 Prozentpunkte gegen scharf/stumpf/hitze für markierte Questgegner und Geister; aus = kein Zusatzbonus. Keine allgemeine Begrenzung normaler Raids. Entwicklerwerkzeuge nur im Entwicklermodus.
+
+Native Briefe, Kurznachrichten, Entscheidungsdialoge, Zielaktionen und Questbuch; kein eigenes Nachrichtenfenster. Das Questbuch zeigt aktuelle Zielzustände; optionale Meldungen verändern keine Spielmechanik. Der Schmiedebalken verwendet native GUI-Widgets und tatsächlichen Arbeitsfortschritt.
+
+## Abhängigkeiten, Installation, Identität
+About.xml deklariert Harmony, The Profaned, The Divine Order und Vanilla Expanded Framework; RimWorld 1.6. Biotech-Genzuweisung ist im Code bedingt; eigener Königsstab erfordert kein Royalty. Keine zusätzliche DLC-Pflicht aus alten Dokumenten ableiten; Test ohne DLCs und mit Fremdmod-Kombinationen steht aus.
+Ordner `Aragorn_ArmyOfTheDead`, Package-ID `aragorn.armyofthedead`, Workshop-ID `3841061855`, Titel `ARAGORN – ARMY OF THE DEAD`. Vollständige kompilierte ZIP per GitHub Actions, keine Referenz-DLLs im öffentlichen Paket. Installation und Workshop-Update siehe README. Designregeln siehe DESIGN_LEITFADEN.md; verbleibende Abnahme siehe ABNAHME_DE.md.

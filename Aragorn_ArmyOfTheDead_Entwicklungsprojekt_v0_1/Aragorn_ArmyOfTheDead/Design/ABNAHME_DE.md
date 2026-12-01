@@ -1,0 +1,39 @@
+# Abschlussprüfung der fünf Designpakete
+**Prüfziel v0.39.9-dev20 · RimWorld 1.6 · Mac M3**
+
+## Technischer Nachweis und Grenze
+Die bisherige dev19-Komplettmod wurde aus dem gelieferten ZIP geprüft: 118 Dateien, CRC ohne Fehler, 24 XML, 55 PNG, 27 C#-Dateien, 450 Keyed-Einträge je Sprache, eine kompilierte Mod-DLL. GitHub-Basis: f2656279844898da5e02f8e8beee81c217431f1d, Build 46712868359. Die neue dev20-Version erhält erneut sämtliche vorhandenen Validatoren, den Klassen-/Migrations-Harness, eine Dokumentationsprüfung, Kompilierung und Paketprüfung. Den tatsächlichen Laufstatus im zugehörigen GitHub Actions Run nachsehen. Keine dieser Prüfungen ist ein RimWorld-Spieltest.
+
+## Abnahme vor öffentlicher Freigabe
+Alle Kästchen sind offen, bis der jeweilige Laufzeittest tatsächlich durchgeführt wurde. Verwende eine Kopie des Spielstands, sichere den alten Modordner und erhalte die vorhandenen Workshop- und Package-IDs.
+
+### Start, Einstellungen und Integration
+- [ ] Start mit Harmony, Profaned, Divine Order und VEF; keine neuen roten Fehler in Player.log. Test mit üblicher Modliste; DLC-Varianten und Fremdmod-Rüstungseffekte separat prüfen.
+- [ ] Deutsch und Englisch, UI-Skalierung 100 % und weitere auf dem Mac tatsächlich angebotene Skalierungen; keine verschwommene Schrift, abgeschnittene Werte, Überlagerungen oder unbedienbare Slider.
+- [ ] Alle fünf Regler an Min/Max und Zwischenwerten testen, drei Checkboxen, Einstellungen schließen, Spiel neu starten; gespeicherte Werte stimmen. Rüstung an/aus bei geladenen markierten Pawns, keine Änderung unbeteiligter Pawns.
+- [ ] Beide Meldungseinstellungen separat an/aus: Questangebote bleiben im Questbuch annehmbar; Angriff, Entscheidung, Sanktion und Abschluss bleiben sichtbar. Wiederholte Wachaufträge innerhalb einer Spielstunde und Save/Load prüfen.
+- [ ] Native Briefe, Zielaktionen, Questannahme, Archiv und Fremdmodbriefe unverändert. Schmiededialog annehmen/abbrechen.
+- [ ] Questbuch bei Angebot, Anreise, laufender Mission, Abschluss, historischem Eintrag öffnen; Text und Sprungziele aktuell, nur gültige sichtbare Ziele, keine Veränderung anderer Quests.
+
+### Alle neun Missionen
+- [ ] Rettung: 500 Holz und tatsächlicher Brückenfortschritt, Unterbrechung/Save/Load, Rettung einmal gemeldet; Fehlschlag nachvollziehbar.
+- [ ] Schmiede: Balken beginnt leer, steigt goldfarben bei aktiver Arbeit, kein rosa Material, pausiert bei Unterbrechung, bleibt nach Laden korrekt; Prozent und Wellen stimmen. Fertiges Andúril ausrüsten, Abschluss genau einmal. Goldschaden: tatsächliche Gunst vorher/nachher und Differenz, keine doppelte Sanktion.
+- [ ] Schwert: Wachen besiegen, alle drei Sarkophage öffnen, Geister unmittelbar verletzbar, Freischaltung 3.
+- [ ] Bogenschützen: dieselbe Prüfung für alle drei echten Geister; vorher/nachher Treffer, HP, Hediffs und Ausrüstung dokumentieren. Frühere Ingame-Meldung unsterblicher Bogenschützen ist durch automatisierte Tests allein NICHT widerlegt. Mit Rüstung an/aus und ggf. Fremdmod-Rüstungseffekten in einer Testkopie getrennt prüfen.
+- [ ] Bombardiere und Axtgeister: alle Wachen zuerst, je zwei Sarkophage, beide Geister normal angreifbar; keine alte Ritual- oder Duellbeschränkung.
+- [ ] Hauptleute und König: Wellen innerhalb des Komplexes, eingetroffen/besiegt unterscheiden, alle drei Wellen vor Sarkophagen abschließen; tatsächliche Freischaltung 2 bzw. 1. Save/Load mitten in der Wellenphase und nach Öffnen eines Sargs.
+- [ ] Maschinenfestung: tatsächliche Verteidiger, einmaliger Abschluss, EMP erst nach Freischaltung.
+- [ ] Alte gespeicherte Karten, Legacy-Einzelprüfung und Abbruch/Wiederangebot testen; keine zerstörerische Regeneration.
+
+### Fähigkeiten, Datenintegrität, Grafik
+- [ ] Beschwörung: erschienene Geister zählen, Waffen, Auswahl und Dauer korrekt; Tod/Down/Timeout/Rückruf und Rest-Cooldown. Keine falsche Erfolgsmeldung bei Teilfehler.
+- [ ] Rundumschlag, königliche Blitze und EMP: Bericht mit tatsächlichen HP-/Schadensresultaten und beobachtetem Betäubungszustand vergleichen; keine garantierte EMP-Wirkdauer behaupten. Königsbuff und abgeleitete Vergleichswerte kontrollieren.
+- [ ] Alle eigenen Symbole, 39 Geistertexturen, Andúril und Stab bei Spielzoom prüfen. Architektur, Fog, Dächer, Wasser und sichtbare Gegnerpositionen kontrollieren.
+- [ ] Echte englische Aufnahmen: Questangebot/Questbuch, Angriffsbrief, Schmiedefortschritt (laufend/pausiert), Einstellungen (alle Bereiche), Fähigkeiten. Keine alte Chronik-Konzeptgrafik als Screenshot verwenden.
+- [ ] Workshop-Update erst nach Zustimmung/Abnahme über Eigentümerkonto. Bestehende ID 3841061855 und Titelbild prüfen; englischen Beschreibungstext und neue Galeriebilder übernehmen.
+
+## Fehlerbericht
+Version, Spielversion, Sprache, UI-Skalierung, aktive Mods, Questphase, genaue Schritte, erwartetes/angezeigtes Ergebnis, Screenshot und frischen Player.log angeben. Auf Mac: `~/Library/Logs/Ludeon Studios/RimWorld/Player.log`. Beim Geisterschaden zusätzlich PawnKind-ID, Fraktion, geöffneten Sarkophag, HP/Hediffs, Rüstungseinstellung und Trefferergebnis vor/nach dem Schlag notieren.
+
+## Bewusste Grenzen
+Native RimWorld-Container bestimmen Briefabstände, Buttons, Scrollen und Questnavigation. Nur eigener Inhalt wird gestaltet. Textuelle Zielzeilen statt eigener Questbuch-Balken. Historische Nachrichten/Übersetzungs- und Save-Schlüssel bleiben zur Kompatibilität erhalten; abgeschaffte Mechaniken dürfen nicht als aktuelle Anforderungen gelesen werden. Technische Tests belegen keine vollständige Fremdmodkompatibilität, keine tatsächliche Schärfe und keine erfolgreiche Steam-Aktualisierung.
