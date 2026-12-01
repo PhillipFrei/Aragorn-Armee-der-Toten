@@ -1,5 +1,5 @@
 # Aragorn – Army of the Dead | Aktueller Modstand
-**v0.39.9-dev20 · RimWorld 1.6 · Deutsch / Englisch**
+**v0.39.9-dev21 · RimWorld 1.6 · Deutsch / Englisch**
 
 Diese neutrale Übersicht beschreibt den implementierten Stand, nicht eine Garantie der Spielbarkeit. Die aktuellen Quellen und Definitionen haben bei Abweichungen Vorrang. Spieltests auf Mac M3 stehen aus.
 

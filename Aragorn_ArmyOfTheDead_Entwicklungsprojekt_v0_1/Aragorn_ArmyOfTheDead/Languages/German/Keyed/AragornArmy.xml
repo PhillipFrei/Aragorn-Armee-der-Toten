@@ -636,4 +636,6 @@ Vermeide weitere Schäden an den goldenen Bauten.</AR_Notify_SanctionBody>
   <AR_Ability_EmpResult>EMP-Sturm: {0} Ziele; {1} neu betäubt, {2} weiterhin betäubt (direkt nach Betäubungsversuch); {3} mit Schaden ({4} insgesamt).</AR_Ability_EmpResult>
   <AR_Settings_OptionOn>Aktiviert</AR_Settings_OptionOn>
   <AR_Settings_OptionOff>Deaktiviert</AR_Settings_OptionOff>
+  <AR_Forge_HudNear>Andúril {0}% · Welle {1}/7</AR_Forge_HudNear>
+  <AR_Forge_HudFar>{0}% · W {1}/7</AR_Forge_HudFar>
 </LanguageData>

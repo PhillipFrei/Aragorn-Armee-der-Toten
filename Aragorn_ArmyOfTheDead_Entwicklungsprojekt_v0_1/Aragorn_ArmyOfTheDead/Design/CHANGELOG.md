@@ -1,5 +1,9 @@
 # Development history
 
+## v0.39.9-dev21
+
+Compact zoom-aware forge progress map label. Smaller native text, adaptive width and padding, thin gold progress bar and abbreviated distant label. Full status on hover. No gameplay changes; in-game zoom and text readability verification pending.
+
 ## v0.39.9-dev20 – Design package 5
 
 Current English mod description, neutral gameplay reference, installation guide, workshop copy and explicit Mac acceptance checklist. Historical quest drafts marked as such, old README/test plan superseded. Current native UI supersedes the former Chronicle concept; new separate campaign, settings and army infographics use shipped artwork. No gameplay or asset changes to the playable mod (except version log and corrected EMP briefing wording). Existing Workshop identity and cover unchanged. Full technical validation in Actions; runtime acceptance and actual Workshop publication remain pending.

@@ -636,4 +636,6 @@ Avoid further damage to the golden buildings.</AR_Notify_SanctionBody>
   <AR_Ability_EmpResult>EMP storm: {0} targets; {1} newly stunned, {2} still stunned (immediately after stun attempt); {3} damaged ({4} total).</AR_Ability_EmpResult>
   <AR_Settings_OptionOn>Enabled</AR_Settings_OptionOn>
   <AR_Settings_OptionOff>Disabled</AR_Settings_OptionOff>
+  <AR_Forge_HudNear>Andúril {0}% · Wave {1}/7</AR_Forge_HudNear>
+  <AR_Forge_HudFar>{0}% · W {1}/7</AR_Forge_HudFar>
 </LanguageData>

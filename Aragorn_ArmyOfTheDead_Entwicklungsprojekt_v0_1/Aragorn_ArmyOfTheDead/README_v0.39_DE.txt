@@ -1,4 +1,4 @@
-ARAGORN – ARMY OF THE DEAD | v0.39.9-dev20 | RimWorld 1.6
+ARAGORN – ARMY OF THE DEAD | v0.39.9-dev21 | RimWorld 1.6
 (Der Dateiname ist historisch; dieser Inhalt ist aktuell.)
 
 INSTALLATION AUF MAC

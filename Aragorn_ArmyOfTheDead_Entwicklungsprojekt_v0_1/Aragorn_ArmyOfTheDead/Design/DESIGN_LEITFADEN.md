@@ -1,6 +1,6 @@
 # Aragorn – Armee der Toten | Design-Leitfaden
 
-**Geltung:** v0.39.9-dev20 (RimWorld 1.6), auf der dev14-Spielbasis mit den Designpaketen dev15–20. Verbindliche Gestaltungsreferenz; aktuelle Spielmechanik ergibt sich aus Code, Defs und Übersetzungen. Die Nachrichtenvorgaben des Nutzers vom 01.12.2026 ersetzen frühere Regeln zu eigenen Chronik-Fenstern.
+**Geltung:** v0.39.9-dev21 (RimWorld 1.6), auf der dev14-Spielbasis mit den Designpaketen dev15–20. Verbindliche Gestaltungsreferenz; aktuelle Spielmechanik ergibt sich aus Code, Defs und Übersetzungen. Die Nachrichtenvorgaben des Nutzers vom 01.12.2026 ersetzen frühere Regeln zu eigenen Chronik-Fenstern.
 
 ## 1. Leitidee
 
@@ -150,3 +150,7 @@ Die Schmiedefortschrittsanzeige bleibt ein natives GUI-Element (keine Weltmateri
 ## 14. Paket 5 – Dokumentation, Workshop und Abschlussprüfung (dev20)
 
 Aktuelle Übersicht `MOD_BESCHREIBUNG.md`, Installationshinweise `README_v0.39_DE.txt` (historischer Dateiname, aktueller Inhalt), `WORKSHOP_EN.md` und `ABNAHME_DE.md`. Frühere Konzeptdokumente ausdrücklich archiviert bzw. markiert. Priorität: aktuelle Spielregeln in C#/Defs und bestätigte Nutzeranforderungen, nicht alte Werbegrafiken. Der englische About-Text verweist auf das native Questbuch. `scripts/render_workshop.py` erstellt separate englische Infografiken aus den unveränderten produktiven PNGs und aktuellen Kampagnen-/Einstellungsdaten. Kein gerendertes Konzept als Ingame-Screenshot ausgeben. Das neue Workshop-Paket enthält keine Spiel-DLL oder privaten Referenzen; echte Screenshots und Veröffentlichung mit dem Steam-Eigentümerkonto bleiben offen. `scripts/validate_release_docs.py` prüft Version, Identität, Dokumente, aktuelle Workshop-Aussagen, historische Kennzeichnung und unveränderte Quellreferenzen der Grafik. Abschluss der fünf Entwicklungspakete ist kein Nachweis einer Ingame-Abnahme und kein stabiler Release. Abnahmeplan gilt vor öffentlicher Freigabe.
+
+## 15. Schmiedefortschritt auf der Karte (dev21)
+
+Kompakte Ausnahme von den allgemeinen Panelabständen: native Small-Schrift, einzeilig, 3–5 GUI-Einheiten Innenabstand, 2 Abstand zum 4–6 Einheiten hohen Goldbalken. Die projizierte Zellgröße steuert die Abmessungen; bei weitem Zoom kürzere Beschriftung mit Prozent und Wellenzähler statt langem Titel. Mindestbreite nur für lesbaren Text. Kein GUI-Scaling, keine Weltshader, keine Änderungen an Arbeit, Wellen, Belohnung oder Save-Keys. Vollständiger Status (laufend/pausiert/Übergabe) im nativen Tooltip und Questbuch. Bei verschiedenen Kamera- und UI-Skalierungen im Spiel prüfen.

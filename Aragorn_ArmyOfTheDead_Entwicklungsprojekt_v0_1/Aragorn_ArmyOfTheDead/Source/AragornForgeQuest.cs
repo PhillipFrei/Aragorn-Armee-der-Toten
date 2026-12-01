@@ -89,6 +89,9 @@ namespace AragornArmy
             AragornText.F("AR_Forge_Progress", ProgressPercent, waves,
                 AragornText.T(progress >= ForgeTicksRequired ? "AR_Notify_ForgeAwaitReward" :
                     IsForgingNow() ? "AR_Forge_Running" : "AR_Forge_Paused"));
+        // Same live counters as the full tooltip; no new state.
+        internal string ForgeHudLabel(bool detailed) =>
+            AragornText.F(detailed ? "AR_Forge_HudNear" : "AR_Forge_HudFar", ProgressPercent, waves);
         public float ForgeProgressFraction => Mathf.Clamp01(progress / (float)ForgeTicksRequired);
         private IntVec3 SmithStandCell =>
             forge == null ? IntVec3.Invalid : forge.Position + new IntVec3(0, 0, -2);

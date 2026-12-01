@@ -107,7 +107,12 @@ assert "scroll.x = 0f" in settings and "Text.Font = oldFont" in settings and "Te
 assert "Text.Font = previousFont" in forge and "Text.WordWrap = previousWrap" in forge
 assert "Text.Anchor =" not in settings and "Text.Anchor =" not in forge
 assert "AragornUITheme.LabelHeight" in settings and "AragornUITheme.LabelHeight" in forge
-assert "AragornUITheme.ProgressHeight" in forge and "UI.screenWidth - pad - width" in forge
+assert "UI.screenWidth - pad - width" in forge
+assert "Find.CameraDriver.CellSizePixels" in forge and "Mathf.InverseLerp(10f, 40f, cellSize)" in forge
+assert "GameFont.Small" in forge and "Text.WordWrap = false" in forge
+assert "forge.ForgeHudLabel(false)" in forge and "forge.ForgeHudLabel(true)" in forge
+assert "Mathf.Lerp(76f, 156f, zoom)" in forge and "Mathf.Lerp(4f, 6f, zoom)" in forge
+assert "TooltipHandler.TipRegion(outer, forge.ForgeProgressLabel)" in forge
 assert "float.IsNaN(fraction)" in theme and "Mathf.Clamp01(fraction)" in theme
 assert "AragornUITheme.Icon(name)" in gizmos
 assert 'Icon("QuestBook") ?? TexButton.Info' in gizmos

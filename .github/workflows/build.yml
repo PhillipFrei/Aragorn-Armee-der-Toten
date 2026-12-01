@@ -49,8 +49,8 @@ jobs:
         if: success()
         uses: actions/upload-artifact@v4
         with:
-          name: Aragorn_Armee_der_Toten_v0.39.9-dev20_Komplettmod
-          path: Aragorn_ArmyOfTheDead_Entwicklungsprojekt_v0_1/dist/Aragorn_Armee_der_Toten_v0.39.9-dev20_Komplettmod.zip
+          name: Aragorn_Armee_der_Toten_v0.39.9-dev21_Komplettmod
+          path: Aragorn_ArmyOfTheDead_Entwicklungsprojekt_v0_1/dist/Aragorn_Armee_der_Toten_v0.39.9-dev21_Komplettmod.zip
           if-no-files-found: error
 
       - name: Render separate Workshop information graphics
@@ -60,6 +60,6 @@ jobs:
       - name: Upload separate English Workshop presentation
         uses: actions/upload-artifact@v4
         with:
-          name: Aragorn_v0.39.9-dev20_Workshop
+          name: Aragorn_v0.39.9-dev21_Workshop
           path: Aragorn_ArmyOfTheDead_Entwicklungsprojekt_v0_1/dist/Workshop/
           if-no-files-found: error
