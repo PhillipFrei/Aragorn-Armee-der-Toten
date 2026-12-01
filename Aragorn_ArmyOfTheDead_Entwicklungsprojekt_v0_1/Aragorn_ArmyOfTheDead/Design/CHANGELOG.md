@@ -1,5 +1,9 @@
 # Development history
 
+## v0.39.9-dev18 – Design package 3
+
+Unified native ability tooltips and cooldown formatting; own EMP icon. Summon and recall report observed presence/removal. Sword sweep and targeted lightning report actual damage results; EMP distinguishes new and existing stun immediately after the attempt and reports actual direct damage, without promising stun duration. King buff comparison estimates labeled as such. Existing damage, cooldowns, targeting, reward logic and save state unchanged. Ingame verification required.
+
 ## v0.39.9-dev17 – Design package 2
 
 Native quest book objectives, state-specific next steps, actual tracked counts and rewards, forge pause reasons, mission briefings for all six unified trials, distinction between triggered and cleared waves, live visible objective look targets through the existing quest part. Class completion reports the actual newly unlocked count. Historical descriptions and gameplay/save state unchanged. Native UI runtime validation pending.

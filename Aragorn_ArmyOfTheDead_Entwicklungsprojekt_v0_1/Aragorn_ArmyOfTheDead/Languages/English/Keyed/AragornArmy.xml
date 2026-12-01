@@ -187,7 +187,7 @@ Adjust the damage in the mod settings.</AR_Mech_StunDesc>
   <AR_Buff_Melee>Melee cooldown</AR_Buff_Melee>
   <AR_Buff_Ranged>Ranged cooldown</AR_Buff_Ranged>
   <AR_Buff_Aim>Aiming time</AR_Buff_Aim>
-  <AR_Buff_Note>Values before the arrow exclude the king's buff but include all other active bonuses.</AR_Buff_Note>
+  <AR_Buff_Note>Values before the arrow are calculated estimates without the king's buff. Values after it are current RimWorld stats. Other modifiers may affect the comparison.</AR_Buff_Note>
   <AR_Buff_StatMissing>Stat unavailable with this mod list</AR_Buff_StatMissing>
   <AR_Buff_Factor>factor</AR_Buff_Factor>
   <AR_Stat_KingSpeed>King's Command: x{0} (movement +{1}%)</AR_Stat_KingSpeed>
@@ -591,9 +591,47 @@ Avoid further damage to the golden buildings.</AR_Notify_SanctionBody>
   <AR_Book_Spirits>Defeated spirits</AR_Book_Spirits>
   <AR_Book_ActiveSpirits>Combat-capable awakened spirits</AR_Book_ActiveSpirits>
   <AR_Book_ArmyUnlocked>Spirits already unlocked</AR_Book_ArmyUnlocked>
-  <AR_Book_RewardMech>Aragorn's EMP storm: configured damage {0}, stun 10 seconds. Against hostile mechanoids.</AR_Book_RewardMech>
+  <AR_Book_RewardMech>Aragorn's EMP storm against hostile mechanoids: configured base damage {0}, requested stun 10 seconds. Resistances may change the effects.</AR_Book_RewardMech>
   <AR_Book_ClearMechs>Defeat the machine fortress defenders</AR_Book_ClearMechs>
   <AR_Book_MechWait>Keep your fighters on the mission map until completion is recorded.</AR_Book_MechWait>
   <AR_Book_Awakened>Sarcophagus {0}/{1} opened. {2}/{1} opened in total. Defeat the awakened spirit.</AR_Book_Awakened>
   <AR_Book_NewSpirits>Newly unlocked spirits</AR_Book_NewSpirits>
+  <AR_Ability_Time>{0} in-game hours ({1} s at normal speed)</AR_Ability_Time>
+  <AR_Ability_Ready>Ready</AR_Ability_Ready>
+  <AR_Ability_CooldownReason>Cooldown remaining: {0}.</AR_Ability_CooldownReason>
+  <AR_Ability_Details>Ability values</AR_Ability_Details>
+  <AR_Ability_Cooldown>Cooldown from activation</AR_Ability_Cooldown>
+  <AR_Ability_CooldownLeft>Cooldown remaining</AR_Ability_CooldownLeft>
+  <AR_Ability_Unlocked>Unlocked spirits</AR_Ability_Unlocked>
+  <AR_Ability_Duration>Summon duration</AR_Ability_Duration>
+  <AR_Ability_SummonIntro>Summon the unlocked spirits to Aragorn's side.</AR_Ability_SummonIntro>
+  <AR_Ability_SummonEnd>Downed and dead spirits are removed. Summoning ends on expiry, Aragorn's death or recall.</AR_Ability_SummonEnd>
+  <AR_Ability_RecallIntro>End the summoning on loaded maps.</AR_Ability_RecallIntro>
+  <AR_Ability_Present>Living spirits present</AR_Ability_Present>
+  <AR_Ability_CombatReady>Of these, combat-capable (not downed)</AR_Ability_CombatReady>
+  <AR_Ability_DurationLeft>Summon time remaining</AR_Ability_DurationLeft>
+  <AR_Ability_RecallNote>The current cooldown is not reset.</AR_Ability_RecallNote>
+  <AR_Ability_SpinIntro>Sweep Andúril against nearby enemies.</AR_Ability_SpinIntro>
+  <AR_Ability_Radius>Effect radius</AR_Ability_Radius>
+  <AR_Ability_Cells>{0} tiles</AR_Ability_Cells>
+  <AR_Ability_Cut>Base cut damage per enemy</AR_Ability_Cut>
+  <AR_Ability_Penetration>Armor penetration</AR_Ability_Penetration>
+  <AR_Ability_SpinNote>Actual damage depends on defenses. Surviving enemies may be knocked back if a free cell is available.</AR_Ability_SpinNote>
+  <AR_Ability_LightningIntro>Call down five bolts against enemies in the target area. Multiple bolts may hit the same enemy.</AR_Ability_LightningIntro>
+  <AR_Ability_Bolts>Bolts</AR_Ability_Bolts>
+  <AR_Ability_Burn>Configured base burn damage per hit</AR_Ability_Burn>
+  <AR_Ability_Range>Target range</AR_Ability_Range>
+  <AR_Ability_LightningNote>Targeted burn damage ignores normal armor, but not other damage resistances. The report counts only targeted hits, not possible effects of weather lightning.</AR_Ability_LightningNote>
+  <AR_Ability_EmpIntro>Unleash an EMP storm against hostile mechanoids in the target area.</AR_Ability_EmpIntro>
+  <AR_Ability_StunRequest>Requested stun duration</AR_Ability_StunRequest>
+  <AR_Ability_EmpNote>Burn damage ignores normal armor. Other resistances may affect damage or stun. The requested duration is not a guaranteed effect duration.</AR_Ability_EmpNote>
+  <AR_Ability_SummonResult>Summoning: {0}/{1} spirits actually appeared. Scheduled duration: {2}.</AR_Ability_SummonResult>
+  <AR_Ability_RecallDeath>Aragorn has fallen.</AR_Ability_RecallDeath>
+  <AR_Ability_RecallExpiry>The summoning duration has expired.</AR_Ability_RecallExpiry>
+  <AR_Ability_RecallManual>Army recall.</AR_Ability_RecallManual>
+  <AR_Ability_RecallResult>Removed {0}/{1} present spirits or corpses; {2} remain.</AR_Ability_RecallResult>
+  <AR_Ability_RecallIncomplete>Recall was incomplete. Check remaining spirits and retry recall if needed.</AR_Ability_RecallIncomplete>
+  <AR_Ability_SpinResult>Sweep: {0}/{1} enemies took damage ({2} total); {3} knocked back.</AR_Ability_SpinResult>
+  <AR_Ability_LightningResult>Spirit storm: {0}/5 targeted damaging hits, {1} distinct enemies, {2} total targeted damage.</AR_Ability_LightningResult>
+  <AR_Ability_EmpResult>EMP storm: {0} targets; {1} newly stunned, {2} still stunned (immediately after stun attempt); {3} damaged ({4} total).</AR_Ability_EmpResult>
 </LanguageData>

@@ -275,7 +275,7 @@ namespace AragornArmy
             get
             {
                 int ticks = RemainingTicks == null ? 0 : Math.Max(0, RemainingTicks());
-                return ticks > 0 ? Mathf.CeilToInt(ticks / 60f) + "s" : null;
+                return AragornAbilityUI.CompactRemaining(ticks);
             }
         }
     }
@@ -310,12 +310,12 @@ namespace AragornArmy
                     var lightning = new AragornCooldownCommand {
                         defaultLabel = AragornText.T("AR_Gizmo_StormTitle"),
                         icon = Icon("KingsLightning"),
-                        defaultDesc = AragornNotificationUI.Tooltip(AragornText.F("AR_Gizmo_StormDesc", (AragornMod.Config?.kingLightningDamage ?? 20f).ToString("0"))),
+                        defaultDesc = AragornNotificationUI.Tooltip(AragornAbilityUI.LightningTooltip(game)),
                         action = () => game.TargetKingLightning(pawn),
                         RemainingTicks = () => game.LightningCooldownRemaining
                     };
                     if (game.LightningCooldownRemaining > 0)
-                        lightning.Disable(AragornNotificationUI.Unavailable(AragornText.F("AR_UI_CooldownNormal", Mathf.CeilToInt(game.LightningCooldownRemaining / 60f))));
+                        lightning.Disable(AragornNotificationUI.Unavailable(AragornAbilityUI.CooldownReason(game.LightningCooldownRemaining)));
                     yield return lightning;
                 }
                 yield break;
@@ -370,13 +370,13 @@ namespace AragornArmy
             {
                 var pulse = new AragornCooldownCommand {
                     defaultLabel = AragornText.T("AR_Mech_StunTitle"),
-                    defaultDesc = AragornNotificationUI.Tooltip(AragornText.F("AR_Mech_StunDesc", (AragornMod.Config?.empDamage ?? 100f).ToString("0"))),
-                    icon = Icon("KingsLightning"),
+                    defaultDesc = AragornNotificationUI.Tooltip(AragornAbilityUI.EmpTooltip(mechQuest)),
+                    icon = Icon("EmpStorm"),
                     action = () => mechQuest.TargetPulse(pawn),
                     RemainingTicks = () => mechQuest.CooldownRemaining
                 };
                 if (mechQuest.CooldownRemaining > 0)
-                    pulse.Disable(AragornNotificationUI.Unavailable(AragornText.F("AR_UI_Cooldown", Mathf.CeilToInt(mechQuest.CooldownRemaining / 60f))));
+                    pulse.Disable(AragornNotificationUI.Unavailable(AragornAbilityUI.CooldownReason(mechQuest.CooldownRemaining)));
                 yield return pulse;
             }
 
@@ -399,7 +399,7 @@ namespace AragornArmy
             Command_Action recall = new Command_Action {
                 defaultLabel = AragornText.T("AR_Gizmo_RecallTitle"),
                         icon = Icon("RecallGhosts"),
-                defaultDesc = AragornNotificationUI.Tooltip(AragornText.F("AR_Gizmo_RecallDesc", game.ActiveSpiritCount, (game.SummonDurationRemaining / 2500f).ToString("0.0"))),
+                defaultDesc = AragornNotificationUI.Tooltip(AragornAbilityUI.RecallTooltip(game)),
                 action = () => game.RecallAll()
             };
             if (!game.HasSummonedGhosts) recall.Disable(AragornNotificationUI.Unavailable(AragornText.T("AR_Gizmo_RecallNone")));
@@ -422,7 +422,7 @@ namespace AragornArmy
             AragornCooldownCommand summon = new AragornCooldownCommand {
                 defaultLabel = AragornText.T("AR_Gizmo_SummonTitle"),
                 icon = Icon("SummonGhosts"),
-                defaultDesc = AragornNotificationUI.Tooltip(AragornText.F("AR_Gizmo_SummonDesc", game.Unlocked, AragornMod.Config.summonHours, (game.SummonCooldownRemaining / 2500f).ToString("0.0"))),
+                defaultDesc = AragornNotificationUI.Tooltip(AragornAbilityUI.SummonTooltip(game)),
                 action = () => game.Summon(pawn),
                 RemainingTicks = () => game.SummonCooldownRemaining
             };
@@ -432,12 +432,12 @@ namespace AragornArmy
             AragornCooldownCommand spin = new AragornCooldownCommand {
                 defaultLabel = AragornText.T("AR_Gizmo_WhirlTitle"),
                 icon = Icon("SwordWhirl"),
-                defaultDesc = AragornNotificationUI.Tooltip(AragornText.T("AR_Gizmo_WhirlDesc")),
+                defaultDesc = AragornNotificationUI.Tooltip(AragornAbilityUI.SpinTooltip(game)),
                 action = () => game.StartSpin(pawn),
                 RemainingTicks = () => game.SpinCooldownRemaining
             };
             if (game.SpinCooldownRemaining > 0)
-                spin.Disable(AragornNotificationUI.Unavailable(AragornText.F("AR_UI_CooldownNormal", Mathf.CeilToInt(game.SpinCooldownRemaining / 60f))));
+                spin.Disable(AragornNotificationUI.Unavailable(AragornAbilityUI.CooldownReason(game.SpinCooldownRemaining)));
             yield return spin;
 
             Command_Action trial = new Command_Action {

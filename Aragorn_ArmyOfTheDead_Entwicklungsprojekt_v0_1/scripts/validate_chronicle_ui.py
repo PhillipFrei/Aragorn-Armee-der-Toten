@@ -74,6 +74,25 @@ assert "AR_Book_Reward" in status and "AR_Book_Objectives" in status
 assert "AragornQuestBook.FocusFor(site)" in sources["AragornRescueQuest.cs"]
 assert "focus.Map == site.Map && !focus.Position.Fogged(site.Map)" in status
 assert "status.Brief ?? quest.description" in status
+ability = sources["AragornAbilityUI.cs"]
+game = sources["AragornGame.cs"]
+mech = sources["AragornMechQuest.cs"]
+gizmos = sources["CombatOnlyPatches.cs"]
+for method in ("SummonTooltip", "RecallTooltip", "SpinTooltip", "LightningTooltip", "EmpTooltip"):
+    assert method + "(" in ability and "AragornAbilityUI." + method + "(" in gizmos
+assert 'icon = Icon("EmpStorm")' in gizmos
+assert (mod / "Textures/Aragorn/Gizmos/EmpStorm.png").read_bytes().startswith(b"\x89PNG\r\n\x1a\n")
+assert "RecallTargetPresent(ghost, corpseBefore)" in game and "presentBefore - removed" in game
+assert "p.Spawned && !p.Dead && !p.Destroyed" in game
+assert "victim.Position != beforePush" in game
+assert "damagedVictims.Add(victim)" in game
+assert "DamageDefOf.Cut, 60f, 1.5f, -1f, aragorn" in game
+assert "lastSummonTick + 32500" in game and "lastSpinTick + 1500" in game and "lastKingLightning + 3750" in game
+assert "lastPulseTick + 3600" in mech and "StunFor(600, aragorn)" in mech
+assert "bool wasStunned = p.stances.stunner.Stunned" in mech
+assert "if (p.stances.stunner.Stunned)" in mech and "else newlyStunned++" in mech
+assert "result.totalDamageDealt" in game and "result.totalDamageDealt" in mech
+assert "AR_Ability_EmpResult" in mech
 assert 'GetMethod("Label", new[] { typeof(Rect), typeof(string) })' in theme
 assert "NativeLabel(rect, text)" in theme and "Prefs.UIScale" in theme
 assert settings.count("Widgets.HorizontalSlider(") == 1

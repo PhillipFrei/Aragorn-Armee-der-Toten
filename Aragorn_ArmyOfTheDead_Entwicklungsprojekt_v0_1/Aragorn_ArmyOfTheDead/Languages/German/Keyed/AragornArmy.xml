@@ -187,7 +187,7 @@ Den Schaden kannst du in den Mod-Einstellungen anpassen.</AR_Mech_StunDesc>
   <AR_Buff_Melee>Nahkampf-Abklingzeit</AR_Buff_Melee>
   <AR_Buff_Ranged>Fernkampf-Abklingzeit</AR_Buff_Ranged>
   <AR_Buff_Aim>Ziel-/Visierzeit</AR_Buff_Aim>
-  <AR_Buff_Note>Werte vor dem Pfeil sind ohne Königsbuff, aber mit allen anderen aktiven Boni berechnet.</AR_Buff_Note>
+  <AR_Buff_Note>Werte vor dem Pfeil sind rechnerische Näherungen ohne Königsbuff. Werte danach sind die aktuellen RimWorld-Statistiken. Andere Modifikatoren können die Vergleichswerte beeinflussen.</AR_Buff_Note>
   <AR_Buff_StatMissing>Statistik in dieser Modliste nicht verfügbar</AR_Buff_StatMissing>
   <AR_Buff_Factor>Faktor</AR_Buff_Factor>
   <AR_Stat_KingSpeed>Königlicher Befehl: x{0} (Bewegung +{1} %)</AR_Stat_KingSpeed>
@@ -591,9 +591,47 @@ Vermeide weitere Schäden an den goldenen Bauten.</AR_Notify_SanctionBody>
   <AR_Book_Spirits>Besiegte Geister</AR_Book_Spirits>
   <AR_Book_ActiveSpirits>Kampffähige erwachte Geister</AR_Book_ActiveSpirits>
   <AR_Book_ArmyUnlocked>Bereits freigeschaltete Geister</AR_Book_ArmyUnlocked>
-  <AR_Book_RewardMech>Aragorns EMP-Sturm: konfigurierter Schaden {0}, Betäubung 10 Sekunden. Gegen feindliche Mechanoiden.</AR_Book_RewardMech>
+  <AR_Book_RewardMech>Aragorns EMP-Sturm gegen feindliche Mechanoiden: konfigurierter Grundschaden {0}, angeforderte Betäubung 10 Sekunden. Resistenzen können die Wirkung verändern.</AR_Book_RewardMech>
   <AR_Book_ClearMechs>Verteidiger der Maschinenfestung besiegen</AR_Book_ClearMechs>
   <AR_Book_MechWait>Halte deine Kämpfer auf der Missionskarte, bis der Abschluss verbucht wird.</AR_Book_MechWait>
   <AR_Book_Awakened>Sarkophag {0}/{1} geöffnet. {2}/{1} geöffnet. Besiege den erwachten Geist.</AR_Book_Awakened>
   <AR_Book_NewSpirits>Neu freigeschaltete Geister</AR_Book_NewSpirits>
+  <AR_Ability_Time>{0} Spielstunden ({1} s bei Normaltempo)</AR_Ability_Time>
+  <AR_Ability_Ready>Bereit</AR_Ability_Ready>
+  <AR_Ability_CooldownReason>Abklingzeit verbleibend: {0}.</AR_Ability_CooldownReason>
+  <AR_Ability_Details>Fähigkeitswerte</AR_Ability_Details>
+  <AR_Ability_Cooldown>Abklingzeit ab Einsatz</AR_Ability_Cooldown>
+  <AR_Ability_CooldownLeft>Verbleibende Abklingzeit</AR_Ability_CooldownLeft>
+  <AR_Ability_Unlocked>Freigeschaltete Geister</AR_Ability_Unlocked>
+  <AR_Ability_Duration>Beschwörungsdauer</AR_Ability_Duration>
+  <AR_Ability_SummonIntro>Beschwöre die freigeschalteten Geister an Aragorns Seite.</AR_Ability_SummonIntro>
+  <AR_Ability_SummonEnd>Kampfunfähige und tote Geister werden entfernt. Die Beschwörung endet bei Ablauf, Aragorns Tod oder Rückruf.</AR_Ability_SummonEnd>
+  <AR_Ability_RecallIntro>Beende die Beschwörung auf den geladenen Karten.</AR_Ability_RecallIntro>
+  <AR_Ability_Present>Anwesende lebende Geister</AR_Ability_Present>
+  <AR_Ability_CombatReady>Davon kampffähig (nicht am Boden)</AR_Ability_CombatReady>
+  <AR_Ability_DurationLeft>Verbleibende Beschwörungsdauer</AR_Ability_DurationLeft>
+  <AR_Ability_RecallNote>Die laufende Abklingzeit bleibt bestehen.</AR_Ability_RecallNote>
+  <AR_Ability_SpinIntro>Führe mit Andúril einen Rundumschlag gegen nahe Feinde aus.</AR_Ability_SpinIntro>
+  <AR_Ability_Radius>Wirkungsradius</AR_Ability_Radius>
+  <AR_Ability_Cells>{0} Felder</AR_Ability_Cells>
+  <AR_Ability_Cut>Grund-Schnittschaden je Gegner</AR_Ability_Cut>
+  <AR_Ability_Penetration>Rüstungsdurchdringung</AR_Ability_Penetration>
+  <AR_Ability_SpinNote>Tatsächlicher Schaden hängt von den Verteidigungswerten ab. Überlebende Gegner können bei freiem Feld zurückgestoßen werden.</AR_Ability_SpinNote>
+  <AR_Ability_LightningIntro>Rufe fünf Blitze gegen Gegner im Zielgebiet herab. Mehrere Blitze können denselben Gegner treffen.</AR_Ability_LightningIntro>
+  <AR_Ability_Bolts>Blitze</AR_Ability_Bolts>
+  <AR_Ability_Burn>Konfigurierter Grund-Brandschaden je Treffer</AR_Ability_Burn>
+  <AR_Ability_Range>Zielreichweite</AR_Ability_Range>
+  <AR_Ability_LightningNote>Der gezielte Brandschaden ignoriert normale Rüstung, aber nicht andere Schadensresistenzen. Der Schadensbericht zählt nur gezielte Treffer, nicht mögliche Effekte der Wetterblitze.</AR_Ability_LightningNote>
+  <AR_Ability_EmpIntro>Löse einen EMP-Sturm gegen feindliche Mechanoiden im Zielgebiet aus.</AR_Ability_EmpIntro>
+  <AR_Ability_StunRequest>Angeforderte Betäubungsdauer</AR_Ability_StunRequest>
+  <AR_Ability_EmpNote>Der Brandschaden ignoriert normale Rüstung. Andere Resistenzen können den Schaden oder die Betäubung beeinflussen. Die angeforderte Dauer ist keine garantierte Wirkdauer.</AR_Ability_EmpNote>
+  <AR_Ability_SummonResult>Beschwörung: {0}/{1} Geister tatsächlich erschienen. Vorgesehene Dauer: {2}.</AR_Ability_SummonResult>
+  <AR_Ability_RecallDeath>Aragorn ist gefallen.</AR_Ability_RecallDeath>
+  <AR_Ability_RecallExpiry>Die Beschwörungsdauer ist abgelaufen.</AR_Ability_RecallExpiry>
+  <AR_Ability_RecallManual>Rückruf der Armee.</AR_Ability_RecallManual>
+  <AR_Ability_RecallResult>{0}/{1} vorhandene Geister oder Leichname entfernt; {2} verblieben.</AR_Ability_RecallResult>
+  <AR_Ability_RecallIncomplete>Der Rückruf war unvollständig. Prüfe verbliebene Geister und versuche bei Bedarf erneut zurückzurufen.</AR_Ability_RecallIncomplete>
+  <AR_Ability_SpinResult>Rundumschlag: {0}/{1} Gegner erlitten Schaden ({2} insgesamt); {3} zurückgestoßen.</AR_Ability_SpinResult>
+  <AR_Ability_LightningResult>Geistersturm: {0}/5 gezielte Treffer mit Schaden, {1} unterschiedliche Gegner, {2} gezielter Gesamtschaden.</AR_Ability_LightningResult>
+  <AR_Ability_EmpResult>EMP-Sturm: {0} Ziele; {1} neu betäubt, {2} weiterhin betäubt (direkt nach Betäubungsversuch); {3} mit Schaden ({4} insgesamt).</AR_Ability_EmpResult>
 </LanguageData>

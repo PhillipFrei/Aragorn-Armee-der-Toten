@@ -288,7 +288,7 @@ namespace AragornArmy
                 aragorn.Map == null || !aragorn.Spawned || aragorn.Downed) return;
             if (CooldownRemaining > 0)
             {
-                AragornGame.Reject(AragornText.F("AR_Msg_EmpCooldown", Mathf.CeilToInt(CooldownRemaining / 60f)));
+                AragornGame.Reject(AragornAbilityUI.CooldownReason(CooldownRemaining));
                 return;
             }
             var parms = new TargetingParameters {
@@ -304,7 +304,8 @@ namespace AragornArmy
                     !target.Cell.InBounds(aragorn.Map) ||
                     target.Cell.DistanceTo(aragorn.Position) > 30f) return;
                 lastPulseTick = Find.TickManager.TicksGame;
-                int stunned = 0;
+                int targeted = 0, newlyStunned = 0, stillStunned = 0, damaged = 0;
+                float actualDamage = 0f;
                 foreach (Pawn p in aragorn.Map.mapPawns.AllPawnsSpawned.ToList())
                 {
                     if (p == null || !p.Spawned || p.Dead || !p.RaceProps.IsMechanoid
@@ -314,17 +315,32 @@ namespace AragornArmy
                     // EMP stuns the machine and inflicts the player's configured injury damage.
                     // Burn is used for the electrical injury; vanilla EMP
                     // itself primarily stuns and is not reliable HP damage.
+                    targeted++;
+                    bool wasStunned = p.stances.stunner.Stunned;
                     p.stances.stunner.StunFor(600, aragorn);
+                    // Observe the state immediately after StunFor. Do not claim
+                    // a full duration, a successful refresh, or a new stun if
+                    // the target was already stunned before this cast.
+                    if (p.stances.stunner.Stunned)
+                    {
+                        if (wasStunned) stillStunned++;
+                        else newlyStunned++;
+                    }
                     DamageInfo electricHit = new DamageInfo(DamageDefOf.Burn,
                         AragornMod.Config?.empDamage ?? 100f, 0f, -1f, aragorn);
                     electricHit.SetIgnoreArmor(true);
-                    p.TakeDamage(electricHit);
+                    DamageWorker.DamageResult result = p.TakeDamage(electricHit);
+                    if (result != null && result.totalDamageDealt > 0f)
+                    {
+                        damaged++;
+                        actualDamage += result.totalDamageDealt;
+                    }
                     if (p.Spawned && !p.Dead)
                         FleckMaker.ThrowLightningGlow(p.DrawPos, p.Map, 2.5f);
-                    stunned++;
                 }
                 FleckMaker.ThrowLightningGlow(target.Cell.ToVector3Shifted(), aragorn.Map, 2.5f);
-                AragornNotificationUI.SuccessFeedback(AragornText.F("AR_Mech_StunReport", stunned),
+                AragornNotificationUI.Feedback(AragornText.F("AR_Ability_EmpResult",
+                    targeted, newlyStunned, stillStunned, damaged, actualDamage.ToString("0.0")),
                     aragorn);
             }, target =>
             {

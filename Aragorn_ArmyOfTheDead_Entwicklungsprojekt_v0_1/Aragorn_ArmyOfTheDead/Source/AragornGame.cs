@@ -90,6 +90,7 @@ namespace AragornArmy
         public bool IsSummonedKing(Pawn pawn) => IsSummoned(pawn) && (pawn.kindDef.defName == "AR_GhostSpiritKing" || pawn.kindDef.defName == "AR_GhostKing") && pawn.Spawned && !pawn.Dead && !pawn.Downed;
         public bool IsSummoned(Pawn pawn) => IsPlayerGhost(pawn) && (ghosts.Contains(pawn) || pawn.Spawned);
         public int ActiveSpiritCount => CollectPlayerGhosts().Count(p => p.Spawned && !p.Dead);
+        internal int CombatReadySpiritCount => CollectPlayerGhosts().Count(p => p.Spawned && !p.Dead && !p.Downed);
         public int SummonDurationRemaining => Math.Max(0, summonedUntil - Ticks);
         public int SummonCooldownRemaining => Math.Max(0, lastSummonTick + 32500 - Ticks);
         public int LightningCooldownRemaining => Math.Max(0, lastKingLightning + 3750 - Ticks);
@@ -320,7 +321,7 @@ namespace AragornArmy
             if (AnySummoned) { reason = AragornText.T("AR_Error_AlreadySummoned"); return false; }
             if (SummonCooldownRemaining > 0)
             {
-                reason = AragornText.F("AR_Error_SummonCooldown", (SummonCooldownRemaining / 2500f).ToString("0.0"));
+                reason = AragornAbilityUI.CooldownReason(SummonCooldownRemaining);
                 return false;
             }
             return true;
@@ -350,35 +351,61 @@ namespace AragornArmy
             lastSummonTick = Ticks;
             summonedUntil = Ticks + AragornMod.Config.summonHours * 2500;
             RefreshKinglyCommand();
-            AragornNotificationUI.SuccessFeedback(AragornText.F("AR_Msg_Summoned", ghosts.Count, AragornMod.Config.summonHours));
+            int requested = Math.Max(0, Math.Min(Unlocked, 13));
+            int present = ghosts.Count(p => p != null && p.Spawned && !p.Dead && !p.Destroyed);
+            string report = AragornText.F("AR_Ability_SummonResult", present, requested,
+                AragornAbilityUI.Duration(AragornMod.Config.summonHours * 2500));
+            if (present < requested || present == 0)
+                AragornNotificationUI.Warn(report, aragorn);
+            else
+                AragornNotificationUI.SuccessFeedback(report, aragorn);
         }
 
         public void RecallAll(string reasonKey = "AR_Msg_Recalled")
         {
             if (cleanUpInProgress) return;
             cleanUpInProgress = true;
+            int presentBefore = 0, removed = 0;
             try
             {
                 var targets = CollectPlayerGhosts();
                 foreach (Pawn ghost in targets)
                 {
+                    // Count only pawns or corpses present at the start of this
+                    // removal. The original cleanup path is intentionally unchanged.
+                    Corpse corpseBefore = ghost.Corpse;
+                    bool wasPresent = RecallTargetPresent(ghost, corpseBefore);
+                    if (wasPresent) presentBefore++;
                     try { RemoveGhost(ghost); }
                     catch (Exception ex)
                     {
                         Log.Error("[Aragorn] Rückruf fehlgeschlagen für " + ghost?.LabelShortCap + ": " + ex);
                     }
+                    if (wasPresent && !RecallTargetPresent(ghost, corpseBefore)) removed++;
                 }
                 ghosts.Clear();
                 summonedUntil = -1;
                 summoner = null;
-                Log.Message("[Aragorn] Rückruf: " + targets.Count + " Spieler-Geister erfasst.");
+                Log.Message("[Aragorn] Recall: " + removed + "/" + presentBefore + " present pawns/corpses removed.");
             }
             finally { cleanUpInProgress = false; }
-            if (reasonKey == "AR_Msg_SummonerLost" || reasonKey == "AR_Msg_SummonExpired")
-                AragornNotificationUI.Warn(AragornText.T(reasonKey));
+            string cause = AragornText.T(reasonKey == "AR_Msg_SummonerLost" ?
+                "AR_Ability_RecallDeath" : reasonKey == "AR_Msg_SummonExpired" ?
+                "AR_Ability_RecallExpiry" : "AR_Ability_RecallManual");
+            int remaining = presentBefore - removed;
+            string report = cause + " " + AragornText.F("AR_Ability_RecallResult", removed, presentBefore, remaining);
+            if (remaining > 0)
+                report += " " + AragornText.T("AR_Ability_RecallIncomplete");
+            if (remaining > 0 || reasonKey == "AR_Msg_SummonerLost" || reasonKey == "AR_Msg_SummonExpired")
+                AragornNotificationUI.Warn(report);
             else
-                AragornNotificationUI.Feedback(AragornText.T(reasonKey));
+                AragornNotificationUI.Feedback(report);
         }
+
+        private static bool RecallTargetPresent(Pawn ghost, Corpse originalCorpse) =>
+            (ghost != null && ghost.Spawned && !ghost.Destroyed) ||
+            (originalCorpse != null && !originalCorpse.Destroyed) ||
+            (ghost?.Corpse != null && !ghost.Corpse.Destroyed);
 
         // Called from Pawn.Kill as well as the periodic safety check.
         public void NotifyAragornDied(Pawn pawn)
@@ -388,7 +415,7 @@ namespace AragornArmy
             if (summoner == null || summoner == pawn)
             {
                 RecallAll("AR_Msg_SummonerLost");
-                Log.Message("[Aragorn] Aragorn died: all player spirits dismissed.");
+                Log.Message("[Aragorn] Aragorn died: recall cleanup requested.");
             }
         }
 
@@ -657,27 +684,41 @@ namespace AragornArmy
         public void StartSpin(Pawn aragorn)
         {
             if (!GhostDefinitions.HasAnduril(aragorn) || aragorn.Map == null) return;
-            if (SpinCooldownRemaining > 0) { Reject(AragornText.F("AR_UI_CooldownNormal", Mathf.CeilToInt(SpinCooldownRemaining / 60f))); return; }
+            if (SpinCooldownRemaining > 0) { Reject(AragornAbilityUI.CooldownReason(SpinCooldownRemaining)); return; }
             lastSpinTick = Ticks;
             spinEffectPawn = aragorn;
             spinEffectStartTick = Ticks;
             DrawSpinSlash(aragorn, 0);
             var origin = aragorn.Position;
+            int targeted = 0, damaged = 0, pushed = 0;
+            float actualDamage = 0f;
             foreach (Pawn victim in aragorn.Map.mapPawns.AllPawnsSpawned.ToList())
             {
                 if (victim == aragorn || !victim.Spawned || victim.Dead || !victim.HostileTo(aragorn)) continue;
                 if (victim.Position.DistanceTo(origin) > 3f) continue;
-                victim.TakeDamage(new DamageInfo(DamageDefOf.Cut, 60f, 1.5f, -1f, aragorn));
+                targeted++;
+                DamageWorker.DamageResult result = victim.TakeDamage(new DamageInfo(DamageDefOf.Cut, 60f, 1.5f, -1f, aragorn));
+                if (result != null && result.totalDamageDealt > 0f)
+                {
+                    damaged++;
+                    actualDamage += result.totalDamageDealt;
+                }
                 // Safe positional knockback; an occupied cell is not moved into.
                 if (victim.Spawned && !victim.Dead)
                 {
                     IntVec3 delta = victim.Position - origin;
                     IntVec3 push = victim.Position + new IntVec3(Math.Sign(delta.x), 0, Math.Sign(delta.z));
                     if (push.InBounds(victim.Map) && push.Walkable(victim.Map) && !push.GetThingList(victim.Map).Any(t => t is Pawn))
+                    {
+                        IntVec3 beforePush = victim.Position;
                         victim.Position = push;
+                        if (victim.Position != beforePush) pushed++;
+                    }
                 }
             }
             FleckMaker.ThrowDustPuffThick(aragorn.DrawPos, aragorn.Map, 2f, new Color(.30f, .86f, .80f));
+            AragornNotificationUI.Feedback(AragornText.F("AR_Ability_SpinResult",
+                damaged, targeted, actualDamage.ToString("0.0"), pushed), aragorn);
         }
 
         // Four persistent mint particles form an arc rotating around Andúril's
@@ -713,7 +754,7 @@ namespace AragornArmy
             if (!IsSummonedKing(king)) return;
             if (LightningCooldownRemaining > 0)
             {
-                Reject(AragornText.T("AR_Error_KingLightningCooldown"));
+                Reject(AragornAbilityUI.CooldownReason(LightningCooldownRemaining));
                 return;
             }
             var targetParams = new TargetingParameters
@@ -759,6 +800,7 @@ namespace AragornArmy
             // Keep the actual RimWorld DamageResult: armor/genes/modded defenses
             // may reduce or negate the nominal 20 burn damage per strike.
             int damagingHits = 0;
+            var damagedVictims = new HashSet<Pawn>();
             float actualDamage = 0f;
             for (int i = 0; i < 5; i++)
             {
@@ -796,6 +838,7 @@ namespace AragornArmy
                     if (result != null && result.totalDamageDealt > 0f)
                     {
                         damagingHits++;
+                        damagedVictims.Add(victim);
                         actualDamage += result.totalDamageDealt;
                     }
                 }
@@ -805,8 +848,8 @@ namespace AragornArmy
                 + " actual damage (center " + center + ").");
             if (king.Faction == Faction.OfPlayer)
                 AragornNotificationUI.Feedback(
-                    AragornText.F("AR_KingLightning_DamageReport", damagingHits,
-                        actualDamage.ToString("0.0")),
+                    AragornText.F("AR_Ability_LightningResult", damagingHits,
+                        damagedVictims.Count, actualDamage.ToString("0.0")),
                     king);
         }
 

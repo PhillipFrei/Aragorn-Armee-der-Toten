@@ -30,8 +30,8 @@ namespace AragornArmy
             var result = new StringBuilder();
             result.AppendLine(AragornNotificationUI.Accent(AragornText.T("AR_Buff_Active"), AragornNotificationUI.Gold));
             result.Append(AragornText.T("AR_Buff_Move") + ": ")
-                .Append(speedWithoutKing.ToString("0.00")).Append(" → ")
-                .Append(speed.ToString("0.00")).Append(" " + AragornText.T("AR_Buff_CellsPerSec") + " (+")
+                .Append("≈ ").Append(speedWithoutKing.ToString("0.00")).Append(" → ")
+                .Append(AragornNotificationUI.Accent(speed.ToString("0.00"), AragornNotificationUI.Gold)).Append(" " + AragornText.T("AR_Buff_CellsPerSec") + " (+")
                 .Append(speedBonusPercent.ToString("0")).AppendLine(" %)");
             AppendTimeFactor(result, pawn, AragornText.T("AR_Buff_Melee"),
                 "MeleeCooldownFactor", factor, timeReductionPercent);
@@ -56,8 +56,8 @@ namespace AragornArmy
             float current = pawn.GetStatValue(stat);
             float withoutKing = current * kingFactor;
             result.Append("• ").Append(label).Append(": " + AragornText.T("AR_Buff_Factor") + " ")
-                .Append(withoutKing.ToString("0.00")).Append(" → ")
-                .Append(current.ToString("0.00")).Append(" (−")
+                .Append("≈ ").Append(withoutKing.ToString("0.00")).Append(" → ")
+                .Append(AragornNotificationUI.Accent(current.ToString("0.00"), AragornNotificationUI.Gold)).Append(" (−")
                 .Append(reductionPercent.ToString("0")).AppendLine(" %)");
         }
     }
