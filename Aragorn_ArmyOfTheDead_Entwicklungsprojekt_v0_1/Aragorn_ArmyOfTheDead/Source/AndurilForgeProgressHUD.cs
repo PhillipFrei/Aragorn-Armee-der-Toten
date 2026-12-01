@@ -1,5 +1,4 @@
 using RimWorld;
-using RimWorld.Planet;
 using UnityEngine;
 using Verse;
 
@@ -13,7 +12,7 @@ namespace AragornArmy
 
         public override void MapComponentOnGUI()
         {
-            if (Find.CurrentMap != map || WorldRendererUtility.WorldRenderedNow) return;
+            if (Find.CurrentMap != map) return;
             AragornForgeGame forge = Current.Game?.GetComponent<AragornForgeGame>();
             if (forge == null || !forge.ShowForgeProgress(map)) return;
             Thing bench = forge.ForgeBuilding;
