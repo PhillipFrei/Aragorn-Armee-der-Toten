@@ -63,6 +63,17 @@ assert "?.Select(selected.Quest)" in status
 assert "pair.Key.description = pair.Value" in status and "Finalizer(" in status
 assert "AragornQuestBook.Open(pawn)" in sources["CombatOnlyPatches.cs"]
 assert "quest.Accept(" not in status
+assert "ChronicleStatus.Step" in sources["AragornRescueQuest.cs"]
+assert "ForgePauseHint()" in sources["AragornForgeQuest.cs"]
+assert "AR_Book_WavesTriggered" in sources["AragornForgeQuest.cs"]
+assert "AR_Book_WavesCleared" in sources["AragornGame.cs"]
+assert "AR_Book_WavesArrived" in sources["AragornGame.cs"]
+assert "AR_Book_RewardMech" in sources["AragornMechQuest.cs"]
+assert "Unlocked - previousUnlocked" in sources["AragornClassTrials.cs"]
+assert "AR_Book_Reward" in status and "AR_Book_Objectives" in status
+assert "AragornQuestBook.FocusFor(site)" in sources["AragornRescueQuest.cs"]
+assert "focus.Map == site.Map && !focus.Position.Fogged(site.Map)" in status
+assert "status.Brief ?? quest.description" in status
 assert 'GetMethod("Label", new[] { typeof(Rect), typeof(string) })' in theme
 assert "NativeLabel(rect, text)" in theme and "Prefs.UIScale" in theme
 assert settings.count("Widgets.HorizontalSlider(") == 1

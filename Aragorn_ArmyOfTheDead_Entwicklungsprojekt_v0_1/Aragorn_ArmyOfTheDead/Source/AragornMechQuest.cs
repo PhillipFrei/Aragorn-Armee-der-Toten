@@ -108,10 +108,20 @@ namespace AragornArmy
         internal ChronicleStatus Chronicle()
         {
             var s = ChronicleStatus.For(quest, site, completed, AragornText.T("AR_UI_Mech"));
-            if (s == null || !s.Ready) return s;
-            s.Body = !mapPopulated ? AragornText.T("AR_UI_Preparing") :
-                AragornText.F("AR_UI_Guards", ChronicleStatus.Active(defenders)) +
-                "\n\n" + AragornText.T("AR_UI_MechHint");
+            if (s == null) return null;
+            s.Brief = AragornText.T("AR_Mech_QuestDesc");
+            s.Reward = AragornText.F("AR_Book_RewardMech", (AragornMod.Config?.empDamage ?? 100f).ToString("0"));
+            if (!s.Ready) return s;
+            if (!mapPopulated)
+            {
+                s.Next = AragornText.T("AR_UI_Preparing");
+                return s;
+            }
+            int remaining = ChronicleStatus.Active(defenders);
+            s.Body = ChronicleStatus.Step(AragornText.T("AR_Book_ClearMechs"), remaining == 0 && savedCount > 0,
+                AragornNotificationUI.Value(AragornText.T("AR_Book_RemainingEnemies"), remaining.ToString()));
+            s.Next = remaining > 0 ? AragornText.T("AR_UI_MechHint") : AragornText.T("AR_Book_MechWait");
+            s.Focus = defenders.FirstOrDefault(p => p != null && p.Spawned && !p.Dead && !p.Downed);
             return s;
         }
 

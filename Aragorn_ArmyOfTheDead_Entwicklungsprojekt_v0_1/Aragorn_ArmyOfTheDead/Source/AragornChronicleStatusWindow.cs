@@ -11,21 +11,30 @@ namespace AragornArmy
     // Presentation only; reads live quest state, never advances quest objectives.
     internal sealed class ChronicleStatus
     {
-        internal string Title, Body;
+        internal string Title, Body, Next, Reward, Brief;
+        internal Site Site;
+        internal Thing Focus;
         internal Quest Quest;
         internal LookTargets Target;
         internal bool Ready;
         internal float Progress = -1f;
+        internal static string Step(string title, bool done, string detail = null) =>
+            AragornNotificationUI.Value(title, AragornText.T(done ? "AR_Book_Done" : "AR_Book_Open"),
+                done ? AragornNotificationUI.Positive : AragornNotificationUI.Gold) +
+                (string.IsNullOrEmpty(detail) ? "" : "\n" + detail);
+        internal static string Count(string label, int current, int total) =>
+            AragornNotificationUI.Value(label, current + "/" + total,
+                current >= total && total > 0 ? AragornNotificationUI.Positive : AragornNotificationUI.Gold);
         internal static int Active(IEnumerable<Pawn> pawns) =>
             pawns == null ? 0 : pawns.Count(p => p != null && p.Spawned && !p.Dead && !p.Downed);
         internal static ChronicleStatus For(Quest quest, Site site, bool completed, string title)
         {
             if (completed || quest == null || quest.Historical) return null;
-            var s = new ChronicleStatus { Title = title, Quest = quest };
+            var s = new ChronicleStatus { Title = title, Quest = quest, Site = site };
             if (site != null) s.Target = site;
             s.Ready = quest.State == QuestState.Ongoing && site != null && site.HasMap;
-            s.Body = AragornText.T(quest.State == QuestState.NotYetAccepted ?
-                "AR_UI_Accept" : "AR_UI_Travel");
+            s.Next = AragornText.T(quest.State == QuestState.NotYetAccepted ?
+                "AR_UI_Accept" : site == null ? "AR_Book_SitePending" : "AR_UI_Travel");
             return s;
         }
     }
@@ -52,6 +61,24 @@ namespace AragornArmy
             foreach (var status in new[] { rescue, forge, trial, mech })
                 if (status?.Quest != null && AragornNotificationUI.OwnsQuest(status.Quest))
                     yield return status;
+        }
+
+        // Use the mod's existing native QuestPart for both site and live target.
+        // Never expose a hidden or destroyed object, or a target on another map.
+        internal static Thing FocusFor(Site site)
+        {
+            if (site == null || !site.HasMap) return null;
+            try
+            {
+                var focus = CurrentStatuses().FirstOrDefault(s => s.Site == site)?.Focus;
+                return focus != null && focus.Spawned && !focus.Destroyed &&
+                    focus.Map == site.Map && !focus.Position.Fogged(site.Map) ? focus : null;
+            }
+            catch (System.Exception ex)
+            {
+                Log.WarningOnce("[Aragorn] Quest target unavailable: " + ex.Message, 197513);
+                return null;
+            }
         }
 
         internal static void Open(Pawn viewer)
@@ -88,13 +115,17 @@ namespace AragornArmy
                     Quest quest = status.Quest;
                     if (quest.Historical || __state.ContainsKey(quest)) continue;
                     __state.Add(quest, quest.description);
-                    string progress = status.Progress >= 0f ?
-                        "\n" + AragornText.F("AR_Notify_ProgressPercent",
-                            Mathf.FloorToInt(status.Progress * 100f)) : "";
-                    quest.description = AragornNotificationUI.Accent(
-                        AragornText.T("AR_Notify_CurrentStatus"), AragornNotificationUI.Gold) +
-                        "\n" + status.Body + progress + "\n\n" +
-                        AragornNotificationUI.FormatBody(quest.description);
+                    // Current briefing replaces obsolete saved descriptions only
+                    // while drawing. Historical and foreign quests stay untouched.
+                    string brief = status.Brief ?? quest.description;
+                    quest.description = AragornNotificationUI.Body(
+                        !status.Ready || string.IsNullOrEmpty(status.Body) ?
+                            AragornNotificationUI.FormatBody(brief) : "",
+                        AragornNotificationUI.Section(AragornText.T("AR_Book_Objectives"), status.Body),
+                        AragornNotificationUI.Next(status.Next),
+                        status.Ready && !string.IsNullOrEmpty(status.Body) ?
+                            AragornNotificationUI.Section(AragornText.T("AR_Book_Reward"), status.Reward,
+                                AragornNotificationUI.Positive) : "");
                 }
             }
             catch (System.Exception ex)

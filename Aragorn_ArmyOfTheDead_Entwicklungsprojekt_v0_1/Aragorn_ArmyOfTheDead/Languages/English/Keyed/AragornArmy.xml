@@ -22,15 +22,15 @@ Build the crossing on the south bank, defeat the guards and free Aragorn.</AR_Re
   <AR_Rescue_Encounter>Aragorn is held here. Defeat his {0} Profaned guards.</AR_Rescue_Encounter>
   <AR_Rescue_Success>Aragorn is free, and has joined your people.</AR_Rescue_Success>
   <AR_Forge_Title>The Blade Reforged</AR_Forge_Title>
-  <AR_Forge_Description>The Divine Order preserves the craft of reforging the shards of Narsil.
+  <AR_Forge_Description>The Divine Order can reforge the shards of Narsil into Andúril.
 
 YOUR OBJECTIVES
 1. Travel to the golden forge with Aragorn and speak to the master smith.
-2. Keep Aragorn on guard for 6 in-game hours and fend off 7 attack waves.
-3. Withdraw once the blade is complete.
+2. Keep Aragorn and the smith at their posts for 6 in-game hours of active work. Repel the seven scheduled attack waves.
+3. The quest is complete once the finished blade has been equipped.
 
 IMPORTANT
-Leaving the guard post pauses forging and new waves. Waves arrive about every 51 in-game minutes of active forging.
+Interruptions pause work and further waves. Waves are triggered after roughly 51 minutes of active work, the first at the start.
 
 REWARD
 Andúril and access to the spirit trials.</AR_Forge_Description>
@@ -66,13 +66,17 @@ Gather the survivors and leave the forge. Select Aragorn and use “Next trial�
   <AR_Forge_SmithDialogue>The fire is ready. But the enemy will come as soon as I begin forging the blade.
 
 YOUR OBJECTIVE
-Keep Aragorn on guard while your companions fend off 7 attack waves. Forging requires 6 in-game hours. Leaving the post pauses the work.</AR_Forge_SmithDialogue>
+Aragorn stands guard, the smith works and your companions repel the seven scheduled attack waves. The work requires six active in-game hours. If either leaves his post, work and waves pause.</AR_Forge_SmithDialogue>
   <AR_Forge_SmithBegin>Begin forging</AR_Forge_SmithBegin>
   <AR_Forge_SmithNotYet>Not yet</AR_Forge_SmithNotYet>
   <AR_Trial_Title>An Oath Unfulfilled — Trial {0}/13: {1}</AR_Trial_Title>
-  <AR_Trial_Description>Beneath stone and silence lingers one of the oathbreakers of old. Only Aragorn, bearer of Andúril, may bring the spirit to heel and bind it once more to service.
+  <AR_Trial_Description>An older single-spirit trial is still active.
 
-Travel to the marked crypt with Aragorn. Defeat the cursed spirit and its Profaned guard to release the next soul.</AR_Trial_Description>
+YOUR OBJECTIVE
+Travel with Aragorn to the marked crypt and defeat the spirit and its guards.
+
+REWARD
+The corresponding summonable spirit.</AR_Trial_Description>
   <AR_Trial_Site>Crypt of the Oathbound {0} — {1}</AR_Trial_Site>
   <AR_Trial_ArrivalTitle>An Oath Stirs</AR_Trial_ArrivalTitle>
   <AR_Trial_ArrivalBody>Trial {0}/13: {1}. The crypt is marked upon the world map.</AR_Trial_ArrivalBody>
@@ -252,73 +256,79 @@ Adjust the damage in the mod settings.</AR_Mech_StunDesc>
   <AR_Class_Title>The Six Oaths – Trial {0}/6: {1}</AR_Class_Title>
   <AR_Class_ArrivalBody>Class trial {0}/6: {1}.
 Travel to the marked fortress with Aragorn.</AR_Class_ArrivalBody>
-  <AR_Class_Description0>3 spectral swordsmen await in their sarcophagi.
+  <AR_Class_Description0>Three spectral swordsmen rest in their sarcophagi.
 
 YOUR OBJECTIVES
-1. Defeat all Profaned units on the trial map.
-2. Open all 3 coffins in any order.
-3. Defeat their spirits.
+1. Defeat all Profaned on the trial map.
+2. Open all 3 sarcophagi.
+3. Defeat the awakened spirits.
+4. Keep Aragorn alive on the mission map until completion is recorded.
 
-Once preparation is complete, select a colonist within 3 tiles of an unopened sarcophagus and use “Unseal oath coffin”. Its spirit appears and can be injured immediately. All fighters may help. Normal armor still applies.
+To open a coffin, select a colonist within 3 tiles and use “Unseal oath coffin”. The spirit appears and is immediately vulnerable. All fighters may help; normal armor still applies.
 
 REWARD
-3 spectral swordsmen.</AR_Class_Description0>
-  <AR_Class_Description1>3 spectral archers await in their sarcophagi.
+Three summonable spectral swordsmen.</AR_Class_Description0>
+  <AR_Class_Description1>Three spectral archers rest in their sarcophagi.
 
 YOUR OBJECTIVES
-1. Defeat all Profaned units on the trial map.
-2. Open all 3 coffins in any order.
-3. Defeat their spirits.
+1. Defeat all Profaned on the trial map.
+2. Open all 3 sarcophagi.
+3. Defeat the awakened spirits.
+4. Keep Aragorn alive on the mission map until completion is recorded.
 
-Once preparation is complete, select a colonist within 3 tiles of an unopened sarcophagus and use “Unseal oath coffin”. Its spirit appears and can be injured immediately. All fighters may help. Normal armor still applies.
+To open a coffin, select a colonist within 3 tiles and use “Unseal oath coffin”. The spirit appears and is immediately vulnerable. All fighters may help; normal armor still applies.
 
 REWARD
-3 spectral archers.</AR_Class_Description1>
-  <AR_Class_Description2>2 spectral bombardiers await in their sarcophagi.
+Three summonable spectral archers.</AR_Class_Description1>
+  <AR_Class_Description2>Two spectral bombardiers rest in their sarcophagi.
 
 YOUR OBJECTIVES
-1. Defeat all Profaned units on the trial map.
-2. Open all 2 coffins in any order.
-3. Defeat their spirits.
+1. Defeat all Profaned on the trial map.
+2. Open all 2 sarcophagi.
+3. Defeat the awakened spirits.
+4. Keep Aragorn alive on the mission map until completion is recorded.
 
-Once preparation is complete, select a colonist within 3 tiles of an unopened sarcophagus and use “Unseal oath coffin”. Its spirit appears and can be injured immediately. All fighters may help. Normal armor still applies.
+To open a coffin, select a colonist within 3 tiles and use “Unseal oath coffin”. The spirit appears and is immediately vulnerable. All fighters may help; normal armor still applies.
 
 REWARD
-2 spectral bombardiers.</AR_Class_Description2>
-  <AR_Class_Description3>2 axe spirits await in their sarcophagi.
+Two summonable spectral bombardiers.</AR_Class_Description2>
+  <AR_Class_Description3>Two spectral axemen rest in their sarcophagi.
 
 YOUR OBJECTIVES
-1. Defeat all Profaned units on the trial map.
-2. Open all 2 coffins in any order.
-3. Defeat their spirits.
+1. Defeat all Profaned on the trial map.
+2. Open all 2 sarcophagi.
+3. Defeat the awakened spirits.
+4. Keep Aragorn alive on the mission map until completion is recorded.
 
-Once preparation is complete, select a colonist within 3 tiles of an unopened sarcophagus and use “Unseal oath coffin”. Its spirit appears and can be injured immediately. All fighters may help. Normal armor still applies.
+To open a coffin, select a colonist within 3 tiles and use “Unseal oath coffin”. The spirit appears and is immediately vulnerable. All fighters may help; normal armor still applies.
 
 REWARD
-2 axe spirits.</AR_Class_Description3>
-  <AR_Class_Description4>2 spectral captains await in their sarcophagi.
+Two summonable spectral axemen.</AR_Class_Description3>
+  <AR_Class_Description4>Two spectral captains rest in their sarcophagi.
 
 YOUR OBJECTIVES
-1. Defeat all three Profaned waves completely.
-2. Open all 2 coffins in any order.
-3. Defeat their spirits.
+1. Defeat all Profaned on the trial map. Then defeat all three additional waves.
+2. Open all 2 sarcophagi.
+3. Defeat the awakened spirits.
+4. Keep Aragorn alive on the mission map until completion is recorded.
 
-Once preparation is complete, select a colonist within 3 tiles of an unopened sarcophagus and use “Unseal oath coffin”. Its spirit appears and can be injured immediately. All fighters may help. Normal armor still applies.
+To open a coffin, select a colonist within 3 tiles and use “Unseal oath coffin”. The spirit appears and is immediately vulnerable. All fighters may help; normal armor still applies.
 
 REWARD
-2 spectral captains.</AR_Class_Description4>
-  <AR_Class_Description5>1 King of the Dead await in their sarcophagi.
+Two summonable spectral captains.</AR_Class_Description4>
+  <AR_Class_Description5>The King of the Dead rests in his sarcophagus.
 
 YOUR OBJECTIVES
-1. Defeat the royal guards, then all three additional Profaned waves completely.
-2. Open all 1 coffins in any order.
-3. Defeat their spirits.
+1. Defeat all Profaned on the trial map. Then defeat all three additional waves.
+2. Open the sarcophagus.
+3. Defeat the awakened king.
+4. Keep Aragorn alive on the mission map until completion is recorded.
 
-Once preparation is complete, select a colonist within 3 tiles of an unopened sarcophagus and use “Unseal oath coffin”. Its spirit appears and can be injured immediately. All fighters may help. Normal armor still applies.
+To open a coffin, select a colonist within 3 tiles and use “Unseal oath coffin”. The spirit appears and is immediately vulnerable. All fighters may help; normal armor still applies.
 
 REWARD
-1 King of the Dead.</AR_Class_Description5>
-  <AR_Class_Encounter>Class trial {0}/6 has started. Each class has its own objective.</AR_Class_Encounter>
+The summonable King of the Dead.</AR_Class_Description5>
+  <AR_Class_Encounter>Class trial {0}/6 started. The sarcophagi can only be opened once preparation is complete.</AR_Class_Encounter>
   <AR_Class_OpenGrave>Open sealed grave</AR_Class_OpenGrave>
   <AR_Class_OpenGraveDesc>Once preparation is complete, select a colonist within 3 tiles of an unopened sarcophagus and use “Unseal oath coffin”. Its spirit appears and can be injured immediately. All fighters may help. Normal armor still applies.</AR_Class_OpenGraveDesc>
   <AR_Class_GetCloser>The selected colonist must stand within 3 cells.</AR_Class_GetCloser>
@@ -452,7 +462,7 @@ Cross the bridge and rescue Aragorn.</AR_Rescue_MoatBody>
   <AR_UI_TrialHint5>Defeat the royal guards, then all three additional Profaned waves completely. Then open the coffins and defeat their spirits.</AR_UI_TrialHint5>
   <AR_UI_RescueHint>Defeat the guards to free Aragorn.</AR_UI_RescueHint>
   <AR_UI_ForgeRemaining>Forging time remaining: {0} in-game hours</AR_UI_ForgeRemaining>
-  <AR_UI_ForgeHint>Select Aragorn and use the forge guard command. Remain at the guard post and repel the attacks.</AR_UI_ForgeHint>
+  <AR_UI_ForgeHint>Select Aragorn and use the forge guard command. Hold his guard post and protect the smith.</AR_UI_ForgeHint>
   <AR_UI_MechHint>Defeat the machines in the fortress.</AR_UI_MechHint>
   <AR_UI_NoMission>No active mission</AR_UI_NoMission>
   <AR_UI_NoMissionHint>Select Aragorn to start the next available trial, or open the quest menu.</AR_UI_NoMissionHint>
@@ -462,7 +472,7 @@ Cross the bridge and rescue Aragorn.</AR_Rescue_MoatBody>
   <AR_UI_ArmyDuration>Summon time remaining: {0} in-game hours</AR_UI_ArmyDuration>
   <AR_UI_ArmyCooldown>Cooldown: {0} in-game hours</AR_UI_ArmyCooldown>
   <AR_UI_ClassSuccess>An oath fulfilled</AR_UI_ClassSuccess>
-  <AR_UI_AllTrials>All thirteen spirits are freed. Your army is complete.</AR_UI_AllTrials>
+  <AR_UI_AllTrials>All 13 spirits are unlocked. Open the quest log for the final mission at the machine fortress.</AR_UI_AllTrials>
   <AR_UI_NextTrial>Select Aragorn to begin the next trial.</AR_UI_NextTrial>
   <AR_Settings_Header>ARAGORN – ARMY OF THE DEAD</AR_Settings_Header>
   <AR_Settings_Subtitle>Campaign Settings</AR_Settings_Subtitle>
@@ -510,7 +520,7 @@ Actual change: {3}
 Avoid further damage to the golden buildings.</AR_Notify_SanctionBody>
   <AR_Notify_ForgeAwaitReward>Work complete; reward pending</AR_Notify_ForgeAwaitReward>
   <AR_Notify_DefeatedSpirits>Defeated spirits: {0}/{1}</AR_Notify_DefeatedSpirits>
-  <AR_Notify_OpenRemaining>Open the remaining sarcophagi from within 3 tiles and defeat the awakened spirits.</AR_Notify_OpenRemaining>
+  <AR_Notify_OpenRemaining>Select a colonist within 3 tiles of an unopened sarcophagus. Use “Unseal oath coffin” and defeat the awakened spirit.</AR_Notify_OpenRemaining>
   <AR_Notify_DefeatSpirits>All sarcophagi are open. Defeat the remaining spirits.</AR_Notify_DefeatSpirits>
   <AR_Notify_AwaitCompletion>All spirits are defeated. Keep Aragorn on the mission map until completion is recorded.</AR_Notify_AwaitCompletion>
   <AR_Notify_EventStatus>Status at the time of the event</AR_Notify_EventStatus>
@@ -544,4 +554,46 @@ Avoid further damage to the golden buildings.</AR_Notify_SanctionBody>
   <AR_Notify_AwakeningFailed>The spirit could not be generated. The sarcophagus remains unopened. Try again.</AR_Notify_AwakeningFailed>
   <AR_Notify_TrialHeroAbsent>Aragorn was not alive and present on the mission map when the trial ended. The quest could not be completed.</AR_Notify_TrialHeroAbsent>
   <AR_Notify_MechAbortIntro>The ongoing machine fortress quest was abandoned.</AR_Notify_MechAbortIntro>
+  <AR_Book_Done>Complete</AR_Book_Done>
+  <AR_Book_Open>Pending</AR_Book_Open>
+  <AR_Book_SitePending>The mission site is being prepared. Wait for its marker on the world map.</AR_Book_SitePending>
+  <AR_Book_Objectives>Mission objectives</AR_Book_Objectives>
+  <AR_Book_Reward>Reward on completion</AR_Book_Reward>
+  <AR_Book_RewardRescue>Aragorn joins your colony.</AR_Book_RewardRescue>
+  <AR_Book_Crossing>Build a crossing to the fortress</AR_Book_Crossing>
+  <AR_Book_ClearGuards>Defeat the guards</AR_Book_ClearGuards>
+  <AR_Book_RemainingEnemies>Remaining combat-capable enemies</AR_Book_RemainingEnemies>
+  <AR_Book_FreeAragorn>Free Aragorn</AR_Book_FreeAragorn>
+  <AR_Book_BuildBridge>Unload 500 wood within 5 tiles of the worksite on the south bank. Select a colonist, right-click the worksite and choose “Build / resume bridge”. At normal construction speed this takes four in-game hours.</AR_Book_BuildBridge>
+  <AR_Book_RescueWait>All tracked guards are defeated. Aragorn must be alive and present on the mission map for the rescue to be recorded.</AR_Book_RescueWait>
+  <AR_Book_RewardForge>Andúril is equipped by Aragorn. The six spirit trials become available.</AR_Book_RewardForge>
+  <AR_Book_ForgeWork>Complete the forging work</AR_Book_ForgeWork>
+  <AR_Book_WorkRemaining>Active work remaining</AR_Book_WorkRemaining>
+  <AR_Book_Hours>{0} in-game hours</AR_Book_Hours>
+  <AR_Book_WavesTriggered>Waves triggered</AR_Book_WavesTriggered>
+  <AR_Book_ReceiveBlade>Receive Andúril</AR_Book_ReceiveBlade>
+  <AR_Book_KeepGuard>Forging is underway. Keep Aragorn and the smith at their posts and repel the attackers.</AR_Book_KeepGuard>
+  <AR_Book_ForgeUnavailable>The forge or the smith is unavailable. Check their condition at the site.</AR_Book_ForgeUnavailable>
+  <AR_Book_SmithDown>The smith is incapacitated. Work is paused.</AR_Book_SmithDown>
+  <AR_Book_HeroAtForge>Bring Aragorn alive to the forge.</AR_Book_HeroAtForge>
+  <AR_Book_HeroDown>Aragorn is incapacitated. Work is paused.</AR_Book_HeroDown>
+  <AR_Book_SmithAtPost>The smith must reach his workstation and work. Forging is paused until then.</AR_Book_SmithAtPost>
+  <AR_Book_RewardSword>Three summonable spectral swordsmen.</AR_Book_RewardSword>
+  <AR_Book_RewardArcher>Three summonable spectral archers.</AR_Book_RewardArcher>
+  <AR_Book_RewardBombardier>Two summonable spectral bombardiers.</AR_Book_RewardBombardier>
+  <AR_Book_RewardAxe>Two summonable spectral axemen.</AR_Book_RewardAxe>
+  <AR_Book_RewardCaptain>Two summonable spectral captains.</AR_Book_RewardCaptain>
+  <AR_Book_RewardKing>The summonable King of the Dead.</AR_Book_RewardKing>
+  <AR_Book_Preparation>Unlock access to the sarcophagi</AR_Book_Preparation>
+  <AR_Book_WavesArrived>Waves arrived</AR_Book_WavesArrived>
+  <AR_Book_WavesCleared>Waves defeated</AR_Book_WavesCleared>
+  <AR_Book_Coffins>Opened sarcophagi</AR_Book_Coffins>
+  <AR_Book_Spirits>Defeated spirits</AR_Book_Spirits>
+  <AR_Book_ActiveSpirits>Combat-capable awakened spirits</AR_Book_ActiveSpirits>
+  <AR_Book_ArmyUnlocked>Spirits already unlocked</AR_Book_ArmyUnlocked>
+  <AR_Book_RewardMech>Aragorn's EMP storm: configured damage {0}, stun 10 seconds. Against hostile mechanoids.</AR_Book_RewardMech>
+  <AR_Book_ClearMechs>Defeat the machine fortress defenders</AR_Book_ClearMechs>
+  <AR_Book_MechWait>Keep your fighters on the mission map until completion is recorded.</AR_Book_MechWait>
+  <AR_Book_Awakened>Sarcophagus {0}/{1} opened. {2}/{1} opened in total. Defeat the awakened spirit.</AR_Book_Awakened>
+  <AR_Book_NewSpirits>Newly unlocked spirits</AR_Book_NewSpirits>
 </LanguageData>

@@ -103,31 +103,52 @@ namespace AragornArmy
             if (trialIndex < 0) return null;
             int cls = ClassNumber(trialIndex);
             var s = ChronicleStatus.For(trialQuest, trialSite, false,
-                trialCampaignActive ? AragornText.T("AR_Class_Title" + cls) :
-                    AragornText.T("AR_UI_Trial"));
-            if (s == null || !s.Ready || trialMap == null) return s;
-            var guards = trialGuards.Concat(trialMap.mapPawns.AllPawnsSpawned.Where(p =>
-                p != null && !GhostDefinitions.IsGhost(p) && p.Faction != Faction.OfPlayer &&
-                p.Faction?.def?.defName == "BotchJob_ProfanedFaction")).Distinct();
-            s.Body = AragornText.F("AR_UI_Guards", ChronicleStatus.Active(guards));
-            if (!trialCampaignActive)
+                AragornText.T("AR_Class_Title" + cls));
+            if (s == null) return null;
+            // A legacy single-spirit battle keeps its original objective.
+            if (trialMap != null && !trialCampaignActive)
             {
-                s.Body += "\n" + AragornText.T("AR_UI_TrialLegacy");
+                s.Brief = AragornText.T("AR_Trial_Description");
+                s.Reward = GhostDefinitions.Names[trialIndex];
+                s.Body = AragornNotificationUI.Value(AragornText.T("AR_Book_RemainingEnemies"),
+                    ChronicleStatus.Active(trialGuards).ToString());
+                s.Next = AragornText.T("AR_UI_TrialLegacy");
+                s.Focus = trialBoss;
                 return s;
             }
-            if (TrialHasWaves)
-                s.Body += "\n" + AragornText.F("AR_UI_Waves", trialWavesSpawned, 3);
-            int spirits = ChronicleStatus.Active(trialGhosts);
+            s.Brief = AragornText.T("AR_Class_Description" + cls);
+            s.Reward = AragornText.T(new[] { "AR_Book_RewardSword", "AR_Book_RewardArcher",
+                "AR_Book_RewardBombardier", "AR_Book_RewardAxe", "AR_Book_RewardCaptain", "AR_Book_RewardKing" }[cls]);
+            if (!s.Ready) return s;
+            if (trialMap == null)
+            {
+                s.Next = AragornText.T("AR_UI_Preparing");
+                return s;
+            }
+            var guards = trialGuards.Concat(trialMap.mapPawns.AllPawnsSpawned.Where(p =>
+                p != null && !GhostDefinitions.IsGhost(p) && p.Faction != Faction.OfPlayer &&
+                p.Faction?.def?.defName == "BotchJob_ProfanedFaction")).Distinct().ToList();
+            int remaining = ChronicleStatus.Active(guards);
             int defeated = Enumerable.Range(0, TrialSpiritCount).Count(i => trialDefeatedSpiritIndices.Contains(i));
-            s.Body += "\n" + AragornText.F("AR_UI_TrialSpirits", spirits);
-            s.Body += "\n" + AragornText.F("AR_UI_Seals", trialMarkers.Count - RemainingMarkers, trialMarkers.Count);
-            s.Body += "\n" + AragornText.F("AR_Notify_DefeatedSpirits", defeated, TrialSpiritCount);
-            string next = !TrialReadyToOpen ? TrialOpeningRequirement :
+            int opened = Enumerable.Range(0, TrialSpiritCount).Count(MarkerActivated);
+            int waveCleared = TrialHasWaves ? Math.Max(0, trialWavesSpawned - (TrialGuardsCleared ? 0 : 1)) : 0;
+            s.Body = AragornNotificationUI.Body(
+                ChronicleStatus.Step(AragornText.T("AR_Book_Preparation"), TrialReadyToOpen,
+                    AragornNotificationUI.Value(AragornText.T("AR_Book_RemainingEnemies"), remaining.ToString()) +
+                    (TrialHasWaves && !(trialPreparationComplete && trialWavesSpawned < 3) ?
+                        "\n" + ChronicleStatus.Count(AragornText.T("AR_Book_WavesArrived"), trialWavesSpawned, 3) +
+                        "\n" + ChronicleStatus.Count(AragornText.T("AR_Book_WavesCleared"), waveCleared, 3) : "")),
+                ChronicleStatus.Count(AragornText.T("AR_Book_Coffins"), opened, TrialSpiritCount),
+                ChronicleStatus.Count(AragornText.T("AR_Book_Spirits"), defeated, TrialSpiritCount),
+                AragornNotificationUI.Value(AragornText.T("AR_Book_ActiveSpirits"), ChronicleStatus.Active(trialGhosts).ToString()),
+                AragornNotificationUI.Value(AragornText.T("AR_Book_ArmyUnlocked"), Unlocked + "/13"));
+            s.Next = !TrialReadyToOpen ? TrialOpeningRequirement :
                 RemainingMarkers > 0 ? AragornText.T("AR_Notify_OpenRemaining") :
                 defeated < TrialSpiritCount ? AragornText.T("AR_Notify_DefeatSpirits") :
                 AragornText.T("AR_Notify_AwaitCompletion");
-            s.Body += "\n\n" + AragornNotificationUI.Accent(AragornText.T("AR_UI_Next"), AragornNotificationUI.Spirit) +
-                "\n" + next;
+            s.Focus = !TrialReadyToOpen ? guards.FirstOrDefault(p => p != null && p.Spawned && !p.Dead && !p.Downed) :
+                RemainingMarkers > 0 ? SealedSarcophagi().Select(x => x.grave).FirstOrDefault() :
+                trialGhosts.FirstOrDefault(p => p != null && p.Spawned && !p.Dead && !p.Downed);
             return s;
         }
 

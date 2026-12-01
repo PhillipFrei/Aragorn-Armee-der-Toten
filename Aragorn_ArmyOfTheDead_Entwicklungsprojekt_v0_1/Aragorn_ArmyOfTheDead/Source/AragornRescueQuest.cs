@@ -581,31 +581,32 @@ namespace AragornArmy
         {
             var s = ChronicleStatus.For(rescueQuest, rescueSite, completed,
                 AragornText.T("AR_UI_Rescue"));
-            if (s == null || !s.Ready) return s;
+            if (s == null) return null;
+            s.Brief = AragornText.T("AR_Rescue_Description");
+            s.Reward = AragornText.T("AR_Book_RewardRescue");
+            if (!s.Ready) return s;
             if (!encounterCreated)
             {
-                s.Body = AragornText.T("AR_UI_Preparing");
+                s.Next = AragornText.T("AR_UI_Preparing");
                 return s;
             }
-            s.Body = AragornText.F("AR_UI_Guards", ChronicleStatus.Active(guards));
-            if (moatRequiresPreparation && !moatCrossingPrepared)
-            {
-                s.Body += "\n\n" + AragornText.T("AR_Rescue_PrepareCrossingDesc");
-                var def = DefDatabase<ThingDef>.GetNamedSilentFail("AR_BridgeWorksite");
-                if (def != null)
-                {
-                    var bridge = rescueSite.Map.listerThings.ThingsOfDef(def)
-                        .OfType<Building_AragornBridge>().FirstOrDefault();
-                    if (bridge != null)
-                    {
-                        s.Progress = bridge.Progress;
-                        s.Target = bridge;
-                        s.Body += "\n" + bridge.ChronicleProgress;
-                    }
-                }
-            }
-            else
-                s.Body += "\n\n" + AragornText.T("AR_UI_RescueHint");
+            int remaining = ChronicleStatus.Active(guards.Where(g => g != null && g.Map == rescueSite.Map));
+            var bridgeDef = DefDatabase<ThingDef>.GetNamedSilentFail("AR_BridgeWorksite");
+            var bridge = moatRequiresPreparation && !moatCrossingPrepared && bridgeDef != null ?
+                rescueSite.Map.listerThings.ThingsOfDef(bridgeDef)
+                    .OfType<Building_AragornBridge>().FirstOrDefault() : null;
+            bool crossing = !moatRequiresPreparation || moatCrossingPrepared;
+            s.Body = AragornNotificationUI.Body(
+                moatRequiresPreparation ? ChronicleStatus.Step(AragornText.T("AR_Book_Crossing"), crossing,
+                    bridge?.ChronicleProgress) : "",
+                ChronicleStatus.Step(AragornText.T("AR_Book_ClearGuards"), remaining == 0,
+                    AragornNotificationUI.Value(AragornText.T("AR_Book_RemainingEnemies"), remaining.ToString())),
+                ChronicleStatus.Step(AragornText.T("AR_Book_FreeAragorn"), false));
+            s.Focus = !crossing ? (Thing)bridge : remaining > 0 ?
+                guards.FirstOrDefault(p => p != null && p.Spawned && p.Map == rescueSite.Map && !p.Dead && !p.Downed) : captive;
+            s.Next = !crossing ? AragornText.T("AR_Book_BuildBridge") :
+                remaining > 0 ? AragornText.T("AR_UI_RescueHint") :
+                AragornText.T("AR_Book_RescueWait");
             return s;
         }
 
@@ -650,7 +651,13 @@ namespace AragornArmy
         public Site site;
         public override IEnumerable<GlobalTargetInfo> QuestLookTargets
         {
-            get { if (site != null) yield return site; }
+            get
+            {
+                if (site == null) yield break;
+                yield return site;
+                Thing focus = AragornQuestBook.FocusFor(site);
+                if (focus != null) yield return focus;
+            }
         }
         public override void ExposeData()
         {

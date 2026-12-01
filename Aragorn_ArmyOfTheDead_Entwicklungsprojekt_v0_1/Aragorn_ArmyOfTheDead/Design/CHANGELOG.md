@@ -1,5 +1,9 @@
 # Development history
 
+## v0.39.9-dev17 – Design package 2
+
+Native quest book objectives, state-specific next steps, actual tracked counts and rewards, forge pause reasons, mission briefings for all six unified trials, distinction between triggered and cleared waves, live visible objective look targets through the existing quest part. Class completion reports the actual newly unlocked count. Historical descriptions and gameplay/save state unchanged. Native UI runtime validation pending.
+
 ## v0.39.9-dev16 – Design package 1
 
 Semantic native notification policy, structured event sections and actual highlighted values, valid native targets, grouped optional progress, dedicated technical/regular failure paths, no redundant rescue initialization or already-reported trial termination. Native explicit developer offer remains available even when automatic offers are disabled. No changes to mission objectives, combat, reward logic, balance, quest-book UI, graphics or Workshop identity. Runtime validation still required.

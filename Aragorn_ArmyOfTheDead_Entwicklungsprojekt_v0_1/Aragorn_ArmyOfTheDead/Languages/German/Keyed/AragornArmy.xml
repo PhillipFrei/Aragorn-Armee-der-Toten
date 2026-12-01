@@ -22,15 +22,15 @@ Baue den Übergang am Südufer, besiege die Wachen und befreie Aragorn.</AR_Resc
   <AR_Rescue_Encounter>Hier wird Aragorn gefangen gehalten. Besiege seine {0} Profaned-Wachen.</AR_Rescue_Encounter>
   <AR_Rescue_Success>Aragorn ist frei und hat sich deiner Kolonie angeschlossen.</AR_Rescue_Success>
   <AR_Forge_Title>Die Klinge neu geschmiedet</AR_Forge_Title>
-  <AR_Forge_Description>Die Divine Order bewahrt das Handwerk, Narsils Bruchstücke neu zu schmieden.
+  <AR_Forge_Description>Die Divine Order kann Narsils Bruchstücke zu Andúril neu schmieden.
 
 DEINE AUFGABEN
 1. Reise mit Aragorn zur goldenen Schmiede und sprich mit dem Meister.
-2. Halte mit Aragorn 6 Spielstunden Wache und wehre 7 Angriffswellen ab.
-3. Sobald die Klinge vollendet ist, ziehe dich zurück.
+2. Halte Aragorn und den Schmied während 6 Spielstunden aktiver Arbeit an ihren Posten. Wehre die sieben vorgesehenen Angriffswellen ab.
+3. Sobald die fertige Klinge ausgerüstet wurde, ist der Auftrag abgeschlossen.
 
 WICHTIG
-Verlässt Aragorn seinen Posten, pausieren Schmieden und neue Wellen. Wellen treffen etwa alle 51 Spielminuten aktiver Arbeit ein.
+Bei einer Unterbrechung pausieren Arbeit und weitere Wellen. Die Wellen werden nach jeweils rund 51 Spielminuten aktiver Arbeit ausgelöst; die erste zu Beginn.
 
 BELOHNUNG
 Andúril und Zugang zu den Geisterprüfungen.</AR_Forge_Description>
@@ -66,13 +66,17 @@ Sammle deine Überlebenden und verlasse die Schmiede. Wähle Aragorn und „Näc
   <AR_Forge_SmithDialogue>Das Feuer ist bereit. Doch sobald ich die Klinge schmiede, wird der Feind kommen.
 
 DEINE AUFGABE
-Aragorn hält Wache, deine Gefährten wehren 7 Angriffswellen ab. Die Schmiedearbeit dauert 6 Spielstunden. Verlässt Aragorn seinen Posten, pausiert die Arbeit.</AR_Forge_SmithDialogue>
+Aragorn hält Wache, der Schmied arbeitet und deine Gefährten wehren die vorgesehenen sieben Angriffswellen ab. Die Arbeit dauert sechs aktive Spielstunden. Verlässt einer der beiden seinen Posten, pausieren Arbeit und Wellen.</AR_Forge_SmithDialogue>
   <AR_Forge_SmithBegin>Schmieden beginnen</AR_Forge_SmithBegin>
   <AR_Forge_SmithNotYet>Noch nicht</AR_Forge_SmithNotYet>
   <AR_Trial_Title>Ein unerfüllter Eid — Prüfung {0}/13: {1}</AR_Trial_Title>
-  <AR_Trial_Description>Unter Stein und Schweigen verweilt einer der Eidbrecher vergangener Tage. Nur Aragorn, Träger Andúrils, kann den Geist bezwingen und ihn erneut an seinen Dienst binden.
+  <AR_Trial_Description>Eine ältere Einzelprüfung ist noch aktiv.
 
-Reise mit Aragorn zur markierten Krypta. Besiege den verfluchten Geist und seine Profaned-Wachen, um die nächste Seele zu befreien.</AR_Trial_Description>
+DEINE AUFGABE
+Reise mit Aragorn zur markierten Krypta und besiege den Geist und seine Wachen.
+
+BELOHNUNG
+Der zugehörige beschwörbare Geist.</AR_Trial_Description>
   <AR_Trial_Site>Krypta der Eidverpflichteten {0} — {1}</AR_Trial_Site>
   <AR_Trial_ArrivalTitle>Ein Eid erwacht</AR_Trial_ArrivalTitle>
   <AR_Trial_ArrivalBody>Prüfung {0}/13: {1}. Die Krypta ist auf der Weltkarte markiert.</AR_Trial_ArrivalBody>
@@ -252,73 +256,79 @@ Den Schaden kannst du in den Mod-Einstellungen anpassen.</AR_Mech_StunDesc>
   <AR_Class_Title>Die sechs Eide – Prüfung {0}/6: {1}</AR_Class_Title>
   <AR_Class_ArrivalBody>Klassenprüfung {0}/6: {1}.
 Reise mit Aragorn zur markierten Festung.</AR_Class_ArrivalBody>
-  <AR_Class_Description0>Schwertgeister ruhen in 3 Sarkophagen.
+  <AR_Class_Description0>Drei Schwertgeister ruhen in ihren Sarkophagen.
 
 DEINE AUFGABEN
-1. Besiege alle Profaned-Einheiten auf der Prüfungskarte.
-2. Öffne alle 3 Sarkophage in beliebiger Reihenfolge.
-3. Besiege die zugehörigen Geister.
+1. Besiege alle Profaned auf der Prüfungsstätte.
+2. Öffne alle 3 Sarkophage.
+3. Besiege die erwachten Geister.
+4. Halte Aragorn lebend auf der Missionskarte, bis der Abschluss verbucht wird.
 
-Nach Abschluss der Vorbedingungen: Wähle einen Kolonisten höchstens 3 Felder neben einem ungeöffneten Sarkophag und klicke auf „Eidsarg entsiegeln“. Der zugehörige Geist erscheint und ist sofort verletzbar. Alle Kämpfer dürfen helfen. Normale Rüstung bleibt wirksam.
+Zum Öffnen: Wähle einen Kolonisten höchstens 3 Felder neben dem Sarkophag und nutze „Eidsarg entsiegeln“. Der Geist erscheint und ist sofort verletzbar. Alle Kämpfer dürfen helfen; normale Rüstung bleibt wirksam.
 
 BELOHNUNG
-3 Schwertgeister.</AR_Class_Description0>
-  <AR_Class_Description1>Geisterbogenschützen ruhen in 3 Sarkophagen.
+Drei beschwörbare Schwertgeister.</AR_Class_Description0>
+  <AR_Class_Description1>Drei Geisterbogenschützen ruhen in ihren Sarkophagen.
 
 DEINE AUFGABEN
-1. Besiege alle Profaned-Einheiten auf der Prüfungskarte.
-2. Öffne alle 3 Sarkophage in beliebiger Reihenfolge.
-3. Besiege die zugehörigen Geister.
+1. Besiege alle Profaned auf der Prüfungsstätte.
+2. Öffne alle 3 Sarkophage.
+3. Besiege die erwachten Geister.
+4. Halte Aragorn lebend auf der Missionskarte, bis der Abschluss verbucht wird.
 
-Nach Abschluss der Vorbedingungen: Wähle einen Kolonisten höchstens 3 Felder neben einem ungeöffneten Sarkophag und klicke auf „Eidsarg entsiegeln“. Der zugehörige Geist erscheint und ist sofort verletzbar. Alle Kämpfer dürfen helfen. Normale Rüstung bleibt wirksam.
+Zum Öffnen: Wähle einen Kolonisten höchstens 3 Felder neben dem Sarkophag und nutze „Eidsarg entsiegeln“. Der Geist erscheint und ist sofort verletzbar. Alle Kämpfer dürfen helfen; normale Rüstung bleibt wirksam.
 
 BELOHNUNG
-3 Geisterbogenschützen.</AR_Class_Description1>
-  <AR_Class_Description2>Geisterbombardiere ruhen in 2 Sarkophagen.
+Drei beschwörbare Geisterbogenschützen.</AR_Class_Description1>
+  <AR_Class_Description2>Zwei Geisterbombardiere ruhen in ihren Sarkophagen.
 
 DEINE AUFGABEN
-1. Besiege alle Profaned-Einheiten auf der Prüfungskarte.
-2. Öffne alle 2 Sarkophage in beliebiger Reihenfolge.
-3. Besiege die zugehörigen Geister.
+1. Besiege alle Profaned auf der Prüfungsstätte.
+2. Öffne alle 2 Sarkophage.
+3. Besiege die erwachten Geister.
+4. Halte Aragorn lebend auf der Missionskarte, bis der Abschluss verbucht wird.
 
-Nach Abschluss der Vorbedingungen: Wähle einen Kolonisten höchstens 3 Felder neben einem ungeöffneten Sarkophag und klicke auf „Eidsarg entsiegeln“. Der zugehörige Geist erscheint und ist sofort verletzbar. Alle Kämpfer dürfen helfen. Normale Rüstung bleibt wirksam.
+Zum Öffnen: Wähle einen Kolonisten höchstens 3 Felder neben dem Sarkophag und nutze „Eidsarg entsiegeln“. Der Geist erscheint und ist sofort verletzbar. Alle Kämpfer dürfen helfen; normale Rüstung bleibt wirksam.
 
 BELOHNUNG
-2 Geisterbombardiere.</AR_Class_Description2>
-  <AR_Class_Description3>Axtgeister ruhen in 2 Sarkophagen.
+Zwei beschwörbare Geisterbombardiere.</AR_Class_Description2>
+  <AR_Class_Description3>Zwei Axtgeister ruhen in ihren Sarkophagen.
 
 DEINE AUFGABEN
-1. Besiege alle Profaned-Einheiten auf der Prüfungskarte.
-2. Öffne alle 2 Sarkophage in beliebiger Reihenfolge.
-3. Besiege die zugehörigen Geister.
+1. Besiege alle Profaned auf der Prüfungsstätte.
+2. Öffne alle 2 Sarkophage.
+3. Besiege die erwachten Geister.
+4. Halte Aragorn lebend auf der Missionskarte, bis der Abschluss verbucht wird.
 
-Nach Abschluss der Vorbedingungen: Wähle einen Kolonisten höchstens 3 Felder neben einem ungeöffneten Sarkophag und klicke auf „Eidsarg entsiegeln“. Der zugehörige Geist erscheint und ist sofort verletzbar. Alle Kämpfer dürfen helfen. Normale Rüstung bleibt wirksam.
+Zum Öffnen: Wähle einen Kolonisten höchstens 3 Felder neben dem Sarkophag und nutze „Eidsarg entsiegeln“. Der Geist erscheint und ist sofort verletzbar. Alle Kämpfer dürfen helfen; normale Rüstung bleibt wirksam.
 
 BELOHNUNG
-2 Axtgeister.</AR_Class_Description3>
-  <AR_Class_Description4>Geisterhauptleute ruhen in 2 Sarkophagen.
+Zwei beschwörbare Axtgeister.</AR_Class_Description3>
+  <AR_Class_Description4>Zwei Geisterhauptleute ruhen in ihren Sarkophagen.
 
 DEINE AUFGABEN
-1. Besiege alle drei Profaned-Wellen vollständig.
-2. Öffne alle 2 Sarkophage in beliebiger Reihenfolge.
-3. Besiege die zugehörigen Geister.
+1. Besiege alle Profaned auf der Prüfungsstätte. Besiege anschließend alle drei zusätzlichen Wellen.
+2. Öffne alle 2 Sarkophage.
+3. Besiege die erwachten Geister.
+4. Halte Aragorn lebend auf der Missionskarte, bis der Abschluss verbucht wird.
 
-Nach Abschluss der Vorbedingungen: Wähle einen Kolonisten höchstens 3 Felder neben einem ungeöffneten Sarkophag und klicke auf „Eidsarg entsiegeln“. Der zugehörige Geist erscheint und ist sofort verletzbar. Alle Kämpfer dürfen helfen. Normale Rüstung bleibt wirksam.
+Zum Öffnen: Wähle einen Kolonisten höchstens 3 Felder neben dem Sarkophag und nutze „Eidsarg entsiegeln“. Der Geist erscheint und ist sofort verletzbar. Alle Kämpfer dürfen helfen; normale Rüstung bleibt wirksam.
 
 BELOHNUNG
-2 Geisterhauptleute.</AR_Class_Description4>
-  <AR_Class_Description5>König der Toten ruhen in 1 Sarkophagen.
+Zwei beschwörbare Geisterhauptleute.</AR_Class_Description4>
+  <AR_Class_Description5>Der König der Toten ruht in seinem Sarkophag.
 
 DEINE AUFGABEN
-1. Besiege die königliche Leibgarde und danach alle drei zusätzlichen Profaned-Wellen vollständig.
-2. Öffne alle 1 Sarkophage in beliebiger Reihenfolge.
-3. Besiege die zugehörigen Geister.
+1. Besiege alle Profaned auf der Prüfungsstätte. Besiege anschließend alle drei zusätzlichen Wellen.
+2. Öffne den Sarkophag.
+3. Besiege den erwachten König.
+4. Halte Aragorn lebend auf der Missionskarte, bis der Abschluss verbucht wird.
 
-Nach Abschluss der Vorbedingungen: Wähle einen Kolonisten höchstens 3 Felder neben einem ungeöffneten Sarkophag und klicke auf „Eidsarg entsiegeln“. Der zugehörige Geist erscheint und ist sofort verletzbar. Alle Kämpfer dürfen helfen. Normale Rüstung bleibt wirksam.
+Zum Öffnen: Wähle einen Kolonisten höchstens 3 Felder neben dem Sarkophag und nutze „Eidsarg entsiegeln“. Der Geist erscheint und ist sofort verletzbar. Alle Kämpfer dürfen helfen; normale Rüstung bleibt wirksam.
 
 BELOHNUNG
-1 König der Toten.</AR_Class_Description5>
-  <AR_Class_Encounter>Klassenprüfung {0}/6 hat begonnen. Achtung: Jede Klasse hat ein eigenes Missionsziel.</AR_Class_Encounter>
+Der beschwörbare König der Toten.</AR_Class_Description5>
+  <AR_Class_Encounter>Klassenprüfung {0}/6 begonnen. Die Sarkophage können erst nach erfüllter Vorbereitung geöffnet werden.</AR_Class_Encounter>
   <AR_Class_OpenGrave>Versiegeltes Grab öffnen</AR_Class_OpenGrave>
   <AR_Class_OpenGraveDesc>Nach Abschluss der Vorbedingungen: Wähle einen Kolonisten höchstens 3 Felder neben einem ungeöffneten Sarkophag und klicke auf „Eidsarg entsiegeln“. Der zugehörige Geist erscheint und ist sofort verletzbar. Alle Kämpfer dürfen helfen. Normale Rüstung bleibt wirksam.</AR_Class_OpenGraveDesc>
   <AR_Class_GetCloser>Der ausgewählte Kolonist muss höchstens 3 Felder entfernt sein.</AR_Class_GetCloser>
@@ -452,7 +462,7 @@ NÄCHSTER SCHRITT
   <AR_UI_TrialHint5>Besiege die königliche Leibgarde und danach alle drei zusätzlichen Profaned-Wellen vollständig. Danach öffne die Särge und besiege ihre Geister.</AR_UI_TrialHint5>
   <AR_UI_RescueHint>Besiege die Wächter, um Aragorn zu befreien.</AR_UI_RescueHint>
   <AR_UI_ForgeRemaining>Verbleibende Schmiedezeit: {0} Spielstunden</AR_UI_ForgeRemaining>
-  <AR_UI_ForgeHint>Wähle Aragorn und nutze die Schmiedewache. Bleibe auf dem Wachposten und wehre die Angriffe ab.</AR_UI_ForgeHint>
+  <AR_UI_ForgeHint>Wähle Aragorn und nutze die Schmiedewache. Halte seinen Wachposten und schütze den Schmied.</AR_UI_ForgeHint>
   <AR_UI_MechHint>Bezwinge die Maschinen der Festung.</AR_UI_MechHint>
   <AR_UI_NoMission>Keine aktive Mission</AR_UI_NoMission>
   <AR_UI_NoMissionHint>Wähle Aragorn, um die nächste verfügbare Prüfung zu beginnen, oder öffne das Questmenü.</AR_UI_NoMissionHint>
@@ -462,7 +472,7 @@ NÄCHSTER SCHRITT
   <AR_UI_ArmyDuration>Verbleibende Beschwörung: {0} Spielstunden</AR_UI_ArmyDuration>
   <AR_UI_ArmyCooldown>Abklingzeit: {0} Spielstunden</AR_UI_ArmyCooldown>
   <AR_UI_ClassSuccess>Ein Eid ist erfüllt</AR_UI_ClassSuccess>
-  <AR_UI_AllTrials>Alle dreizehn Geister sind befreit. Deine Armee ist vollständig.</AR_UI_AllTrials>
+  <AR_UI_AllTrials>Alle 13 Geister sind freigeschaltet. Öffne das Questbuch für den abschließenden Auftrag an der Maschinenfestung.</AR_UI_AllTrials>
   <AR_UI_NextTrial>Wähle Aragorn, um die nächste Prüfung zu beginnen.</AR_UI_NextTrial>
   <AR_Settings_Header>ARAGORN – ARMEE DER TOTEN</AR_Settings_Header>
   <AR_Settings_Subtitle>Kampagneneinstellungen</AR_Settings_Subtitle>
@@ -510,7 +520,7 @@ Tatsächliche Änderung: {3}
 Vermeide weitere Schäden an den goldenen Bauten.</AR_Notify_SanctionBody>
   <AR_Notify_ForgeAwaitReward>Arbeit beendet; Übergabe ausstehend</AR_Notify_ForgeAwaitReward>
   <AR_Notify_DefeatedSpirits>Besiegte Geister: {0}/{1}</AR_Notify_DefeatedSpirits>
-  <AR_Notify_OpenRemaining>Öffne die verbleibenden Sarkophage aus höchstens 3 Feldern Entfernung und besiege die erwachten Geister.</AR_Notify_OpenRemaining>
+  <AR_Notify_OpenRemaining>Wähle einen Kolonisten höchstens 3 Felder neben einem ungeöffneten Sarkophag. Nutze „Eidsarg entsiegeln“ und besiege den erwachten Geist.</AR_Notify_OpenRemaining>
   <AR_Notify_DefeatSpirits>Alle Sarkophage sind geöffnet. Besiege die verbleibenden Geister.</AR_Notify_DefeatSpirits>
   <AR_Notify_AwaitCompletion>Alle Geister sind bezwungen. Halte Aragorn auf der Missionskarte, bis der Abschluss verbucht wird.</AR_Notify_AwaitCompletion>
   <AR_Notify_EventStatus>Stand beim Ereignis</AR_Notify_EventStatus>
@@ -544,4 +554,46 @@ Vermeide weitere Schäden an den goldenen Bauten.</AR_Notify_SanctionBody>
   <AR_Notify_AwakeningFailed>Der Geist konnte nicht erzeugt werden. Der Sarkophag bleibt ungeöffnet. Versuche es erneut.</AR_Notify_AwakeningFailed>
   <AR_Notify_TrialHeroAbsent>Aragorn war beim Abschluss der Prüfung nicht lebend auf der Missionskarte. Der Auftrag konnte nicht abgeschlossen werden.</AR_Notify_TrialHeroAbsent>
   <AR_Notify_MechAbortIntro>Der laufende Auftrag an der Maschinenfestung wurde abgebrochen.</AR_Notify_MechAbortIntro>
+  <AR_Book_Done>Erledigt</AR_Book_Done>
+  <AR_Book_Open>Offen</AR_Book_Open>
+  <AR_Book_SitePending>Der Einsatzort wird vorbereitet. Warte auf die Markierung auf der Weltkarte.</AR_Book_SitePending>
+  <AR_Book_Objectives>Missionsziele</AR_Book_Objectives>
+  <AR_Book_Reward>Belohnung bei Abschluss</AR_Book_Reward>
+  <AR_Book_RewardRescue>Aragorn schließt sich deiner Kolonie an.</AR_Book_RewardRescue>
+  <AR_Book_Crossing>Übergang zur Festung bauen</AR_Book_Crossing>
+  <AR_Book_ClearGuards>Wachen besiegen</AR_Book_ClearGuards>
+  <AR_Book_RemainingEnemies>Verbleibende kampffähige Gegner</AR_Book_RemainingEnemies>
+  <AR_Book_FreeAragorn>Aragorn befreien</AR_Book_FreeAragorn>
+  <AR_Book_BuildBridge>Lege 500 Holz innerhalb von 5 Feldern der Baustelle am Südufer ab. Wähle einen Kolonisten und per Rechtsklick auf die Baustelle „Brücke bauen / fortsetzen“. Bei normaler Baugeschwindigkeit dauert die Arbeit vier Spielstunden.</AR_Book_BuildBridge>
+  <AR_Book_RescueWait>Alle erfassten Wachen sind besiegt. Aragorn muss sich lebend auf der Missionskarte befinden, damit die Befreiung verbucht werden kann.</AR_Book_RescueWait>
+  <AR_Book_RewardForge>Andúril wird Aragorn ausgerüstet. Die sechs Geisterprüfungen werden zugänglich.</AR_Book_RewardForge>
+  <AR_Book_ForgeWork>Schmiedearbeit abschließen</AR_Book_ForgeWork>
+  <AR_Book_WorkRemaining>Noch erforderliche aktive Arbeit</AR_Book_WorkRemaining>
+  <AR_Book_Hours>{0} Spielstunden</AR_Book_Hours>
+  <AR_Book_WavesTriggered>Ausgelöste Wellen</AR_Book_WavesTriggered>
+  <AR_Book_ReceiveBlade>Andúril erhalten</AR_Book_ReceiveBlade>
+  <AR_Book_KeepGuard>Die Schmiede arbeitet. Halte Aragorn und den Schmied an ihren Posten und wehre die Angriffe ab.</AR_Book_KeepGuard>
+  <AR_Book_ForgeUnavailable>Die Schmiede oder der Schmied ist nicht verfügbar. Prüfe den Zustand vor Ort.</AR_Book_ForgeUnavailable>
+  <AR_Book_SmithDown>Der Schmied ist kampfunfähig. Die Arbeit pausiert.</AR_Book_SmithDown>
+  <AR_Book_HeroAtForge>Bringe Aragorn lebend zur Schmiede.</AR_Book_HeroAtForge>
+  <AR_Book_HeroDown>Aragorn ist kampfunfähig. Die Arbeit pausiert.</AR_Book_HeroDown>
+  <AR_Book_SmithAtPost>Der Schmied muss seinen Arbeitsplatz einnehmen und arbeiten. Bis dahin pausiert die Schmiedearbeit.</AR_Book_SmithAtPost>
+  <AR_Book_RewardSword>Drei beschwörbare Schwertgeister.</AR_Book_RewardSword>
+  <AR_Book_RewardArcher>Drei beschwörbare Geisterbogenschützen.</AR_Book_RewardArcher>
+  <AR_Book_RewardBombardier>Zwei beschwörbare Geisterbombardiere.</AR_Book_RewardBombardier>
+  <AR_Book_RewardAxe>Zwei beschwörbare Axtgeister.</AR_Book_RewardAxe>
+  <AR_Book_RewardCaptain>Zwei beschwörbare Geisterhauptleute.</AR_Book_RewardCaptain>
+  <AR_Book_RewardKing>Der beschwörbare König der Toten.</AR_Book_RewardKing>
+  <AR_Book_Preparation>Sarkophage zum Öffnen freigeben</AR_Book_Preparation>
+  <AR_Book_WavesArrived>Eingetroffene Wellen</AR_Book_WavesArrived>
+  <AR_Book_WavesCleared>Besiegte Wellen</AR_Book_WavesCleared>
+  <AR_Book_Coffins>Geöffnete Sarkophage</AR_Book_Coffins>
+  <AR_Book_Spirits>Besiegte Geister</AR_Book_Spirits>
+  <AR_Book_ActiveSpirits>Kampffähige erwachte Geister</AR_Book_ActiveSpirits>
+  <AR_Book_ArmyUnlocked>Bereits freigeschaltete Geister</AR_Book_ArmyUnlocked>
+  <AR_Book_RewardMech>Aragorns EMP-Sturm: konfigurierter Schaden {0}, Betäubung 10 Sekunden. Gegen feindliche Mechanoiden.</AR_Book_RewardMech>
+  <AR_Book_ClearMechs>Verteidiger der Maschinenfestung besiegen</AR_Book_ClearMechs>
+  <AR_Book_MechWait>Halte deine Kämpfer auf der Missionskarte, bis der Abschluss verbucht wird.</AR_Book_MechWait>
+  <AR_Book_Awakened>Sarkophag {0}/{1} geöffnet. {2}/{1} geöffnet. Besiege den erwachten Geist.</AR_Book_Awakened>
+  <AR_Book_NewSpirits>Neu freigeschaltete Geister</AR_Book_NewSpirits>
 </LanguageData>

@@ -531,7 +531,8 @@ namespace AragornArmy
             }
             trialPreparationComplete = true;
             MarkSarcophagusOpened(target.index);
-            AragornNotificationUI.CombatFeedback(AragornText.T("AR_SimpleTrial_Awakened"),
+            AragornNotificationUI.CombatFeedback(AragornText.F("AR_Book_Awakened",
+                target.index + 1, trialMarkers.Count, trialMarkers.Count - RemainingMarkers),
                 SpiritForSeal(target.index) ?? pawn);
         }
 
@@ -623,11 +624,16 @@ namespace AragornArmy
                 QueueTrialRetry();
                 return;
             }
+            int previousUnlocked = Unlocked;
             Unlocked = Math.Max(Unlocked, ClassEnd(trialIndex));
             if (trialQuest != null && !trialQuest.Historical)
                 trialQuest.End(QuestEndOutcome.Success, sendLetter: false);
             AragornNotificationUI.Success(AragornText.T("AR_UI_ClassSuccess"),
                 AragornNotificationUI.Body(AragornText.F("AR_Class_Completed", cls + 1, Unlocked),
+                    AragornNotificationUI.Section(AragornText.T("AR_Book_Reward"),
+                        AragornNotificationUI.Value(AragornText.T("AR_Book_NewSpirits"),
+                            (Unlocked - previousUnlocked).ToString(), AragornNotificationUI.Positive),
+                        AragornNotificationUI.Positive),
                     AragornNotificationUI.Next(AragornText.T(Unlocked >= 13 ? "AR_UI_AllTrials" : "AR_UI_NextTrial"))),
                 trialAragorn, trialQuest);
             trialBoss = null;

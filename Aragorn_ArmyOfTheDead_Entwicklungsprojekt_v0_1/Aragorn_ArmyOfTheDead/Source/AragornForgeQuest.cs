@@ -100,19 +100,43 @@ namespace AragornArmy
         internal ChronicleStatus Chronicle()
         {
             var s = ChronicleStatus.For(quest, site, completed, AragornText.T("AR_UI_Forge"));
-            if (s == null || !s.Ready) return s;
+            if (s == null) return null;
+            s.Brief = AragornText.T("AR_Forge_Description");
+            s.Reward = AragornText.T("AR_Book_RewardForge");
+            if (!s.Ready) return s;
             if (!built || forge == null)
             {
-                s.Body = AragornText.T("AR_UI_Preparing");
+                s.Next = AragornText.T("AR_UI_Preparing");
                 return s;
             }
-            s.Target = forge;
-            s.Progress = ForgeProgressFraction;
-            s.Body = ForgeProgressLabel + "\n" +
-                AragornText.F("AR_UI_ForgeRemaining",
-                    (Math.Max(0, ForgeTicksRequired - progress) / 2500f).ToString("0.0")) +
-                "\n\n" + AragornText.T("AR_UI_ForgeHint");
+            s.Focus = forge;
+            bool done = progress >= ForgeTicksRequired;
+            s.Body = AragornNotificationUI.Body(
+                ChronicleStatus.Step(AragornText.T("AR_Book_ForgeWork"), done,
+                    AragornNotificationUI.Value(AragornText.T("AR_Notify_Forging"), ProgressPercent + "%") + "\n" +
+                    AragornNotificationUI.Value(AragornText.T("AR_Book_WorkRemaining"),
+                        AragornText.F("AR_Book_Hours", (Math.Max(0, ForgeTicksRequired - progress) / 2500f).ToString("0.0")))),
+                ChronicleStatus.Count(AragornText.T("AR_Book_WavesTriggered"), waves, TotalWaves),
+                ChronicleStatus.Step(AragornText.T("AR_Book_ReceiveBlade"), false));
+            s.Next = done ? AragornText.T("AR_Notify_ForgeAwaitReward") :
+                IsForgingNow() ? AragornText.T("AR_Book_KeepGuard") : ForgePauseHint();
             return s;
+        }
+
+        // Mirrors the existing work predicate; presentation only.
+        private string ForgePauseHint()
+        {
+            if (forge == null || !forge.Spawned || smith == null || smith.Dead ||
+                smith.Destroyed || !smith.Spawned || smith.Map != forge.Map)
+                return AragornText.T("AR_Book_ForgeUnavailable");
+            if (smith.Downed) return AragornText.T("AR_Book_SmithDown");
+            if (aragorn == null || aragorn.Dead || !aragorn.Spawned || aragorn.Map != forge.Map)
+                return AragornText.T("AR_Book_HeroAtForge");
+            if (aragorn.Downed) return AragornText.T("AR_Book_HeroDown");
+            if (aragorn.jobs?.curJob?.def != DefDatabase<JobDef>.GetNamedSilentFail("AR_WaitForAnduril") ||
+                aragorn.Position.DistanceTo(AragornStandCell) > 1.5f)
+                return AragornText.T("AR_UI_ForgeHint");
+            return AragornText.T("AR_Book_SmithAtPost");
         }
 
         private bool IsForgingNow()
