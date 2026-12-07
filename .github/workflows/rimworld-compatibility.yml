@@ -6,7 +6,7 @@ on:
     inputs:
       rimref:
         description: Exact 1.7 RimRef version (match the installed game before release)
-        default: '1.7.5026-unstable'
+        default: '1.7.5028'
         type: string
       harmony:
         description: Exact 1.7 Harmony library version (match the Workshop mod)
@@ -35,7 +35,7 @@ jobs:
     runs-on: windows-latest
     env:
       PROJECT: ${{ inputs.project || 'Aragorn_ArmyOfTheDead_Entwicklungsprojekt_v0_1/Aragorn_ArmyOfTheDead/Source/Aragorn_ArmyOfTheDead.csproj' }}
-      RIMREF: ${{ inputs.rimref || '1.7.5026-unstable' }}
+      RIMREF: ${{ inputs.rimref || '1.7.5028' }}
       HARMONY: ${{ inputs.harmony || '3.0.0-rc.7' }}
     steps:
       - uses: actions/checkout@v4
