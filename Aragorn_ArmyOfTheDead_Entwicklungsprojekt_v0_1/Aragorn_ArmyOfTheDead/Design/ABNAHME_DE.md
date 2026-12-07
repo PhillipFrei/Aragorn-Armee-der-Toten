@@ -1,5 +1,5 @@
 # Abschlussprüfung der fünf Designpakete
-**Prüfziel v0.39.9-dev21 · RimWorld 1.6 · Mac M3**
+**Prüfziel v0.39.9-dev22 · RimWorld 1.6 / 1.7 · Mac M3**
 
 ## Technischer Nachweis und Grenze
 Die bisherige dev19-Komplettmod wurde aus dem gelieferten ZIP geprüft: 118 Dateien, CRC ohne Fehler, 24 XML, 55 PNG, 27 C#-Dateien, 450 Keyed-Einträge je Sprache, eine kompilierte Mod-DLL. GitHub-Basis: f2656279844898da5e02f8e8beee81c217431f1d, Build 46712868359. Die neue dev20-Version erhält erneut sämtliche vorhandenen Validatoren, den Klassen-/Migrations-Harness, eine Dokumentationsprüfung, Kompilierung und Paketprüfung. Den tatsächlichen Laufstatus im zugehörigen GitHub Actions Run nachsehen. Keine dieser Prüfungen ist ein RimWorld-Spieltest.
@@ -39,3 +39,9 @@ Version, Spielversion, Sprache, UI-Skalierung, aktive Mods, Questphase, genaue S
 Native RimWorld-Container bestimmen Briefabstände, Buttons, Scrollen und Questnavigation. Nur eigener Inhalt wird gestaltet. Textuelle Zielzeilen statt eigener Questbuch-Balken. Historische Nachrichten/Übersetzungs- und Save-Schlüssel bleiben zur Kompatibilität erhalten; abgeschaffte Mechaniken dürfen nicht als aktuelle Anforderungen gelesen werden. Technische Tests belegen keine vollständige Fremdmodkompatibilität, keine tatsächliche Schärfe und keine erfolgreiche Steam-Aktualisierung.
 
 - [ ] Dev21: Schmiede bei naher, mittlerer und maximal entfernter Kamera prüfen. Anzeige belegt beim Herauszoomen weniger Platz; Prozent, Wellen und Tooltip stimmen.
+
+## Dev22: 1.7-Freigabekandidat
+- [ ] Je Spielversion genau die passende DLL geladen; keine neue eigene Warnung zur unterstützten Version.
+- [ ] Auf 1.7.5028 alle relevanten Missionen, Fähigkeiten, UI, Speichern und Laden in einer Testkopie prüfen.
+- [ ] Auf 1.6 Regression mit bisherigem Referenzstand prüfen.
+- [ ] Fremdmod-Warnungen und doppelte Objekt-IDs aus dem dev21-Log separat prüfen; keine pauschale Kompatibilitätszusage für Abhängigkeiten.

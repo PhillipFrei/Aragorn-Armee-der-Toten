@@ -1,5 +1,5 @@
 # ARAGORN – ARMY OF THE DEAD
-**English Workshop copy · v0.39.9-dev21**
+**English Workshop copy · v0.39.9-dev22**
 
 ## Description (ready to paste)
 
@@ -12,7 +12,7 @@ Rescue the lost heir, reforge Andúril and command the Army of the Dead. A nine-
 - Reforge Andúril, unleash its sweeping attack, summon and recall the spectral army, command royal lightning and unlock Aragorn's EMP storm in the final mission.
 - Customize campaign danger, summon duration, quest armor, King's Command, EMP damage, lightning damage and optional notifications.
 - Native RimWorld letters, decision dialogs and quest navigation, with a coherent gold-and-turquoise identity.
-- English and German localization. RimWorld 1.6.
+- English and German localization. RimWorld 1.6 / 1.7.
 
 **Required mods (declared in About.xml)**
 Harmony, The Profaned, The Divine Order, Vanilla Expanded Framework.
@@ -30,3 +30,5 @@ The five design packages revise notifications, live quest objectives, ability de
 
 Workshop item: https://steamcommunity.com/sharedfiles/filedetails/?id=3841061855
 No publication or modification of the live Workshop page is performed by the GitHub build.
+
+Dev22 compatibility candidate: separate builds for RimWorld 1.6 and 1.7. The dev21 initialization log was clean for this mod; final dev22 in-game and save compatibility verification remains pending. Required mods have independent compatibility status.

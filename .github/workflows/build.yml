@@ -16,7 +16,9 @@ jobs:
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '8.0.x'
+          dotnet-version: |
+            8.0.x
+            10.0.x
       - name: Validate German and English localization
         run: python "Aragorn_ArmyOfTheDead_Entwicklungsprojekt_v0_1/scripts/validate_localization.py"
       - name: Validate Chronicle notification coverage and UI
@@ -43,14 +45,33 @@ jobs:
         run: python "Aragorn_ArmyOfTheDead_Entwicklungsprojekt_v0_1/scripts/test_archer_awakening.py"
       - name: Compile RimWorld 1.6 assembly
         run: dotnet build "Aragorn_ArmyOfTheDead_Entwicklungsprojekt_v0_1/Aragorn_ArmyOfTheDead/Source/Aragorn_ArmyOfTheDead.csproj" -c Release --nologo
+      - name: Compile RimWorld 1.7 assembly
+        run: dotnet build "Aragorn_ArmyOfTheDead_Entwicklungsprojekt_v0_1/Aragorn_ArmyOfTheDead/Source/Aragorn_ArmyOfTheDead_1.7.csproj" -c Release --nologo -p:BaseIntermediateOutputPath=obj/rw17/
+      - name: Verify version-specific assembly frameworks and remove build sidecars
+        shell: pwsh
+        run: |
+          $mod = "Aragorn_ArmyOfTheDead_Entwicklungsprojekt_v0_1/Aragorn_ArmyOfTheDead/"
+          foreach ($version in @("1.6","1.7")) {
+            $dir = Join-Path $mod "$version/Assemblies"
+            $dll = Join-Path $dir "Aragorn_ArmyOfTheDead.dll"
+            if (!(Test-Path $dll)) { throw "Missing $dll" }
+            $bytes = [System.IO.File]::ReadAllBytes((Resolve-Path $dll).Path)
+            $str = [System.Text.Encoding]::ASCII.GetString($bytes)
+            $framework = if ($version -eq "1.6") { ".NETFramework,Version=v4.7.2" } else { ".NETCoreApp,Version=v10.0" }
+            if (!$str.Contains($framework)) { throw "Wrong target framework for $version" }
+            Get-ChildItem $dir -File | Where-Object { $_.Name -in @("Aragorn_ArmyOfTheDead.pdb","Aragorn_ArmyOfTheDead.deps.json","Aragorn_ArmyOfTheDead.runtimeconfig.json") } | Remove-Item
+            $files = @(Get-ChildItem $dir -File)
+            if ($files.Count -ne 1 -or $files[0].Name -ne "Aragorn_ArmyOfTheDead.dll") { throw "Unexpected runtime files in $dir" }
+            Get-FileHash $dll -Algorithm SHA256
+          }
       - name: Package complete installable mod with original folder
         run: python "Aragorn_ArmyOfTheDead_Entwicklungsprojekt_v0_1/scripts/package_mod.py"
       - name: Upload correctly named installable ZIP
         if: success()
         uses: actions/upload-artifact@v4
         with:
-          name: Aragorn_Armee_der_Toten_v0.39.9-dev21_Komplettmod
-          path: Aragorn_ArmyOfTheDead_Entwicklungsprojekt_v0_1/dist/Aragorn_Armee_der_Toten_v0.39.9-dev21_Komplettmod.zip
+          name: Aragorn_Armee_der_Toten_v0.39.9-dev22_Komplettmod
+          path: Aragorn_ArmyOfTheDead_Entwicklungsprojekt_v0_1/dist/Aragorn_Armee_der_Toten_v0.39.9-dev22_Komplettmod.zip
           if-no-files-found: error
 
       - name: Render separate Workshop information graphics
@@ -60,6 +81,6 @@ jobs:
       - name: Upload separate English Workshop presentation
         uses: actions/upload-artifact@v4
         with:
-          name: Aragorn_v0.39.9-dev21_Workshop
+          name: Aragorn_v0.39.9-dev22_Workshop
           path: Aragorn_ArmyOfTheDead_Entwicklungsprojekt_v0_1/dist/Workshop/
           if-no-files-found: error

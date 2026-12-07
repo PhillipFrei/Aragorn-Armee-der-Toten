@@ -1,5 +1,9 @@
 # Development history
 
+## v0.39.9-dev22 – RimWorld 1.6 / 1.7
+
+Dual-target installable package, explicit version-specific load folders, net472 for 1.6 and net10.0 for 1.7 (RimRef 1.7.5028, Harmony 3.0.0-rc.7). Original gameplay, assets, IDs and dependencies preserved. The earlier dev21 log confirms initialization on 1.7; the new dev22 DLL still needs runtime acceptance. Workshop publication remains manual.
+
 ## v0.39.9-dev21
 
 Compact zoom-aware forge progress map label. Smaller native text, adaptive width and padding, thin gold progress bar and abbreviated distant label. Full status on hover. No gameplay changes; in-game zoom and text readability verification pending.

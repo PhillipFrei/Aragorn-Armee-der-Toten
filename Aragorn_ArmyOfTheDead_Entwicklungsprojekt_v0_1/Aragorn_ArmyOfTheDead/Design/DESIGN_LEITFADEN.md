@@ -1,6 +1,6 @@
 # Aragorn – Armee der Toten | Design-Leitfaden
 
-**Geltung:** v0.39.9-dev21 (RimWorld 1.6), auf der dev14-Spielbasis mit den Designpaketen dev15–20. Verbindliche Gestaltungsreferenz; aktuelle Spielmechanik ergibt sich aus Code, Defs und Übersetzungen. Die Nachrichtenvorgaben des Nutzers vom 01.12.2026 ersetzen frühere Regeln zu eigenen Chronik-Fenstern.
+**Geltung:** v0.39.9-dev22 (RimWorld 1.6), auf der dev14-Spielbasis mit den Designpaketen dev15–20. Verbindliche Gestaltungsreferenz; aktuelle Spielmechanik ergibt sich aus Code, Defs und Übersetzungen. Die Nachrichtenvorgaben des Nutzers vom 01.12.2026 ersetzen frühere Regeln zu eigenen Chronik-Fenstern.
 
 ## 1. Leitidee
 
@@ -154,3 +154,7 @@ Aktuelle Übersicht `MOD_BESCHREIBUNG.md`, Installationshinweise `README_v0.39_D
 ## 15. Schmiedefortschritt auf der Karte (dev21)
 
 Kompakte Ausnahme von den allgemeinen Panelabständen: native Small-Schrift, einzeilig, 3–5 GUI-Einheiten Innenabstand, 2 Abstand zum 4–6 Einheiten hohen Goldbalken. Die projizierte Zellgröße steuert die Abmessungen; bei weitem Zoom kürzere Beschriftung mit Prozent und Wellenzähler statt langem Titel. Mindestbreite nur für lesbaren Text. Kein GUI-Scaling, keine Weltshader, keine Änderungen an Arbeit, Wellen, Belohnung oder Save-Keys. Vollständiger Status (laufend/pausiert/Übergabe) im nativen Tooltip und Questbuch. Bei verschiedenen Kamera- und UI-Skalierungen im Spiel prüfen.
+
+## 16. RimWorld 1.6 / 1.7 (dev22)
+
+Gemeinsame Inhalte im Mod-Root. LoadFolders.xml lädt pro Spielversion nur den passenden Assembly-Ordner zusätzlich. Dieselben C#-Quellen, 1.6 net472 mit bisherigen Referenzen und Harmony 2.3.3; 1.7 net10.0 mit RimRef 1.7.5028 und Harmony 3.0.0-rc.7. Kein Gameplay-Rebalance. Die frühere 1.7-Initialisierung mit dev21 belegt nicht die vollständige Laufzeitkompatibilität der neuen DLL. Ingame-Abnahme, alte Spielstände und Fremdmods weiter prüfen. Workshop-ID und Titelbild unverändert.

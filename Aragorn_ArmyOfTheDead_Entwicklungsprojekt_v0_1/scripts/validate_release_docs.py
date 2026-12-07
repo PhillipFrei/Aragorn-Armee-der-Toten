@@ -7,10 +7,14 @@ import hashlib
 root = Path(__file__).resolve().parents[1]
 mod = root / "Aragorn_ArmyOfTheDead"
 version = (mod / "Design/VERSION.txt").read_text(encoding="utf-8").strip()
-assert version == "v0.39.9-dev21"
+assert version == "v0.39.9-dev22"
 meta = ET.parse(mod / "About/About.xml").getroot()
 assert meta.findtext("name") == "ARAGORN – ARMY OF THE DEAD"
 assert meta.findtext("packageId") == "aragorn.armyofthedead"
+assert [x.text for x in meta.findall("supportedVersions/li")] == ["1.6", "1.7"]
+load = ET.parse(mod / "LoadFolders.xml").getroot()
+for v in ("1.6", "1.7"):
+    assert [x.text for x in load.findall("v" + v + "/li")] == ["/", v]
 desc = meta.findtext("description")
 assert "native quest log" in desc and "Chronicle of the Oaths" not in desc and len(desc) < 500
 assert (mod / "About/PublishedFileId.txt").read_bytes() == b"3841061855"

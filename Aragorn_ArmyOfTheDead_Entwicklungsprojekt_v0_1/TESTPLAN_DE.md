@@ -1,5 +1,5 @@
-# Aktueller Testplan – v0.39.9-dev21
+# Aktueller Testplan – v0.39.9-dev22
 
 Der vollständige verbindliche [Abnahmeplan für alle fünf Designpakete](Aragorn_ArmyOfTheDead/Design/ABNAHME_DE.md) wird mit der installierbaren Mod ausgeliefert. Der alte v0.1-Testplan ist historisch und bleibt in der Git-History erhalten.
 
-GitHub Actions: vorhandene statische Validatoren und Klassen-/Save-Migrations-Harness, Dokumentationsprüfung, Kompilierung und ZIP-Integrität. Laufzeittests in einer Spielstandkopie auf Mac M3 und RimWorld 1.6 separat durchführen. Keine automatisierte Prüfung als Ingame-Abnahme ausgeben.
+GitHub Actions: vorhandene statische Validatoren und Klassen-/Save-Migrations-Harness, Dokumentationsprüfung, Kompilierung und ZIP-Integrität. Laufzeittests in einer Spielstandkopie auf Mac M3 und RimWorld 1.6 / 1.7 separat durchführen. Keine automatisierte Prüfung als Ingame-Abnahme ausgeben.

@@ -1,0 +1,69 @@
+name: RimWorld 1.6 and 1.7 compatibility audit
+on:
+  push:
+    branches: ['compatibility/rimworld-1.7']
+  workflow_dispatch:
+    inputs:
+      rimref:
+        description: Exact 1.7 RimRef version (match the installed game before release)
+        default: '1.7.5028'
+        type: string
+      harmony:
+        description: Exact 1.7 Harmony library version (match the Workshop mod)
+        default: '3.0.0-rc.7'
+        type: string
+  workflow_call:
+    inputs:
+      project:
+        description: Existing mod C# project path
+        required: true
+        type: string
+      rimref:
+        required: true
+        type: string
+      harmony:
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  compile:
+    strategy:
+      fail-fast: false
+      matrix:
+        version: ['1.6','1.7']
+    runs-on: windows-latest
+    env:
+      PROJECT: ${{ inputs.project || 'Aragorn_ArmyOfTheDead_Entwicklungsprojekt_v0_1/Aragorn_ArmyOfTheDead/Source/Aragorn_ArmyOfTheDead.csproj' }}
+      RIMREF: ${{ inputs.rimref || '1.7.5028' }}
+      HARMONY: ${{ inputs.harmony || '3.0.0-rc.7' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+      - name: Run existing Aragorn validators and quest regression harness
+        if: matrix.version == '1.6' && inputs.project == ''
+        shell: pwsh
+        run: |
+          $root = "Aragorn_ArmyOfTheDead_Entwicklungsprojekt_v0_1/scripts"
+          Get-ChildItem "$root/validate_*.py" | Sort-Object Name | ForEach-Object {
+            python $_.FullName
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+          python "$root/test_archer_awakening.py"
+          exit $LASTEXITCODE
+      - name: Compile compatibility target (not a release)
+        shell: pwsh
+        run: |
+          python "Aragorn_ArmyOfTheDead_Entwicklungsprojekt_v0_1/scripts/compatibility_probe.py" --project "$env:PROJECT" --target "${{ matrix.version }}" --rimref "$env:RIMREF" --harmony "$env:HARMONY" --output "$env:RUNNER_TEMP/compatibility-report"
+          exit $LASTEXITCODE
+      - name: Archive compile evidence only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: compatibility-${{ matrix.version }}-evidence
+          path: ${{ runner.temp }}/compatibility-report/
+          if-no-files-found: warn
