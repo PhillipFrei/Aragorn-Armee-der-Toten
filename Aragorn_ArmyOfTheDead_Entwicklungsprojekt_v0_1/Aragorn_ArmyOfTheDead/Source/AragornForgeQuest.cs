@@ -13,7 +13,7 @@ namespace AragornArmy
 {
     // Single, persistent story mission after Aragorn's rescue.
     // Divine Order smith does the forging; Aragorn only needs to remain near the forge.
-    public sealed class AragornForgeGame : GameComponent
+    public sealed partial class AragornForgeGame : GameComponent
     {
         public const int ForgeTicksRequired = 15000; // 6 in-game hours of guard duty (7 waves).
         private Quest quest;
@@ -158,6 +158,7 @@ namespace AragornArmy
 
         public override void ExposeData()
         {
+            ExposeDefenders();
             Scribe_References.Look(ref quest, "arForgeQuest");
             Scribe_References.Look(ref site, "arForgeSite");
             Scribe_References.Look(ref smith, "arForgeSmith");
@@ -192,6 +193,9 @@ namespace AragornArmy
             aragorn = null;
             offeredLetter = false;
             built = false;
+            defenderSlots = new List<ForgeDefenderSlot>();
+            defendersInitialized = false;
+            defenderRetryTick = 0;
             provisionalAndurilRemoved = false;
             progress = 0;
             waves = 0;
@@ -314,6 +318,7 @@ namespace AragornArmy
                 return;
             }
             if (site == null || !site.HasMap || !built) return;
+            EnsureForgeDefenders(site.Map);
             if (smith == null || smith.Dead || smith.Destroyed || forge == null || forge.Destroyed)
             {
                 FailForge(AragornText.T("AR_Smith_Died"));
@@ -488,6 +493,7 @@ namespace AragornArmy
                     smith.jobs.StartJob(JobMaker.MakeJob(smithJob, forge, SmithStandCell),
                         JobCondition.InterruptForced);
                 built = true;
+                EnsureForgeDefenders(map);
                 AragornNotificationUI.Progress("forge.ready", AragornText.T("AR_Forge_Ready"), forge, quest);
                 Log.Message("[Aragorn] Golden forge site generated, Divine Order smith at " + smithCell);
             }
@@ -652,6 +658,9 @@ namespace AragornArmy
             forge = null;
             aragorn = null;
             built = false;
+            defenderSlots = new List<ForgeDefenderSlot>();
+            defendersInitialized = false;
+            defenderRetryTick = 0;
             offeredLetter = false;
             provisionalAndurilRemoved = false;
             progress = 0;
