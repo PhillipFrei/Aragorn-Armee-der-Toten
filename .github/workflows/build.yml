@@ -19,6 +19,8 @@ jobs:
           dotnet-version: |
             8.0.x
             10.0.x
+      - name: Install PNG verification and rendering dependency
+        run: python -m pip install Pillow==11.3.0
       - name: Validate German and English localization
         run: python "Aragorn_ArmyOfTheDead_Entwicklungsprojekt_v0_1/scripts/validate_localization.py"
       - name: Validate Chronicle notification coverage and UI
@@ -78,7 +80,6 @@ jobs:
 
       - name: Render separate Workshop information graphics
         run: |
-          python -m pip install Pillow==11.3.0
           python "Aragorn_ArmyOfTheDead_Entwicklungsprojekt_v0_1/scripts/render_workshop.py"
       - name: Upload separate English Workshop presentation
         uses: actions/upload-artifact@v4

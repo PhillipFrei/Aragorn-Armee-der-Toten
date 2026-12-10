@@ -5,6 +5,7 @@ import sys
 import hashlib
 import zipfile
 import xml.etree.ElementTree as ET
+from PIL import Image
 
 root = Path(__file__).resolve().parents[1]
 mod = root / "Aragorn_ArmyOfTheDead"
@@ -42,6 +43,12 @@ required += ["Textures/Aragorn/Buildings/BridgeWorksite.png", "About/ModIcon.png
 for rel in required:
     if not (mod / rel).is_file():
         sys.exit("ERROR: missing " + rel)
+# Parse every XML and decode every PNG, not just file signatures.
+for xml in mod.rglob("*.xml"):
+    if not any(part in {"obj", "bin"} for part in xml.parts): ET.parse(xml)
+for png in mod.rglob("*.png"):
+    with Image.open(png) as picture: picture.verify()
+    with Image.open(png) as picture: picture.load()
 out.parent.mkdir(parents=True, exist_ok=True)
 with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED, compresslevel=8) as z:
     for file in sorted(mod.rglob("*")):

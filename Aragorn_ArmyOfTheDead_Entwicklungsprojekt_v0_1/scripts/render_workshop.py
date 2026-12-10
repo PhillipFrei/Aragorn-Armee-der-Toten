@@ -157,7 +157,10 @@ for i,(title,picture,rows) in enumerate(groups):
         text(d,(x+847,yy-2),value,32,MINT,"bold",250,"rt")
         text(d,(x+23,yy+30),help,19,MUTED,max_width=820)
         yy+=58 if len(rows)>3 else 97
-text(d,(72,1005),"At 100%: Archer / Bombardier 450% · Sword 512% · Axe 555% · Captain 575% · King 600%",23,MINT,max_width=1770)
+text(d,(95,382),"BASE SPIRIT ARMOR AT 100%",24,GOLD,"bold",820)
+text(d,(95,426),"Archers / Bombardiers: 450%     Swordsmen: 512%",23,MINT,max_width=820)
+text(d,(95,466),"Axemen: 555%     Captains: 575%     King: 600%",23,MINT,max_width=820)
+text(d,(95,510),"Own bonus before wear and external modifiers",21,MUTED,max_width=820)
 save(im,"02_Customizable_Gameplay.png")
 
 im,d=board("THE ARMY OF THE DEAD","13 unlockable spirits  ·  Six combat classes")
