@@ -10,7 +10,7 @@
 
 Beispiel bei x2: Bewegung +100 %, Abklingzeiten und Zielzeit −50 %. Die tatsächlichen Einzelwerte stehen im Gesundheitstooltip. „Laufen: 100 %“ ist eine Gesundheitskapazität, kein Geschwindigkeitstempo.</AR_KinglyCommand.description>
   <AR_QuestArmor.label>Geisterrüstung</AR_QuestArmor.label>
-  <AR_QuestArmor.description>Natürliche Zusatzrüstung nur für markierte Profaned-Questgegner: +1000 Prozentpunkte gegen scharf, stumpf und Hitze. Kein Schild oder Unverwundbarkeit. Verschleiß bleibt erhalten.</AR_QuestArmor.description>
+  <AR_QuestArmor.description>Natürliche Zusatzrüstung nur für markierte Profaned-Questgegner. Bei 100 %: +1000 Prozentpunkte gegen scharf, stumpf und Hitze; einstellbar von 50 bis 200 %. Die Werte unten zeigen den eigenen Zusatz vor Verschleiß und fremden Modifikatoren. Kein Schild oder Unverwundbarkeit.</AR_QuestArmor.description>
   <AR_QuestArmor.stages.0.label>inaktiv</AR_QuestArmor.stages.0.label>
   <AR_GhostClassArmor.label>Geister-Klassenrüstung</AR_GhostClassArmor.label>
   <AR_GhostClassArmor.description>Eigener klassenabhängiger Zusatz gegen scharf, stumpf und Hitze, vor Verschleiß und fremden Modifikatoren. Die Werte unten zeigen diesen Zusatz; Kleidung und andere Mods bleiben getrennt.</AR_GhostClassArmor.description>

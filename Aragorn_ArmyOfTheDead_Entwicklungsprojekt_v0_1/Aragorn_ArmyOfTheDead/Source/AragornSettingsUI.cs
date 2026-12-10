@@ -188,7 +188,15 @@ namespace AragornArmy
             }
             Text.Font = GameFont.Small;
             y += h + RowGap;
-            string enabled = ColorText(AragornText.F("AR_Settings_ArmorOn", AragornSettings.FixedQuestArmorPercent.ToString("0")),
+            float oldValue = config.questArmorMultiplier;
+            float value = Slider("AR_Settings_QuestArmorMultiplier", "AR_Settings_QuestArmorMultiplierHelp",
+                GhostArmorRules.NormalizeMultiplier(oldValue), .5f, 2f, .05f, v => (v * 100f).ToString("0") + " %");
+            if (paint)
+            {
+                config.questArmorMultiplier = value;
+                if (oldValue != value) GhostDefinitions.RefreshQuestArmorOnLoadedMaps();
+            }
+            string enabled = ColorText(AragornText.F("AR_Settings_ArmorOn", (AragornSettings.FixedQuestArmorPercent * value).ToString("0.#")),
                 AragornUITheme.SpiritHex);
             string disabled = ColorText(T("AR_Settings_ArmorOff"), AragornUITheme.MutedHex);
             float stateHeight = Mathf.Max(AragornUITheme.LabelHeight(enabled, ContentWidth, 24f),
@@ -204,7 +212,7 @@ namespace AragornArmy
             float oldValue = config.ghostArmorMultiplier;
             NotificationCheckbox("AR_Settings_GhostArmor", "AR_Settings_GhostArmorHelp", ref config.ghostArmorEnabled);
             float value = Slider("AR_Settings_GhostArmorMultiplier", "AR_Settings_GhostArmorMultiplierHelp",
-                GhostArmorRules.NormalizeMultiplier(oldValue), .5f, 1.5f, .05f, v => (v * 100f).ToString("0") + " %");
+                GhostArmorRules.NormalizeMultiplier(oldValue), .5f, 2f, .05f, v => (v * 100f).ToString("0") + " %");
             if (paint)
             {
                 config.ghostArmorMultiplier = value;

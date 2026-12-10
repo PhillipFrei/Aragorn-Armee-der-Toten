@@ -40,7 +40,7 @@
   <HediffDef>
     <defName>AR_QuestArmor</defName>
     <label>spectral armor</label>
-    <description>Natural armor granted to marked Profaned mission combatants. Adds 1000 percentage points of sharp, blunt and heat armor; not a shield or damage immunity. Armor Integrity can wear it down.</description>
+    <description>Natural armor granted to marked Profaned mission combatants. At 100% adds 1000 percentage points of sharp, blunt and heat armor; adjustable from 50 to 200%. The stats show the own bonus before wear and external modifiers; not a shield or damage immunity.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <isBad>false</isBad>
     <initialSeverity>1</initialSeverity>

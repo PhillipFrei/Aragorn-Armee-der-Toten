@@ -10,7 +10,7 @@
 
 At x2: movement +100%, cooldowns and aiming time −50%. Actual numbers appear in each spirit's health tooltip. A health capacity of “Moving: 100%” is not its movement speed.</AR_KinglyCommand.description>
   <AR_QuestArmor.label>Spectral armor</AR_QuestArmor.label>
-  <AR_QuestArmor.description>Natural armor only for marked Profaned quest combatants: +1000 percentage points of sharp, blunt and heat armor. No shield or immunity. Wear remains intact.</AR_QuestArmor.description>
+  <AR_QuestArmor.description>Natural armor only for marked Profaned quest enemies. At 100%: +1000 percentage points of sharp, blunt and heat armor; adjustable from 50 to 200%. The values below show the own bonus before wear and external modifiers. No shield or immunity.</AR_QuestArmor.description>
   <AR_QuestArmor.stages.0.label>inactive</AR_QuestArmor.stages.0.label>
   <AR_GhostClassArmor.label>Spectral class armor</AR_GhostClassArmor.label>
   <AR_GhostClassArmor.description>Own class-based sharp, blunt and heat armor before wear and external modifiers. The values below show this bonus; clothing and other mods remain separate.</AR_GhostClassArmor.description>

@@ -641,6 +641,8 @@ Avoid further damage to the golden buildings.</AR_Notify_SanctionBody>
   <AR_Settings_GhostArmor>Spirit armor</AR_Settings_GhostArmor>
   <AR_Settings_GhostArmorHelp>Own natural bonus against sharp, blunt and heat for allied and hostile spirits. External armor and wear remain separate.</AR_Settings_GhostArmorHelp>
   <AR_Settings_GhostArmorMultiplier>Class armor</AR_Settings_GhostArmorMultiplier>
-  <AR_Settings_GhostArmorMultiplierHelp>50–150%, in 5 percentage point steps; default 100%. The overview shows the own bonus before wear and external modifiers.</AR_Settings_GhostArmorMultiplierHelp>
+  <AR_Settings_GhostArmorMultiplierHelp>50–200%, in 5 percentage point steps; default 100%. The overview shows the own bonus before wear and external modifiers.</AR_Settings_GhostArmorMultiplierHelp>
   <AR_Settings_GhostArmorDisabled>disabled · 0 bonus</AR_Settings_GhostArmorDisabled>
+  <AR_Settings_QuestArmorMultiplier>Profaned armor scale</AR_Settings_QuestArmorMultiplier>
+  <AR_Settings_QuestArmorMultiplierHelp>50–200%, in 5 percentage point steps; default 100% = +1000 percentage points of armor. Only marked quest enemies; clothing and wear remain separate.</AR_Settings_QuestArmorMultiplierHelp>
 </LanguageData>

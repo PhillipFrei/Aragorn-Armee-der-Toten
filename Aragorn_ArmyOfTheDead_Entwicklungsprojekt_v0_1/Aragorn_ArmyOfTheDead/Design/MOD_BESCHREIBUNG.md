@@ -1,5 +1,5 @@
 # Aragorn – Army of the Dead | Aktueller Modstand
-**v0.39.9-dev23 · RimWorld 1.6 / 1.7 · Deutsch / Englisch**
+**v0.39.9-dev24 · RimWorld 1.6 / 1.7 · Deutsch / Englisch**
 
 Diese neutrale Übersicht beschreibt den implementierten Stand, nicht eine Garantie der Spielbarkeit. Die aktuellen Quellen und Definitionen haben bei Abweichungen Vorrang. Spieltests auf Mac M3 stehen aus.
 
@@ -24,7 +24,7 @@ Sarkophage werden aus höchstens drei Feldern Entfernung per Kolonistenaktion ge
 Andúrils Rundumschlag: Radius 3, 60 Grund-Schnittschaden, 150 % AP, 25 Sekunden Abklingzeit bei Normaltempo. Königliche Blitze: fünf, Zielreichweite 15, Radius 6, konfigurierter Grund-Brandschaden 5–100 (Standard 20), 62,5 s Abklingzeit. EMP: feindliche Mechanoiden, Reichweite 30, Radius 6, Grund-Brandschaden 0–300 (Standard 100), angeforderte 10 s Betäubung, 60 s Abklingzeit. Königlicher Befehl: Faktor 1,5–3 (Standard 2) für die anderen beschworenen Geister, solange der König kampffähig ist. Schadensresistenzen und tatsächliche Betäubungsdauer können abweichen.
 
 ## Einstellungen und Bedienung
-Vier Bereiche: Kampagne (Questgefahr 0,5–5, Standard 2, Schritt 0,25), Geisterarmee (Dauer, Geisterrüstung an/aus, Klassenfaktor, Profaned-Quest-Rüstung an/aus, Königsbuff), Fähigkeiten (EMP- und Blitzschaden), Benachrichtigungen (Angebote und freiwilliger Fortschritt standardmäßig an). Geister: Gesundheitsskalierung 1,0; eigener Rüstungszusatz Bogen/Bombardier 450, Schwert 512, Axt 555, Hauptleute 575, König 600 Prozentpunkte bei Faktor 100 %. Faktor 50–150 %, Schritt 5; Standard an. Separat +1000 Prozentpunkte für markierte Profaned; aus = kein eigener Zusatzbonus. Keine allgemeine Begrenzung normaler Raids. Entwicklerwerkzeuge nur im Entwicklermodus.
+Vier Bereiche: Kampagne (Questgefahr 0,5–5, Standard 2, Schritt 0,25), Geisterarmee (Dauer, Geisterrüstung an/aus, Klassenfaktor, Profaned-Quest-Rüstung an/aus und eigener Faktor, Königsbuff), Fähigkeiten (EMP- und Blitzschaden), Benachrichtigungen (Angebote und freiwilliger Fortschritt standardmäßig an). Geister: Gesundheitsskalierung 1,0; eigener Rüstungszusatz Bogen/Bombardier 450, Schwert 512, Axt 555, Hauptleute 575, König 600 Prozentpunkte bei Faktor 100 %. Faktor 50–200 %, Schritt 5; Standard an. Separat +500 bis +2000 Prozentpunkte für markierte Profaned (100 % = +1000); aus = kein eigener Zusatzbonus. Keine allgemeine Begrenzung normaler Raids. Entwicklerwerkzeuge nur im Entwicklermodus.
 
 Native Briefe, Kurznachrichten, Entscheidungsdialoge, Zielaktionen und Questbuch; kein eigenes Nachrichtenfenster. Das Questbuch zeigt aktuelle Zielzustände; optionale Meldungen verändern keine Spielmechanik. Der Schmiedebalken verwendet native GUI-Widgets und tatsächlichen Arbeitsfortschritt.
 

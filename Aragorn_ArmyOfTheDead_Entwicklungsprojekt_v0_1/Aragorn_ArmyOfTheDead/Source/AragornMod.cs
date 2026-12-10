@@ -15,7 +15,7 @@ namespace AragornArmy
             var harmony = new Harmony("aragorn.armyofthedead.patch");
             harmony.PatchAll(typeof(AragornMod).Assembly);
             GhostDefinitions.InstallQuestAuraPatch(harmony);
-            Log.Message("[Aragorn] v0.39.9-dev23 loaded (RimWorld 1.6 / 1.7 dual build).");
+            Log.Message("[Aragorn] v0.39.9-dev24 loaded (RimWorld 1.6 / 1.7 dual build).");
         }
 
         public override string SettingsCategory() => AragornText.T("AR_Mod_Name");
@@ -33,6 +33,7 @@ namespace AragornArmy
         public float questDangerMultiplier = 2f;
         public int summonHours = 6;
         public bool questArmorEnabled = true;
+        public float questArmorMultiplier = 1f;
         public bool ghostArmorEnabled = true;
         public float ghostArmorMultiplier = 1f;
         public int profanedCount = 20; // legacy save setting; all trials now use a fixed baseline
@@ -47,6 +48,8 @@ namespace AragornArmy
             Scribe_Values.Look(ref questDangerMultiplier, "questDangerMultiplier", 2f);
             Scribe_Values.Look(ref summonHours, "summonHours", 6);
             Scribe_Values.Look(ref questArmorEnabled, "questArmorEnabled", true);
+            Scribe_Values.Look(ref questArmorMultiplier, "questArmorMultiplier", 1f);
+            questArmorMultiplier = GhostArmorRules.NormalizeMultiplier(questArmorMultiplier);
             // Old configs used one switch for both groups. Only missing keys inherit it.
             Scribe_Values.Look(ref ghostArmorEnabled, "ghostArmorEnabled", questArmorEnabled, forceSave: true);
             Scribe_Values.Look(ref ghostArmorMultiplier, "ghostArmorMultiplier", 1f);
@@ -60,7 +63,7 @@ namespace AragornArmy
             base.ExposeData();
         }
 
-        // Fixed armor bonus; the only option is whether it is enabled.
+        // Baseline at 100%; the independent multiplier scales only this own bonus.
         public const float FixedQuestArmorPercent = 1000f;
     }
 }

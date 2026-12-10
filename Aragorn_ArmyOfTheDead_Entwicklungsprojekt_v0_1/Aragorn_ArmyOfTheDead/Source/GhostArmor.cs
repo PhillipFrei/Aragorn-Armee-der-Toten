@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using HarmonyLib;
 using RimWorld;
 using Verse;
@@ -12,7 +13,7 @@ namespace AragornArmy
         public static float NormalizeMultiplier(float value)
         {
             if (float.IsNaN(value) || float.IsInfinity(value)) return 1f;
-            return (float)(Math.Round(Math.Max(.5f, Math.Min(1.5f, value)) * 20f,
+            return (float)(Math.Round(Math.Max(.5f, Math.Min(2f, value)) * 20f,
                 MidpointRounding.AwayFromZero) / 20f);
         }
 
@@ -83,6 +84,43 @@ namespace AragornArmy
         }
     }
 
+    // Retain AR_QuestArmor and the serialized HediffWithComps class in old saves.
+    // Per-effect stages are evaluated before Armor Integrity applies wear.
+    internal static class QuestArmorStages
+    {
+        private sealed class Cache
+        {
+            public Cache() { }
+            public float bonus = -1f;
+            public HediffStage stage;
+        }
+        private static readonly ConditionalWeakTable<Hediff, Cache> Stages = new ConditionalWeakTable<Hediff, Cache>();
+        internal static float Bonus => AragornMod.Config?.questArmorEnabled == false ? 0f :
+            AragornSettings.FixedQuestArmorPercent / 100f *
+            GhostArmorRules.NormalizeMultiplier(AragornMod.Config?.questArmorMultiplier ?? 1f);
+        internal static HediffStage For(Hediff effect)
+        {
+            Cache cache = Stages.GetOrCreateValue(effect);
+            float bonus = Bonus;
+            if (cache.stage == null || cache.bonus != bonus)
+            {
+                cache.bonus = bonus;
+                cache.stage = new HediffStage { statOffsets = new List<StatModifier> {
+                    new StatModifier { stat = StatDefOf.ArmorRating_Sharp, value = bonus },
+                    new StatModifier { stat = StatDefOf.ArmorRating_Blunt, value = bonus },
+                    new StatModifier { stat = StatDefOf.ArmorRating_Heat, value = bonus }
+                } };
+            }
+            return cache.stage;
+        }
+        internal static void RefreshExisting(Pawn pawn)
+        {
+            if (GhostDefinitions.IsGhost(pawn)) GhostArmor.Ensure(pawn);
+            else if (pawn?.health?.hediffSet?.hediffs.Any(h => h.def.defName == "AR_QuestArmor") == true)
+                GhostDefinitions.EnsureQuestArmor(pawn);
+        }
+    }
+
     // Old saves serialize the old Hediff class. Neutralize it even before the
     // pawn's migration runs (including contained and world pawns).
     [HarmonyPatch(typeof(Hediff), "get_CurStage")]
@@ -90,8 +128,9 @@ namespace AragornArmy
     {
         private static void Postfix(Hediff __instance, ref HediffStage __result)
         {
-            if (__instance.def?.defName == "AR_QuestArmor" && GhostDefinitions.IsGhost(__instance.pawn))
-                __result = GhostArmor.InactiveLegacyStage;
+            if (__instance.def?.defName != "AR_QuestArmor") return;
+            __result = GhostDefinitions.IsGhost(__instance.pawn)
+                ? GhostArmor.InactiveLegacyStage : QuestArmorStages.For(__instance);
         }
     }
 
@@ -100,13 +139,13 @@ namespace AragornArmy
     {
         private static void Postfix(Pawn __instance)
         {
-            if (Scribe.mode == LoadSaveMode.PostLoadInit) GhostArmor.Ensure(__instance);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit) QuestArmorStages.RefreshExisting(__instance);
         }
     }
 
     [HarmonyPatch(typeof(Pawn), nameof(Pawn.SpawnSetup))]
     internal static class SpawnGhostClassArmor
     {
-        private static void Postfix(Pawn __instance) { GhostArmor.Ensure(__instance); }
+        private static void Postfix(Pawn __instance) { QuestArmorStages.RefreshExisting(__instance); }
     }
 }

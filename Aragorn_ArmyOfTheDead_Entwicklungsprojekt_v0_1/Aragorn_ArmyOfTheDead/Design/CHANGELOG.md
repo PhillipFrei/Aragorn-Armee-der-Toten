@@ -1,3 +1,10 @@
+# v0.39.9-dev24
+
+- Unabhängige Rüstungsfaktoren für Geister und markierte Profaned-Questgegner: 50–200 %, Schritt 5, Standard 100 %.
+- 100 % bewahrt die bisherigen Klassenwerte bzw. den Profaned-Zusatz +1000 Prozentpunkte. Schalter bleiben unabhängig; Einstellungen und vorhandene Pawn-Markierungen werden erhalten.
+- Der Profaned-Bonus wird als individueller Health-Stat-Wert vor externem Verschleiß berechnet, auch für alte gespeicherte HediffWithComps. Doppelte eigene Marker werden bereinigt, Verletzungen und fremder Verschleiß bleiben erhalten.
+- Erweiterte Verhaltenstests für alle 31 Reglerpositionen, 13 + 6 Geister-IDs, getrennte Schalter/Faktoren, alte Einstellungen und unmarkierte Pawns. Gesamtabnahme weiterhin ohne behaupteten Ingame-Test.
+
 # v0.39.9-dev23
 
 - Alle 13 Geister mit Gesundheitsskalierung 1,0; Klassenrüstung 50–150 % mit separatem Schalter. Alte +1000-Geisterrüstung wird neutralisiert; Profaned bleiben unverändert.

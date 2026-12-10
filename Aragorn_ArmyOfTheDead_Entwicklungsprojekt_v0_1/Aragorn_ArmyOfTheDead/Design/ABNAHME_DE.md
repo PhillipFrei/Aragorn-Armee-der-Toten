@@ -1,5 +1,5 @@
 # Abschlussprüfung der fünf Designpakete
-**Prüfziel v0.39.9-dev23 · RimWorld 1.6 / 1.7 · Mac M3**
+**Prüfziel v0.39.9-dev24 · RimWorld 1.6 / 1.7 · Mac M3**
 
 ## Technischer Nachweis und Grenze
 Die bisherige dev19-Komplettmod wurde aus dem gelieferten ZIP geprüft: 118 Dateien, CRC ohne Fehler, 24 XML, 55 PNG, 27 C#-Dateien, 450 Keyed-Einträge je Sprache, eine kompilierte Mod-DLL. GitHub-Basis: f2656279844898da5e02f8e8beee81c217431f1d, Build 46712868359. Die neue dev20-Version erhält erneut sämtliche vorhandenen Validatoren, den Klassen-/Migrations-Harness, eine Dokumentationsprüfung, Kompilierung und Paketprüfung. Den tatsächlichen Laufstatus im zugehörigen GitHub Actions Run nachsehen. Keine dieser Prüfungen ist ein RimWorld-Spieltest.
@@ -47,7 +47,7 @@ Native RimWorld-Container bestimmen Briefabstände, Buttons, Scrollen und Questn
 - [ ] Fremdmod-Warnungen und doppelte Objekt-IDs aus dem dev21-Log separat prüfen; keine pauschale Kompatibilitätszusage für Abhängigkeiten.
 
 ## Dev23 – zusätzliche Laufzeitabnahme (offen)
-- [ ] 13 + Legacy-Geister: 50/100/150 %, aus, alte deaktivierte Einstellungen, Tooltip, sofortige Änderung.
+- [ ] 13 + Legacy-Geister: 50/100/150/200 %, aus, alte deaktivierte Einstellungen, Tooltip, sofortige Änderung.
 - [ ] Alte gespeicherte/enthaltene/Welt-Geister ohne +1000-Doppelbonus; keine Heilung. Verletzte Save-Kopie mit geringerer Gesundheit prüfen.
 - [ ] Armor Integrity an/aus, echter Treffer und sichtbarer Verschleiß, Save/Load ohne Reset.
 - [ ] Neue/alte aktive Schmiede: 6 Ritter + 4 Scharfschützen, Partial-Spawn/Retry/SaveLoad, keine Wiederbesetzung nach Tod; 7 Wellen/6 aktive Stunden unverändert.
@@ -55,6 +55,11 @@ Native RimWorld-Container bestimmen Briefabstände, Buttons, Scrollen und Questn
 
 Referenzprüfung: aktuelles main dev22 9a31bbb493637e487385485e4f58523532b80227. Armor-Integrity-Quellcode 3977833f8cb1ec4f696245c09035cd1fafcd0ee8: native Hediff-statOffsets vor StatPart_ArmorCondition; keine Verschleißänderung durch Aragorn. Das ist eine Codeprüfung, kein Laufzeitbeleg. Lokales Spiel 1.7.5028 rev893. Divine Order lokal mit 1.6-Defs; keine eigenständige 1.7-Def-Fassung bestätigt. Flowy/Long sind in Core-Defs vorhanden; die deutlich längere sichtbare Darstellung ist noch nicht bestätigt. Alte Crusader-Rüstung wird wegen fehlender Herkunftsmarkierung erhalten.
 
-Technischer Zwischenstand: GitHub-Run 48544555894 (Commit b4f947893d0511af9d3a5c0efb0cab9c7e966d5b) bestand die bisherigen 12 Prüfungen, 650 zusätzliche Produktionslogik-Assertions mit Engine-Doubles und beide Kompilierungen. Save/Load-Tests im Harness prüfen die eigenen gespeicherten Zustände, keine vollständige RimWorld-Serialisierung. Weitere Prüfungen und abschließender Build folgen im Branch codex/dev23. Die endgültige ZIP stammt ausschließlich aus einem erfolgreichen GitHub-Run.
+Technischer Zwischenstand: GitHub-Run 48544555894 (Commit b4f947893d0511af9d3a5c0efb0cab9c7e966d5b) bestand die bisherigen 12 Prüfungen, 650 zusätzliche Produktionslogik-Assertions mit Engine-Doubles und beide Kompilierungen. Save/Load-Tests im Harness prüfen die eigenen gespeicherten Zustände, keine vollständige RimWorld-Serialisierung. Dieser dev23-Zwischenstand ist historisch; die aktuelle Gesamtprüfung und die erweiterten Regler stehen im Branch codex/dev24. Die endgültige ZIP stammt ausschließlich aus einem erfolgreichen GitHub-Run.
 
 Originaltexturen 1.7 liegen lokal in RimWorld.app/Contents/MacOS/Assets.zip als DDS-split-Daten vor. Direkte DDS-Dekodierung liefert kein verlässlich interpretierbares Bild; daraus wird keine visuelle Bestätigung für die Haarlänge abgeleitet. Flowy bleibt eine belegte Core-HairLong-Auswahl mit offener Ingame-Sichtprüfung.
+
+## Dev24 – zusätzliche Prüfpunkte
+- [ ] Beide Rüstungsfaktoren 50–200 %, alle 5-%-Schritte, unabhängige Schalter und Faktoren.
+- [ ] Markierte Profaned: 100 % = +1000 Prozentpunkte, 50 % = +500, 200 % = +2000; normale unmarkierte Profaned bleiben unverändert.
+- [ ] Reglerwechsel im bestehenden Save mit Armor Integrity: keine Heilung, kein Verschleißreset, sofortige Health-/Stat-Anzeige.

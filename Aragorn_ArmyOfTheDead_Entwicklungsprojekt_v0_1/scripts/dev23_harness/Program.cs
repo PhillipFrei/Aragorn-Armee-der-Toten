@@ -100,13 +100,14 @@ class Program {
  static void Near(float a,float b,string text)=>Check(Math.Abs(a-b)<.0001f,text+" "+a+" != "+b);
  static Pawn Pawn(string kind)=>new(){kindDef=new(){defName=kind}};
  static Hediff Add(Pawn p,string name,float severity){var d=DefDatabase<HediffDef>.GetNamedSilentFail(name);var h=HediffMaker.MakeHediff(d,p);h.Severity=severity;p.health.AddHediff(h);return h;}
+ static HediffStage PatchedStage(Hediff effect){object[] args={effect,effect.CurStage};typeof(DisableLegacyGhostArmor).GetMethod("Postfix",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Static).Invoke(null,args);return (HediffStage)args[1];}
  static void Main(){
   foreach(string n in new[]{"AR_QuestArmor","AR_GhostClassArmor","AI_IntrinsicArmorWear","Injury"})DefDatabase<HediffDef>.AllDefsListForReading.Add(new(){defName=n});
   string[] roles={"Sword","Archer","Grenadier","Axe","Captain","King"};int[] counts={3,3,2,2,2,1};float[] expected={512,450,450,555,575,600};
   for(int r=0;r<roles.Length;r++)for(int i=0;i<=counts[r];i++){
    string kind=i==0?"AR_Ghost"+roles[r]:"AR_GhostSpirit"+roles[r]+(r==5?"":i.ToString("00"));var p=Pawn(kind);
    Add(p,"AR_QuestArmor",1);Add(p,"AR_QuestArmor",1);var wear=Add(p,"AI_IntrinsicArmorWear",.4f);var injury=Add(p,"Injury",.8f);
-   foreach(float f in new[]{.5f,1f,1.5f}){
+   foreach(float f in Enumerable.Range(10,31).Select(n=>n/20f)){
     AragornMod.Config.ghostArmorEnabled=true;AragornMod.Config.ghostArmorMultiplier=f;
     for(int repeat=0;repeat<3;repeat++)GhostDefinitions.EnsureQuestArmor(p);
     Check(p.health.hediffSet.hediffs.Count(h=>h.def.defName=="AR_GhostClassArmor")==1,"single class armor");
@@ -121,7 +122,7 @@ class Program {
   object[] args={oldArmor,oldArmor.CurStage};typeof(DisableLegacyGhostArmor).GetMethod("Postfix",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Static).Invoke(null,args);Check(((HediffStage)args[1]).statOffsets.Count==0,"legacy stage neutral before migration");
   Scribe.mode=LoadSaveMode.PostLoadInit;typeof(LoadGhostClassArmor).GetMethod("Postfix",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Static).Invoke(null,new object[]{savedGhost});Scribe.mode=LoadSaveMode.Inactive;Check(savedGhost.health.hediffSet.hediffs.Single().def.defName=="AR_GhostClassArmor","unspawned load migration");
   foreach(float bad in new[]{float.NaN,float.PositiveInfinity,float.NegativeInfinity})Near(GhostArmorRules.NormalizeMultiplier(bad),1,"invalid setting");
-  Near(GhostArmorRules.NormalizeMultiplier(-8),.5f,"min clamp");Near(GhostArmorRules.NormalizeMultiplier(8),1.5f,"max clamp");Near(GhostArmorRules.NormalizeMultiplier(1.13f),1.15f,"step");
+  Near(GhostArmorRules.NormalizeMultiplier(-8),.5f,"min clamp");Near(GhostArmorRules.NormalizeMultiplier(8),2f,"max clamp");Near(GhostArmorRules.NormalizeMultiplier(1.13f),1.15f,"step");
   var enemy=Pawn("BotchJob_Profaned");var ew=Add(enemy,"AI_IntrinsicArmorWear",.7f);AragornMod.Config.questArmorEnabled=true;GhostDefinitions.EnsureQuestArmor(enemy);Near(enemy.health.hediffSet.hediffs.Last().CurStage.statOffsets[0].value,10,"Profaned unchanged");AragornMod.Config.questArmorEnabled=false;GhostDefinitions.EnsureQuestArmor(enemy);Near(enemy.health.hediffSet.hediffs.Last().CurStage.statOffsets[0].value,0,"Profaned off");Near(ew.Severity,.7f,"Profaned wear");
   Scribe.data=new(){{"questArmorEnabled",false}};Scribe.mode=LoadSaveMode.LoadingVars;var settings=new AragornSettings();settings.ExposeData();Check(!settings.ghostArmorEnabled,"old disabled inherited");settings.ghostArmorEnabled=true;Scribe.mode=LoadSaveMode.Saving;settings.ExposeData();Scribe.mode=LoadSaveMode.LoadingVars;var settings2=new AragornSettings();settings2.ExposeData();Check(settings2.ghostArmorEnabled&&!settings2.questArmorEnabled,"separate bool roundtrip");Scribe.mode=LoadSaveMode.Inactive;
   foreach(string n in new[]{"BotchJob_DivineOrderKnight","BotchJob_DivineOrderSharpshooter"})DefDatabase<PawnKindDef>.AllDefsListForReading.Add(new(){defName=n});
@@ -133,6 +134,19 @@ class Program {
   var hero=Pawn("AR_Aragorn");AragornAppearance.Ensure(hero,true);Check(hero.apparel.WornApparel.Count==2&&hero.apparel.WornApparel.All(a=>a.Stuff==ThingDefOf.Cloth),"two fabric clothes");hero.story.hairDef=DefDatabase<HairDef>.GetNamedSilentFail("Custom");hero.apparel.WornApparel.Clear();AragornAppearance.Ensure(hero,false);Check(hero.apparel.WornApparel.Count==0&&hero.story.hairDef.defName=="Custom","no equipment or hair lock");
   var legacy=Pawn("AR_Aragorn");var armor=new Apparel{def=new(){defName="BotchJob_CrusaderArmor",layer="outer"}};legacy.apparel.WornApparel.Add(armor);AragornAppearance.Ensure(legacy,false);AragornAppearance.Ensure(legacy,false);Check(legacy.apparel.WornApparel.Count==3&&legacy.apparel.WornApparel.Contains(armor),"legacy gear retained idempotently");
   Scribe.data=new();Scribe.mode=LoadSaveMode.Saving;typeof(SaveAragornAppearance).GetMethod("Postfix",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Static).Invoke(null,new object[]{hero});var restoredHero=Pawn("AR_Aragorn");restoredHero.story.hairDef=DefDatabase<HairDef>.GetNamedSilentFail("Custom");Scribe.mode=LoadSaveMode.LoadingVars;typeof(SaveAragornAppearance).GetMethod("Postfix",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Static).Invoke(null,new object[]{restoredHero});Scribe.mode=LoadSaveMode.Inactive;AragornAppearance.Ensure(restoredHero,false);Check(restoredHero.apparel.WornApparel.Count==0&&restoredHero.story.hairDef.defName=="Custom","appearance state roundtrip");
-  Console.WriteLine("PASS dev23: "+checks+" production-logic checks; engine doubles, not an in-game test.");
+  var marked=Pawn("BotchJob_Profaned");var markedWear=Add(marked,"AI_IntrinsicArmorWear",.73f);var markedInjury=Add(marked,"Injury",.42f);var marker=Add(marked,"AR_QuestArmor",.01f);Add(marked,"AR_QuestArmor",1);
+  foreach(float factor in Enumerable.Range(10,31).Select(n=>n/20f)){
+   AragornMod.Config.questArmorEnabled=true;AragornMod.Config.questArmorMultiplier=factor;AragornMod.Config.ghostArmorEnabled=false;AragornMod.Config.ghostArmorMultiplier=.5f;
+   GhostDefinitions.EnsureQuestArmor(marked);GhostDefinitions.EnsureQuestArmor(marked);
+   Check(marked.health.hediffSet.hediffs.Count(h=>h.def.defName=="AR_QuestArmor")==1,"Profaned marker deduplicated");
+   foreach(var stat in PatchedStage(marker).statOffsets)Near(stat.value,10f*factor,"Profaned all 31 slider positions");
+   Near(markedWear.Severity,.73f,"Profaned factor preserves wear");Near(markedInjury.Severity,.42f,"Profaned factor preserves injury");
+   AragornMod.Config.questArmorEnabled=false;foreach(var stat in PatchedStage(marker).statOffsets)Near(stat.value,0f,"Profaned immediate off");
+   AragornMod.Config.ghostArmorEnabled=true;AragornMod.Config.ghostArmorMultiplier=2f;var independent=Pawn("AR_GhostSpiritKing");GhostDefinitions.EnsureQuestArmor(independent);Near(independent.health.hediffSet.hediffs.Single().CurStage.statOffsets[0].value,12f,"ghost independent of disabled Profaned");
+  }
+  var unrelated=Pawn("BotchJob_Profaned");QuestArmorStages.RefreshExisting(unrelated);Check(unrelated.health.hediffSet.hediffs.Count==0,"ordinary Profaned never marked");
+  var other=Add(unrelated,"Injury",.6f);object[] untouched={other,other.CurStage};var original=untouched[1];typeof(DisableLegacyGhostArmor).GetMethod("Postfix",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Static).Invoke(null,untouched);Check(object.ReferenceEquals(original,untouched[1]),"unrelated stage untouched");
+  Scribe.data=new(){{"questArmorEnabled",false},{"ghostArmorEnabled",true},{"ghostArmorMultiplier",1.5f}};Scribe.mode=LoadSaveMode.LoadingVars;var upgrade=new AragornSettings();upgrade.ExposeData();Near(upgrade.questArmorMultiplier,1f,"dev23 new Profaned default");Near(upgrade.ghostArmorMultiplier,1.5f,"dev23 ghost setting preserved");Check(!upgrade.questArmorEnabled&&upgrade.ghostArmorEnabled,"dev23 switches preserved");upgrade.questArmorMultiplier=2f;upgrade.ghostArmorMultiplier=.5f;Scribe.mode=LoadSaveMode.Saving;upgrade.ExposeData();Scribe.mode=LoadSaveMode.LoadingVars;var reload=new AragornSettings();reload.ExposeData();Near(reload.questArmorMultiplier,2f,"Profaned factor persisted");Near(reload.ghostArmorMultiplier,.5f,"ghost factor persisted");Scribe.mode=LoadSaveMode.Inactive;
+  Console.WriteLine("PASS dev23/dev24: "+checks+" production-logic checks; engine doubles, not an in-game test.");
  }
 }

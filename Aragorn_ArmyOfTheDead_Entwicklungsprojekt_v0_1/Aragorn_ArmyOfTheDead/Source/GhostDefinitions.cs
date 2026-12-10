@@ -125,6 +125,11 @@ namespace AragornArmy
             }
             else if (Math.Abs(effect.Severity - desired) > 0.001f)
                 effect.Severity = desired;
+            // Consolidate only our marker; preserve injuries and foreign armor wear.
+            foreach (Hediff duplicate in pawn.health.hediffSet.hediffs
+                .Where(h => h.def == armor && h != effect).ToList())
+                pawn.health.RemoveHediff(duplicate);
+            pawn.health.hediffSet.DirtyCache();
             RemoveForeignQuestWard(pawn);
         }
 

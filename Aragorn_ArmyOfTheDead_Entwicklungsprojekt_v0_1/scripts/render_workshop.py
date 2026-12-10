@@ -128,15 +128,16 @@ for i,(category,title,goal,reward,picture) in enumerate(missions):
     asset(im,picture,(x+446,y+115,112,112))
 save(im,"01_The_Campaign.png")
 
-im,d=board("CUSTOMIZABLE GAMEPLAY","Ten options  ·  Four settings sections  ·  Native controls")
+im,d=board("CUSTOMIZABLE GAMEPLAY","Eleven options  ·  Four settings sections  ·  Native controls")
 groups=[
  ("CAMPAIGN","QuestBook",[
   ("Quest danger","×0.5 – ×5","Default ×2 · scales campaign encounters")]),
  ("SPIRIT ARMY","SummonGhosts",[
   ("Summon duration","6–13 h","Default 6 in-game hours"),
   ("Spirit armor","ON / OFF","Default ON · class-based natural armor"),
-  ("Class armor scale","50–150%","Default 100% · steps of 5 percentage points"),
-  ("Profaned armor","ON / OFF","Default ON · +1000 percentage points"),
+  ("Class armor scale","50–200%","Default 100% · steps of 5 percentage points"),
+  ("Profaned armor","ON / OFF","Default ON · marked quest enemies only"),
+  ("Profaned armor scale","50–200%","Default 100% · +500 to +2000 armor points"),
   ("King's Command","×1.5 – ×3","Default ×2")]),
  ("ABILITIES","EmpStorm",[
   ("EMP base damage","0–300","Default 100 · hostile mechanoids"),
@@ -152,11 +153,11 @@ for i,(title,picture,rows) in enumerate(groups):
     asset(im,icon(picture),(x+820,y+6,38,38))
     yy=y+60
     for j,(name,value,help) in enumerate(rows):
-        if j: d.line((x+23,yy-9,x+850,yy-9),fill="#3C554A",width=1)
+        if j and len(rows)<=3: d.line((x+23,yy-5,x+850,yy-5),fill="#3C554A",width=1)
         text(d,(x+23,yy),name,27,LIGHT,"bold",540)
         text(d,(x+847,yy-2),value,32,MINT,"bold",250,"rt")
         text(d,(x+23,yy+30),help,19,MUTED,max_width=820)
-        yy+=58 if len(rows)>3 else 97
+        yy+=49 if len(rows)>3 else 97
 text(d,(95,382),"BASE SPIRIT ARMOR AT 100%",24,GOLD,"bold",820)
 text(d,(95,426),"Archers / Bombardiers: 450%     Swordsmen: 512%",23,MINT,max_width=820)
 text(d,(95,466),"Axemen: 555%     Captains: 575%     King: 600%",23,MINT,max_width=820)

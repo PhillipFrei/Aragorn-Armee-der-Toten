@@ -641,6 +641,8 @@ Vermeide weitere Schäden an den goldenen Bauten.</AR_Notify_SanctionBody>
   <AR_Settings_GhostArmor>Geisterrüstung</AR_Settings_GhostArmor>
   <AR_Settings_GhostArmorHelp>Eigener natürlicher Zusatz gegen scharf, stumpf und Hitze für verbündete und feindliche Geister. Fremde Rüstung und Verschleiß bleiben getrennt.</AR_Settings_GhostArmorHelp>
   <AR_Settings_GhostArmorMultiplier>Klassenrüstung</AR_Settings_GhostArmorMultiplier>
-  <AR_Settings_GhostArmorMultiplierHelp>50–150 %, Schritt 5 Prozentpunkte; Standard 100 %. Die Übersicht zeigt den eigenen Zusatz vor Verschleiß und anderen Modifikatoren.</AR_Settings_GhostArmorMultiplierHelp>
+  <AR_Settings_GhostArmorMultiplierHelp>50–200 %, Schritt 5 Prozentpunkte; Standard 100 %. Die Übersicht zeigt den eigenen Zusatz vor Verschleiß und anderen Modifikatoren.</AR_Settings_GhostArmorMultiplierHelp>
   <AR_Settings_GhostArmorDisabled>deaktiviert · 0 Zusatz</AR_Settings_GhostArmorDisabled>
+  <AR_Settings_QuestArmorMultiplier>Profaned-Rüstungsfaktor</AR_Settings_QuestArmorMultiplier>
+  <AR_Settings_QuestArmorMultiplierHelp>50–200 %, Schritt 5 Prozentpunkte; Standard 100 % = +1000 Prozentpunkte Zusatzrüstung. Betrifft nur markierte Questgegner; Kleidung und Verschleiß bleiben getrennt.</AR_Settings_QuestArmorMultiplierHelp>
 </LanguageData>

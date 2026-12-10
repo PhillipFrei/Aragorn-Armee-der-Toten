@@ -1,4 +1,4 @@
-# Aktueller Testplan – v0.39.9-dev23
+# Aktueller Testplan – v0.39.9-dev24
 
 Der vollständige verbindliche [Abnahmeplan für alle fünf Designpakete](Aragorn_ArmyOfTheDead/Design/ABNAHME_DE.md) wird mit der installierbaren Mod ausgeliefert. Der alte v0.1-Testplan ist historisch und bleibt in der Git-History erhalten.
 
