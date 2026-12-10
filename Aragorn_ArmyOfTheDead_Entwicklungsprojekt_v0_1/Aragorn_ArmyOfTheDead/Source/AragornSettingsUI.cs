@@ -188,7 +188,7 @@ namespace AragornArmy
             }
             Text.Font = GameFont.Small;
             y += h + RowGap;
-            string enabled = ColorText(AragornText.F("AR_Settings_ArmorOn", AragornSettings.FixedGhostArmorPercent.ToString("0")),
+            string enabled = ColorText(AragornText.F("AR_Settings_ArmorOn", AragornSettings.FixedQuestArmorPercent.ToString("0")),
                 AragornUITheme.SpiritHex);
             string disabled = ColorText(T("AR_Settings_ArmorOff"), AragornUITheme.MutedHex);
             float stateHeight = Mathf.Max(AragornUITheme.LabelHeight(enabled, ContentWidth, 24f),
@@ -196,6 +196,27 @@ namespace AragornArmy
             Label(new Rect(Pad, y, ContentWidth, stateHeight), config.questArmorEnabled ? enabled : disabled);
             y += stateHeight + RowGap;
             Paragraph(T("AR_Settings_ArmorFullHelp"), AragornUITheme.LightHex);
+        }
+
+        private void GhostArmorControls(AragornSettings config)
+        {
+            bool before = config.ghostArmorEnabled;
+            float oldValue = config.ghostArmorMultiplier;
+            NotificationCheckbox("AR_Settings_GhostArmor", "AR_Settings_GhostArmorHelp", ref config.ghostArmorEnabled);
+            float value = Slider("AR_Settings_GhostArmorMultiplier", "AR_Settings_GhostArmorMultiplierHelp",
+                GhostArmorRules.NormalizeMultiplier(oldValue), .5f, 1.5f, .05f, v => (v * 100f).ToString("0") + " %");
+            if (paint)
+            {
+                config.ghostArmorMultiplier = value;
+                if (before != config.ghostArmorEnabled || oldValue != value)
+                    GhostDefinitions.RefreshQuestArmorOnLoadedMaps();
+            }
+            string[] roles = { "Archer", "Bombardier", "Sword", "Axe", "Captain", "King" };
+            float[] bases = { 450f, 450f, 512f, 555f, 575f, 600f };
+            for (int i = 0; i < roles.Length; i++)
+                Paragraph(T("AR_Role_" + roles[i]) + ": " +
+                    (config.ghostArmorEnabled ? (bases[i] * value).ToString("0.#") + " %" :
+                        T("AR_Settings_GhostArmorDisabled")), AragornUITheme.SpiritHex, RowGap);
         }
 
         private bool DevButton(string key)
@@ -243,6 +264,7 @@ namespace AragornArmy
             float duration = Slider("AR_Settings_NameDuration", "AR_Settings_HelpDuration", c.summonHours,
                 6f, 13f, 1f, Hours);
             if (paint) c.summonHours = Mathf.RoundToInt(duration);
+            GhostArmorControls(c);
             Armor(c);
             float king = Slider("AR_Settings_NameKing", "AR_Settings_HelpKing", c.kingBuff,
                 1.5f, 3f, .5f, v => Mult(v, "0.0"));

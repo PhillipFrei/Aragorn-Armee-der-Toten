@@ -165,7 +165,7 @@ Adjust the damage in the mod settings.</AR_Mech_StunDesc>
   <AR_Settings_SectionSpirits>Spirit Army</AR_Settings_SectionSpirits>
   <AR_Settings_SummonDuration>Summon duration: {0} in-game hours (13-hour cooldown)</AR_Settings_SummonDuration>
   <AR_Settings_Armor>Enable quest armor buff (+{0} percentage points)</AR_Settings_Armor>
-  <AR_Settings_ArmorHelp>Applies to spirits and marked Profaned quest combatants, including existing ones. Off: removes the armor bonus but retains the marker. Original armor and wear remain unchanged.</AR_Settings_ArmorHelp>
+  <AR_Settings_ArmorHelp>Only marked Profaned quest combatants, including existing ones. Off: no bonus; the marker stays. Original armor and wear remain intact.</AR_Settings_ArmorHelp>
   <AR_Settings_KingBuff>King's command: x{0} (faster movement, shorter attack and aiming time)</AR_Settings_KingBuff>
   <AR_Settings_SectionAbilities>Special Abilities</AR_Settings_SectionAbilities>
   <AR_Settings_Emp>Aragorn's EMP storm: {0} base damage per mechanoid; stun attempt</AR_Settings_Emp>
@@ -480,10 +480,10 @@ Cross the bridge and rescue Aragorn.</AR_Rescue_MoatBody>
   <AR_Settings_HelpDanger>Adjusts enemy numbers in the campaign. The mod's enemy calculation allows up to 100 combat-capable enemies per map and faction. Normal raids are unchanged.</AR_Settings_HelpDanger>
   <AR_Settings_NameDuration>Summon Duration</AR_Settings_NameDuration>
   <AR_Settings_HelpDuration>Scheduled summon duration. Cooldown: 13 in-game hours from summoning.</AR_Settings_HelpDuration>
-  <AR_Settings_NameArmor>Quest Armor</AR_Settings_NameArmor>
+  <AR_Settings_NameArmor>Profaned quest armor</AR_Settings_NameArmor>
   <AR_Settings_ArmorOn>Enabled · +{0} percentage points of armor.</AR_Settings_ArmorOn>
   <AR_Settings_ArmorOff>Disabled · No additional armor bonus.</AR_Settings_ArmorOff>
-  <AR_Settings_ArmorFullHelp>Applies to allied and hostile spirits and explicitly spawned Profaned quest combatants, including existing ones. Off: removes only the extra armor bonus; the inactive marker remains. Original armor and wear remain unchanged.</AR_Settings_ArmorFullHelp>
+  <AR_Settings_ArmorFullHelp>Only explicitly generated Profaned quest combatants, including existing ones. Spirits have a separate switch. Off: removes only the extra armor bonus; the inactive marker remains. Original armor and wear remain unchanged.</AR_Settings_ArmorFullHelp>
   <AR_Settings_NameKing>King’s Command</AR_Settings_NameKing>
   <AR_Settings_HelpKing>While the summoned king is combat-capable: faster movement and shorter attack and aiming times for other summoned spirits.</AR_Settings_HelpKing>
   <AR_Settings_NameEmp>EMP Storm Damage</AR_Settings_NameEmp>
@@ -638,4 +638,9 @@ Avoid further damage to the golden buildings.</AR_Notify_SanctionBody>
   <AR_Settings_OptionOff>Disabled</AR_Settings_OptionOff>
   <AR_Forge_HudNear>Andúril {0}% · Wave {1}/7</AR_Forge_HudNear>
   <AR_Forge_HudFar>{0}% · W {1}/7</AR_Forge_HudFar>
+  <AR_Settings_GhostArmor>Spirit armor</AR_Settings_GhostArmor>
+  <AR_Settings_GhostArmorHelp>Own natural bonus against sharp, blunt and heat for allied and hostile spirits. External armor and wear remain separate.</AR_Settings_GhostArmorHelp>
+  <AR_Settings_GhostArmorMultiplier>Class armor</AR_Settings_GhostArmorMultiplier>
+  <AR_Settings_GhostArmorMultiplierHelp>50–150%, in 5 percentage point steps; default 100%. The overview shows the own bonus before wear and external modifiers.</AR_Settings_GhostArmorMultiplierHelp>
+  <AR_Settings_GhostArmorDisabled>disabled · 0 bonus</AR_Settings_GhostArmorDisabled>
 </LanguageData>

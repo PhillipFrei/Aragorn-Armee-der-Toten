@@ -103,6 +103,12 @@ namespace AragornArmy
         {
             if (pawn == null || pawn.Dead || pawn.Destroyed || pawn.health == null)
                 return;
+            if (IsGhost(pawn))
+            {
+                GhostArmor.Ensure(pawn);
+                RemoveForeignQuestWard(pawn);
+                return;
+            }
             HediffDef armor = DefDatabase<HediffDef>.GetNamedSilentFail("AR_QuestArmor");
             if (armor == null)
             {

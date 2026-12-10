@@ -15,7 +15,7 @@ namespace AragornArmy
             var harmony = new Harmony("aragorn.armyofthedead.patch");
             harmony.PatchAll();
             GhostDefinitions.InstallQuestAuraPatch(harmony);
-            Log.Message("[Aragorn] v0.39.9-dev22 loaded (RimWorld 1.6 / 1.7 dual build).");
+            Log.Message("[Aragorn] v0.39.9-dev23 loaded (RimWorld 1.6 / 1.7 dual build).");
         }
 
         public override string SettingsCategory() => AragornText.T("AR_Mod_Name");
@@ -33,6 +33,8 @@ namespace AragornArmy
         public float questDangerMultiplier = 2f;
         public int summonHours = 6;
         public bool questArmorEnabled = true;
+        public bool ghostArmorEnabled = true;
+        public float ghostArmorMultiplier = 1f;
         public int profanedCount = 20; // legacy save setting; all trials now use a fixed baseline
         public float kingBuff = 2f;
         public float empDamage = 100f;
@@ -45,6 +47,10 @@ namespace AragornArmy
             Scribe_Values.Look(ref questDangerMultiplier, "questDangerMultiplier", 2f);
             Scribe_Values.Look(ref summonHours, "summonHours", 6);
             Scribe_Values.Look(ref questArmorEnabled, "questArmorEnabled", true);
+            // Old configs used one switch for both groups. Only missing keys inherit it.
+            Scribe_Values.Look(ref ghostArmorEnabled, "ghostArmorEnabled", questArmorEnabled, forceSave: true);
+            Scribe_Values.Look(ref ghostArmorMultiplier, "ghostArmorMultiplier", 1f);
+            ghostArmorMultiplier = GhostArmorRules.NormalizeMultiplier(ghostArmorMultiplier);
             Scribe_Values.Look(ref profanedCount, "profanedCount", 20);
             Scribe_Values.Look(ref kingBuff, "kingBuff", 2f);
             Scribe_Values.Look(ref empDamage, "empDamage", 100f);
@@ -55,6 +61,6 @@ namespace AragornArmy
         }
 
         // Fixed armor bonus; the only option is whether it is enabled.
-        public const float FixedGhostArmorPercent = 1000f;
+        public const float FixedQuestArmorPercent = 1000f;
     }
 }
