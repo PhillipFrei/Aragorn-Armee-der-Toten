@@ -9,7 +9,7 @@ namespace AragornArmy
 {
     internal static class AragornAppearance
     {
-        internal sealed class State { public bool initialized; }
+        internal sealed class State { public State() { } public bool initialized; }
         internal static readonly ConditionalWeakTable<Pawn, State> States = new ConditionalWeakTable<Pawn, State>();
 
         internal static void Ensure(Pawn pawn, bool fresh)

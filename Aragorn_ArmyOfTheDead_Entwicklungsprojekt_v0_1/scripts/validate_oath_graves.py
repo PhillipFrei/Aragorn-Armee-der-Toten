@@ -111,5 +111,5 @@ assert "GhostDefinitions.EnsureQuestArmor(pawn)" in codes
 assert "GhostDefinitions.EnsureQuestArmor(guard)" in codes
 rescue = (base / "Source" / "AragornRescueQuest.cs").read_text(encoding="utf-8")
 assert "GhostDefinitions.EnsureQuestArmor(guard)" in rescue
-print("Armor QA: single visible +1000% Hediff, no duplicate race armor, all three Profaned spawn routes and spirit creation, no global faction patch.")
+print("Armor QA (static): Profaned +1000% marker retained, no duplicate race armor, all three Profaned spawn routes and spirit creation, no global faction patch.")
 
