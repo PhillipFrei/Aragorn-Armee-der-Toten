@@ -867,11 +867,11 @@ namespace AragornArmy
             ("SpeedOffset", 2), ("FastLearner", 0), ("GreatMemory", 0), ("NaturalMood", 1), ("Beauty", 2)
         };
 
-        internal static void PrepareAragorn(Pawn pawn, bool showMessage = true)
+        internal static void PrepareAragorn(Pawn pawn, bool showMessage = true, bool freshlyGenerated = false)
         {
             if (pawn == null) return;
             pawn.Name = new NameSingle("Aragorn");
-            EnsureAragornAppearance(pawn);
+            AragornAppearance.Ensure(pawn, freshlyGenerated);
             // Biotech is optional: keep traits/armor/quests without assigning genes.
             if (ModsConfig.BiotechActive && pawn.genes != null)
                 foreach (string name in AragornGenes)
@@ -880,11 +880,6 @@ namespace AragornArmy
                     if (gene != null && !pawn.genes.GenesListForReading.Any(g => g.def == gene)) pawn.genes.AddGene(gene, xenogene: true);
                 }
             EnsureAragornTraits(pawn);
-            if (pawn.apparel != null)
-            {
-                WearAragorn(pawn, "BotchJob_CrusaderArmor");
-                WearAragorn(pawn, "BotchJob_DivineOrderTunic");
-            }
             // After rescue, Aragorn must visit the Divine Order smith.
             // Never give the sword here: the reforging quest is now the real unlock.
             if (showMessage && Current.Game?.GetComponent<AragornRescueGame>()?.RescueCompleted != true)
@@ -893,26 +888,7 @@ namespace AragornArmy
 
         private static void EnsureAragornAppearance(Pawn pawn)
         {
-            if (pawn?.story == null) return;
-            pawn.gender = Gender.Male;
-            pawn.story.bodyType = BodyTypeDefOf.Male;
-            // A PawnEditor preview must display the same recognizable Aragorn
-            // every time, even before he has ever spawned on a map.
-            HeadTypeDef aragornHead = DefDatabase<HeadTypeDef>.GetNamedSilentFail("Male_AverageNormal");
-            if (aragornHead != null) pawn.story.headType = aragornHead;
-            pawn.story.skinColorOverride = new Color(.72f, .57f, .43f);
-            pawn.story.HairColor = new Color(.12f, .09f, .07f);
-            // Vanilla hair: favor a definite Long-style def, but tolerate
-            // heavily modded hair collections where names differ.
-            HairDef longHair = DefDatabase<HairDef>.GetNamedSilentFail("Long")
-                ?? DefDatabase<HairDef>.AllDefsListForReading.FirstOrDefault(h =>
-                    h.defName.IndexOf("Long", StringComparison.OrdinalIgnoreCase) >= 0)
-                ?? DefDatabase<HairDef>.AllDefsListForReading.FirstOrDefault(h =>
-                    h.defName.IndexOf("Shaggy", StringComparison.OrdinalIgnoreCase) >= 0);
-            if (longHair != null) pawn.story.hairDef = longHair;
-            else Log.WarningOnce("[Aragorn] No long hair style found among installed HairDefs.", 683124);
-            if (pawn.style != null) pawn.style.beardDef = BeardDefOf.NoBeard;
-            if (pawn.Drawer?.renderer != null) pawn.Drawer.renderer.SetAllGraphicsDirty();
+            AragornAppearance.Ensure(pawn, false);
         }
 
         private static void EnsureAragornTraits(Pawn pawn)
@@ -941,14 +917,5 @@ namespace AragornArmy
             }
         }
 
-        private static void WearAragorn(Pawn pawn, string defName)
-        {
-            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(defName);
-            if (def == null) return;
-            if (pawn.apparel != null && pawn.apparel.WornApparel.Any(x => x.def == def))
-                return; // Preserves quest armor on rescue; no second copy.
-            Apparel ap = ThingMaker.MakeThing(def, def.MadeFromStuff ? ThingDefOf.Steel : null) as Apparel;
-            if (ap != null) pawn.apparel.Wear(ap);
-        }
     }
 }

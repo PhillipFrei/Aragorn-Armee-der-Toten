@@ -209,7 +209,7 @@ namespace AragornArmy
             if (!GhostDefinitions.IsAragorn(__result)) return;
             try
             {
-                AragornGame.PrepareAragorn(__result, showMessage: false);
+                AragornGame.PrepareAragorn(__result, showMessage: false, freshlyGenerated: true);
             }
             catch (Exception ex)
             {
