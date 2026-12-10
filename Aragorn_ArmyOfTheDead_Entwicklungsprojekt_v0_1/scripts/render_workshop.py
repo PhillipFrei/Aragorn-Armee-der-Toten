@@ -128,13 +128,15 @@ for i,(category,title,goal,reward,picture) in enumerate(missions):
     asset(im,picture,(x+446,y+115,112,112))
 save(im,"01_The_Campaign.png")
 
-im,d=board("CUSTOMIZABLE GAMEPLAY","Eight options  ·  Four settings sections  ·  Native controls")
+im,d=board("CUSTOMIZABLE GAMEPLAY","Ten options  ·  Four settings sections  ·  Native controls")
 groups=[
  ("CAMPAIGN","QuestBook",[
   ("Quest danger","×0.5 – ×5","Default ×2 · scales campaign encounters")]),
  ("SPIRIT ARMY","SummonGhosts",[
   ("Summon duration","6–13 h","Default 6 in-game hours"),
-  ("Quest armor","ON / OFF","Default ON · +1000 percentage points"),
+  ("Spirit armor","ON / OFF","Default ON · class-based natural armor"),
+  ("Class armor scale","50–150%","Default 100% · steps of 5 percentage points"),
+  ("Profaned armor","ON / OFF","Default ON · +1000 percentage points"),
   ("King's Command","×1.5 – ×3","Default ×2")]),
  ("ABILITIES","EmpStorm",[
   ("EMP base damage","0–300","Default 100 · hostile mechanoids"),
@@ -148,13 +150,14 @@ for i,(title,picture,rows) in enumerate(groups):
     y=198+(i//2)*390
     panel(d,(x,y,x+876,y+372),title)
     asset(im,icon(picture),(x+820,y+6,38,38))
-    yy=y+70
+    yy=y+60
     for j,(name,value,help) in enumerate(rows):
         if j: d.line((x+23,yy-9,x+850,yy-9),fill="#3C554A",width=1)
         text(d,(x+23,yy),name,27,LIGHT,"bold",540)
         text(d,(x+847,yy-2),value,32,MINT,"bold",250,"rt")
-        text(d,(x+23,yy+40),help,24,MUTED,max_width=820)
-        yy+=97
+        text(d,(x+23,yy+30),help,19,MUTED,max_width=820)
+        yy+=58 if len(rows)>3 else 97
+text(d,(72,1005),"At 100%: Archer / Bombardier 450% · Sword 512% · Axe 555% · Captain 575% · King 600%",23,MINT,max_width=1770)
 save(im,"02_Customizable_Gameplay.png")
 
 im,d=board("THE ARMY OF THE DEAD","13 unlockable spirits  ·  Six combat classes")
@@ -181,3 +184,4 @@ save(im,"03_The_Army_of_the_Dead.png")
 shutil.copy2(mod/"About/Preview.png",out/"00_Approved_Cover.png")
 shutil.copy2(mod/"Design/WORKSHOP_EN.md",out/"WORKSHOP_EN.md")
 print("Workshop package generated: approved cover, three information graphics and English copy.")
+

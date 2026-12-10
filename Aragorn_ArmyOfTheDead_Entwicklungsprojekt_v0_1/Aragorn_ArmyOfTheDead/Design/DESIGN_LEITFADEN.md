@@ -1,6 +1,6 @@
 # Aragorn – Armee der Toten | Design-Leitfaden
 
-**Geltung:** v0.39.9-dev22 (RimWorld 1.6), auf der dev14-Spielbasis mit den Designpaketen dev15–20. Verbindliche Gestaltungsreferenz; aktuelle Spielmechanik ergibt sich aus Code, Defs und Übersetzungen. Die Nachrichtenvorgaben des Nutzers vom 01.12.2026 ersetzen frühere Regeln zu eigenen Chronik-Fenstern.
+**Geltung:** v0.39.9-dev23 (RimWorld 1.6), auf der dev14-Spielbasis mit den Designpaketen dev15–20. Verbindliche Gestaltungsreferenz; aktuelle Spielmechanik ergibt sich aus Code, Defs und Übersetzungen. Die Nachrichtenvorgaben des Nutzers vom 01.12.2026 ersetzen frühere Regeln zu eigenen Chronik-Fenstern.
 
 ## 1. Leitidee
 
@@ -58,14 +58,16 @@ Eine gemeinsame scrollbare Seite mit Kopfzeile ARAGORN – ARMY OF THE DEAD / Ca
 |---|---|---:|---|---|
 | Kampagne | Questgefahr / questDangerMultiplier | 2 | 0,5–5 | 0,25 |
 | Geisterarmee | Beschwörungsdauer / summonHours | 6 h | 6–13 h | 1 h |
-| Geisterarmee | Quest-Rüstung / questArmorEnabled | an | an/aus | Checkbox |
+| Geisterarmee | Geisterrüstung / ghostArmorEnabled | an | an/aus | Checkbox |
+| Geisterarmee | Klassenfaktor / ghostArmorMultiplier | 1 | 0,5–1,5 | Schritt 0,05 |
+| Geisterarmee | Profaned-Rüstung / questArmorEnabled | an | an/aus | Checkbox |
 | Geisterarmee | Königlicher Befehl / kingBuff | 2 | 1,5–3 | 0,5 |
 | Fähigkeiten | EMP-Schaden / empDamage | 100 | 0–300 | 10 |
 | Fähigkeiten | Königlicher Blitzschaden / kingLightningDamage | 20 | 5–100 | 5 |
 | Benachrichtigungen | Auftragsangebote / notifyOffers | an | an/aus | Checkbox |
 | Benachrichtigungen | Freiwilliger Fortschritt / notifyProgress | an | an/aus | Checkbox |
 
-Quest-Rüstung: +1000 Prozentpunkte Zusatzrüstung bei eigenen/feindlichen Geistern und explizit erzeugten Profaned-Missionsgegnern; native Rüstung und Verschleiß bleiben erhalten. Die heutigen Klassenprüfungen haben keinen zusätzlichen Ritualschutz für erwachte Geister. Aus: inaktive Hediff-Markierung ohne Bonus. Sofortige Aktualisierung geladener markierter Pawns über bestehende Refresh-Routine. Beschwörungs-Cooldown 13 Spielstunden; Questgefahr: die betreffenden mod-eigenen Erzeugungsroutinen berücksichtigen bis zu 100 kampffähige Gegner pro Karte und Fraktion; kein globales Limit für normale Überfälle. Entwicklerwerkzeuge nur bei Prefs.DevMode; bestehende Voraussetzungen unverändert. Legacy-Feld profanedCount, Speicherschlüssel, Defaults und Schrittweiten erhalten.
+Geisterrüstung: separater Schalter, Klassenfaktor 50–150 % in 5er-Schritten (Standard 100 %). Basis Bogen/Bombardier 450, Schwert 512, Axt 555, Hauptleute 575, König 600 Prozentpunkte. Gesundheitsskalierung 1,0. Profaned-Quest-Rüstung: +1000 Prozentpunkte nur bei explizit erzeugten Profaned-Missionsgegnern; native Rüstung und Verschleiß bleiben erhalten. Die heutigen Klassenprüfungen haben keinen zusätzlichen Ritualschutz für erwachte Geister. Aus: inaktive Hediff-Markierung ohne Bonus. Sofortige Aktualisierung geladener markierter Pawns über bestehende Refresh-Routine. Beschwörungs-Cooldown 13 Spielstunden; Questgefahr: die betreffenden mod-eigenen Erzeugungsroutinen berücksichtigen bis zu 100 kampffähige Gegner pro Karte und Fraktion; kein globales Limit für normale Überfälle. Entwicklerwerkzeuge nur bei Prefs.DevMode; bestehende Voraussetzungen unverändert. Legacy-Feld profanedCount, Speicherschlüssel, Defaults und Schrittweiten erhalten.
 
 Implementierung: `Source/AragornSettingsUI.cs` und `Source/AragornMod.cs`. Mess-/Layoutdurchlauf darf keine Werte schreiben oder Aktionen auslösen.
 

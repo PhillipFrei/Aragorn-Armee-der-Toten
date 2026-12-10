@@ -28,7 +28,7 @@ for lang in ["German", "English"]:
     for i in range(6): assert values["AR_Class_Description" + str(i)]
 # Armor is one ordinary Hediff, not a global StatPart override.
 armor_settings = (base / "Source" / "AragornMod.cs").read_text(encoding="utf-8")
-assert "FixedGhostArmorPercent = 1000f" in armor_settings
+assert "FixedQuestArmorPercent = 1000f" in armor_settings
 assert "public bool questArmorEnabled = true;" in armor_settings
 assert 'Scribe_Values.Look(ref questArmorEnabled, "questArmorEnabled", true)' in armor_settings
 settings_ui = (base / "Source" / "AragornSettingsUI.cs").read_text(encoding="utf-8")
@@ -54,7 +54,7 @@ assert "if (Prefs.DevMode)" in settings_ui
 assert "forge != null && forge.Completed && DevButton" in settings_ui
 assert "rescue.ForceOfferQuest()" in settings_ui and "forge.RestartForTesting()" in settings_ui
 assert "paint = false;" in settings_ui and "Widgets.BeginScrollView" in settings_ui
-for obsolete in ("armorLevel", "ghostArmorMultiplier", "swordArmor", "archerArmor", "grenadeArmor", "axeArmor", "captainArmor", "kingArmor", "BaseArmorPercent"):
+for obsolete in ("armorLevel", "swordArmor", "archerArmor", "grenadeArmor", "axeArmor", "captainArmor", "kingArmor", "BaseArmorPercent"):
     assert not re.search(r"\b" + obsolete + r"\b", armor_settings + settings_ui), obsolete
 races = ET.parse(base / "Defs" / "SpiritRaces.xml").getroot()
 spirit_races = [d for d in races.findall("ThingDef") if (d.findtext("defName") or "").startswith("AR_SpiritRace")]
@@ -112,3 +112,4 @@ assert "GhostDefinitions.EnsureQuestArmor(guard)" in codes
 rescue = (base / "Source" / "AragornRescueQuest.cs").read_text(encoding="utf-8")
 assert "GhostDefinitions.EnsureQuestArmor(guard)" in rescue
 print("Armor QA: single visible +1000% Hediff, no duplicate race armor, all three Profaned spawn routes and spirit creation, no global faction patch.")
+

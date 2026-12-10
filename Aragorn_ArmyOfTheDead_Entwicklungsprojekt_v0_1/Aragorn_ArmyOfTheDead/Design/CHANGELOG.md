@@ -1,3 +1,12 @@
+# v0.39.9-dev23
+
+- Alle 13 Geister mit Gesundheitsskalierung 1,0; Klassenrüstung 50–150 % mit separatem Schalter. Alte +1000-Geisterrüstung wird neutralisiert; Profaned bleiben unverändert.
+- Einmalige Besatzung: 6 Divine-Order-Ritter und 4 Scharfschützen, getrennt vom Schmied; gespeicherte Plätze verhindern Ersatz gefallener Verteidiger.
+- Neuer Aragorn mit Tunika/Hose aus erlaubtem Stoff und Core-Frisur Flowy. Bestehende Ausrüstung unklarer Herkunft bleibt erhalten. Keine wiederholte Haar-/Kleidungssperre.
+- Beide Zielbuilds und automatisierte Prüfungen in GitHub; Ingame-Abnahme separat offen.
+
+## Historische Einträge (unverändert)
+
 # Development history
 
 ## v0.39.9-dev22 – RimWorld 1.6 / 1.7

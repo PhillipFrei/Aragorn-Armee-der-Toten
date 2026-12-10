@@ -1,5 +1,5 @@
 # Abschlussprüfung der fünf Designpakete
-**Prüfziel v0.39.9-dev22 · RimWorld 1.6 / 1.7 · Mac M3**
+**Prüfziel v0.39.9-dev23 · RimWorld 1.6 / 1.7 · Mac M3**
 
 ## Technischer Nachweis und Grenze
 Die bisherige dev19-Komplettmod wurde aus dem gelieferten ZIP geprüft: 118 Dateien, CRC ohne Fehler, 24 XML, 55 PNG, 27 C#-Dateien, 450 Keyed-Einträge je Sprache, eine kompilierte Mod-DLL. GitHub-Basis: f2656279844898da5e02f8e8beee81c217431f1d, Build 46712868359. Die neue dev20-Version erhält erneut sämtliche vorhandenen Validatoren, den Klassen-/Migrations-Harness, eine Dokumentationsprüfung, Kompilierung und Paketprüfung. Den tatsächlichen Laufstatus im zugehörigen GitHub Actions Run nachsehen. Keine dieser Prüfungen ist ein RimWorld-Spieltest.
@@ -45,3 +45,12 @@ Native RimWorld-Container bestimmen Briefabstände, Buttons, Scrollen und Questn
 - [ ] Auf 1.7.5028 alle relevanten Missionen, Fähigkeiten, UI, Speichern und Laden in einer Testkopie prüfen.
 - [ ] Auf 1.6 Regression mit bisherigem Referenzstand prüfen.
 - [ ] Fremdmod-Warnungen und doppelte Objekt-IDs aus dem dev21-Log separat prüfen; keine pauschale Kompatibilitätszusage für Abhängigkeiten.
+
+## Dev23 – zusätzliche Laufzeitabnahme (offen)
+- [ ] 13 + Legacy-Geister: 50/100/150 %, aus, alte deaktivierte Einstellungen, Tooltip, sofortige Änderung.
+- [ ] Alte gespeicherte/enthaltene/Welt-Geister ohne +1000-Doppelbonus; keine Heilung. Verletzte Save-Kopie mit geringerer Gesundheit prüfen.
+- [ ] Armor Integrity an/aus, echter Treffer und sichtbarer Verschleiß, Save/Load ohne Reset.
+- [ ] Neue/alte aktive Schmiede: 6 Ritter + 4 Scharfschützen, Partial-Spawn/Retry/SaveLoad, keine Wiederbesetzung nach Tod; 7 Wellen/6 aktive Stunden unverändert.
+- [ ] Tunika/Hose und Flowy sichtbar; bestehende Ausrüstung bewahrt; manuelle Haar-/Kleidungsänderung bleibt nach Save/Load.
+
+Referenzprüfung: aktuelles main dev22 9a31bbb493637e487385485e4f58523532b80227. Armor-Integrity-Quellcode 3977833f8cb1ec4f696245c09035cd1fafcd0ee8: native Hediff-statOffsets vor StatPart_ArmorCondition; keine Verschleißänderung durch Aragorn. Das ist eine Codeprüfung, kein Laufzeitbeleg. Lokales Spiel 1.7.5028 rev893. Divine Order lokal mit 1.6-Defs; keine eigenständige 1.7-Def-Fassung bestätigt. Flowy/Long sind in Core-Defs vorhanden; die deutlich längere sichtbare Darstellung ist noch nicht bestätigt. Alte Crusader-Rüstung wird wegen fehlender Herkunftsmarkierung erhalten.

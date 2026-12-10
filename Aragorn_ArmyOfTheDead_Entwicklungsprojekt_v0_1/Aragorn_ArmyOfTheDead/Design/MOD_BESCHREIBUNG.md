@@ -1,5 +1,5 @@
 # Aragorn – Army of the Dead | Aktueller Modstand
-**v0.39.9-dev22 · RimWorld 1.6 / 1.7 · Deutsch / Englisch**
+**v0.39.9-dev23 · RimWorld 1.6 / 1.7 · Deutsch / Englisch**
 
 Diese neutrale Übersicht beschreibt den implementierten Stand, nicht eine Garantie der Spielbarkeit. Die aktuellen Quellen und Definitionen haben bei Abweichungen Vorrang. Spieltests auf Mac M3 stehen aus.
 
@@ -7,7 +7,7 @@ Diese neutrale Übersicht beschreibt den implementierten Stand, nicht eine Garan
 | Nr. | Mission | Ziele / Freischaltung |
 |---|---|---|
 | 1 | The Lost Heir | Aragorn aus der Profaned-Festung befreien. 500 Holz im Umkreis von fünf Feldern zur Brückenbaustelle am Südufer, 10.000 Arbeit bei Baugeschwindigkeit 100 % (vier Spielstunden). Wachen überwinden; Aragorn schließt sich an. |
-| 2 | The Blade Reforged | Goldene Schmiede der Divine Order. Aragorn bewacht, Schmied arbeitet, sechs aktive Spielstunden, sieben ausgelöste Wellen. Unterbrechung pausiert Arbeit und weitere Wellen. Bei erfolgreicher Übergabe Andúril und Zugang zu den Prüfungen. |
+| 2 | The Blade Reforged | Goldene Schmiede der Divine Order. 6 Ritter und 4 Scharfschützen verteidigen einmalig ohne Nachbesetzung. Aragorn bewacht, Schmied arbeitet, sechs aktive Spielstunden, sieben ausgelöste Wellen. Unterbrechung pausiert Arbeit und weitere Wellen. Bei erfolgreicher Übergabe Andúril und Zugang zu den Prüfungen. |
 | 3 | The Three Graves of the Oath | Profaned besiegen, drei Sarkophage öffnen, drei Schwertgeister besiegen. |
 | 4 | The Shadowed Battlements | Profaned besiegen, drei Sarkophage öffnen, drei Bogenschützen besiegen. |
 | 5 | The Fires of the Curse | Profaned besiegen, zwei Sarkophage öffnen, zwei Bombardiere besiegen. |
@@ -24,7 +24,7 @@ Sarkophage werden aus höchstens drei Feldern Entfernung per Kolonistenaktion ge
 Andúrils Rundumschlag: Radius 3, 60 Grund-Schnittschaden, 150 % AP, 25 Sekunden Abklingzeit bei Normaltempo. Königliche Blitze: fünf, Zielreichweite 15, Radius 6, konfigurierter Grund-Brandschaden 5–100 (Standard 20), 62,5 s Abklingzeit. EMP: feindliche Mechanoiden, Reichweite 30, Radius 6, Grund-Brandschaden 0–300 (Standard 100), angeforderte 10 s Betäubung, 60 s Abklingzeit. Königlicher Befehl: Faktor 1,5–3 (Standard 2) für die anderen beschworenen Geister, solange der König kampffähig ist. Schadensresistenzen und tatsächliche Betäubungsdauer können abweichen.
 
 ## Einstellungen und Bedienung
-Vier Bereiche: Kampagne (Questgefahr 0,5–5, Standard 2, Schritt 0,25), Geisterarmee (Dauer, Quest-Rüstung an/aus, Königsbuff), Fähigkeiten (EMP- und Blitzschaden), Benachrichtigungen (Angebote und freiwilliger Fortschritt standardmäßig an). Zusatzrüstung +1000 Prozentpunkte gegen scharf/stumpf/hitze für markierte Questgegner und Geister; aus = kein Zusatzbonus. Keine allgemeine Begrenzung normaler Raids. Entwicklerwerkzeuge nur im Entwicklermodus.
+Vier Bereiche: Kampagne (Questgefahr 0,5–5, Standard 2, Schritt 0,25), Geisterarmee (Dauer, Geisterrüstung an/aus, Klassenfaktor, Profaned-Quest-Rüstung an/aus, Königsbuff), Fähigkeiten (EMP- und Blitzschaden), Benachrichtigungen (Angebote und freiwilliger Fortschritt standardmäßig an). Geister: Gesundheitsskalierung 1,0; eigener Rüstungszusatz Bogen/Bombardier 450, Schwert 512, Axt 555, Hauptleute 575, König 600 Prozentpunkte bei Faktor 100 %. Faktor 50–150 %, Schritt 5; Standard an. Separat +1000 Prozentpunkte für markierte Profaned; aus = kein eigener Zusatzbonus. Keine allgemeine Begrenzung normaler Raids. Entwicklerwerkzeuge nur im Entwicklermodus.
 
 Native Briefe, Kurznachrichten, Entscheidungsdialoge, Zielaktionen und Questbuch; kein eigenes Nachrichtenfenster. Das Questbuch zeigt aktuelle Zielzustände; optionale Meldungen verändern keine Spielmechanik. Der Schmiedebalken verwendet native GUI-Widgets und tatsächlichen Arbeitsfortschritt.
 

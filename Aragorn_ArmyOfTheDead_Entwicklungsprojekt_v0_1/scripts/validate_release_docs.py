@@ -7,7 +7,7 @@ import hashlib
 root = Path(__file__).resolve().parents[1]
 mod = root / "Aragorn_ArmyOfTheDead"
 version = (mod / "Design/VERSION.txt").read_text(encoding="utf-8").strip()
-assert version == "v0.39.9-dev22"
+assert version == "v0.39.9-dev23"
 meta = ET.parse(mod / "About/About.xml").getroot()
 assert meta.findtext("name") == "ARAGORN – ARMY OF THE DEAD"
 assert meta.findtext("packageId") == "aragorn.armyofthedead"
@@ -38,3 +38,4 @@ for lang in ("German","English"):
     assert len(strings) == len({x.tag for x in strings})
     assert "Resistenzen" in strings.findtext("AR_Mech_QuestDesc") if lang == "German" else "Resistances" in strings.findtext("AR_Mech_QuestDesc")
 print("Current documentation, historical boundary and unchanged Workshop identity OK.")
+
