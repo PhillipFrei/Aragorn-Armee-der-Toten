@@ -1,5 +1,5 @@
 # Abschlussprüfung der fünf Designpakete
-**Prüfziel v0.39.9-dev24 · RimWorld 1.6 / 1.7 · Mac M3**
+**Prüfziel v0.39.9-dev25 · RimWorld 1.6 / 1.7 · Mac M3**
 
 ## Technischer Nachweis und Grenze
 Die bisherige dev19-Komplettmod wurde aus dem gelieferten ZIP geprüft: 118 Dateien, CRC ohne Fehler, 24 XML, 55 PNG, 27 C#-Dateien, 450 Keyed-Einträge je Sprache, eine kompilierte Mod-DLL. GitHub-Basis: f2656279844898da5e02f8e8beee81c217431f1d, Build 46712868359. Die neue dev20-Version erhält erneut sämtliche vorhandenen Validatoren, den Klassen-/Migrations-Harness, eine Dokumentationsprüfung, Kompilierung und Paketprüfung. Den tatsächlichen Laufstatus im zugehörigen GitHub Actions Run nachsehen. Keine dieser Prüfungen ist ein RimWorld-Spieltest.
@@ -28,7 +28,7 @@ Alle Kästchen sind offen, bis der jeweilige Laufzeittest tatsächlich durchgef�
 ### Fähigkeiten, Datenintegrität, Grafik
 - [ ] Beschwörung: erschienene Geister zählen, Waffen, Auswahl und Dauer korrekt; Tod/Down/Timeout/Rückruf und Rest-Cooldown. Keine falsche Erfolgsmeldung bei Teilfehler.
 - [ ] Rundumschlag, königliche Blitze und EMP: Bericht mit tatsächlichen HP-/Schadensresultaten und beobachtetem Betäubungszustand vergleichen; keine garantierte EMP-Wirkdauer behaupten. Königsbuff und abgeleitete Vergleichswerte kontrollieren.
-- [ ] Alle eigenen Symbole, 39 Geistertexturen, Andúril und Stab bei Spielzoom prüfen. Architektur, Fog, Dächer, Wasser und sichtbare Gegnerpositionen kontrollieren.
+- [ ] Alle eigenen Symbole, 39 Geistertexturen, Andúril und den unbewaffneten König bei Spielzoom prüfen. Architektur, Fog, Dächer, Wasser und sichtbare Gegnerpositionen kontrollieren.
 - [ ] Echte englische Aufnahmen: Questangebot/Questbuch, Angriffsbrief, Schmiedefortschritt (laufend/pausiert), Einstellungen (alle Bereiche), Fähigkeiten. Keine alte Chronik-Konzeptgrafik als Screenshot verwenden.
 - [ ] Workshop-Update erst nach Zustimmung/Abnahme über Eigentümerkonto. Bestehende ID 3841061855 und Titelbild prüfen; englischen Beschreibungstext und neue Galeriebilder übernehmen.
 
@@ -63,3 +63,7 @@ Originaltexturen 1.7 liegen lokal in RimWorld.app/Contents/MacOS/Assets.zip als 
 - [ ] Beide Rüstungsfaktoren 50–200 %, alle 5-%-Schritte, unabhängige Schalter und Faktoren.
 - [ ] Markierte Profaned: 100 % = +1000 Prozentpunkte, 50 % = +500, 200 % = +2000; normale unmarkierte Profaned bleiben unverändert.
 - [ ] Reglerwechsel im bestehenden Save mit Armor Integrity: keine Heilung, kein Verschleißreset, sofortige Health-/Stat-Anzeige.
+
+## Dev25
+- [ ] König in Klassenprüfung, Beschwörung und geladenem dev24-Spielstand ohne Stab; Blitze und Befehlsbuff weiterhin wirksam.
+- [ ] Zehn Wachen um die Goldschmiede verteilt, Posten und Wege frei, greifen Profaned an und kehren zum Posten zurück; keine neuen Einheiten nach Save/Load oder Verlusten.

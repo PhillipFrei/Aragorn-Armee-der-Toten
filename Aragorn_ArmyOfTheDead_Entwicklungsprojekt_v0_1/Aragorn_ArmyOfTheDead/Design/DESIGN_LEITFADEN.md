@@ -1,6 +1,6 @@
 # Aragorn – Armee der Toten | Design-Leitfaden
 
-**Geltung:** v0.39.9-dev24 (RimWorld 1.6), auf der dev14-Spielbasis mit den Designpaketen dev15–20. Verbindliche Gestaltungsreferenz; aktuelle Spielmechanik ergibt sich aus Code, Defs und Übersetzungen. Die Nachrichtenvorgaben des Nutzers vom 01.12.2026 ersetzen frühere Regeln zu eigenen Chronik-Fenstern.
+**Geltung:** v0.39.9-dev25 (RimWorld 1.6), auf der dev14-Spielbasis mit den Designpaketen dev15–20. Verbindliche Gestaltungsreferenz; aktuelle Spielmechanik ergibt sich aus Code, Defs und Übersetzungen. Die Nachrichtenvorgaben des Nutzers vom 01.12.2026 ersetzen frühere Regeln zu eigenen Chronik-Fenstern.
 
 ## 1. Leitidee
 
@@ -92,7 +92,7 @@ Für aktuelle Details sind C#, Defs, Übersetzungen und Validatoren maßgeblich.
 
 ## 6. Grafik und Assets
 
-Geister: leuchtendes Türkis, klare Silhouetten je Klasse, König mit Krone, Schützen mit Kapuze, unterschiedliche Rüstungen; Original-Spielgrafiken verwenden. 13 Geister × east/north/south = 39 Texturen unter `Textures/Aragorn/Spirits/`. Waffen bleiben separate RimWorld-Assets, keine in Sprites eingebrannten Waffen. Andúril: `Textures/Aragorn/Weapons/Anduril_Reforged.png`, akzeptierte v0.26-Gestaltung rekonstruiert in dev3. Königsstab: `Textures/Things/Weapons/AR_KingSpectralStaff.png`. Gizmos unter `Textures/Aragorn/Gizmos/`; vorhandene Symbole wiederverwenden. `About/ModIcon.png` bleibt das kleine Menü-/Ladesymbol und wird nicht automatisch durch das Workshop-Titelbild ersetzt. Keine alten Grafiken ungeprüft über produktive Assets kopieren.
+Geister: leuchtendes Türkis, klare Silhouetten je Klasse, König mit Krone, Schützen mit Kapuze, unterschiedliche Rüstungen; Original-Spielgrafiken verwenden. 13 Geister × east/north/south = 39 Texturen unter `Textures/Aragorn/Spirits/`. Waffen bleiben separate RimWorld-Assets, keine in Sprites eingebrannten Waffen. Andúril: `Textures/Aragorn/Weapons/Anduril_Reforged.png`, akzeptierte v0.26-Gestaltung rekonstruiert in dev3. König seit dev25 unbewaffnet; alter Königsstab-Def und Textur bleiben nur für bestehende Spielstände erhalten. Gizmos unter `Textures/Aragorn/Gizmos/`; vorhandene Symbole wiederverwenden. `About/ModIcon.png` bleibt das kleine Menü-/Ladesymbol und wird nicht automatisch durch das Workshop-Titelbild ersetzt. Keine alten Grafiken ungeprüft über produktive Assets kopieren.
 
 ## 7. Steam Workshop und Titelbild
 
@@ -161,3 +161,6 @@ Kompakte Ausnahme von den allgemeinen Panelabständen: native Small-Schrift, ein
 ## 16. RimWorld 1.6 / 1.7 (dev22)
 
 Gemeinsame Inhalte im Mod-Root. LoadFolders.xml lädt pro Spielversion nur den passenden Assembly-Ordner zusätzlich. Dieselben C#-Quellen, 1.6 net472 mit bisherigen Referenzen und Harmony 2.3.3; 1.7 net10.0 mit RimRef 1.7.5028 und Harmony 3.0.0-rc.7. Kein Gameplay-Rebalance. Die frühere 1.7-Initialisierung mit dev21 belegt nicht die vollständige Laufzeitkompatibilität der neuen DLL. Ingame-Abnahme, alte Spielstände und Fremdmods weiter prüfen. Workshop-ID und Titelbild unverändert.
+
+## Dev25 – König und Schmiedeposten
+König ohne ausgerüstete Waffe (auch Altspielstände und Klassenprüfung), natürliche Nahkampfangriffe, Blitz und Königsbuff bleiben. Zehn separate, gespeicherte Verteidigungsposten um die Schmiede; sechs Ritter, vier Scharfschützen. Postenabstand mindestens zwei Felder, begehbare erreichbare Felder, keine Arbeitspositionen. Alte Einzel-Lords migrieren ohne Teleportation oder neue Einheiten. Keine Änderung der Rüstungsregler, Wellen, Fraktionen oder Arbeitszeit.

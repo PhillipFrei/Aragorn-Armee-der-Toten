@@ -1,3 +1,7 @@
+# v0.39.9-dev25
+
+The King of the Dead is unarmed in both trials and summoning, including loaded living kings. Lightning and command buff unchanged; legacy staff Def/texture retained for save compatibility. Forge garrison uses ten distinct saved positions around the smithy and individual defense lords; migration preserves existing defenders and does not respawn casualties. Six knights, four sharpshooters and seven assault waves unchanged. In-game verification pending.
+
 # v0.39.9-dev24
 
 - Unabhängige Rüstungsfaktoren für Geister und markierte Profaned-Questgegner: 50–200 %, Schritt 5, Standard 100 %.

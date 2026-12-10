@@ -41,10 +41,11 @@ namespace Verse {
  public class Drawer { public Renderer renderer=new(); }
  public class Guest { public bool Recruitable=true; }
  public class ApparelTracker { public List<Apparel> WornApparel=new();public void Wear(Apparel a,bool dropReplacedApparel=true)=>WornApparel.Add(a); }
- public class Pawn:Thing { public PawnKindDef kindDef;public Health health=new();public bool Dead;public Gender gender;public Story story=new();public Style style=new();public Drawer Drawer=new();public ApparelTracker apparel=new();public RaceProps RaceProps=new();public Guest guest=new();public Faction Faction;public object lord;public void ExposeData(){}public void SpawnSetup(){} }
+ public class EquipmentTracker { public object Primary; public int cleared; public void DestroyAllEquipment(){Primary=null;cleared++;} }
+ public class Pawn:Thing { public EquipmentTracker equipment=new(); public PawnKindDef kindDef;public Health health=new();public bool Dead;public Gender gender;public Story story=new();public Style style=new();public Drawer Drawer=new();public ApparelTracker apparel=new();public RaceProps RaceProps=new();public Guest guest=new();public Faction Faction;public object lord;public void ExposeData(){}public void SpawnSetup(){} }
  public static class Log { public static int errors;public static void ErrorOnce(string s,int id)=>errors++;public static void Error(string s)=>errors++;public static void Warning(string s){}public static void WarningOnce(string s,int id){}public static void Message(string s){} }
  public struct IntVec3 { public int x,z;public bool IsValid;public IntVec3(int x,int y,int z){this.x=x;this.z=z;IsValid=true;}public static IntVec3 Invalid=>default;public bool InBounds(Map m)=>true;public bool Standable(Map m)=>!m.noCells;public Thing GetEdifice(Map m)=>null;public object GetDoor(Map m)=>null;public List<Thing> GetThingList(Map m){int cx=x,cz=z;return m.things.Where(t=>t.Position.x==cx&&t.Position.z==cz).ToList();}public float DistanceTo(IntVec3 b)=>(float)Math.Sqrt((x-b.x)*(x-b.x)+(z-b.z)*(z-b.z));public static IntVec3 operator +(IntVec3 a,IntVec3 b)=>new(a.x+b.x,0,a.z+b.z); }
- public class Map { public object Parent;public List<Thing> things=new();public bool noCells; }
+ public class Map { public object Parent;public List<Thing> things=new();public bool noCells;public Verse.AI.Reachability reachability=new();public Verse.AI.Group.LordManager lordManager=new(); }
  public static class GenRadial { public static IEnumerable<IntVec3> RadialCellsAround(IntVec3 p,float radius,bool center){for(int x=-18;x<=18;x++)for(int z=-18;z<=18;z++)yield return p+new IntVec3(x,0,z);} }
  public static class GenSpawn { public static int calls,failBefore,failAfter;public static void Spawn(Pawn p,IntVec3 c,Map m){calls++;if(failBefore>0){failBefore--;throw new Exception("before");}p.Spawned=true;p.Position=c;p.Map=m;m.things.Add(p);if(failAfter>0){failAfter--;throw new Exception("after");}} }
  public static class PawnGenerator { public static int calls;public static Pawn GeneratePawn(PawnKindDef k,Faction f){calls++;return new Pawn {kindDef=k,Faction=f};} }
@@ -69,10 +70,18 @@ namespace RimWorld {
  public class FactionRelation { public Faction other;public FactionRelationKind kind;public int baseGoodwill;public FactionRelation(Faction other,FactionRelationKind kind){this.other=other;this.kind=kind;} }
  public class Faction {public bool Hidden;public string Name;public Dictionary<Faction,FactionRelation> relations=new();public void SetRelation(FactionRelation r)=>relations[r.other]=r;}
 }
+namespace Verse.AI {
+ public enum PathEndMode { OnCell }
+ public enum TraverseMode { PassDoors }
+ public struct TraverseParms { public static TraverseParms For(TraverseMode m)=>new(); }
+ public class Reachability { public bool CanReach(IntVec3 from,IntVec3 to,PathEndMode end,TraverseParms t)=>true; }
+}
 namespace Verse.AI.Group {
- public class LordJob_DefendPoint {public LordJob_DefendPoint(IntVec3 p,float wanderRadius,float defendRadius,bool isCaravanSendable,bool addFleeToil){} }
- public static class LordMaker {public static void MakeNewLord(Faction f,LordJob_DefendPoint j,Map m,List<Pawn> p){foreach(var v in p)v.lord=j;} }
- public static class Extensions {public static object GetLord(this Pawn p)=>p.lord;}
+ public class LordJob_DefendPoint {public IntVec3 post; public float wander; public LordJob_DefendPoint(IntVec3 p,float wanderRadius,float defendRadius,bool isCaravanSendable,bool addFleeToil){post=p;wander=wanderRadius;}}
+ public class Lord {public object LordJob;public List<Pawn> ownedPawns;}
+ public class LordManager { public void RemoveLord(Lord l){foreach(var p in l.ownedPawns)p.lord=null;} }
+ public static class LordMaker {public static void MakeNewLord(Faction f,LordJob_DefendPoint j,Map m,List<Pawn> p){var lord=new Lord{LordJob=j,ownedPawns=p};foreach(var v in p)v.lord=lord;} }
+ public static class Extensions {public static Lord GetLord(this Pawn p)=>p.lord as Lord;}
 }
 namespace AragornArmy {
  public static class AragornMod {public static AragornSettings Config=new();}
@@ -82,6 +91,7 @@ namespace AragornArmy {
   public static bool IsAragorn(Pawn p)=>p?.kindDef?.defName=="AR_Aragorn";
   public static void RemoveForeignQuestWard(Pawn p){}
   /* ENSURE_QUEST_ARMOR */
+  /* KING_UNARMED */
  }
  public sealed partial class AragornForgeGame {
   private bool built=true,completed;private Quest quest=new();private Site site=new(){Faction=new(){Hidden=true,Name="Divine Order - Aragorn Forge"}};private Thing forge;private Pawn smith=new();
@@ -127,6 +137,23 @@ class Program {
   Scribe.data=new(){{"questArmorEnabled",false}};Scribe.mode=LoadSaveMode.LoadingVars;var settings=new AragornSettings();settings.ExposeData();Check(!settings.ghostArmorEnabled,"old disabled inherited");settings.ghostArmorEnabled=true;Scribe.mode=LoadSaveMode.Saving;settings.ExposeData();Scribe.mode=LoadSaveMode.LoadingVars;var settings2=new AragornSettings();settings2.ExposeData();Check(settings2.ghostArmorEnabled&&!settings2.questArmorEnabled,"separate bool roundtrip");Scribe.mode=LoadSaveMode.Inactive;
   foreach(string n in new[]{"BotchJob_DivineOrderKnight","BotchJob_DivineOrderSharpshooter"})DefDatabase<PawnKindDef>.AllDefsListForReading.Add(new(){defName=n});
   var forge=new AragornForgeGame();GenSpawn.failBefore=1;forge.Run();Check(forge.Slots.Count(s=>s.deployed)==9,"partial spawn");var pending=forge.Slots[0].pending;int generated=PawnGenerator.calls;forge.Run();Check(PawnGenerator.calls==generated&&forge.Slots[0].pawn==pending,"retry same pawn");Check(forge.Slots.Count(s=>s.deployed)==10&&forge.RelationsOK,"ten and both hostile relations");Check(forge.Slots.Count(s=>s.pawn.kindDef.defName.EndsWith("Knight"))==6,"six melee");Check(forge.Slots.All(s=>s.pawn.lord!=null&&!s.pawn.guest.Recruitable),"defend and unrecruitable");forge.Slots[0].pawn.Dead=true;int calls=GenSpawn.calls;forge.Run();Check(calls==GenSpawn.calls,"no resurrection");Scribe.data=new();Scribe.mode=LoadSaveMode.Saving;forge.Save();Scribe.mode=LoadSaveMode.LoadingVars;forge.Save();Scribe.mode=LoadSaveMode.Inactive;forge.Run();Check(calls==GenSpawn.calls,"save state no duplicate");
+  var positions=new AragornForgeGame();positions.Run();
+  Check(positions.Slots.All(s=>s.post.IsValid && s.postLordAssigned),"all posts assigned");
+  Check(positions.Slots.Select(s=>(s.post.x,s.post.z)).Distinct().Count()==10,"unique posts");
+  Check(positions.Slots.Any(s=>s.post.z>40)&&positions.Slots.Any(s=>s.post.z<40)&&positions.Slots.Any(s=>s.post.x<40)&&positions.Slots.Any(s=>s.post.x>40),"surround forge");
+  foreach(var s in positions.Slots){
+   var j=(Verse.AI.Group.LordJob_DefendPoint)((Verse.AI.Group.Lord)s.pawn.lord).LordJob;
+   Check(j.post.x==s.post.x&&j.post.z==s.post.z&&j.wander==1.5f,"individual defend point");
+   s.post=IntVec3.Invalid;s.postLordAssigned=false;
+  }
+  var previous=positions.Slots.Select(s=>s.pawn).ToArray();calls=GenSpawn.calls;positions.Run();
+  Check(positions.Slots.Select(s=>s.pawn).SequenceEqual(previous)&&GenSpawn.calls==calls,"old garrison migrated without spawn");
+  Check(positions.Slots.All(s=>s.postLordAssigned),"old lords migrated");
+  var lords=positions.Slots.Select(s=>s.pawn.lord).ToArray();positions.Run();Check(positions.Slots.Select(s=>s.pawn.lord).SequenceEqual(lords),"stable lords after migration");
+  foreach(string kind in new[]{"AR_GhostSpiritKing","AR_GhostKing","AR_GhostSpiritSword01","AR_Aragorn"}){
+   var k=Pawn(kind);k.equipment.Primary=new object();GhostDefinitions.EnsureKingUnarmed(k);GhostDefinitions.EnsureKingUnarmed(k);
+   bool king=kind.EndsWith("King");Check((k.equipment.Primary==null)==king&&k.equipment.cleared==(king?1:0),"only kings disarmed, idempotent");
+  }
   var late=new AragornForgeGame();GenSpawn.failAfter=1;late.Run();late.Run();Check(late.map.things.Count==10,"throw after spawn no duplicate");var old=new AragornForgeGame();old.Close();calls=GenSpawn.calls;old.Run();Check(calls==GenSpawn.calls,"closed map no migration");
   var clothCat=new StuffCategoryDef();ThingDefOf.Cloth=new(){defName="Cloth",stuffProps=new(){categories=new(){clothCat}}};DefDatabase<ThingDef>.AllDefsListForReading.Add(ThingDefOf.Cloth);
   foreach(string n in new[]{"BotchJob_DivineOrderTunic","BotchJob_DivineOrderBreeches"})DefDatabase<ThingDef>.AllDefsListForReading.Add(new(){defName=n,MadeFromStuff=true,stuffCategories=new(){clothCat},layer=n});
@@ -147,6 +174,6 @@ class Program {
   var unrelated=Pawn("BotchJob_Profaned");QuestArmorStages.RefreshExisting(unrelated);Check(unrelated.health.hediffSet.hediffs.Count==0,"ordinary Profaned never marked");
   var other=Add(unrelated,"Injury",.6f);object[] untouched={other,other.CurStage};var original=untouched[1];typeof(DisableLegacyGhostArmor).GetMethod("Postfix",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Static).Invoke(null,untouched);Check(object.ReferenceEquals(original,untouched[1]),"unrelated stage untouched");
   Scribe.data=new(){{"questArmorEnabled",false},{"ghostArmorEnabled",true},{"ghostArmorMultiplier",1.5f}};Scribe.mode=LoadSaveMode.LoadingVars;var upgrade=new AragornSettings();upgrade.ExposeData();Near(upgrade.questArmorMultiplier,1f,"dev23 new Profaned default");Near(upgrade.ghostArmorMultiplier,1.5f,"dev23 ghost setting preserved");Check(!upgrade.questArmorEnabled&&upgrade.ghostArmorEnabled,"dev23 switches preserved");upgrade.questArmorMultiplier=2f;upgrade.ghostArmorMultiplier=.5f;Scribe.mode=LoadSaveMode.Saving;upgrade.ExposeData();Scribe.mode=LoadSaveMode.LoadingVars;var reload=new AragornSettings();reload.ExposeData();Near(reload.questArmorMultiplier,2f,"Profaned factor persisted");Near(reload.ghostArmorMultiplier,.5f,"ghost factor persisted");Scribe.mode=LoadSaveMode.Inactive;
-  Console.WriteLine("PASS dev23/dev24: "+checks+" production-logic checks; engine doubles, not an in-game test.");
+  Console.WriteLine("PASS dev23/dev24/dev25: "+checks+" production-logic checks; engine doubles, not an in-game test.");
  }
 }

@@ -16,6 +16,14 @@ with tempfile.TemporaryDirectory(prefix='aragorn-dev23-') as tmp:
  ensure=block((source/'GhostDefinitions.cs').read_text(),'public static void EnsureQuestArmor')
  (p/'Settings.cs').write_text('using Verse; namespace AragornArmy {'+settings+'}')
  doubles=(root/'scripts/dev23_harness/Program.cs').read_text().replace('/* ENSURE_QUEST_ARMOR */',ensure)
+ king_source=(source/'GhostDefinitions.cs').read_text()
+ king_rule=king_source[king_source.index('public static bool IsKing(Pawn pawn)'):king_source.index('public static void EnsureKingUnarmed')]
+ king_clear=block(king_source,'public static void EnsureKingUnarmed')
+ doubles=doubles.replace('/* KING_UNARMED */',king_rule+king_clear)
+ assert 'null // King is unarmed' in king_source
+ assert 'EnsureKingUnarmed(pawn);' in block(king_source,'public static bool EnsureGhostWeapon')
+ assert 'GhostDefinitions.EnsureKingUnarmed(pawn);' in (source/'AragornGame.cs').read_text()
+ assert 'if (GhostDefinitions.IsKing(__instance.pawn)) return false;' in (source/'CombatOnlyPatches.cs').read_text()
  (p/'Program.cs').write_text(doubles)
  (p/'Test.csproj').write_text('<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><NuGetAudit>false</NuGetAudit></PropertyGroup></Project>')
  (p/'NuGet.Config').write_text('<configuration><packageSources><clear /></packageSources></configuration>')

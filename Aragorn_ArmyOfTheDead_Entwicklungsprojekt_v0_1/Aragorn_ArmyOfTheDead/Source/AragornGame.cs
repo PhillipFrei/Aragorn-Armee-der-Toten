@@ -184,7 +184,10 @@ namespace AragornArmy
                 foreach (Pawn pawn in map.mapPawns.AllPawnsSpawned)
                 {
                     if (GhostDefinitions.IsGhost(pawn))
+                    {
                         GhostDefinitions.EnsureQuestArmor(pawn);
+                        GhostDefinitions.EnsureKingUnarmed(pawn);
+                    }
                     // Captive quest Aragorn is prepared only AFTER joining the player.
                     // This avoids handing Anduril to the prisoner's hostile captors.
                     if (IsPlayerGhost(pawn) && !ghosts.Contains(pawn))

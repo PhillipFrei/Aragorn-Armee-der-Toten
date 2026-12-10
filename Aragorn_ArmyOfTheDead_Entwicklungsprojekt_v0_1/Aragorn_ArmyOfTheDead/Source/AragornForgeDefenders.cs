@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
 using Verse;
+using Verse.AI;
 using Verse.AI.Group;
 
 namespace AragornArmy
@@ -12,6 +13,8 @@ namespace AragornArmy
         public Pawn pending;
         public Pawn pawn;
         public bool deployed;
+        public IntVec3 post = IntVec3.Invalid;
+        public bool postLordAssigned;
         public void CommitSpawn()
         {
             if (pending?.Spawned == true)
@@ -25,6 +28,8 @@ namespace AragornArmy
         {
             if (Scribe.mode == LoadSaveMode.Saving) CommitSpawn();
             Scribe_Values.Look(ref deployed, "deployed");
+            Scribe_Values.Look(ref post, "post", IntVec3.Invalid);
+            Scribe_Values.Look(ref postLordAssigned, "postLordAssigned", false);
             Scribe_References.Look(ref pawn, "pawn");
             // A generated pawn whose placement failed must survive Save/Load.
             Scribe_Deep.Look(ref pending, "pending");
@@ -44,6 +49,40 @@ namespace AragornArmy
             Scribe_Values.Look(ref defenderRetryTick, "arForgeDefenderRetry");
             if (Scribe.mode == LoadSaveMode.PostLoadInit && defenderSlots == null)
                 defenderSlots = new List<ForgeDefenderSlot>();
+        }
+
+        // Forge is near the north wall. Six knight posts form the inner ring;
+        // four sharpshooters cover its flanks and the southern approaches.
+        private static readonly IntVec3[] DefenderOffsets = {
+            new IntVec3(-4, 0, 3), new IntVec3(4, 0, 3),
+            new IntVec3(-5, 0, 0), new IntVec3(5, 0, 0),
+            new IntVec3(-5, 0, -5), new IntVec3(5, 0, -5),
+            new IntVec3(-9, 0, 1), new IntVec3(9, 0, 1),
+            new IntVec3(-4, 0, -9), new IntVec3(4, 0, -9)
+        };
+
+        private bool PostUsable(Map map, IntVec3 c, ForgeDefenderSlot slot, bool requireEmpty)
+        {
+            if (!c.IsValid || !c.InBounds(map) || !c.Standable(map) ||
+                c.GetEdifice(map) != null || c.GetDoor(map) != null ||
+                c.DistanceTo(forge.Position) < 5f || c.DistanceTo(forge.Position) > 18f ||
+                c.DistanceTo(SmithStandCell) <= 2f || c.DistanceTo(AragornStandCell) <= 2f)
+                return false;
+            if (defenderSlots.Any(s => s != slot && s.post.IsValid && s.post.DistanceTo(c) < 2f))
+                return false;
+            if (requireEmpty && c.GetThingList(map).Count != 0) return false;
+            return map.reachability.CanReach(SmithStandCell, c, PathEndMode.OnCell,
+                TraverseParms.For(TraverseMode.PassDoors));
+        }
+
+        private IntVec3 SelectDefenderPost(Map map, int i, ForgeDefenderSlot slot, bool requireEmpty)
+        {
+            IntVec3 preferred = forge.Position + DefenderOffsets[i];
+            return GenRadial.RadialCellsAround(forge.Position, 18f, true)
+                .Where(c => PostUsable(map, c, slot, requireEmpty))
+                .OrderBy(c => c.DistanceTo(preferred))
+                .ThenBy(c => c.x).ThenBy(c => c.z)
+                .DefaultIfEmpty(IntVec3.Invalid).First();
         }
 
         private void EnsureForgeDefenders(Map map)
@@ -77,14 +116,10 @@ namespace AragornArmy
                         string kindName = i < 6 ? "BotchJob_DivineOrderKnight" : "BotchJob_DivineOrderSharpshooter";
                         PawnKindDef kind = DefDatabase<PawnKindDef>.GetNamedSilentFail(kindName);
                         if (kind == null) throw new InvalidOperationException("Missing defender PawnKind: " + kindName);
-                        IntVec3 cell = GenRadial.RadialCellsAround(forge.Position, 18f, true)
-                            .Where(c => c.InBounds(map) && c.Standable(map) && c.GetEdifice(map) == null &&
-                                c.GetThingList(map).Count == 0 && c.DistanceTo(forge.Position) >= 5f &&
-                                c.DistanceTo(SmithStandCell) > 2f && c.DistanceTo(AragornStandCell) > 2f &&
-                                c.GetDoor(map) == null)
-                            .OrderBy(c => c.DistanceTo(forge.Position + new IntVec3(i % 2 == 0 ? -7 : 7, 0, -6)))
-                            .DefaultIfEmpty(IntVec3.Invalid).First();
+                        IntVec3 cell = PostUsable(map, slot.post, slot, true) ? slot.post :
+                            SelectDefenderPost(map, i, slot, true);
                         if (!cell.IsValid) throw new InvalidOperationException("No safe free forge defender cell.");
+                        slot.post = cell;
                         if (slot.pending == null) slot.pending = PawnGenerator.GeneratePawn(kind, divine);
                         if (slot.pending == null) throw new InvalidOperationException("Defender generation returned null.");
                         GenSpawn.Spawn(slot.pending, cell, map);
@@ -99,11 +134,30 @@ namespace AragornArmy
                 }
                 Pawn guard = slot.pawn;
                 if (guard == null || guard.Dead || guard.Destroyed || !guard.Spawned || guard.Map != map) continue;
+                if (guard.Faction != divine) continue;
                 if (guard.guest != null) guard.guest.Recruitable = false;
+                // Migrate old saved garrisons without teleporting, reviving, or
+                // generating replacement pawns. Only replace their old singleton lord.
+                if (!PostUsable(map, slot.post, slot, false))
+                {
+                    slot.post = SelectDefenderPost(map, i, slot, false);
+                    slot.postLordAssigned = false;
+                }
+                if (!slot.post.IsValid) continue;
+                Lord old = guard.GetLord();
+                if (old != null && !slot.postLordAssigned)
+                {
+                    if (!(old.LordJob is LordJob_DefendPoint) ||
+                        old.ownedPawns.Count != 1 || old.ownedPawns[0] != guard) continue;
+                    map.lordManager.RemoveLord(old);
+                }
                 if (guard.GetLord() == null)
+                {
                     LordMaker.MakeNewLord(divine,
-                        new LordJob_DefendPoint(forge.Position, wanderRadius: 8f, defendRadius: 24f,
+                        new LordJob_DefendPoint(slot.post, wanderRadius: 1.5f, defendRadius: 24f,
                             isCaravanSendable: false, addFleeToil: false), map, new List<Pawn> { guard });
+                    slot.postLordAssigned = guard.GetLord() != null;
+                }
             }
             if (!defendersInitialized && defenderSlots.All(s => s.deployed))
             {

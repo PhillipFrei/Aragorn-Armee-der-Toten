@@ -1,5 +1,5 @@
 # ARAGORN – ARMY OF THE DEAD
-**English Workshop copy · v0.39.9-dev24**
+**English Workshop copy · v0.39.9-dev25**
 
 ## Description (ready to paste)
 
@@ -36,3 +36,5 @@ Dev24 compatibility candidate: separate builds for RimWorld 1.6 and 1.7. The dev
 Dev23: normal spirit health scaling (1.0); own armor at 100%: archers/bombardiers 450%, swords 512%, axes 555%, captains 575%, king 600%. Scale 50–200% in 5-point steps. Ten one-time forge defenders (6 knights/4 sharpshooters), no replacements. New Aragorn wears a tunic and breeches, with Flowy Core hair. Existing gear of uncertain origin is preserved. Visual hair length and full runtime compatibility still require an in-game check.
 
 Dev24 adds independent 50–200% scaling for marked Profaned quest enemies (default 100% = +1000 armor points) and extends spirit scaling to 200%. Both controls use 5-point steps; existing switches and saved settings are preserved.
+
+Dev25: unarmed King of the Dead with unchanged lightning and command abilities; ten individual forge defense posts. Playtest pending.

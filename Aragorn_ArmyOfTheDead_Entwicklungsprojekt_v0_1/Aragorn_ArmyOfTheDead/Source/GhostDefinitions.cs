@@ -23,7 +23,7 @@ namespace AragornArmy
             "BotchJob_SpectralGreatbow", "BotchJob_SpectralGreatbow", "BotchJob_SpectralGreatbow",
             "BotchJob_DivineOrderCleansingConcoction", "BotchJob_DivineOrderCleansingConcoction",
             "BotchJob_ScourgeknightGreataxe", "BotchJob_ScourgeknightGreataxe",
-            "BotchJob_GraspingDeadGreatsword", "BotchJob_GraspingDeadGreatsword", "AR_KingSpectralStaff"
+            "BotchJob_GraspingDeadGreatsword", "BotchJob_GraspingDeadGreatsword", null // King is unarmed
         };
 
         // Shared class labels, internal PawnKind IDs stay unchanged for existing saves.
@@ -213,11 +213,28 @@ namespace AragornArmy
                         EnsureQuestArmor(pawn);
         }
 
+        // Keep the old staff Def for loading old saves; never equip a king with it.
+        public static bool IsKing(Pawn pawn) =>
+            pawn?.kindDef?.defName == "AR_GhostSpiritKing" || pawn?.kindDef?.defName == "AR_GhostKing";
+
+        public static void EnsureKingUnarmed(Pawn pawn)
+        {
+            if (!IsKing(pawn) || pawn.Dead || pawn.Destroyed || pawn.equipment == null ||
+                pawn.equipment.Primary == null) return;
+            pawn.equipment.DestroyAllEquipment();
+            pawn.Drawer?.renderer?.SetAllGraphicsDirty();
+        }
+
         // Gives a spectral ToolUser its immutable original weapon.
         // Also repairs already-summoned ghosts saved while the race was Animal.
         public static bool EnsureGhostWeapon(Pawn pawn)
         {
             if (!IsGhost(pawn) || pawn.kindDef == null) return false;
+            if (IsKing(pawn))
+            {
+                EnsureKingUnarmed(pawn);
+                return true;
+            }
             int index = Array.IndexOf(PawnKinds, pawn.kindDef.defName);
             if (index < 0) return false; // legacy human kinds keep their existing gear
 
@@ -261,6 +278,7 @@ namespace AragornArmy
         public static void SetFixedWeapon(Pawn pawn, string defName)
         {
             if (pawn == null || pawn.equipment == null) return;
+            if (IsKing(pawn)) { EnsureKingUnarmed(pawn); return; }
             ThingDef def = ResolveWeapon(defName);
             if (def == null)
             {

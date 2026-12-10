@@ -1,5 +1,5 @@
 # Aragorn – Army of the Dead | Aktueller Modstand
-**v0.39.9-dev24 · RimWorld 1.6 / 1.7 · Deutsch / Englisch**
+**v0.39.9-dev25 · RimWorld 1.6 / 1.7 · Deutsch / Englisch**
 
 Diese neutrale Übersicht beschreibt den implementierten Stand, nicht eine Garantie der Spielbarkeit. Die aktuellen Quellen und Definitionen haben bei Abweichungen Vorrang. Spieltests auf Mac M3 stehen aus.
 
@@ -29,8 +29,10 @@ Vier Bereiche: Kampagne (Questgefahr 0,5–5, Standard 2, Schritt 0,25), Geister
 Native Briefe, Kurznachrichten, Entscheidungsdialoge, Zielaktionen und Questbuch; kein eigenes Nachrichtenfenster. Das Questbuch zeigt aktuelle Zielzustände; optionale Meldungen verändern keine Spielmechanik. Der Schmiedebalken verwendet native GUI-Widgets und tatsächlichen Arbeitsfortschritt.
 
 ## Abhängigkeiten, Installation, Identität
-About.xml deklariert Harmony, The Profaned, The Divine Order und Vanilla Expanded Framework; RimWorld 1.6 / 1.7. Biotech-Genzuweisung ist im Code bedingt; eigener Königsstab erfordert kein Royalty. Keine zusätzliche DLC-Pflicht aus alten Dokumenten ableiten; Test ohne DLCs und mit Fremdmod-Kombinationen steht aus.
+About.xml deklariert Harmony, The Profaned, The Divine Order und Vanilla Expanded Framework; RimWorld 1.6 / 1.7. Biotech-Genzuweisung ist im Code bedingt; der unbewaffnete König benötigt für seine Fähigkeiten kein Royalty. Keine zusätzliche DLC-Pflicht aus alten Dokumenten ableiten; Test ohne DLCs und mit Fremdmod-Kombinationen steht aus.
 Ordner `Aragorn_ArmyOfTheDead`, Package-ID `aragorn.armyofthedead`, Workshop-ID `3841061855`, Titel `ARAGORN – ARMY OF THE DEAD`. Vollständige kompilierte ZIP per GitHub Actions, keine Referenz-DLLs im öffentlichen Paket. Installation und Workshop-Update siehe README. Designregeln siehe DESIGN_LEITFADEN.md; verbleibende Abnahme siehe ABNAHME_DE.md.
 
 ## Versionsabhängige Assemblies
 Seit dev22 beide Spielversionen in About.xml, separate DLLs per LoadFolders.xml. Technische Kompilierung und neue Laufzeitabnahme unterscheiden. Pflichtmods unverändert; deren Versionskennzeichnungen sind unabhängig.
+
+Dev25: Der König der Toten führt keine Waffe. Die zehn Divine-Order-Wachen verteidigen individuelle Posten um die goldene Schmiede.

@@ -54,6 +54,7 @@ namespace AragornArmy
         private static bool Prefix(Pawn_EquipmentTracker __instance, ThingWithComps newEq)
         {
             if (newEq == null) return true;
+            if (GhostDefinitions.IsKing(__instance.pawn)) return false;
             if (newEq.def.defName == "AR_Anduril" && !GhostDefinitions.IsAragorn(__instance.pawn)) return false;
             return !GhostDefinitions.IsGhost(__instance.pawn) || GhostRuntime.IsAssigningWeapon;
         }
