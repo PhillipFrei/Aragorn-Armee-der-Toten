@@ -1,5 +1,5 @@
 # Abschlussprüfung der fünf Designpakete
-**Prüfziel v0.39.9-dev25 · RimWorld 1.6 / 1.7 · Mac M3**
+**Prüfziel v0.39.9-dev26 · RimWorld 1.6 / 1.7 · Mac M3**
 
 ## Technischer Nachweis und Grenze
 Die bisherige dev19-Komplettmod wurde aus dem gelieferten ZIP geprüft: 118 Dateien, CRC ohne Fehler, 24 XML, 55 PNG, 27 C#-Dateien, 450 Keyed-Einträge je Sprache, eine kompilierte Mod-DLL. GitHub-Basis: f2656279844898da5e02f8e8beee81c217431f1d, Build 46712868359. Die neue dev20-Version erhält erneut sämtliche vorhandenen Validatoren, den Klassen-/Migrations-Harness, eine Dokumentationsprüfung, Kompilierung und Paketprüfung. Den tatsächlichen Laufstatus im zugehörigen GitHub Actions Run nachsehen. Keine dieser Prüfungen ist ein RimWorld-Spieltest.
@@ -67,3 +67,8 @@ Originaltexturen 1.7 liegen lokal in RimWorld.app/Contents/MacOS/Assets.zip als 
 ## Dev25
 - [ ] König in Klassenprüfung, Beschwörung und geladenem dev24-Spielstand ohne Stab; Blitze und Befehlsbuff weiterhin wirksam.
 - [ ] Zehn Wachen um die Goldschmiede verteilt, Posten und Wege frei, greifen Profaned an und kehren zum Posten zurück; keine neuen Einheiten nach Save/Load oder Verlusten.
+
+## Dev26
+- [ ] Neue Goldschmiede auf einer Karte mit Berg: kein natürliches Dach oder grauer Nebelstreifen auf der freigelegten Fläche; intakte Berge außerhalb bleiben erhalten.
+- [ ] Sechs Ritter und vier Scharfschützen stehen vor der ersten Angriffswelle außerhalb der Außenmauern, kehren nach Kampf an ihre Posten zurück.
+- [ ] Dev25-Schmiedekarte laden: Dachreparatur und Außenposten ohne doppelte Wachen; errichtete Dächer, Wachenverluste und Questfortschritt bleiben erhalten.

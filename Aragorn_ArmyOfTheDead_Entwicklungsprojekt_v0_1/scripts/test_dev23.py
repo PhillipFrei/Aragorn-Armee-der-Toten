@@ -10,7 +10,7 @@ def block(text,signature):
  return text[a:j]
 with tempfile.TemporaryDirectory(prefix='aragorn-dev23-') as tmp:
  p=Path(tmp)
- for name in ('GhostArmor.cs','AragornAppearance.cs','AragornForgeDefenders.cs'):
+ for name in ('GhostArmor.cs','AragornAppearance.cs','AragornForgeDefenders.cs','AragornForgeExterior.cs'):
   (p/name).write_text((source/name).read_text())
  settings=block((source/'AragornMod.cs').read_text(),'public sealed class AragornSettings')
  ensure=block((source/'GhostDefinitions.cs').read_text(),'public static void EnsureQuestArmor')
@@ -24,6 +24,11 @@ with tempfile.TemporaryDirectory(prefix='aragorn-dev23-') as tmp:
  assert 'EnsureKingUnarmed(pawn);' in block(king_source,'public static bool EnsureGhostWeapon')
  assert 'GhostDefinitions.EnsureKingUnarmed(pawn);' in (source/'AragornGame.cs').read_text()
  assert 'if (GhostDefinitions.IsKing(__instance.pawn)) return false;' in (source/'CombatOnlyPatches.cs').read_text()
+ forge_source=(source/'AragornForgeQuest.cs').read_text()
+ assert 'Scribe_Values.Look(ref forgeExteriorVerified, "arForgeExteriorVerified", false)' in forge_source
+ assert forge_source.count('forgeExteriorVerified = false;') >= 3
+ assert 'VerifyForgeExteriorAfterGeneration(site.Map);' in forge_source
+ assert 'ForgeExteriorLayout.RepairOpenRoofAndFog(map);' in block(forge_source,'public void PopulateForgeMap')
  (p/'Program.cs').write_text(doubles)
  (p/'Test.csproj').write_text('<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><NuGetAudit>false</NuGetAudit></PropertyGroup></Project>')
  (p/'NuGet.Config').write_text('<configuration><packageSources><clear /></packageSources></configuration>')

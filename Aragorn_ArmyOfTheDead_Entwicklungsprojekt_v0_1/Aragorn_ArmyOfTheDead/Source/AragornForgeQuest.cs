@@ -24,6 +24,8 @@ namespace AragornArmy
         private bool completed;
         private bool offeredLetter;
         private bool built;
+        private bool forgeExteriorVerified;
+        private int forgeExteriorRetryTick;
         private bool provisionalAndurilRemoved;
         private int progress;
         private int waves;
@@ -167,6 +169,7 @@ namespace AragornArmy
             Scribe_Values.Look(ref completed, "arForgeCompleted");
             Scribe_Values.Look(ref offeredLetter, "arForgeLetter");
             Scribe_Values.Look(ref built, "arForgeBuilt");
+            Scribe_Values.Look(ref forgeExteriorVerified, "arForgeExteriorVerified", false);
             Scribe_Values.Look(ref provisionalAndurilRemoved, "arForgeProvisionalSwordRemoved");
             Scribe_Values.Look(ref progress, "arForgeProgress");
             Scribe_Values.Look(ref waves, "arForgeWaves");
@@ -193,6 +196,8 @@ namespace AragornArmy
             aragorn = null;
             offeredLetter = false;
             built = false;
+            forgeExteriorVerified = false;
+            forgeExteriorRetryTick = 0;
             defenderSlots = new List<ForgeDefenderSlot>();
             defendersInitialized = false;
             defenderRetryTick = 0;
@@ -318,6 +323,7 @@ namespace AragornArmy
                 return;
             }
             if (site == null || !site.HasMap || !built) return;
+            VerifyForgeExteriorAfterGeneration(site.Map);
             EnsureForgeDefenders(site.Map);
             if (smith == null || smith.Dead || smith.Destroyed || forge == null || forge.Destroyed)
             {
@@ -492,7 +498,11 @@ namespace AragornArmy
                 if (smithJob != null && smith.jobs != null)
                     smith.jobs.StartJob(JobMaker.MakeJob(smithJob, forge, SmithStandCell),
                         JobCondition.InterruptForced);
+                // Initial cleanup before the garrison spawns. The first
+                // game tick repeats this after any late map-generation steps.
+                ForgeExteriorLayout.RepairOpenRoofAndFog(map);
                 built = true;
+                forgeExteriorVerified = false;
                 EnsureForgeDefenders(map);
                 AragornNotificationUI.Progress("forge.ready", AragornText.T("AR_Forge_Ready"), forge, quest);
                 Log.Message("[Aragorn] Golden forge site generated, Divine Order smith at " + smithCell);
@@ -502,6 +512,27 @@ namespace AragornArmy
                 retryTick = Find.TickManager.TicksGame + 600;
                 Log.Error("[Aragorn] Forge map generation failure; automatic " +
                     "repair of existing site queued: " + ex);
+            }
+        }
+
+        // First game tick after map generation, including loaded dev25 maps.
+        // Retry only on failure; never continuously strip newly constructed roofs.
+        private void VerifyForgeExteriorAfterGeneration(Map map)
+        {
+            if (forgeExteriorVerified || map == null || !IsForgeMap(map) ||
+                forge == null || !forge.Spawned || forge.Map != map) return;
+            int now = Find.TickManager.TicksGame;
+            if (now < forgeExteriorRetryTick) return;
+            forgeExteriorRetryTick = now + 600;
+            try
+            {
+                int removed = ForgeExteriorLayout.RepairOpenRoofAndFog(map);
+                forgeExteriorVerified = true;
+                Log.Message("[Aragorn] Forge exterior verified after generation/load: " + removed + " natural roof cells removed.");
+            }
+            catch (Exception ex)
+            {
+                Log.WarningOnce("[Aragorn] Forge exterior repair will retry: " + ex.Message, 392779);
             }
         }
 
@@ -658,6 +689,8 @@ namespace AragornArmy
             forge = null;
             aragorn = null;
             built = false;
+            forgeExteriorVerified = false;
+            forgeExteriorRetryTick = 0;
             defenderSlots = new List<ForgeDefenderSlot>();
             defendersInitialized = false;
             defenderRetryTick = 0;
@@ -793,7 +826,7 @@ namespace AragornArmy
             // Deterministic retry position: a second attempt MUST rebuild
             // the same forge, not select a random new partially blocked site.
             IntVec3 center = map.Center;
-            const int rx = 12, rz = 10;
+            const int rx = ForgeExteriorLayout.WallX, rz = ForgeExteriorLayout.WallZ;
             // Prepare the full hall + margin BEFORE golden masonry, not just
             // the vegetation. Mountains used to silently suppress all walls
             // and even the smith's only workbench.

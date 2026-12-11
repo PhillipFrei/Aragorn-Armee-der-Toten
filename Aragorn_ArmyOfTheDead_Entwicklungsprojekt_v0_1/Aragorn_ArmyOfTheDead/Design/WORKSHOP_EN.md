@@ -1,5 +1,5 @@
 # ARAGORN – ARMY OF THE DEAD
-**English Workshop copy · v0.39.9-dev25**
+**English Workshop copy · v0.39.9-dev26**
 
 ## Description (ready to paste)
 
@@ -38,3 +38,5 @@ Dev23: normal spirit health scaling (1.0); own armor at 100%: archers/bombardier
 Dev24 adds independent 50–200% scaling for marked Profaned quest enemies (default 100% = +1000 armor points) and extends spirit scaling to 200%. Both controls use 5-point steps; existing switches and saved settings are preserved.
 
 Dev25: unarmed King of the Dead with unchanged lightning and command abilities; ten individual forge defense posts. Playtest pending.
+
+Dev26: exterior guard positions outside the golden hall; one-time repair of residual natural roofs and fog in the cleared footprint. In-game verification pending.

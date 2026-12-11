@@ -24,7 +24,9 @@ namespace Verse {
  public class HeadTypeDef:Def {}
  public class StuffCategoryDef:Def {}
  public class StuffProperties { public List<StuffCategoryDef> categories=new(); }
- public class ThingDef:Def { public bool MadeFromStuff; public List<StuffCategoryDef> stuffCategories=new();public StuffProperties stuffProps;public string layer; }
+ public class BuildingProperties {public bool isNaturalRock;}
+ public class RoofDef:Def {public bool isNatural;}
+ public class ThingDef:Def {public BuildingProperties building; public bool MadeFromStuff; public List<StuffCategoryDef> stuffCategories=new();public StuffProperties stuffProps;public string layer; }
  public static class DefDatabase<T> where T:Def { public static List<T> AllDefsListForReading=new();public static T GetNamedSilentFail(string s)=>AllDefsListForReading.FirstOrDefault(d=>d.defName==s); }
  public class Hediff { public Pawn pawn;public HediffDef def;public float Severity=1;public virtual HediffStage CurStage { get { if(def.defName=="AR_QuestArmor")return new HediffStage {statOffsets=new(){new StatModifier {stat=StatDefOf.ArmorRating_Sharp,value=Severity>=.5f?10f:0f}}};return new(); } } }
  public class HediffWithComps:Hediff {}
@@ -44,8 +46,10 @@ namespace Verse {
  public class EquipmentTracker { public object Primary; public int cleared; public void DestroyAllEquipment(){Primary=null;cleared++;} }
  public class Pawn:Thing { public EquipmentTracker equipment=new(); public PawnKindDef kindDef;public Health health=new();public bool Dead;public Gender gender;public Story story=new();public Style style=new();public Drawer Drawer=new();public ApparelTracker apparel=new();public RaceProps RaceProps=new();public Guest guest=new();public Faction Faction;public object lord;public void ExposeData(){}public void SpawnSetup(){} }
  public static class Log { public static int errors;public static void ErrorOnce(string s,int id)=>errors++;public static void Error(string s)=>errors++;public static void Warning(string s){}public static void WarningOnce(string s,int id){}public static void Message(string s){} }
- public struct IntVec3 { public int x,z;public bool IsValid;public IntVec3(int x,int y,int z){this.x=x;this.z=z;IsValid=true;}public static IntVec3 Invalid=>default;public bool InBounds(Map m)=>true;public bool Standable(Map m)=>!m.noCells;public Thing GetEdifice(Map m)=>null;public object GetDoor(Map m)=>null;public List<Thing> GetThingList(Map m){int cx=x,cz=z;return m.things.Where(t=>t.Position.x==cx&&t.Position.z==cz).ToList();}public float DistanceTo(IntVec3 b)=>(float)Math.Sqrt((x-b.x)*(x-b.x)+(z-b.z)*(z-b.z));public static IntVec3 operator +(IntVec3 a,IntVec3 b)=>new(a.x+b.x,0,a.z+b.z); }
- public class Map { public object Parent;public List<Thing> things=new();public bool noCells;public Verse.AI.Reachability reachability=new();public Verse.AI.Group.LordManager lordManager=new(); }
+ public struct IntVec3 { public int x,z;public bool IsValid;public IntVec3(int x,int y,int z){this.x=x;this.z=z;IsValid=true;}public static IntVec3 Invalid=>default;public bool InBounds(Map m)=>true;public bool Standable(Map m)=>!m.noCells;public Thing GetEdifice(Map m)=>m.rocks.TryGetValue((x,z),out var rock)?rock:null;public object GetDoor(Map m)=>null;public List<Thing> GetThingList(Map m){int cx=x,cz=z;return m.things.Where(t=>t.Position.x==cx&&t.Position.z==cz).ToList();}public float DistanceTo(IntVec3 b)=>(float)Math.Sqrt((x-b.x)*(x-b.x)+(z-b.z)*(z-b.z));public static IntVec3 operator +(IntVec3 a,IntVec3 b)=>new(a.x+b.x,0,a.z+b.z); }
+ public class RoofGrid {public Dictionary<(int,int),RoofDef> roofs=new(); public RoofDef RoofAt(IntVec3 c)=>roofs.TryGetValue((c.x,c.z),out var r)?r:null;public void SetRoof(IntVec3 c,RoofDef r){if(r==null)roofs.Remove((c.x,c.z));else roofs[(c.x,c.z)]=r;}}
+ public class FogGrid {public HashSet<(int,int)> revealed=new();public void Unfog(IntVec3 c)=>revealed.Add((c.x,c.z));}
+ public class Map { public IntVec3 Center=new(40,0,35);public RoofGrid roofGrid=new();public FogGrid fogGrid=new();public Dictionary<(int,int),Thing> rocks=new();public object Parent;public List<Thing> things=new();public bool noCells;public Verse.AI.Reachability reachability=new();public Verse.AI.Group.LordManager lordManager=new(); }
  public static class GenRadial { public static IEnumerable<IntVec3> RadialCellsAround(IntVec3 p,float radius,bool center){for(int x=-18;x<=18;x++)for(int z=-18;z<=18;z++)yield return p+new IntVec3(x,0,z);} }
  public static class GenSpawn { public static int calls,failBefore,failAfter;public static void Spawn(Pawn p,IntVec3 c,Map m){calls++;if(failBefore>0){failBefore--;throw new Exception("before");}p.Spawned=true;p.Position=c;p.Map=m;m.things.Add(p);if(failAfter>0){failAfter--;throw new Exception("after");}} }
  public static class PawnGenerator { public static int calls;public static Pawn GeneratePawn(PawnKindDef k,Faction f){calls++;return new Pawn {kindDef=k,Faction=f};} }
@@ -61,6 +65,7 @@ namespace RimWorld {
  public static class BodyTypeDefOf { public static object Male=new(); }
  public static class BeardDefOf { public static object NoBeard=new(); }
  public static class ThingDefOf { public static ThingDef Cloth; }
+ public class RoofDefOf {public static RoofDef RoofRockThick=new(){isNatural=true},RoofRockThin=new(){isNatural=true},RoofConstructed=new();}
  public class Apparel:Thing { public ThingDef Stuff; }
  public static class ApparelUtility { public static bool CanWearTogether(ThingDef a,ThingDef b,object body)=>a.layer!=b.layer; }
  public enum QuestState { Ongoing,Ended }
@@ -140,15 +145,27 @@ class Program {
   var positions=new AragornForgeGame();positions.Run();
   Check(positions.Slots.All(s=>s.post.IsValid && s.postLordAssigned),"all posts assigned");
   Check(positions.Slots.Select(s=>(s.post.x,s.post.z)).Distinct().Count()==10,"unique posts");
-  Check(positions.Slots.Any(s=>s.post.z>40)&&positions.Slots.Any(s=>s.post.z<40)&&positions.Slots.Any(s=>s.post.x<40)&&positions.Slots.Any(s=>s.post.x>40),"surround forge");
+  Check(positions.Slots.Any(s=>s.post.z>=48)&&positions.Slots.Any(s=>s.post.z<=22)&&positions.Slots.Any(s=>s.post.x<=25)&&positions.Slots.Any(s=>s.post.x>=55),"all four exterior approaches");
+  Check(positions.Slots.All(s=>ForgeExteriorLayout.OutsideWall(s.post,positions.map.Center)),"every post beyond hall wall");
+  Check(positions.Slots.All(s=>ForgeExteriorLayout.OutsideWall(s.pawn.Position,positions.map.Center)),"initial spawn outside hall");
+  var roofMap=new Map();var open=new IntVec3(40,0,40);var border=new IntVec3(56,0,48);var naturalRock=new IntVec3(57,0,49);var playerRoof=new IntVec3(41,0,40);var outside=new IntVec3(58,0,35);
+  roofMap.roofGrid.SetRoof(open,RoofDefOf.RoofRockThick);roofMap.roofGrid.SetRoof(border,RoofDefOf.RoofRockThin);
+  roofMap.rocks[(57,49)]=new Thing{def=new ThingDef{building=new BuildingProperties{isNaturalRock=true}}};
+  roofMap.roofGrid.SetRoof(naturalRock,RoofDefOf.RoofRockThick);roofMap.roofGrid.SetRoof(playerRoof,RoofDefOf.RoofConstructed);roofMap.roofGrid.SetRoof(outside,RoofDefOf.RoofRockThick);
+  Check(ForgeExteriorLayout.RepairOpenRoofAndFog(roofMap)==2,"remove natural roofs only in cleared footprint");
+  Check(roofMap.roofGrid.RoofAt(open)==null&&roofMap.roofGrid.RoofAt(border)==null,"roof strip removed");
+  Check(roofMap.fogGrid.revealed.Contains((40,40))&&roofMap.fogGrid.revealed.Contains((56,48)),"cleared open cells visible");
+  Check(roofMap.roofGrid.RoofAt(naturalRock)==RoofDefOf.RoofRockThick&&roofMap.roofGrid.RoofAt(playerRoof)==RoofDefOf.RoofConstructed&&roofMap.roofGrid.RoofAt(outside)==RoofDefOf.RoofRockThick,"intact rock constructed roof and external roof preserved");
+  Check(!roofMap.fogGrid.revealed.Contains((57,49))&&!roofMap.fogGrid.revealed.Contains((41,40))&&!roofMap.fogGrid.revealed.Contains((58,35)),"no revealing protected roof cells");
+  Check(ForgeExteriorLayout.RepairOpenRoofAndFog(roofMap)==0,"roof repair idempotent");
   foreach(var s in positions.Slots){
    var j=(Verse.AI.Group.LordJob_DefendPoint)((Verse.AI.Group.Lord)s.pawn.lord).LordJob;
    Check(j.post.x==s.post.x&&j.post.z==s.post.z&&j.wander==1.5f,"individual defend point");
-   s.post=IntVec3.Invalid;s.postLordAssigned=false;
+   s.post=new IntVec3(40,0,40);s.postLordAssigned=true; // dev25 saved interior post with valid lord
   }
   var previous=positions.Slots.Select(s=>s.pawn).ToArray();calls=GenSpawn.calls;positions.Run();
   Check(positions.Slots.Select(s=>s.pawn).SequenceEqual(previous)&&GenSpawn.calls==calls,"old garrison migrated without spawn");
-  Check(positions.Slots.All(s=>s.postLordAssigned),"old lords migrated");
+  Check(positions.Slots.All(s=>s.postLordAssigned&&ForgeExteriorLayout.OutsideWall(s.post,positions.map.Center)),"old interior lords migrated");
   var lords=positions.Slots.Select(s=>s.pawn.lord).ToArray();positions.Run();Check(positions.Slots.Select(s=>s.pawn.lord).SequenceEqual(lords),"stable lords after migration");
   foreach(string kind in new[]{"AR_GhostSpiritKing","AR_GhostKing","AR_GhostSpiritSword01","AR_Aragorn"}){
    var k=Pawn(kind);k.equipment.Primary=new object();GhostDefinitions.EnsureKingUnarmed(k);GhostDefinitions.EnsureKingUnarmed(k);
@@ -174,6 +191,6 @@ class Program {
   var unrelated=Pawn("BotchJob_Profaned");QuestArmorStages.RefreshExisting(unrelated);Check(unrelated.health.hediffSet.hediffs.Count==0,"ordinary Profaned never marked");
   var other=Add(unrelated,"Injury",.6f);object[] untouched={other,other.CurStage};var original=untouched[1];typeof(DisableLegacyGhostArmor).GetMethod("Postfix",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Static).Invoke(null,untouched);Check(object.ReferenceEquals(original,untouched[1]),"unrelated stage untouched");
   Scribe.data=new(){{"questArmorEnabled",false},{"ghostArmorEnabled",true},{"ghostArmorMultiplier",1.5f}};Scribe.mode=LoadSaveMode.LoadingVars;var upgrade=new AragornSettings();upgrade.ExposeData();Near(upgrade.questArmorMultiplier,1f,"dev23 new Profaned default");Near(upgrade.ghostArmorMultiplier,1.5f,"dev23 ghost setting preserved");Check(!upgrade.questArmorEnabled&&upgrade.ghostArmorEnabled,"dev23 switches preserved");upgrade.questArmorMultiplier=2f;upgrade.ghostArmorMultiplier=.5f;Scribe.mode=LoadSaveMode.Saving;upgrade.ExposeData();Scribe.mode=LoadSaveMode.LoadingVars;var reload=new AragornSettings();reload.ExposeData();Near(reload.questArmorMultiplier,2f,"Profaned factor persisted");Near(reload.ghostArmorMultiplier,.5f,"ghost factor persisted");Scribe.mode=LoadSaveMode.Inactive;
-  Console.WriteLine("PASS dev23/dev24/dev25: "+checks+" production-logic checks; engine doubles, not an in-game test.");
+  Console.WriteLine("PASS dev23/dev24/dev25/dev26: "+checks+" production-logic checks; engine doubles, not an in-game test.");
  }
 }

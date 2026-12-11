@@ -1,6 +1,6 @@
 # Aragorn – Armee der Toten | Design-Leitfaden
 
-**Geltung:** v0.39.9-dev25 (RimWorld 1.6), auf der dev14-Spielbasis mit den Designpaketen dev15–20. Verbindliche Gestaltungsreferenz; aktuelle Spielmechanik ergibt sich aus Code, Defs und Übersetzungen. Die Nachrichtenvorgaben des Nutzers vom 01.12.2026 ersetzen frühere Regeln zu eigenen Chronik-Fenstern.
+**Geltung:** v0.39.9-dev26 (RimWorld 1.6), auf der dev14-Spielbasis mit den Designpaketen dev15–20. Verbindliche Gestaltungsreferenz; aktuelle Spielmechanik ergibt sich aus Code, Defs und Übersetzungen. Die Nachrichtenvorgaben des Nutzers vom 01.12.2026 ersetzen frühere Regeln zu eigenen Chronik-Fenstern.
 
 ## 1. Leitidee
 
@@ -164,3 +164,6 @@ Gemeinsame Inhalte im Mod-Root. LoadFolders.xml lädt pro Spielversion nur den p
 
 ## Dev25 – König und Schmiedeposten
 König ohne ausgerüstete Waffe (auch Altspielstände und Klassenprüfung), natürliche Nahkampfangriffe, Blitz und Königsbuff bleiben. Zehn separate, gespeicherte Verteidigungsposten um die Schmiede; sechs Ritter, vier Scharfschützen. Postenabstand mindestens zwei Felder, begehbare erreichbare Felder, keine Arbeitspositionen. Alte Einzel-Lords migrieren ohne Teleportation oder neue Einheiten. Keine Änderung der Rüstungsregler, Wellen, Fraktionen oder Arbeitszeit.
+
+## Dev26 – Außenverteidigung und offener Himmel
+Die zehn Posten liegen mindestens drei Felder außerhalb der 25 × 21 Außenmauern, auch beim kleineren Notlayout. Bezugspunkt Kartenmitte, nicht Werkbank; sechs Ritter an den vier Seiten und vier Scharfschützen an den Ecken. Begehbare, erreichbare, dachfreie Posten mit Mindestabstand; keine neuen Einheiten bei Migration oder Verlust. Gemeinsame Geometrie in ForgeExteriorLayout. Im vorbereiteten 35 × 31 Bereich werden verbliebene natürliche Felsdächer über geräumten Feldern und Nebel auf offenen Flächen nach Bau und einmalig nach Kartengenerierung bzw. bei alten Spielständen repariert. Intakter Fels, konstruierte Dächer und Kartenbereiche außerhalb bleiben unberührt. Keine Änderung der Wellen, Rüstungswerte oder Fähigkeiten. Laufzeitprüfung noch offen.

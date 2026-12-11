@@ -51,21 +51,22 @@ namespace AragornArmy
                 defenderSlots = new List<ForgeDefenderSlot>();
         }
 
-        // Forge is near the north wall. Six knight posts form the inner ring;
-        // four sharpshooters cover its flanks and the southern approaches.
+        // Posts are relative to the HALL center, not the smithy workbench.
+        // Knights hold the four approaches; shooters cover all four corners.
         private static readonly IntVec3[] DefenderOffsets = {
-            new IntVec3(-4, 0, 3), new IntVec3(4, 0, 3),
-            new IntVec3(-5, 0, 0), new IntVec3(5, 0, 0),
-            new IntVec3(-5, 0, -5), new IntVec3(5, 0, -5),
-            new IntVec3(-9, 0, 1), new IntVec3(9, 0, 1),
-            new IntVec3(-4, 0, -9), new IntVec3(4, 0, -9)
+            new IntVec3(-15, 0, 0), new IntVec3(15, 0, 0),
+            new IntVec3(-5, 0, 13), new IntVec3(5, 0, 13),
+            new IntVec3(-5, 0, -13), new IntVec3(5, 0, -13),
+            new IntVec3(-15, 0, 12), new IntVec3(15, 0, 12),
+            new IntVec3(-15, 0, -12), new IntVec3(15, 0, -12)
         };
 
         private bool PostUsable(Map map, IntVec3 c, ForgeDefenderSlot slot, bool requireEmpty)
         {
             if (!c.IsValid || !c.InBounds(map) || !c.Standable(map) ||
                 c.GetEdifice(map) != null || c.GetDoor(map) != null ||
-                c.DistanceTo(forge.Position) < 5f || c.DistanceTo(forge.Position) > 18f ||
+                !ForgeExteriorLayout.OutsideWall(c, map.Center) ||
+                c.DistanceTo(map.Center) > 26f || map.roofGrid.RoofAt(c) != null ||
                 c.DistanceTo(SmithStandCell) <= 2f || c.DistanceTo(AragornStandCell) <= 2f)
                 return false;
             if (defenderSlots.Any(s => s != slot && s.post.IsValid && s.post.DistanceTo(c) < 2f))
@@ -77,8 +78,8 @@ namespace AragornArmy
 
         private IntVec3 SelectDefenderPost(Map map, int i, ForgeDefenderSlot slot, bool requireEmpty)
         {
-            IntVec3 preferred = forge.Position + DefenderOffsets[i];
-            return GenRadial.RadialCellsAround(forge.Position, 18f, true)
+            IntVec3 preferred = map.Center + DefenderOffsets[i];
+            return GenRadial.RadialCellsAround(map.Center, 26f, true)
                 .Where(c => PostUsable(map, c, slot, requireEmpty))
                 .OrderBy(c => c.DistanceTo(preferred))
                 .ThenBy(c => c.x).ThenBy(c => c.z)

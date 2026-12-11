@@ -1,3 +1,7 @@
+# v0.39.9-dev26
+
+All ten forge defenders spawn and defend posts at least three cells outside the main hall walls, with four exterior approaches covered. Existing defenders migrate without respawn; the king remains unarmed. Open forge roof/fog cleanup after construction and once after generation/load; repairs natural roofs only in the prepared footprint, preserves intact natural rock and constructed roofs. Runtime visual verification pending.
+
 # v0.39.9-dev25
 
 The King of the Dead is unarmed in both trials and summoning, including loaded living kings. Lightning and command buff unchanged; legacy staff Def/texture retained for save compatibility. Forge garrison uses ten distinct saved positions around the smithy and individual defense lords; migration preserves existing defenders and does not respawn casualties. Six knights, four sharpshooters and seven assault waves unchanged. In-game verification pending.
