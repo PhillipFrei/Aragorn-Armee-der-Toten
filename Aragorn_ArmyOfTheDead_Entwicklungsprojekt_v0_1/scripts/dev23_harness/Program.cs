@@ -141,17 +141,17 @@ class Program {
   foreach(var kind in new[]{"AR_GhostSpiritSword01","AR_GhostSpiritSword02","AR_GhostSpiritSword03","AR_GhostSpiritArcher01","AR_GhostSpiritArcher02","AR_GhostSpiritArcher03","AR_GhostSpiritGrenadier01","AR_GhostSpiritGrenadier02","AR_GhostSpiritAxe01","AR_GhostSpiritAxe02","AR_GhostSpiritCaptain01","AR_GhostSpiritCaptain02","AR_GhostSpiritKing","AR_GhostSword","AR_GhostArcher","AR_GhostGrenadier","AR_GhostAxe","AR_GhostCaptain","AR_GhostKing"})
   {
    var p=Pawn(kind);
-   var old=Add(p,"AR_GhostClassArmor",1);
+   var existingClassArmor=Add(p,"AR_GhostClassArmor",1);
    float expectedBase=kind.Contains("Sword")?512f:kind.Contains("Axe")?555f:kind.Contains("Captain")?575f:kind.Contains("King")?600f:450f;
    for(int step=10;step<=40;step++)
    {
     float f=step/20f;AragornMod.Config.ghostArmorEnabled=true;AragornMod.Config.ghostArmorMultiplier=f;
     GhostDefinitions.EnsureQuestArmor(p);
-    var native=old.def.stages.Last(s=>s.minSeverity<=old.Severity);
-    Check(object.ReferenceEquals(native,old.CurStage),"native stage reference");
+    var native=existingClassArmor.def.stages.Last(s=>s.minSeverity<=existingClassArmor.Severity);
+    Check(object.ReferenceEquals(native,existingClassArmor.CurStage),"native stage reference");
     foreach(var stat in native.statOffsets)Near(stat.value,expectedBase*f/100f,"native class armor value");
     AragornMod.Config.ghostArmorEnabled=false;GhostDefinitions.EnsureQuestArmor(p);
-    Near(old.Severity,1,"inactive native severity");foreach(var stat in old.CurStage.statOffsets)Near(stat.value,0,"disabled native offsets");
+    Near(existingClassArmor.Severity,1,"inactive native severity");foreach(var stat in existingClassArmor.CurStage.statOffsets)Near(stat.value,0,"disabled native offsets");
    }
   }
   var savedGhost=Pawn("AR_GhostSpiritKing");var oldArmor=Add(savedGhost,"AR_QuestArmor",1);
