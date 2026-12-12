@@ -16,6 +16,8 @@ namespace AragornArmy
             harmony.PatchAll(typeof(AragornMod).Assembly);
             GhostDefinitions.InstallQuestAuraPatch(harmony);
             Log.Message("[Aragorn] v0.39.9-dev28 loaded (RimWorld 1.6 / 1.7 dual build).");
+            Log.Message("[Aragorn] Ghost class armor enabled=" + Config.ghostArmorEnabled +
+                ", multiplier=" + (Config.ghostArmorMultiplier * 100f).ToString("0") + "% (native stages/AP1).");
         }
 
         public override string SettingsCategory() => AragornText.T("AR_Mod_Name");
@@ -50,8 +52,9 @@ namespace AragornArmy
             Scribe_Values.Look(ref questArmorEnabled, "questArmorEnabled", true);
             Scribe_Values.Look(ref questArmorMultiplier, "questArmorMultiplier", 1f);
             questArmorMultiplier = GhostArmorRules.NormalizeMultiplier(questArmorMultiplier);
-            // Old configs used one switch for both groups. Only missing keys inherit it.
-            Scribe_Values.Look(ref ghostArmorEnabled, "ghostArmorEnabled", questArmorEnabled, forceSave: true);
+            // A missing independent switch must not silently inherit a disabled
+            // Profaned quest armor setting. Explicit ghost settings are preserved.
+            Scribe_Values.Look(ref ghostArmorEnabled, "ghostArmorEnabled", true, forceSave: true);
             Scribe_Values.Look(ref ghostArmorMultiplier, "ghostArmorMultiplier", 1f);
             ghostArmorMultiplier = GhostArmorRules.NormalizeMultiplier(ghostArmorMultiplier);
             Scribe_Values.Look(ref profanedCount, "profanedCount", 20);

@@ -19,7 +19,7 @@ namespace Verse {
  public static class Scribe_Collections { public static void Look<T>(ref List<T> v,string key,LookMode mode){Scribe_Values.Look(ref v,key);} }
  public class ModSettings { public virtual void ExposeData(){} }
  public class Def { public string defName; }
- public class HediffDef:Def {}
+ public class HediffDef:Def {public List<HediffStage> stages=new();}
  public class HairDef:Def {}
  public class HeadTypeDef:Def {}
  public class StuffCategoryDef:Def {}
@@ -30,7 +30,7 @@ namespace Verse {
  public static class DefDatabase<T> where T:Def { public static List<T> AllDefsListForReading=new();public static T GetNamedSilentFail(string s)=>AllDefsListForReading.FirstOrDefault(d=>d.defName==s); }
  public class Hediff { public Pawn pawn;public HediffDef def;public float Severity=1;public virtual HediffStage CurStage { get { if(def.defName=="AR_QuestArmor")return new HediffStage {statOffsets=new(){new StatModifier {stat=StatDefOf.ArmorRating_Sharp,value=Severity>=.5f?10f:0f}}};return new(); } } }
  public class HediffWithComps:Hediff {}
- public class HediffStage { public List<StatModifier> statOffsets=new(); }
+ public class HediffStage { public float minSeverity; public List<StatModifier> statOffsets=new(); }
  public class HediffSet { public List<Hediff> hediffs=new();public Hediff GetFirstHediffOfDef(HediffDef d)=>hediffs.FirstOrDefault(h=>h.def==d);public void DirtyCache(){} }
  public class Health { public HediffSet hediffSet=new();public void AddHediff(Hediff h)=>hediffSet.hediffs.Add(h);public void RemoveHediff(Hediff h)=>hediffSet.hediffs.Remove(h); }
  public static class HediffMaker { public static Hediff MakeHediff(HediffDef d,Pawn p){Hediff h=d.defName=="AR_GhostClassArmor"?new Hediff_GhostClassArmor():new HediffWithComps();h.def=d;h.pawn=p;return h;} }
@@ -118,6 +118,7 @@ class Program {
  static HediffStage PatchedStage(Hediff effect){object[] args={effect,effect.CurStage};typeof(DisableLegacyGhostArmor).GetMethod("Postfix",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Static).Invoke(null,args);return (HediffStage)args[1];}
  static void Main(){
   foreach(string n in new[]{"AR_QuestArmor","AR_GhostClassArmor","AI_IntrinsicArmorWear","Injury"})DefDatabase<HediffDef>.AllDefsListForReading.Add(new(){defName=n});
+  DefDatabase<HediffDef>.GetNamedSilentFail("AR_GhostClassArmor").stages=new(){/* GHOST_ARMOR_STAGES */};
   string[] roles={"Sword","Archer","Grenadier","Axe","Captain","King"};int[] counts={3,3,2,2,2,1};float[] expected={512,450,450,555,575,600};
   for(int r=0;r<roles.Length;r++)for(int i=0;i<=counts[r];i++){
    string kind=i==0?"AR_Ghost"+roles[r]:"AR_GhostSpirit"+roles[r]+(r==5?"":i.ToString("00"));var p=Pawn(kind);
@@ -127,10 +128,30 @@ class Program {
     for(int repeat=0;repeat<3;repeat++)GhostDefinitions.EnsureQuestArmor(p);
     Check(p.health.hediffSet.hediffs.Count(h=>h.def.defName=="AR_GhostClassArmor")==1,"single class armor");
     Check(!p.health.hediffSet.hediffs.Any(h=>h.def.defName=="AR_QuestArmor"),"legacy removed");
-    var stage=p.health.hediffSet.hediffs.Single(h=>h.def.defName=="AR_GhostClassArmor").CurStage;
+    var classArmor=p.health.hediffSet.hediffs.Single(h=>h.def.defName=="AR_GhostClassArmor");
+    var stage=classArmor.CurStage;
+    Check(object.ReferenceEquals(stage,classArmor.def.stages.Last(s=>s.minSeverity<=classArmor.Severity)),"native stage equals live stage");
+    Near(classArmor.Severity,GhostArmorRules.StageIndex(p.kindDef.defName,true,f)+1,"native severity synchronized");
     Check(stage.statOffsets.Count==3,"all armor channels");foreach(var stat in stage.statOffsets)Near(stat.value,expected[r]*f/100,"class bonus");
     Near(wear.Severity,.4f,"wear unchanged");Near(injury.Severity,.8f,"injury unchanged");
     AragornMod.Config.ghostArmorEnabled=false;foreach(var stat in p.health.hediffSet.hediffs.Single(h=>h.def.defName=="AR_GhostClassArmor").CurStage.statOffsets)Near(stat.value,0,"live disable without refresh");
+   }
+  }
+  // Exhaustively check live and native stage selection for 13 current + 6 legacy kinds.
+  foreach(var kind in new[]{"AR_GhostSpiritSword01","AR_GhostSpiritSword02","AR_GhostSpiritSword03","AR_GhostSpiritArcher01","AR_GhostSpiritArcher02","AR_GhostSpiritArcher03","AR_GhostSpiritGrenadier01","AR_GhostSpiritGrenadier02","AR_GhostSpiritAxe01","AR_GhostSpiritAxe02","AR_GhostSpiritCaptain01","AR_GhostSpiritCaptain02","AR_GhostSpiritKing","AR_GhostSword","AR_GhostArcher","AR_GhostGrenadier","AR_GhostAxe","AR_GhostCaptain","AR_GhostKing"})
+  {
+   var p=Pawn(kind);
+   var old=Add(p,"AR_GhostClassArmor",1);
+   float expectedBase=kind.Contains("Sword")?512f:kind.Contains("Axe")?555f:kind.Contains("Captain")?575f:kind.Contains("King")?600f:450f;
+   for(int step=10;step<=40;step++)
+   {
+    float f=step/20f;AragornMod.Config.ghostArmorEnabled=true;AragornMod.Config.ghostArmorMultiplier=f;
+    GhostDefinitions.EnsureQuestArmor(p);
+    var native=old.def.stages.Last(s=>s.minSeverity<=old.Severity);
+    Check(object.ReferenceEquals(native,old.CurStage),"native stage reference");
+    foreach(var stat in native.statOffsets)Near(stat.value,expectedBase*f/100f,"native class armor value");
+    AragornMod.Config.ghostArmorEnabled=false;GhostDefinitions.EnsureQuestArmor(p);
+    Near(old.Severity,1,"inactive native severity");foreach(var stat in old.CurStage.statOffsets)Near(stat.value,0,"disabled native offsets");
    }
   }
   var savedGhost=Pawn("AR_GhostSpiritKing");var oldArmor=Add(savedGhost,"AR_QuestArmor",1);
@@ -139,7 +160,7 @@ class Program {
   foreach(float bad in new[]{float.NaN,float.PositiveInfinity,float.NegativeInfinity})Near(GhostArmorRules.NormalizeMultiplier(bad),1,"invalid setting");
   Near(GhostArmorRules.NormalizeMultiplier(-8),.5f,"min clamp");Near(GhostArmorRules.NormalizeMultiplier(8),2f,"max clamp");Near(GhostArmorRules.NormalizeMultiplier(1.13f),1.15f,"step");
   var enemy=Pawn("BotchJob_Profaned");var ew=Add(enemy,"AI_IntrinsicArmorWear",.7f);AragornMod.Config.questArmorEnabled=true;GhostDefinitions.EnsureQuestArmor(enemy);Near(enemy.health.hediffSet.hediffs.Last().CurStage.statOffsets[0].value,10,"Profaned unchanged");AragornMod.Config.questArmorEnabled=false;GhostDefinitions.EnsureQuestArmor(enemy);Near(enemy.health.hediffSet.hediffs.Last().CurStage.statOffsets[0].value,0,"Profaned off");Near(ew.Severity,.7f,"Profaned wear");
-  Scribe.data=new(){{"questArmorEnabled",false}};Scribe.mode=LoadSaveMode.LoadingVars;var settings=new AragornSettings();settings.ExposeData();Check(!settings.ghostArmorEnabled,"old disabled inherited");settings.ghostArmorEnabled=true;Scribe.mode=LoadSaveMode.Saving;settings.ExposeData();Scribe.mode=LoadSaveMode.LoadingVars;var settings2=new AragornSettings();settings2.ExposeData();Check(settings2.ghostArmorEnabled&&!settings2.questArmorEnabled,"separate bool roundtrip");Scribe.mode=LoadSaveMode.Inactive;
+  Scribe.data=new(){{"questArmorEnabled",false}};Scribe.mode=LoadSaveMode.LoadingVars;var settings=new AragornSettings();settings.ExposeData();Check(settings.ghostArmorEnabled,"missing ghost switch independently defaults on");settings.ghostArmorEnabled=true;Scribe.mode=LoadSaveMode.Saving;settings.ExposeData();Scribe.mode=LoadSaveMode.LoadingVars;var settings2=new AragornSettings();settings2.ExposeData();Check(settings2.ghostArmorEnabled&&!settings2.questArmorEnabled,"separate bool roundtrip");Scribe.mode=LoadSaveMode.Inactive;
   foreach(string n in new[]{"BotchJob_DivineOrderKnight","BotchJob_DivineOrderSharpshooter"})DefDatabase<PawnKindDef>.AllDefsListForReading.Add(new(){defName=n});
   var forge=new AragornForgeGame();GenSpawn.failBefore=1;forge.Run();Check(forge.Slots.Count(s=>s.deployed)==9,"partial spawn");var pending=forge.Slots[0].pending;int generated=PawnGenerator.calls;forge.Run();Check(PawnGenerator.calls==generated&&forge.Slots[0].pawn==pending,"retry same pawn");Check(forge.Slots.Count(s=>s.deployed)==10&&forge.RelationsOK,"ten and both hostile relations");Check(forge.Slots.Count(s=>s.pawn.kindDef.defName.EndsWith("Knight"))==6,"six melee");Check(forge.Slots.All(s=>s.pawn.lord!=null&&!s.pawn.guest.Recruitable),"defend and unrecruitable");forge.Slots[0].pawn.Dead=true;int calls=GenSpawn.calls;forge.Run();Check(calls==GenSpawn.calls,"no resurrection");Scribe.data=new();Scribe.mode=LoadSaveMode.Saving;forge.Save();Scribe.mode=LoadSaveMode.LoadingVars;forge.Save();Scribe.mode=LoadSaveMode.Inactive;forge.Run();Check(calls==GenSpawn.calls,"save state no duplicate");
   var positions=new AragornForgeGame();positions.Run();

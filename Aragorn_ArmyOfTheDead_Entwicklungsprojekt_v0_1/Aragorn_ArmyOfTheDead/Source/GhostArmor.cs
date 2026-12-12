@@ -36,31 +36,47 @@ namespace AragornArmy
 
         public static float Bonus(string kind, bool enabled, float multiplier) =>
             enabled ? BasePercent(kind) * NormalizeMultiplier(multiplier) / 100f : 0f;
+
+        // The XML stage table has one inactive stage and 31 positions per
+        // distinct base armor value. Stage order is a serialization contract.
+        public static int StageIndex(string kind, bool enabled, float multiplier)
+        {
+            if (!enabled) return 0;
+            int group;
+            switch ((int)BasePercent(kind))
+            {
+                case 450: group = 0; break;
+                case 512: group = 1; break;
+                case 555: group = 2; break;
+                case 575: group = 3; break;
+                case 600: group = 4; break;
+                default: return 0;
+            }
+            int step = (int)Math.Round(NormalizeMultiplier(multiplier) * 20f) - 10;
+            return 1 + group * 31 + step;
+        }
+
+        public static int CurrentStageIndex(Pawn pawn) =>
+            StageIndex(pawn?.kindDef?.defName, AragornMod.Config?.ghostArmorEnabled != false,
+                AragornMod.Config?.ghostArmorMultiplier ?? 1f);
     }
 
-    // Per-instance health stage: never edits a shared Def, and contributes before
-    // Armor Integrity's StatPart multiplies the complete intrinsic armor value.
+    // Keep the serialized class and marker for older saves. All offsets are
+    // real Def stages, not transient stages unknown to native stat processing.
+    // Resolve live settings for tooltips and stat reads, including off-map pawns.
+    // Ensure synchronizes native severity-based stage selection on load/spawn
+    // and after settings changes. No damage interception or foreign wear reset.
     public sealed class Hediff_GhostClassArmor : HediffWithComps
     {
-        private HediffStage stage;
-        private float cachedBonus = -1f;
         public override HediffStage CurStage
         {
             get
             {
-                float bonus = GhostArmorRules.Bonus(pawn?.kindDef?.defName,
-                    AragornMod.Config?.ghostArmorEnabled != false,
-                    AragornMod.Config?.ghostArmorMultiplier ?? 1f);
-                if (stage == null || cachedBonus != bonus)
-                {
-                    cachedBonus = bonus;
-                    stage = new HediffStage { statOffsets = new List<StatModifier> {
-                        new StatModifier { stat = StatDefOf.ArmorRating_Sharp, value = bonus },
-                        new StatModifier { stat = StatDefOf.ArmorRating_Blunt, value = bonus },
-                        new StatModifier { stat = StatDefOf.ArmorRating_Heat, value = bonus }
-                    } };
-                }
-                return stage;
+                int index = GhostArmorRules.CurrentStageIndex(pawn);
+                if (def?.stages != null && index < def.stages.Count)
+                    return def.stages[index];
+                Log.ErrorOnce("[Aragorn] Ghost class armor stage table missing or invalid.", 392762);
+                return base.CurStage;
             }
         }
     }
@@ -70,7 +86,8 @@ namespace AragornArmy
         internal static readonly HediffStage InactiveLegacyStage = new HediffStage();
         internal static void Ensure(Pawn pawn)
         {
-            if (!GhostDefinitions.IsGhost(pawn) || pawn.health?.hediffSet == null) return;
+            if (!GhostDefinitions.IsGhost(pawn) || pawn.Dead || pawn.Destroyed ||
+                pawn.health?.hediffSet == null) return;
             HediffDef def = DefDatabase<HediffDef>.GetNamedSilentFail("AR_GhostClassArmor");
             if (def == null) { Log.ErrorOnce("[Aragorn] Missing AR_GhostClassArmor.", 392761); return; }
             var effects = pawn.health.hediffSet.hediffs;
@@ -78,7 +95,17 @@ namespace AragornArmy
                 pawn.health.RemoveHediff(old);
             var own = effects.Where(h => h.def == def).ToList();
             foreach (Hediff duplicate in own.Skip(1)) pawn.health.RemoveHediff(duplicate);
-            if (own.Count == 0) pawn.health.AddHediff(HediffMaker.MakeHediff(def, pawn));
+            // Severity encodes the stage ordinal, NOT damage or health.
+            // Old saves had severity 1; migrate both old and new markers here.
+            float severity = GhostArmorRules.CurrentStageIndex(pawn) + 1;
+            if (own.Count == 0)
+            {
+                Hediff effect = HediffMaker.MakeHediff(def, pawn);
+                effect.Severity = severity;
+                pawn.health.AddHediff(effect);
+            }
+            else if (own[0].Severity != severity)
+                own[0].Severity = severity;
             // Does not touch injury severities or Armor Integrity's wear Hediffs.
             pawn.health.hediffSet.DirtyCache();
         }
