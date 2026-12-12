@@ -23,6 +23,7 @@ namespace AragornArmy
         private int lastPulseTick = -1000000;
         private int savedCount;
         private float frozenThreatPoints;
+        private int frozenMinimumCount = -1; // absent in pre-AP6 saves
         private int abandonedSinceTick = -1;
 
         public AragornMechQuestGame(Game game) { }
@@ -41,9 +42,33 @@ namespace AragornArmy
             Scribe_Values.Look(ref lastPulseTick, "arMechLastPulse", -1000000);
             Scribe_Values.Look(ref savedCount, "arMechEnemyCount", 0);
             Scribe_Values.Look(ref frozenThreatPoints, "arMechThreatPoints", 0f);
+            Scribe_Values.Look(ref frozenMinimumCount, "arMechMinimumCount", -1);
             Scribe_Values.Look(ref abandonedSinceTick, "arMechAbandonedSince", -1);
             if (Scribe.mode == LoadSaveMode.PostLoadInit && defenders == null)
                 defenders = new List<Pawn>();
+        }
+
+        private void FreezeFortressThreat()
+        {
+            frozenThreatPoints = MechFortressThreat.Points(AragornThreat.Points(2.5f));
+            frozenMinimumCount = MechFortressThreat.MinimumCount(AragornMod.Config?.questDangerMultiplier ?? 2f);
+        }
+
+        public override void LoadedGame()
+        {
+            base.LoadedGame();
+            // Upgrade only old, unvisited sites. Existing battles and partially
+            // generated maps retain their original roster and point budget.
+            if (site == null || site.Destroyed ||
+                !MechFortressThreat.CanUpgrade(completed, site.HasMap, mapPopulated,
+                    fortressBuilt, savedCount, defenders.Any(p => p != null), frozenMinimumCount))
+                return;
+            FreezeFortressThreat();
+            foreach (SitePart part in site.parts)
+                if (part?.def?.defName == "AR_MechSilenceFortress" && part.parms != null)
+                    part.parms.threatPoints = frozenThreatPoints;
+            Log.Message("[Aragorn] Upgraded unvisited mech fortress: " +
+                frozenThreatPoints + " points; minimum " + frozenMinimumCount + " defenders.");
         }
 
         public override void GameComponentUpdate()
@@ -141,6 +166,7 @@ namespace AragornArmy
             nextPopulateRetryTick = 0;
             savedCount = 0;
             frozenThreatPoints = 0f;
+            frozenMinimumCount = -1;
             abandonedSinceTick = -1;
             if (report)
                 AragornNotificationUI.Failure(AragornText.T("AR_UI_Failure"),
@@ -174,7 +200,7 @@ namespace AragornArmy
                 && !TileFinder.TryFindNewSiteTile(out tile, minDist: 2, maxDist: 35)) return;
             try
             {
-                frozenThreatPoints = AragornThreat.Points(2.5f);
+                FreezeFortressThreat();
                 site = SiteMaker.MakeSite(part, tile, faction,
                     ifHostileThenMustRemainHostile: false,
                     threatPoints: frozenThreatPoints);
@@ -213,25 +239,25 @@ namespace AragornArmy
                     center = AragornMechFortBuilder.Build(map, map.Center, faction);
                     fortressBuilt = true;
                 }
-                var parms = new PawnGroupMakerParms {
-                    faction = faction,
-                    groupKind = PawnGroupKindDefOf.Combat,
-                    points = frozenThreatPoints > 0 ? frozenThreatPoints : AragornThreat.Points(2.5f)
-                };
+                // The old budget remains in already visited legacy saves.
+                float budget = frozenThreatPoints > 0 ? frozenThreatPoints : AragornThreat.Points(2.5f);
                 int existingHostiles = AragornThreat.CountAliveQuestHostiles(map, faction);
-                int available = Math.Max(0, AragornThreat.MaxEnemies - existingHostiles);
-                var group = PawnGroupMakerUtility.GeneratePawns(parms, warnOnZeroResults: false)
-                    .Take(available).ToList();
-                foreach (Pawn mech in group)
-                {
-                    try
-                    {
-                        IntVec3 spot = CellFinder.RandomClosewalkCellNear(center, map, 18);
-                        GenSpawn.Spawn(mech, spot, map);
-                        defenders.Add(mech);
-                    }
-                    catch (Exception ex) { Log.Warning("[Aragorn] Mech spawn: " + ex.Message); }
-                }
+                int capacity = MechFortressThreat.Capacity(existingHostiles, frozenMinimumCount);
+                int minimum = Math.Min(capacity, Math.Max(0, frozenMinimumCount));
+
+                int generated = MechFortressThreat.Fill<Pawn>(budget, minimum, capacity,
+                    points => PawnGroupMakerUtility.GeneratePawns(new PawnGroupMakerParms {
+                        faction = faction,
+                        groupKind = PawnGroupKindDefOf.Combat,
+                        points = points,
+                        tile = map.Tile
+                    }, warnOnZeroResults: false),
+                    mech => TrySpawnDefender(mech, map, center, faction),
+                    DiscardUnusedMech,
+                    ex => Log.Warning("[Aragorn] Mech group generation: " + ex.Message));
+                if (generated < minimum)
+                    Log.Warning("[Aragorn] Mech fortress generated " + generated +
+                        " of " + minimum + " requested defenders; check faction options and spawn space.");
                 if (defenders.Count == 0)
                 {
                     // A modded disabled faction/group maker is not a quest victory.
@@ -240,6 +266,9 @@ namespace AragornArmy
                 }
                 savedCount = defenders.Count;
                 mapPopulated = true;
+                Log.Message("[Aragorn] Mech fortress defenders: " + savedCount +
+                    " (budget " + budget + ", minimum " + minimum +
+                    ", cap " + capacity + ", existing hostiles " + existingHostiles + ").");
                 LordMaker.MakeNewLord(faction,
                     new LordJob_DefendPoint(center, wanderRadius: 12f,
                         defendRadius: 35f, isCaravanSendable: false, addFleeToil: false),
@@ -249,6 +278,42 @@ namespace AragornArmy
                     AragornText.F("AR_Mech_Encounter", defenders.Count), defenders[0], quest);
             }
             catch (Exception ex) { Log.Error("[Aragorn] Mech fortress map failed: " + ex); }
+        }
+
+        private bool TrySpawnDefender(Pawn mech, Map map, IntVec3 center, Faction faction)
+        {
+            if (mech == null || mech.Destroyed || mech.Dead || mech.Downed ||
+                mech.Spawned || mech.Faction != faction || !mech.RaceProps.IsMechanoid)
+                return false;
+            try
+            {
+                // A 100-mech group needs distinct free cells. Never overwrite
+                // a defender already standing at the destination.
+                if (!GenRadial.RadialCellsAround(center, 18f, true)
+                    .Where(c => c.InBounds(map) && c.Standable(map) &&
+                        !c.GetThingList(map).Any(t => t is Pawn))
+                    .TryRandomElement(out IntVec3 spot))
+                    return false;
+                GenSpawn.Spawn(mech, spot, map);
+            }
+            catch (Exception ex)
+            {
+                Log.Warning("[Aragorn] Mech spawn: " + ex.Message);
+            }
+            // Some external spawn hooks throw after successfully spawning.
+            // Count that pawn once instead of discarding it or replacing it.
+            if (!mech.Spawned || mech.Map != map) return false;
+            if (!defenders.Contains(mech)) defenders.Add(mech);
+            return true;
+        }
+
+        private static void DiscardUnusedMech(Pawn mech)
+        {
+            // Generated but unplaced pawns must not accumulate in the world.
+            // Do not discard existing world pawns returned by a foreign maker.
+            if (mech != null && !mech.Spawned && !mech.Destroyed &&
+                !mech.Discarded && !Find.WorldPawns.Contains(mech))
+                Find.WorldPawns.PassToWorld(mech, PawnDiscardDecideMode.Discard);
         }
 
         public void DevUnlock(Pawn hero)
