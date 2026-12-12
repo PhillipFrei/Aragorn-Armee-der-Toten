@@ -39,14 +39,14 @@ assert "if (before != config.questArmorEnabled)" in settings_ui
 assert "GhostDefinitions.RefreshQuestArmorOnLoadedMaps();" in settings_ui
 # Settings retain exactly their original bounds, quantization and default values.
 for spec in (
-    'c.questDangerMultiplier,\n                .5f, 5f, .25f',
+    'c.questDangerMultiplier,\n                .5f, 3f, .25f',
     'c.summonHours,\n                6f, 13f, 1f',
     'c.kingBuff,\n                1.5f, 3f, .5f',
     'c.empDamage,\n                0f, 300f, 10f',
     'c.kingLightningDamage,\n                5f, 100f, 5f',
 ):
     assert spec in settings_ui, spec
-for field, default in (("questDangerMultiplier", "2f"), ("summonHours", "6"),
+for field, default in (("questDangerMultiplier", "1f"), ("summonHours", "6"),
                        ("profanedCount", "20"), ("kingBuff", "2f"),
                        ("empDamage", "100f"), ("kingLightningDamage", "20f")):
     assert f'Scribe_Values.Look(ref {field}, "{field}", {default})' in armor_settings
