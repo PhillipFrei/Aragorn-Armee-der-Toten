@@ -3,7 +3,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>AR_BridgeWorksite</defName>
     <label>Brückenbau – 500 Holz</label>
-    <description>Baustelle für den Übergang zur Festung. Lege 500 Holz im Umkreis von fünf Feldern ab. Wähle einen Kolonisten und klicke mit rechts auf die Baustelle: Brücke bauen. Der Bau dauert bei 100 % Baugeschwindigkeit vier Spielstunden; Unterbrechungen behalten Material und Fortschritt.</description>
+    <description>Baustelle für den Übergang zur Festung. Liefere 500 Holz zum automatisch angelegten Holzlager neben der Baustelle (oder innerhalb von fünf Feldern). Wähle einen Kolonisten und klicke mit rechts auf die Baustelle: Brücke bauen. Der Bau dauert bei 100 % Baugeschwindigkeit acht Spielstunden; Unterbrechungen behalten Material und Fortschritt.</description>
     <thingClass>AragornArmy.Building_AragornBridge</thingClass>
     <graphicData><texPath>Aragorn/Buildings/BridgeWorksite</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>(1.5,1.5)</drawSize></graphicData>
     <altitudeLayer>Building</altitudeLayer><passability>PassThroughOnly</passability>

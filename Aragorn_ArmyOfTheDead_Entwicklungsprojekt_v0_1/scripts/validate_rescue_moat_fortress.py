@@ -132,7 +132,7 @@ print("Rescue QA OK: no bridge on arrival, 77x65 deep-water ring, "
 
 # Bridge worksite material, work rate, persistence and wooden-only completion.
 bridge = (base / "Source" / "AragornBridgeConstruction.cs").read_text(encoding="utf-8")
-assert "WoodRequired = 500" in bridge and "WorkRequired = 10000" in bridge
+assert "WoodRequired = 500" in bridge and "WorkRequired = 20000" in bridge
 assert "pawn.GetStatValue(StatDefOf.ConstructionSpeed)" in bridge
 assert 'Scribe_Values.Look(ref work, "bridgeWork")' in bridge
 assert 'Scribe_Values.Look(ref fractionalWork' in bridge and 'Scribe_Values.Look(ref paid' in bridge
@@ -156,3 +156,14 @@ assert "foundationCells + \"/21 cells" in crossing
 assert "pos.GetTerrain(map) != bridge || !pos.Standable(map)" in crossing
 assert "map.terrainGrid.SetTerrain(old.Key, old.Value)" in crossing
 print("Deep-water bridge QA: direct placement, hidden foundation limited to crossing, wooden top and rollback.")
+
+assert 'existing.EnsureWoodStockpile();' in bridge and 'sign.EnsureWoodStockpile();' in bridge
+assert 'Scribe_Values.Look(ref savedWorkRequired, "bridgeWorkRequired", 10000)' in bridge
+assert 'Scribe.mode == LoadSaveMode.PostLoadInit' in bridge
+assert 'BridgeSupplyLayout.MigrateWork(ref work, ref fractionalWork, savedWorkRequired, WorkRequired)' in bridge
+assert 'Scribe_Values.Look(ref woodStockpileInitialized, "bridgeWoodStockpileInitialized", false)' in bridge
+for lang in ["German", "English"]:
+    strings = ET.parse(base / "Languages" / lang / "Keyed" / "AragornArmy.xml").getroot()
+    assert strings.findtext("AR_Bridge_WoodStockpile")
+    assert ("8 Spielstunden" if lang == "German" else "8 in-game hours") in strings.findtext("AR_Bridge_Instructions")
+print("Bridge stockpile and doubled duration source / localization checks passed.")

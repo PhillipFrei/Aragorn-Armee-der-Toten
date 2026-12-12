@@ -467,6 +467,7 @@ namespace AragornArmy
                 Log.Message("[Aragorn] Rescue map stage 4: " +
                     guards.Count + " Profaned bowmen/skeletons spawned.");
                 encounterCreated = true;
+                EnsureBridgeSite();
                 AragornNotificationUI.Encounter(AragornText.T("AR_Notify_RescueEncounterTitle"),
                     AragornNotificationUI.Body(AragornText.F("AR_Rescue_Encounter", guards.Count),
                         AragornText.T("AR_Rescue_MoatBody")),

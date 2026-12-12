@@ -5,7 +5,7 @@
 
 DEINE AUFGABEN
 1. Nimm 500 Holz mit und lade es am Südufer im Umkreis von 5 Feldern um die Baustelle ab.
-2. Wähle einen Kolonisten und baue die Brücke per Rechtsklick (4 Spielstunden bei normaler Baugeschwindigkeit).
+2. Wähle einen Kolonisten und baue die Brücke per Rechtsklick (8 Spielstunden bei normaler Baugeschwindigkeit).
 3. Besiege die Wachen und befreie Aragorn im Bergfried.
 
 BELOHNUNG
@@ -409,19 +409,19 @@ Besiege alle drei Geister und öffne alle verbleibenden Sarkophage.</AR_OathGrav
 SO BAUST DU DIE BRÜCKE
 1. Lade 500 Holz innerhalb von 5 Feldern um die Baustelle am Südufer ab.
 2. Wähle einen Kolonisten und klicke mit der rechten Maustaste auf die Baustelle.
-3. Wähle „Brücke bauen / fortsetzen“. Bei normaler Baugeschwindigkeit dauert die Arbeit 4 Spielstunden.
+3. Wähle „Brücke bauen / fortsetzen“. Bei normaler Baugeschwindigkeit dauert die Arbeit 8 Spielstunden.
 
 NÄCHSTER SCHRITT
 Überquere die Brücke und befreie Aragorn.</AR_Rescue_MoatBody>
   <AR_Rescue_PrepareCrossing>Holzbrücke bauen</AR_Rescue_PrepareCrossing>
-  <AR_Rescue_PrepareCrossingDesc>Am Südufer stehen Bauhinweise. 500 Holz dort ablegen und mit 4 Spielstunden Arbeit die Brücke errichten.</AR_Rescue_PrepareCrossingDesc>
+  <AR_Rescue_PrepareCrossingDesc>Am Südufer stehen Bauhinweise. 500 Holz zum automatisch angelegten Holzlager liefern und mit 8 Spielstunden Arbeit die Brücke errichten.</AR_Rescue_PrepareCrossingDesc>
   <AR_Rescue_GoToSouthBank>Gehe mit diesem Kolonisten zum südlichen Ufer des Wassergrabens (bei der markierten Stelle).</AR_Rescue_GoToSouthBank>
   <AR_Rescue_CrossingReadyTitle>Ein Weg durch die Wasser</AR_Rescue_CrossingReadyTitle>
   <AR_Rescue_CrossingReadyBody>Die Holzbrücke ist fertig. Der Übergang zur Festung ist jetzt begehbar.</AR_Rescue_CrossingReadyBody>
   <AR_Rescue_CrossingFailed>Der Weg über den Wassergraben konnte nicht angelegt werden. Prüfe das Fehlerprotokoll.</AR_Rescue_CrossingFailed>
   <AR_Bridge_Finished>Holzbrücke fertig.</AR_Bridge_Finished>
   <AR_Bridge_Status>Holz verbaut: {0}/{1} · Baufortschritt: {2}% · Holz in der Nähe: {3}</AR_Bridge_Status>
-  <AR_Bridge_Instructions>500 Holz im Umkreis von 5 Feldern ablegen (auch von Packtieren entladen). Kolonisten auswählen und Rechtsklick auf diese Baustelle: Brücke bauen. Arbeitszeit: 4 Spielstunden bei 100 % Baugeschwindigkeit. Arbeit kann fortgesetzt werden.</AR_Bridge_Instructions>
+  <AR_Bridge_Instructions>500 Holz zum automatisch angelegten Holzlager neben der Baustelle am Südufer bringen. Nicht verbotenes Holz wird bei aktivierter Transportarbeit automatisch eingelagert. Packtiere bei Bedarf entladen. Kolonisten auswählen und Rechtsklick auf diese Baustelle: Brücke bauen. Arbeitszeit: 8 Spielstunden bei 100 % Baugeschwindigkeit. Arbeit kann fortgesetzt werden.</AR_Bridge_Instructions>
   <AR_Bridge_Build>Brücke bauen / fortsetzen</AR_Bridge_Build>
   <AR_Bridge_NeedWood>Lege zuerst 500 nicht verbotenes, erreichbares Holz im Umkreis von 5 Feldern um die Baustelle ab.</AR_Bridge_NeedWood>
   <AR_Msg_SummonExpired>Die Beschwörungsdauer ist abgelaufen. Die Geister ziehen sich zurück.</AR_Msg_SummonExpired>
@@ -564,7 +564,7 @@ Vermeide weitere Schäden an den goldenen Bauten.</AR_Notify_SanctionBody>
   <AR_Book_ClearGuards>Wachen besiegen</AR_Book_ClearGuards>
   <AR_Book_RemainingEnemies>Verbleibende kampffähige Gegner</AR_Book_RemainingEnemies>
   <AR_Book_FreeAragorn>Aragorn befreien</AR_Book_FreeAragorn>
-  <AR_Book_BuildBridge>Lege 500 Holz innerhalb von 5 Feldern der Baustelle am Südufer ab. Wähle einen Kolonisten und per Rechtsklick auf die Baustelle „Brücke bauen / fortsetzen“. Bei normaler Baugeschwindigkeit dauert die Arbeit vier Spielstunden.</AR_Book_BuildBridge>
+  <AR_Book_BuildBridge>Liefere 500 Holz in das automatisch angelegte Holzlager neben der Baustelle am Südufer (oder innerhalb von 5 Feldern). Wähle einen Kolonisten und per Rechtsklick auf die Baustelle „Brücke bauen / fortsetzen“. Bei normaler Baugeschwindigkeit dauert die Arbeit acht Spielstunden.</AR_Book_BuildBridge>
   <AR_Book_RescueWait>Alle erfassten Wachen sind besiegt. Aragorn muss sich lebend auf der Missionskarte befinden, damit die Befreiung verbucht werden kann.</AR_Book_RescueWait>
   <AR_Book_RewardForge>Andúril wird Aragorn ausgerüstet. Die sechs Geisterprüfungen werden zugänglich.</AR_Book_RewardForge>
   <AR_Book_ForgeWork>Schmiedearbeit abschließen</AR_Book_ForgeWork>
@@ -645,4 +645,5 @@ Vermeide weitere Schäden an den goldenen Bauten.</AR_Notify_SanctionBody>
   <AR_Settings_GhostArmorDisabled>deaktiviert · 0 Zusatz</AR_Settings_GhostArmorDisabled>
   <AR_Settings_QuestArmorMultiplier>Profaned-Rüstungsfaktor</AR_Settings_QuestArmorMultiplier>
   <AR_Settings_QuestArmorMultiplierHelp>50–200 %, Schritt 5 Prozentpunkte; Standard 100 % = +1000 Prozentpunkte Zusatzrüstung. Betrifft nur markierte Questgegner; Kleidung und Verschleiß bleiben getrennt.</AR_Settings_QuestArmorMultiplierHelp>
+  <AR_Bridge_WoodStockpile>Holzlager – Brückenbau</AR_Bridge_WoodStockpile>
 </LanguageData>

@@ -1,3 +1,7 @@
+# v0.39.9-dev27
+
+Mission 1: automatically create a native wood-only critical-priority stockpile beside the bridge sign (capacity based on wood stack limit); existing suitable player zones respected. Bridge work increased from 10,000 to 20,000 (8 in-game hours at 100% ConstructionSpeed), wood remains 500, old paid status and relative progress preserved. Both languages updated. In-game verification pending.
+
 # v0.39.9-dev26
 
 All ten forge defenders spawn and defend posts at least three cells outside the main hall walls, with four exterior approaches covered. Existing defenders migrate without respawn; the king remains unarmed. Open forge roof/fog cleanup after construction and once after generation/load; repairs natural roofs only in the prepared footprint, preserves intact natural rock and constructed roofs. Runtime visual verification pending.

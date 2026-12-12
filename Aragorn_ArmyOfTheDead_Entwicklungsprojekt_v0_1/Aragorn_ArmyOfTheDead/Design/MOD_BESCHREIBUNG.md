@@ -1,12 +1,12 @@
 # Aragorn – Army of the Dead | Aktueller Modstand
-**v0.39.9-dev26 · RimWorld 1.6 / 1.7 · Deutsch / Englisch**
+**v0.39.9-dev27 · RimWorld 1.6 / 1.7 · Deutsch / Englisch**
 
 Diese neutrale Übersicht beschreibt den implementierten Stand, nicht eine Garantie der Spielbarkeit. Die aktuellen Quellen und Definitionen haben bei Abweichungen Vorrang. Spieltests auf Mac M3 stehen aus.
 
 ## Kampagne
 | Nr. | Mission | Ziele / Freischaltung |
 |---|---|---|
-| 1 | The Lost Heir | Aragorn aus der Profaned-Festung befreien. 500 Holz im Umkreis von fünf Feldern zur Brückenbaustelle am Südufer, 10.000 Arbeit bei Baugeschwindigkeit 100 % (vier Spielstunden). Wachen überwinden; Aragorn schließt sich an. |
+| 1 | The Lost Heir | Aragorn aus der Profaned-Festung befreien. 500 Holz zum automatisch angelegten Holzlager neben der Brückenbaustelle am Südufer (oder innerhalb von fünf Feldern), 20.000 Arbeit bei Baugeschwindigkeit 100 % (acht Spielstunden). Wachen überwinden; Aragorn schließt sich an. |
 | 2 | The Blade Reforged | Goldene Schmiede der Divine Order. 6 Ritter und 4 Scharfschützen verteidigen einmalig ohne Nachbesetzung. Aragorn bewacht, Schmied arbeitet, sechs aktive Spielstunden, sieben ausgelöste Wellen. Unterbrechung pausiert Arbeit und weitere Wellen. Bei erfolgreicher Übergabe Andúril und Zugang zu den Prüfungen. |
 | 3 | The Three Graves of the Oath | Profaned besiegen, drei Sarkophage öffnen, drei Schwertgeister besiegen. |
 | 4 | The Shadowed Battlements | Profaned besiegen, drei Sarkophage öffnen, drei Bogenschützen besiegen. |

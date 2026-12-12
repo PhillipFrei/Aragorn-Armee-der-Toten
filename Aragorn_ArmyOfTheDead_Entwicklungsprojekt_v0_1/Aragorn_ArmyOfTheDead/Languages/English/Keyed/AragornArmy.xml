@@ -5,7 +5,7 @@
 
 YOUR OBJECTIVES
 1. Bring 500 wood and unload it within 5 tiles of the bridge worksite on the south bank.
-2. Select a colonist and right-click to build the bridge (4 in-game hours at normal construction speed).
+2. Select a colonist and right-click to build the bridge (8 in-game hours at normal construction speed).
 3. Defeat the guards and free Aragorn inside the keep.
 
 REWARD
@@ -409,19 +409,19 @@ Defeat all three spirits and open any remaining sarcophagi.</AR_OathGraves_Arche
 HOW TO BUILD THE BRIDGE
 1. Unload 500 wood within 5 tiles of the worksite on the south bank.
 2. Select a colonist and right-click the worksite.
-3. Choose “Build / resume bridge”. At normal construction speed, this takes 4 in-game hours.
+3. Choose “Build / resume bridge”. At normal construction speed, this takes 8 in-game hours.
 
 NEXT STEP
 Cross the bridge and rescue Aragorn.</AR_Rescue_MoatBody>
   <AR_Rescue_PrepareCrossing>Build wooden bridge</AR_Rescue_PrepareCrossing>
-  <AR_Rescue_PrepareCrossingDesc>Read the worksite instructions on the south bank. Unload 500 wood there and spend 4 in-game hours building the bridge.</AR_Rescue_PrepareCrossingDesc>
+  <AR_Rescue_PrepareCrossingDesc>Read the worksite instructions on the south bank. Deliver 500 wood to the automatically created stockpile and spend 8 in-game hours building the bridge.</AR_Rescue_PrepareCrossingDesc>
   <AR_Rescue_GoToSouthBank>Move this colonist to the southern bank of the moat, near the marked location.</AR_Rescue_GoToSouthBank>
   <AR_Rescue_CrossingReadyTitle>A Road Across the Waters</AR_Rescue_CrossingReadyTitle>
   <AR_Rescue_CrossingReadyBody>The wooden bridge is complete. The fortress crossing is now walkable.</AR_Rescue_CrossingReadyBody>
   <AR_Rescue_CrossingFailed>The crossing could not be built. Check the game log for details.</AR_Rescue_CrossingFailed>
   <AR_Bridge_Finished>Wooden bridge completed.</AR_Bridge_Finished>
   <AR_Bridge_Status>Wood used: {0}/{1} · Construction: {2}% · Wood nearby: {3}</AR_Bridge_Status>
-  <AR_Bridge_Instructions>Unload 500 wood within 5 tiles (including pack-animal cargo). Select a colonist and right-click this worksite: Build bridge. Work time: 4 in-game hours at 100% construction speed. Interrupted work can be resumed.</AR_Bridge_Instructions>
+  <AR_Bridge_Instructions>Bring 500 wood to the automatically created wood stockpile next to the south-bank worksite. Haulers automatically store accessible, unforbidden wood when hauling is enabled. Unload pack animals if necessary. Select a colonist and right-click this worksite: Build bridge. Work time: 8 in-game hours at 100% construction speed. Interrupted work can be resumed.</AR_Bridge_Instructions>
   <AR_Bridge_Build>Build / resume bridge</AR_Bridge_Build>
   <AR_Bridge_NeedWood>First unload 500 reachable, unforbidden wood within 5 tiles of the worksite.</AR_Bridge_NeedWood>
   <AR_Msg_SummonExpired>The summoning has expired. The spirits return to the shadows.</AR_Msg_SummonExpired>
@@ -564,7 +564,7 @@ Avoid further damage to the golden buildings.</AR_Notify_SanctionBody>
   <AR_Book_ClearGuards>Defeat the guards</AR_Book_ClearGuards>
   <AR_Book_RemainingEnemies>Remaining combat-capable enemies</AR_Book_RemainingEnemies>
   <AR_Book_FreeAragorn>Free Aragorn</AR_Book_FreeAragorn>
-  <AR_Book_BuildBridge>Unload 500 wood within 5 tiles of the worksite on the south bank. Select a colonist, right-click the worksite and choose “Build / resume bridge”. At normal construction speed this takes four in-game hours.</AR_Book_BuildBridge>
+  <AR_Book_BuildBridge>Deliver 500 wood to the automatically created wood stockpile beside the south-bank worksite (or within 5 tiles). Select a colonist, right-click the worksite and choose “Build / resume bridge”. At normal construction speed this takes eight in-game hours.</AR_Book_BuildBridge>
   <AR_Book_RescueWait>All tracked guards are defeated. Aragorn must be alive and present on the mission map for the rescue to be recorded.</AR_Book_RescueWait>
   <AR_Book_RewardForge>Andúril is equipped by Aragorn. The six spirit trials become available.</AR_Book_RewardForge>
   <AR_Book_ForgeWork>Complete the forging work</AR_Book_ForgeWork>
@@ -645,4 +645,5 @@ Avoid further damage to the golden buildings.</AR_Notify_SanctionBody>
   <AR_Settings_GhostArmorDisabled>disabled · 0 bonus</AR_Settings_GhostArmorDisabled>
   <AR_Settings_QuestArmorMultiplier>Profaned armor scale</AR_Settings_QuestArmorMultiplier>
   <AR_Settings_QuestArmorMultiplierHelp>50–200%, in 5 percentage point steps; default 100% = +1000 percentage points of armor. Only marked quest enemies; clothing and wear remain separate.</AR_Settings_QuestArmorMultiplierHelp>
+  <AR_Bridge_WoodStockpile>Wood stockpile – bridge construction</AR_Bridge_WoodStockpile>
 </LanguageData>

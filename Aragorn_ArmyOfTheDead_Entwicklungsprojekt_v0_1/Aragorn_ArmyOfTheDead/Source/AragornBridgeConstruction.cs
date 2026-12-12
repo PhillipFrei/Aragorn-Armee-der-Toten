@@ -22,7 +22,13 @@ namespace AragornArmy
                 AragornRescueMoatFortress.RevealExterior(map);
                 moatExteriorVisibilityUpdated = true;
             }
-            if (map.listerThings.ThingsOfDef(signDef).Count != 0) return;
+            var existing = map.listerThings.ThingsOfDef(signDef)
+                .OfType<Building_AragornBridge>().FirstOrDefault();
+            if (existing != null)
+            {
+                existing.EnsureWoodStockpile();
+                return;
+            }
             var sign = (Building_AragornBridge)ThingMaker.MakeThing(signDef);
             sign.finished = moatCrossingPrepared || AragornRescueMoatFortress.CrossingIsPrepared(map);
             IntVec3 preferred = AragornRescueMoatFortress.SouthBank(map) + new IntVec3(2, 0, 0);
@@ -39,6 +45,7 @@ namespace AragornArmy
             }
             GenSpawn.Spawn(sign, spot, map);
             map.fogGrid.Unfog(spot);
+            sign.EnsureWoodStockpile();
         }
 
         private void PrepareMoatCrossing(Pawn pawn)
@@ -54,7 +61,10 @@ namespace AragornArmy
     public sealed class Building_AragornBridge : Building
     {
         public const int WoodRequired = 500;
-        public const int WorkRequired = 10000; // four in-game hours at normal work rate
+        public const int WorkRequired = 20000; // eight in-game hours at normal work rate
+        private int savedWorkRequired = WorkRequired;
+        private bool woodStockpileInitialized;
+        private int nextStockpileRetry;
         private bool paid;
         private int work;
         private float fractionalWork;
@@ -73,6 +83,31 @@ namespace AragornArmy
             Scribe_Values.Look(ref work, "bridgeWork");
             Scribe_Values.Look(ref fractionalWork, "bridgeFractionalWork", 0f);
             Scribe_Values.Look(ref finished, "bridgeFinished");
+            Scribe_Values.Look(ref savedWorkRequired, "bridgeWorkRequired", 10000);
+            Scribe_Values.Look(ref woodStockpileInitialized, "bridgeWoodStockpileInitialized", false);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit && savedWorkRequired != WorkRequired)
+            {
+                // Preserve paid materials and percentage of previously completed work.
+                BridgeSupplyLayout.MigrateWork(ref work, ref fractionalWork, savedWorkRequired, WorkRequired);
+                savedWorkRequired = WorkRequired;
+            }
+        }
+
+        internal void EnsureWoodStockpile()
+        {
+            if (woodStockpileInitialized || paid || finished || !Spawned || Map == null) return;
+            int now = Find.TickManager.TicksGame;
+            if (now < nextStockpileRetry) return;
+            nextStockpileRetry = now + 600;
+            try
+            {
+                woodStockpileInitialized = BridgeSupplyLayout.TryCreate(Map, Position,
+                    AragornRescueMoatFortress.SouthBank(Map), WoodRequired);
+            }
+            catch (Exception ex)
+            {
+                Log.WarningOnce("[Aragorn] Bridge wood stockpile creation will retry: " + ex.Message, 392741);
+            }
         }
 
         private List<Thing> AvailableWood(Pawn pawn) => Map.listerThings.ThingsOfDef(ThingDefOf.WoodLog)
@@ -122,7 +157,7 @@ namespace AragornArmy
         }
 
         // Keep the original integer save field and persist fractional work.
-        // ConstructionSpeed = 1 means exactly 10,000 ticks (four hours).
+        // ConstructionSpeed = 1 means exactly 20,000 ticks (eight hours).
         public bool Work(Pawn pawn)
         {
             if (!paid || finished) return false;

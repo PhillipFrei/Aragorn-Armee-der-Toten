@@ -1,6 +1,6 @@
 # Aragorn – Armee der Toten | Design-Leitfaden
 
-**Geltung:** v0.39.9-dev26 (RimWorld 1.6), auf der dev14-Spielbasis mit den Designpaketen dev15–20. Verbindliche Gestaltungsreferenz; aktuelle Spielmechanik ergibt sich aus Code, Defs und Übersetzungen. Die Nachrichtenvorgaben des Nutzers vom 01.12.2026 ersetzen frühere Regeln zu eigenen Chronik-Fenstern.
+**Geltung:** v0.39.9-dev27 (RimWorld 1.6), auf der dev14-Spielbasis mit den Designpaketen dev15–20. Verbindliche Gestaltungsreferenz; aktuelle Spielmechanik ergibt sich aus Code, Defs und Übersetzungen. Die Nachrichtenvorgaben des Nutzers vom 01.12.2026 ersetzen frühere Regeln zu eigenen Chronik-Fenstern.
 
 ## 1. Leitidee
 
@@ -167,3 +167,6 @@ König ohne ausgerüstete Waffe (auch Altspielstände und Klassenprüfung), nat�
 
 ## Dev26 – Außenverteidigung und offener Himmel
 Die zehn Posten liegen mindestens drei Felder außerhalb der 25 × 21 Außenmauern, auch beim kleineren Notlayout. Bezugspunkt Kartenmitte, nicht Werkbank; sechs Ritter an den vier Seiten und vier Scharfschützen an den Ecken. Begehbare, erreichbare, dachfreie Posten mit Mindestabstand; keine neuen Einheiten bei Migration oder Verlust. Gemeinsame Geometrie in ForgeExteriorLayout. Im vorbereiteten 35 × 31 Bereich werden verbliebene natürliche Felsdächer über geräumten Feldern und Nebel auf offenen Flächen nach Bau und einmalig nach Kartengenerierung bzw. bei alten Spielständen repariert. Intakter Fels, konstruierte Dächer und Kartenbereiche außerhalb bleiben unberührt. Keine Änderung der Wellen, Rüstungswerte oder Fähigkeiten. Laufzeitprüfung noch offen.
+
+## Dev27 – Brückenversorgung
+Automatisch beim Erzeugen der Baustelle (und einmalig auf aktiven Altkarten) angelegtes natives Holzlager: ausschließlich Holz, höchste Priorität, mindestens neun zusammenhängende begehbare erreichbare freie Uferfelder innerhalb fünf Feldern zur Baustelle, mehr bei kleinen Holzstapeln soweit Platz vorhanden. Keine Überschneidung mit bestehenden Zonen, keine Blockade der Brückenachse; geeignete vorhandene Lager werden unverändert akzeptiert. Normale Transportarbeit, kein Holzspawning oder Teleportieren. Spieleränderungen nach erfolgreicher Anlage werden nicht überschrieben; bei fehlendem Platz wird die Anlage später erneut versucht. Holzbedarf unverändert 500, Arbeitsbedarf 20.000 statt 10.000, acht Spielstunden bei 100 % Baugeschwindigkeit. Alte bezahlte Baustellen behalten Bezahlstatus und prozentualen Fortschritt, fertige Brücken bleiben fertig.

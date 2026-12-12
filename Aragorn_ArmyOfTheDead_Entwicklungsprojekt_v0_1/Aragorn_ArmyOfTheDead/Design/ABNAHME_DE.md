@@ -1,5 +1,5 @@
 # Abschlussprüfung der fünf Designpakete
-**Prüfziel v0.39.9-dev26 · RimWorld 1.6 / 1.7 · Mac M3**
+**Prüfziel v0.39.9-dev27 · RimWorld 1.6 / 1.7 · Mac M3**
 
 ## Technischer Nachweis und Grenze
 Die bisherige dev19-Komplettmod wurde aus dem gelieferten ZIP geprüft: 118 Dateien, CRC ohne Fehler, 24 XML, 55 PNG, 27 C#-Dateien, 450 Keyed-Einträge je Sprache, eine kompilierte Mod-DLL. GitHub-Basis: f2656279844898da5e02f8e8beee81c217431f1d, Build 46712868359. Die neue dev20-Version erhält erneut sämtliche vorhandenen Validatoren, den Klassen-/Migrations-Harness, eine Dokumentationsprüfung, Kompilierung und Paketprüfung. Den tatsächlichen Laufstatus im zugehörigen GitHub Actions Run nachsehen. Keine dieser Prüfungen ist ein RimWorld-Spieltest.
@@ -72,3 +72,8 @@ Originaltexturen 1.7 liegen lokal in RimWorld.app/Contents/MacOS/Assets.zip als 
 - [ ] Neue Goldschmiede auf einer Karte mit Berg: kein natürliches Dach oder grauer Nebelstreifen auf der freigelegten Fläche; intakte Berge außerhalb bleiben erhalten.
 - [ ] Sechs Ritter und vier Scharfschützen stehen vor der ersten Angriffswelle außerhalb der Außenmauern, kehren nach Kampf an ihre Posten zurück.
 - [ ] Dev25-Schmiedekarte laden: Dachreparatur und Außenposten ohne doppelte Wachen; errichtete Dächer, Wachenverluste und Questfortschritt bleiben erhalten.
+
+## Dev27
+- [ ] Neue Rettungskarte: Holzlager neben dem Schild, nur Holz, kritische Priorität, 500 Holz mit ausreichendem Platz; normales automatisches Einlagern bei Transportarbeit, Brückenachse bleibt frei.
+- [ ] Altes Rettungsgebiet: geeignete Spielerzone bleibt erhalten, kein doppeltes Holzlager nach Save/Load, absichtlich gelöschtes Lager wird nicht neu erzeugt.
+- [ ] Bau bei 100 % Baugeschwindigkeit benötigt 20.000 Arbeit (acht Spielstunden), verbraucht genau 500 Holz. Teilfortschritt aus dev26 und bereits bezahltes Holz bleiben erhalten.

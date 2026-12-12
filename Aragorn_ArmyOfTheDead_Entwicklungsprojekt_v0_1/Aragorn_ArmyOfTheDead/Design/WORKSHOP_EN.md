@@ -1,5 +1,5 @@
 # ARAGORN – ARMY OF THE DEAD
-**English Workshop copy · v0.39.9-dev26**
+**English Workshop copy · v0.39.9-dev27**
 
 ## Description (ready to paste)
 
@@ -40,3 +40,5 @@ Dev24 adds independent 50–200% scaling for marked Profaned quest enemies (defa
 Dev25: unarmed King of the Dead with unchanged lightning and command abilities; ten individual forge defense posts. Playtest pending.
 
 Dev26: exterior guard positions outside the golden hall; one-time repair of residual natural roofs and fog in the cleared footprint. In-game verification pending.
+
+Dev27: automatic wood-only stockpile near the bridge worksite, 500 wood and eight in-game hours at normal construction speed. Existing saves preserve paid materials and proportional progress. Runtime check pending.
