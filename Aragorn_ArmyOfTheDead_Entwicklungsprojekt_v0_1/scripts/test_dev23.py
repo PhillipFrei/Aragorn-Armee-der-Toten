@@ -10,7 +10,7 @@ def block(text,signature):
  return text[a:j]
 with tempfile.TemporaryDirectory(prefix='aragorn-dev23-') as tmp:
  p=Path(tmp)
- for name in ('GhostArmor.cs','AragornAppearance.cs','AragornForgeDefenders.cs','AragornForgeExterior.cs'):
+ for name in ('GhostArmor.cs','AragornAppearance.cs','AragornForgeDefenders.cs','AragornForgeExterior.cs','QuestThreatPolicy.cs'):
   (p/name).write_text((source/name).read_text())
  settings=block((source/'AragornMod.cs').read_text(),'public sealed class AragornSettings')
  ensure=block((source/'GhostDefinitions.cs').read_text(),'public static void EnsureQuestArmor')
