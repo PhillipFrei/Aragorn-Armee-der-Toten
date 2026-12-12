@@ -1,5 +1,5 @@
 # Aragorn – Army of the Dead | Aktueller Modstand
-**v0.39.9-dev28 · RimWorld 1.6 / 1.7 · Deutsch / Englisch**
+**v0.39.9-dev29 · RimWorld 1.6 / 1.7 · Deutsch / Englisch**
 
 Diese neutrale Übersicht beschreibt den implementierten Stand, nicht eine Garantie der Spielbarkeit. Die aktuellen Quellen und Definitionen haben bei Abweichungen Vorrang. Spieltests auf Mac M3 stehen aus.
 
@@ -19,7 +19,7 @@ Diese neutrale Übersicht beschreibt den implementierten Stand, nicht eine Garan
 Sarkophage werden aus höchstens drei Feldern Entfernung per Kolonistenaktion geöffnet, nicht zerstört. In den heutigen sechs Klassenprüfungen sind die erwachten Geister sofort verletzbar und alle Kämpfer dürfen helfen; normale Rüstung und Fremdmodeffekte bleiben wirksam. Kein erzwungenes Einzelduell oder zusätzlicher Ritualschutz für erwachte Geister. Aragorn muss zur Verbuchung einer Klassenprüfung lebend auf der Missionskarte sein. Alte Einzelprüfungen und gespeicherte Migrationszustände bleiben unterstützt. Geschlossene Kryptenräume, Fog, individuelle Karten, offene Schmiederuine und Brückenlogik bleiben erhalten.
 
 ## Geister und Fähigkeiten
-13 Geister: 3 Schwert, 3 Bogen, 2 Bombardiere, 2 Axt, 2 Hauptleute, 1 König. Die bestehenden 13 PawnKind-IDs, Waffen und 39 Originaltexturen bleiben bestehen. Der König trägt den mod-eigenen Geisterstab. Beschwörung mit ausgerüstetem Andúril; 6–13 Spielstunden, 13 Spielstunden Abklingzeit ab Einsatz, Rückruf über geladene Karten. Die Fähigkeitstooltips zeigen Grundwerte und verbleibende Zeit; Berichte zeigen beobachtete Ergebnisse statt garantierter Wirkung.
+13 Geister: 3 Schwert, 3 Bogen, 2 Bombardiere, 2 Axt, 2 Hauptleute, 1 König. Die bestehenden 13 PawnKind-IDs, Waffen und 39 Originaltexturen bleiben bestehen. Der König ist unbewaffnet; der alte Geisterstab bleibt nur als Legacy-Def und Textur erhalten. Beschwörung mit ausgerüstetem Andúril; 6–13 Spielstunden, 13 Spielstunden Abklingzeit ab Einsatz, Rückruf über geladene Karten. Die Fähigkeitstooltips zeigen Grundwerte und verbleibende Zeit; Berichte zeigen beobachtete Ergebnisse statt garantierter Wirkung.
 
 Andúrils Rundumschlag: Radius 3, 60 Grund-Schnittschaden, 150 % AP, 25 Sekunden Abklingzeit bei Normaltempo. Königliche Blitze: fünf, Zielreichweite 15, Radius 6, konfigurierter Grund-Brandschaden 5–100 (Standard 20), 62,5 s Abklingzeit. EMP: feindliche Mechanoiden, Reichweite 30, Radius 6, Grund-Brandschaden 0–300 (Standard 100), angeforderte 10 s Betäubung, 60 s Abklingzeit. Königlicher Befehl: Faktor 1,5–3 (Standard 2) für die anderen beschworenen Geister, solange der König kampffähig ist. Schadensresistenzen und tatsächliche Betäubungsdauer können abweichen.
 
@@ -40,3 +40,6 @@ Dev25: Der König der Toten führt keine Waffe. Die zehn Divine-Order-Wachen ver
 Dev26: Divine-Order-Wachen verteidigen die Goldschmiede von außen. Verbliebene natürliche Dächer und Nebelfelder im offenen Bereich werden nach der Generierung korrigiert.
 
 Dev28: Missionskarten erhalten zusätzliche originalgetreue Profaned-Laternen; neu erzeugte Kohlebecken starten voll befüllt und verbrauchen anschließend regulär Brennstoff.
+
+
+Dev29 (AP 1–6): Klassenrüstung über native Hediff-Stufen (unabhängiger Schalter, 50–200 %); die drei Rüstungsarten erhalten die vorgesehenen Klassenwerte. Normale Geisterangriffe mit Faktor 3, ohne zusätzlichen Durchdringungsfaktor; Nahkampf-Grundwert 95 %, Fernkampf-Grundziel 99 %, keine erzwungene Streuung. Deckung, Wetter, Rauch, Ausweichen und Fremdmod-Effekte bleiben relevant. Waffenanzeige bevorzugt den nativen Renderpfad und unterdrückt doppelte Zeichnung im selben Renderaufruf. Neun individuelle Weltkartenmarker, Migration alter verfolgter Prüfungsorte ohne Kartenreset. Nur die Maschinenfestung erhält vierfache native Bedrohungspunkte und eine Mindestanzahl von 24 × Regler (50 %: Ziel 12 Verteidiger bei funktionierender Generierung; maximal 100). Begonnene Kämpfe bleiben unverändert. Technische Prüfungen ersetzen keine Spielabnahme.

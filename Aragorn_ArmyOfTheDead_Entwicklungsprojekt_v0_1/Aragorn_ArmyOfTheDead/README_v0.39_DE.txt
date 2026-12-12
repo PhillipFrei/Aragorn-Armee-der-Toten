@@ -1,4 +1,4 @@
-ARAGORN – ARMY OF THE DEAD | v0.39.9-dev28 | RimWorld 1.6 / 1.7
+ARAGORN – ARMY OF THE DEAD | v0.39.9-dev29 | RimWorld 1.6 / 1.7
 (Der Dateiname ist historisch; dieser Inhalt ist aktuell.)
 
 INSTALLATION AUF MAC
@@ -28,5 +28,8 @@ bestehende Workshop-Veröffentlichung aktualisieren. Nicht neu veröffentlichen.
 Weitere Bilder und Beschreibung auf der Workshop-Seite aktualisieren.
 GitHub veröffentlicht nicht automatisch auf Steam.
 
-Die ZIP enthält die kompilierte Mod-DLL. Keine manuelle Kompilierung nötig.
+Die ZIP enthält je eine kompilierte Mod-DLL für RimWorld 1.6 und 1.7. Keine manuelle Kompilierung nötig.
 Automatisierte Prüfungen ersetzen keine Spielabnahme.
+
+Dev29: Geisterrüstung, Schaden, Zielgenauigkeit, Waffenanzeige,
+neun Weltkartenmarker und Bedrohung der Maschinenfestung überarbeitet.

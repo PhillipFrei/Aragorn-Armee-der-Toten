@@ -83,25 +83,25 @@ jobs:
             Get-FileHash $dll -Algorithm SHA256
           }
       - name: Package complete installable mod with original folder
-        if: github.ref != 'refs/heads/codex/dev29'
+
         run: python "Aragorn_ArmyOfTheDead_Entwicklungsprojekt_v0_1/scripts/package_mod.py"
       - name: Upload correctly named installable ZIP
-        if: success() && github.ref != 'refs/heads/codex/dev29'
+
         uses: actions/upload-artifact@v4
         with:
-          name: Aragorn_Armee_der_Toten_v0.39.9-dev28_Komplettmod
-          path: Aragorn_ArmyOfTheDead_Entwicklungsprojekt_v0_1/dist/Aragorn_Armee_der_Toten_v0.39.9-dev28_Komplettmod.zip
+          name: Aragorn_Armee_der_Toten_v0.39.9-dev29_Komplettmod
+          path: Aragorn_ArmyOfTheDead_Entwicklungsprojekt_v0_1/dist/Aragorn_Armee_der_Toten_v0.39.9-dev29_Komplettmod.zip
           if-no-files-found: error
 
       - name: Render separate Workshop information graphics
-        if: github.ref != 'refs/heads/codex/dev29'
+
         run: |
           python "Aragorn_ArmyOfTheDead_Entwicklungsprojekt_v0_1/scripts/render_workshop.py"
       - name: Upload separate English Workshop presentation
-        if: github.ref != 'refs/heads/codex/dev29'
+
         uses: actions/upload-artifact@v4
         with:
-          name: Aragorn_v0.39.9-dev28_Workshop
+          name: Aragorn_v0.39.9-dev29_Workshop
           path: Aragorn_ArmyOfTheDead_Entwicklungsprojekt_v0_1/dist/Workshop/
           if-no-files-found: error
 

@@ -15,7 +15,7 @@ namespace AragornArmy
             var harmony = new Harmony("aragorn.armyofthedead.patch");
             harmony.PatchAll(typeof(AragornMod).Assembly);
             GhostDefinitions.InstallQuestAuraPatch(harmony);
-            Log.Message("[Aragorn] v0.39.9-dev28 loaded (RimWorld 1.6 / 1.7 dual build).");
+            Log.Message("[Aragorn] v0.39.9-dev29 loaded (RimWorld 1.6 / 1.7 dual build).");
             Log.Message("[Aragorn] Ghost class armor enabled=" + Config.ghostArmorEnabled +
                 ", multiplier=" + (Config.ghostArmorMultiplier * 100f).ToString("0") + "% (native stages/AP1).");
         }

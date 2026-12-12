@@ -1,4 +1,4 @@
-# Aktueller Testplan – v0.39.9-dev28
+# Aktueller Testplan – v0.39.9-dev29
 
 Der vollständige verbindliche [Abnahmeplan für alle fünf Designpakete](Aragorn_ArmyOfTheDead/Design/ABNAHME_DE.md) wird mit der installierbaren Mod ausgeliefert. Der alte v0.1-Testplan ist historisch und bleibt in der Git-History erhalten.
 
@@ -10,3 +10,6 @@ Dev23-Zusatzabnahme: siehe Aragorn_ArmyOfTheDead/Design/ABNAHME_DE.md. Automatis
 Dev27: Brückenlager auf neuen und alten Rettungskarten, normale Transportjobs, unterbrochene Bauarbeit und migrierter Altfortschritt im Spiel prüfen.
 
 Dev28: alle neun individuellen Beleuchtungspläne, native Brennstoffkapazität, Schutz von Laufwegen und Zonen, Save/Load, tatsächliche Beleuchtung im Spiel prüfen.
+
+
+Dev29: AP 1–6 gemäß Abnahmeplan prüfen (Rüstung, Schaden, Genauigkeit, Waffenanzeige, Weltkartenmarker, Festungsbedrohung). Paketprüfung für beide Frameworks, neun WorldSites-Texturen, ZIP-CRC und unveränderte Mod-Identität. Ingame-Abnahme bleibt offen.

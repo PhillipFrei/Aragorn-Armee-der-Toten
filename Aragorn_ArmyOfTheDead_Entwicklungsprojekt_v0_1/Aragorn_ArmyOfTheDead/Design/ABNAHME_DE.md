@@ -1,5 +1,5 @@
 # Abschlussprüfung der fünf Designpakete
-**Prüfziel v0.39.9-dev28 · RimWorld 1.6 / 1.7 · Mac M3**
+**Prüfziel v0.39.9-dev29 · RimWorld 1.6 / 1.7 · Mac M3**
 
 ## Technischer Nachweis und Grenze
 Die bisherige dev19-Komplettmod wurde aus dem gelieferten ZIP geprüft: 118 Dateien, CRC ohne Fehler, 24 XML, 55 PNG, 27 C#-Dateien, 450 Keyed-Einträge je Sprache, eine kompilierte Mod-DLL. GitHub-Basis: f2656279844898da5e02f8e8beee81c217431f1d, Build 46712868359. Die neue dev20-Version erhält erneut sämtliche vorhandenen Validatoren, den Klassen-/Migrations-Harness, eine Dokumentationsprüfung, Kompilierung und Paketprüfung. Den tatsächlichen Laufstatus im zugehörigen GitHub Actions Run nachsehen. Keine dieser Prüfungen ist ein RimWorld-Spieltest.
@@ -82,3 +82,13 @@ Originaltexturen 1.7 liegen lokal in RimWorld.app/Contents/MacOS/Assets.zip als 
 - [ ] Alle neun neu erzeugten Karten bei Nacht prüfen: geschlossene Räume und offene Höfe ausreichend beleuchtet, Wege, Särge, Arbeitsposten, Wachen und Lager frei.
 - [ ] Neu erzeugte normale und Darklight-Kohlebecken unmittelbar nach Generierung vollständig befüllt; normale Verbrauchsmechanik, Licht/Heizwirkung prüfen.
 - [ ] Save/Load: keine zusätzlichen Laternen, kein erneutes Befüllen; alte bereits generierte Karten unverändert.
+
+
+## Dev29 – AP 7: offene Laufzeitabnahme
+- [ ] Alle Klassen bei 50/100/200 %: drei Rüstungsarten Bogen/Bombardier 225/450/900, Schwert 256/512/1024, Axt 277,5/555/1110, Hauptleute 287,5/575/1150, König 300/600/1200 Prozentpunkte vor Fremdmodeffekten. Schalter, Profaned unabhängig, Verletzbarkeit, Armor Integrity und Altspielstände prüfen.
+- [ ] Nahkampf und Fernkampf: dreifacher Schaden, keine doppelte Explosion/ExtraDamage, Sonder-Verbs prüfen; Durchdringung, Königsblitz, Aragorn und Königsbuff unverändert.
+- [ ] 95 % Nahkampf-Grundwert / 99 % Fernkampf-Grundziel, Bombardier-Streuung, Deckung, Wetter und Ausweichen prüfen.
+- [ ] Waffen im Stand, Bewegung und Angriff in allen Richtungen; König unbewaffnet; Anime Combat/Yayo separat testen.
+- [ ] Neun Weltkartenmarker bei verschiedenen Zoomstufen, auch Das Schweigen des Eisens; Migration alter Sites ohne Kartenreset.
+- [ ] Finale bei 50 % mit Ziel 12 neuen Verteidigern bei funktionierender Generierung, höhere Regler, Obergrenze 100, unbesuchte Alt-Site und begonnene Schlacht; unvollständige Generierung und Warnungen prüfen.
+- [ ] Frischen Player.log, Screenshots und ggf. Testspielstand sichern; beide Spielversionen separat prüfen. Keine öffentliche Freigabe vor Abnahme.

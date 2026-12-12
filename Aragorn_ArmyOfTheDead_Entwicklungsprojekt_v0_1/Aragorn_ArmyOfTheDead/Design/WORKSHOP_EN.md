@@ -1,5 +1,5 @@
 # ARAGORN – ARMY OF THE DEAD
-**English Workshop copy · v0.39.9-dev28**
+**English Workshop copy · v0.39.9-dev29**
 
 ## Description (ready to paste)
 
@@ -18,7 +18,7 @@ Rescue the lost heir, reforge Andúril and command the Army of the Dead. A nine-
 Harmony, The Profaned, The Divine Order, Vanilla Expanded Framework.
 
 **Update note**
-The five design packages revise notifications, live quest objectives, ability descriptions and results, settings layout, and documentation. No new combat rebalance is introduced by these design packages. Existing campaign state is intended to be preserved; back up your save before upgrading. In-game verification of this development version remains pending.
+The five design packages revise notifications, live quest objectives, ability descriptions and results, settings layout, and documentation. Dev29 adds a separate combat rebalance and quest-marker update. Existing campaign state is intended to be preserved; back up your save before upgrading. In-game verification of this development version remains pending.
 
 ## Presentation files
 - Keep the approved `About/Preview.png` unchanged.
@@ -44,3 +44,6 @@ Dev26: exterior guard positions outside the golden hall; one-time repair of resi
 Dev27: automatic wood-only stockpile near the bridge worksite, 500 wood and eight in-game hours at normal construction speed. Existing saves preserve paid materials and proportional progress. Runtime check pending.
 
 Dev28: expanded decorative lantern placement on all nine newly generated mission maps, initially fueled Profaned braziers. Runtime verification pending.
+
+
+Dev29 (AP 1–6): native staged spirit armor with independent controls; triple normal spirit attack damage without an extra penetration multiplier; 95% base melee accuracy and 99% base ranged aim with forced scatter removed (actual hits still depend on native conditions). Duplicate equipment drawing is suppressed within the normal render call. Nine unique world-map markers and migration of legacy tracked trial sites without resetting maps. The final mech fortress alone uses fourfold native threat points and a minimum target of 24 × the danger slider (12 at 50%, when generation succeeds; capped at 100). Existing battles are not repopulated. In-game verification is pending.

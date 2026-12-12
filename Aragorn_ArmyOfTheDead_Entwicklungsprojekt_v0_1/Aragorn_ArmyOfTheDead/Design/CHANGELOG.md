@@ -1,3 +1,7 @@
+# v0.39.9-dev29
+
+Dev29 (AP 1–6): native staged spirit armor with independent controls; triple normal spirit attack damage without an extra penetration multiplier; 95% base melee accuracy and 99% base ranged aim with forced scatter removed (actual hits still depend on native conditions). Duplicate equipment drawing is suppressed within the normal render call. Nine unique world-map markers and migration of legacy tracked trial sites without resetting maps. The final mech fortress alone uses fourfold native threat points and a minimum target of 24 × the danger slider (12 at 50%, when generation succeeds; capped at 100). Existing battles are not repopulated. In-game verification is pending.
+
 # v0.39.9-dev28
 
 Nine mission-specific decorative lighting plans for newly populated maps. Original Profaned lanterns along room edges, gates and open areas, with safe placement and per-mission caps. Newly generated Profaned braziers (including darklight/blood variants) start with their native fuel capacity, as do lanterns if their loaded definition has a refuelable component. No global definition changes, automatic recurring refueling or retroactive decoration of completed map generation. Existing roof/fog, objectives and defenses preserved. Playtest pending.

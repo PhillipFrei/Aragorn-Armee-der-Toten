@@ -1,6 +1,6 @@
 # Aragorn – Armee der Toten | Design-Leitfaden
 
-**Geltung:** v0.39.9-dev28 (RimWorld 1.6), auf der dev14-Spielbasis mit den Designpaketen dev15–20. Verbindliche Gestaltungsreferenz; aktuelle Spielmechanik ergibt sich aus Code, Defs und Übersetzungen. Die Nachrichtenvorgaben des Nutzers vom 01.12.2026 ersetzen frühere Regeln zu eigenen Chronik-Fenstern.
+**Geltung:** v0.39.9-dev29 (RimWorld 1.6 / 1.7), auf der dev14-Spielbasis mit den Designpaketen dev15–20. Verbindliche Gestaltungsreferenz; aktuelle Spielmechanik ergibt sich aus Code, Defs und Übersetzungen. Die Nachrichtenvorgaben des Nutzers vom 01.12.2026 ersetzen frühere Regeln zu eigenen Chronik-Fenstern.
 
 ## 1. Leitidee
 
@@ -173,3 +173,8 @@ Automatisch beim Erzeugen der Baustelle (und einmalig auf aktiven Altkarten) ang
 
 ## Dev28 – Missionsbeleuchtung
 Neun individuelle Beleuchtungspläne in AragornQuestLighting.cs, Zielobergrenzen 40/20/32/30/30/26/32/34/20 Laternen in Kampagnenreihenfolge. Wandnahe Räume, Ecken, Vorhöfe, Torflanken. Originale Profaned-Laterne (1.6-Referenz Buildings_Profaned.xml: Radius 4, kein Brennstoff); keine Änderung der Defs. Mindestens 3,5 Felder Abstand; belegte Felder, Zonen, Wasser, Türen, enge Durchgänge, Särge und reservierte Arbeits-/Wachposten ausschließen. Bei Konflikten Laterne auslassen statt Architektur ändern. Neue originale Profaned-Braziers unmittelbar nach Spawn mit CompRefuelable.Refuel bis zur tatsächlich geladenen Kapazität befüllen (1.6-Referenz: 30, Startwert 0). Kein periodisches Nachfüllen oder Eingriff in Spielerbauten. Nur neue Kartengenerierung, keine nachträgliche Überbauung aktiver Karten. 1.7-Fremdmod-Def und tatsächliche Lichtwirkung noch im Spiel prüfen.
+
+
+## Dev29 – Geisterkampf, Weltkartenmarker und Finale
+
+Dev29 (AP 1–6): Klassenrüstung über native Hediff-Stufen (unabhängiger Schalter, 50–200 %); die drei Rüstungsarten erhalten die vorgesehenen Klassenwerte. Normale Geisterangriffe mit Faktor 3, ohne zusätzlichen Durchdringungsfaktor; Nahkampf-Grundwert 95 %, Fernkampf-Grundziel 99 %, keine erzwungene Streuung. Deckung, Wetter, Rauch, Ausweichen und Fremdmod-Effekte bleiben relevant. Waffenanzeige bevorzugt den nativen Renderpfad und unterdrückt doppelte Zeichnung im selben Renderaufruf. Neun individuelle Weltkartenmarker, Migration alter verfolgter Prüfungsorte ohne Kartenreset. Nur die Maschinenfestung erhält vierfache native Bedrohungspunkte und eine Mindestanzahl von 24 × Regler (50 %: Ziel 12 Verteidiger bei funktionierender Generierung; maximal 100). Begonnene Kämpfe bleiben unverändert. Technische Prüfungen ersetzen keine Spielabnahme.

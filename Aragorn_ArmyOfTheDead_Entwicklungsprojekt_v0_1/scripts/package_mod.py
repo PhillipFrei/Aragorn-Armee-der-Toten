@@ -11,13 +11,13 @@ from PIL import Image
 root = Path(__file__).resolve().parents[1]
 mod = root / "Aragorn_ArmyOfTheDead"
 subprocess.run([sys.executable, str(root / "scripts" / "generate_world_icons.py")], check=True)
-name = "Aragorn_Armee_der_Toten_v0.39.9-dev28_Komplettmod.zip"
+name = "Aragorn_Armee_der_Toten_v0.39.9-dev29_Komplettmod.zip"
 out = root / "dist" / name
 meta = ET.parse(mod / "About" / "About.xml").getroot()
 assert meta.findtext("name") == "ARAGORN – ARMY OF THE DEAD"
 assert len(meta.findtext("description")) < 500
 assert "Rescue Aragorn" in meta.findtext("description")
-assert (mod / "Design" / "VERSION.txt").read_text(encoding="utf-8").strip() == "v0.39.9-dev28"
+assert (mod / "Design" / "VERSION.txt").read_text(encoding="utf-8").strip() == "v0.39.9-dev29"
 workshop_id = b"3841061855"
 assert (mod / "About" / "PublishedFileId.txt").read_bytes() == workshop_id
 preview = (mod / "About" / "Preview.png").read_bytes()
@@ -69,11 +69,12 @@ with zipfile.ZipFile(out) as z:
     assert all(n.startswith("Aragorn_ArmyOfTheDead/") for n in names)
     assert "Aragorn_ArmyOfTheDead/1.6/Assemblies/Aragorn_ArmyOfTheDead.dll" in names
     assert "Aragorn_ArmyOfTheDead/About/About.xml" in names
-    assert z.read("Aragorn_ArmyOfTheDead/Design/VERSION.txt").strip() == b"v0.39.9-dev28"
+    assert z.read("Aragorn_ArmyOfTheDead/Design/VERSION.txt").strip() == b"v0.39.9-dev29"
     assert [n for n in names if n.lower().endswith(".dll")] == ["Aragorn_ArmyOfTheDead/1.6/Assemblies/Aragorn_ArmyOfTheDead.dll", "Aragorn_ArmyOfTheDead/1.7/Assemblies/Aragorn_ArmyOfTheDead.dll"]
     assert not any(n.lower().endswith((".zip", ".log")) for n in names)
     assert z.read("Aragorn_ArmyOfTheDead/About/PublishedFileId.txt") == workshop_id
     assert z.read("Aragorn_ArmyOfTheDead/About/Preview.png") == preview
     assert z.read("Aragorn_ArmyOfTheDead/About/About.xml") == (mod / "About" / "About.xml").read_bytes()
 print("PACKAGE OK:", out, "-", len(names), "files;", out.stat().st_size, "bytes")
+print("PACKAGE SHA256:", hashlib.sha256(out.read_bytes()).hexdigest())
 
