@@ -55,6 +55,8 @@ jobs:
         run: python "Aragorn_ArmyOfTheDead_Entwicklungsprojekt_v0_1/scripts/test_ap2_damage.py"
       - name: Test AP3 ghost accuracy, scatter and native readout
         run: python "Aragorn_ArmyOfTheDead_Entwicklungsprojekt_v0_1/scripts/test_ap3_accuracy.py"
+      - name: Test AP4 ghost weapon render arbitration and fallback poses
+        run: python "Aragorn_ArmyOfTheDead_Entwicklungsprojekt_v0_1/scripts/test_ap4_rendering.py"
       - name: Compile RimWorld 1.6 assembly
         run: dotnet build "Aragorn_ArmyOfTheDead_Entwicklungsprojekt_v0_1/Aragorn_ArmyOfTheDead/Source/Aragorn_ArmyOfTheDead.csproj" -c Release --nologo
       - name: Compile RimWorld 1.7 assembly
