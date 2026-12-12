@@ -1,7 +1,7 @@
 name: Build Aragorn Army of the Dead
 on:
   push:
-    branches: [main, codex/dev23, codex/dev24, codex/dev25, codex/dev26, codex/dev27, codex/dev28, codex/dev29]
+    branches: [main, codex/dev23, codex/dev24, codex/dev25, codex/dev26, codex/dev27, codex/dev28, codex/dev29, codex/dev30]
     paths:
       - 'Aragorn_ArmyOfTheDead_Entwicklungsprojekt_v0_1/**'
       - '.github/workflows/build.yml'
@@ -89,8 +89,8 @@ jobs:
 
         uses: actions/upload-artifact@v4
         with:
-          name: Aragorn_Armee_der_Toten_v0.39.9-dev29_Komplettmod
-          path: Aragorn_ArmyOfTheDead_Entwicklungsprojekt_v0_1/dist/Aragorn_Armee_der_Toten_v0.39.9-dev29_Komplettmod.zip
+          name: Aragorn_Armee_der_Toten_v0.39.9-dev30_Komplettmod
+          path: Aragorn_ArmyOfTheDead_Entwicklungsprojekt_v0_1/dist/Aragorn_Armee_der_Toten_v0.39.9-dev30_Komplettmod.zip
           if-no-files-found: error
 
       - name: Render separate Workshop information graphics
@@ -101,7 +101,7 @@ jobs:
 
         uses: actions/upload-artifact@v4
         with:
-          name: Aragorn_v0.39.9-dev29_Workshop
+          name: Aragorn_v0.39.9-dev30_Workshop
           path: Aragorn_ArmyOfTheDead_Entwicklungsprojekt_v0_1/dist/Workshop/
           if-no-files-found: error
 

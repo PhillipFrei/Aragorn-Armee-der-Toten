@@ -131,7 +131,7 @@ save(im,"01_The_Campaign.png")
 im,d=board("CUSTOMIZABLE GAMEPLAY","Eleven options  ·  Four settings sections  ·  Native controls")
 groups=[
  ("CAMPAIGN","QuestBook",[
-  ("Quest danger","×0.5 – ×5","Default ×2 · scales campaign encounters")]),
+  ("Quest danger","×0.5 – ×3","Default ×1 · dynamic cap up to 300")]),
  ("SPIRIT ARMY","SummonGhosts",[
   ("Summon duration","6–13 h","Default 6 in-game hours"),
   ("Spirit armor","ON / OFF","Default ON · class-based natural armor"),

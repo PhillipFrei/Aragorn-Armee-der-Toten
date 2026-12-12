@@ -14,15 +14,15 @@ namespace AragornArmy
 
         internal static int MinimumCount(float slider)
         {
-            if (float.IsNaN(slider) || float.IsInfinity(slider)) slider = 2f;
-            slider = Math.Max(.5f, Math.Min(5f, slider));
+            if (float.IsNaN(slider) || float.IsInfinity(slider)) slider = 1f;
+            slider = Math.Max(.5f, Math.Min(3f, slider));
             return Math.Min(AragornThreat.MaxEnemies,
                 (int)Math.Round(BaseCount * slider, MidpointRounding.AwayFromZero));
         }
 
-        internal static int Capacity(int existingHostiles, int frozenMinimum)
+        internal static int Capacity(int existingHostiles, int frozenMinimum, int frozenCap)
         {
-            int remaining = Math.Max(0, AragornThreat.MaxEnemies - Math.Max(0, existingHostiles));
+            int remaining = Math.Max(0, Math.Min(AragornThreat.MaxEnemies, Math.Max(0, frozenCap)) - Math.Max(0, existingHostiles));
             // At the minimum slider use exactly the requested twelve new
             // defenders when there is room. At higher settings the native
             // budget may generate more than the minimum, up to the global cap.

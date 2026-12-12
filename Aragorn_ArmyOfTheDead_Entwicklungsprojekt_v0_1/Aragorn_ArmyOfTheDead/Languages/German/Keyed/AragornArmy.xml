@@ -477,7 +477,7 @@ NÄCHSTER SCHRITT
   <AR_Settings_Header>ARAGORN – ARMEE DER TOTEN</AR_Settings_Header>
   <AR_Settings_Subtitle>Kampagneneinstellungen</AR_Settings_Subtitle>
   <AR_Settings_NameDanger>Questgefahr</AR_Settings_NameDanger>
-  <AR_Settings_HelpDanger>Passt die Gegnerzahl in der Kampagne an. Die mod-eigene Gegnerberechnung berücksichtigt bis zu 100 kampffähige Gegner pro Karte und Fraktion. Normale Überfälle bleiben unverändert.</AR_Settings_HelpDanger>
+  <AR_Settings_HelpDanger>Skaliert die nativen Bedrohungspunkte der Kampagne (50–300 %, Standard 100 %). Dynamisches Limit bis zu 300 kampffähige Gegner pro Karte und Fraktion; Wohlstand bis 1 Mio. und Erzähler-Gefahrenstufe bis 220 %. Normale Überfälle bleiben unverändert.</AR_Settings_HelpDanger>
   <AR_Settings_NameDuration>Beschwörungsdauer</AR_Settings_NameDuration>
   <AR_Settings_HelpDuration>Vorgesehene Dauer der Beschwörung. Abklingzeit: 13 Spielstunden ab Beschwörung.</AR_Settings_HelpDuration>
   <AR_Settings_NameArmor>Profaned-Quest-Rüstung</AR_Settings_NameArmor>

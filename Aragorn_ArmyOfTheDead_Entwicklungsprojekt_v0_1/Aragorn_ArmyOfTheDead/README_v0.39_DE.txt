@@ -1,4 +1,4 @@
-ARAGORN – ARMY OF THE DEAD | v0.39.9-dev29 | RimWorld 1.6 / 1.7
+ARAGORN – ARMY OF THE DEAD | v0.39.9-dev30 | RimWorld 1.6 / 1.7
 (Der Dateiname ist historisch; dieser Inhalt ist aktuell.)
 
 INSTALLATION AUF MAC
@@ -33,3 +33,5 @@ Automatisierte Prüfungen ersetzen keine Spielabnahme.
 
 Dev29: Geisterrüstung, Schaden, Zielgenauigkeit, Waffenanzeige,
 neun Weltkartenmarker und Bedrohung der Maschinenfestung überarbeitet.
+
+Dev30: Questgefahr 50–300 %, Standard 100 %, Schritt 25 %. Gespeicherte Werte über 300 % werden begrenzt. Native Bedrohungspunkte nur für Aragorn mit Erzähler-Wohlstand bis 1 Mio. und Erzähler-Gefahrenstufe bis 220 % berechnen; Budget = native Punkte × Questgefahr × Missionsfaktor. Gegnerobergrenze: 50 bei 50 %, 100 bei 100 %, 150 bei 200 %, 200 bis 300 bei 300 %; Bonus ab 200 % abhängig vom Wohlstand und Erzähler (100–220 %). Bestehende kampffähige Gegner derselben Fraktion zählen mit. Maschinenfestung behält Faktor 4, Mindestziel 24 × Regler und bei 50 % maximal 12 neue Verteidiger; Budget und Cap bei Site-Erstellung gespeichert. Bestehende Kämpfe werden nicht zurückgesetzt. Normale Überfälle unverändert; Laufzeitprüfung offen.

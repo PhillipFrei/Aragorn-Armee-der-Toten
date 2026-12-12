@@ -15,7 +15,7 @@ namespace AragornArmy
             var harmony = new Harmony("aragorn.armyofthedead.patch");
             harmony.PatchAll(typeof(AragornMod).Assembly);
             GhostDefinitions.InstallQuestAuraPatch(harmony);
-            Log.Message("[Aragorn] v0.39.9-dev29 loaded (RimWorld 1.6 / 1.7 dual build).");
+            Log.Message("[Aragorn] v0.39.9-dev30 loaded (RimWorld 1.6 / 1.7 dual build).");
             Log.Message("[Aragorn] Ghost class armor enabled=" + Config.ghostArmorEnabled +
                 ", multiplier=" + (Config.ghostArmorMultiplier * 100f).ToString("0") + "% (native stages/AP1).");
         }
@@ -32,7 +32,7 @@ namespace AragornArmy
 
     public sealed class AragornSettings : ModSettings
     {
-        public float questDangerMultiplier = 2f;
+        public float questDangerMultiplier = 1f;
         public int summonHours = 6;
         public bool questArmorEnabled = true;
         public float questArmorMultiplier = 1f;
@@ -47,7 +47,8 @@ namespace AragornArmy
 
         public override void ExposeData()
         {
-            Scribe_Values.Look(ref questDangerMultiplier, "questDangerMultiplier", 2f);
+            Scribe_Values.Look(ref questDangerMultiplier, "questDangerMultiplier", 1f);
+            questDangerMultiplier = QuestThreatPolicy.Danger(questDangerMultiplier);
             Scribe_Values.Look(ref summonHours, "summonHours", 6);
             Scribe_Values.Look(ref questArmorEnabled, "questArmorEnabled", true);
             Scribe_Values.Look(ref questArmorMultiplier, "questArmorMultiplier", 1f);

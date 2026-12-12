@@ -265,7 +265,7 @@ namespace AragornArmy
             Header();
             Section("AR_Settings_SectionQuests", "QuestBook", true);
             float danger = Slider("AR_Settings_NameDanger", "AR_Settings_HelpDanger", c.questDangerMultiplier,
-                .5f, 5f, .25f, v => Mult(v, "0.00"));
+                .5f, 3f, .25f, v => Mult(v, "0.00"));
             if (paint) c.questDangerMultiplier = danger;
 
             Section("AR_Settings_SectionSpirits", "SummonGhosts");

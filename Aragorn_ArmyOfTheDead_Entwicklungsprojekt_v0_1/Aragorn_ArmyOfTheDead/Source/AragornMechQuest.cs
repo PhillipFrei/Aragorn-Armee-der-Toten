@@ -23,6 +23,7 @@ namespace AragornArmy
         private int lastPulseTick = -1000000;
         private int savedCount;
         private float frozenThreatPoints;
+        private int frozenCap = -1; // absent in pre-dev30 saves
         private int frozenMinimumCount = -1; // absent in pre-AP6 saves
         private int abandonedSinceTick = -1;
 
@@ -43,6 +44,7 @@ namespace AragornArmy
             Scribe_Values.Look(ref savedCount, "arMechEnemyCount", 0);
             Scribe_Values.Look(ref frozenThreatPoints, "arMechThreatPoints", 0f);
             Scribe_Values.Look(ref frozenMinimumCount, "arMechMinimumCount", -1);
+            Scribe_Values.Look(ref frozenCap, "arMechEnemyCap", -1);
             Scribe_Values.Look(ref abandonedSinceTick, "arMechAbandonedSince", -1);
             if (Scribe.mode == LoadSaveMode.PostLoadInit && defenders == null)
                 defenders = new List<Pawn>();
@@ -51,7 +53,8 @@ namespace AragornArmy
         private void FreezeFortressThreat()
         {
             frozenThreatPoints = MechFortressThreat.Points(AragornThreat.Points(2.5f));
-            frozenMinimumCount = MechFortressThreat.MinimumCount(AragornMod.Config?.questDangerMultiplier ?? 2f);
+            frozenMinimumCount = MechFortressThreat.MinimumCount(AragornThreat.Danger);
+            frozenCap = AragornThreat.EnemyCap();
         }
 
         public override void LoadedGame()
@@ -61,7 +64,7 @@ namespace AragornArmy
             // generated maps retain their original roster and point budget.
             if (site == null || site.Destroyed ||
                 !MechFortressThreat.CanUpgrade(completed, site.HasMap, mapPopulated,
-                    fortressBuilt, savedCount, defenders.Any(p => p != null), frozenMinimumCount))
+                    fortressBuilt, savedCount, defenders.Any(p => p != null), frozenCap))
                 return;
             FreezeFortressThreat();
             foreach (SitePart part in site.parts)
@@ -167,6 +170,7 @@ namespace AragornArmy
             savedCount = 0;
             frozenThreatPoints = 0f;
             frozenMinimumCount = -1;
+            frozenCap = -1;
             abandonedSinceTick = -1;
             if (report)
                 AragornNotificationUI.Failure(AragornText.T("AR_UI_Failure"),
@@ -242,7 +246,7 @@ namespace AragornArmy
                 // The old budget remains in already visited legacy saves.
                 float budget = frozenThreatPoints > 0 ? frozenThreatPoints : AragornThreat.Points(2.5f);
                 int existingHostiles = AragornThreat.CountAliveQuestHostiles(map, faction);
-                int capacity = MechFortressThreat.Capacity(existingHostiles, frozenMinimumCount);
+                int capacity = MechFortressThreat.Capacity(existingHostiles, frozenMinimumCount, frozenCap < 0 ? 100 : frozenCap);
                 int minimum = Math.Min(capacity, Math.Max(0, frozenMinimumCount));
 
                 int generated = MechFortressThreat.Fill<Pawn>(budget, minimum, capacity,

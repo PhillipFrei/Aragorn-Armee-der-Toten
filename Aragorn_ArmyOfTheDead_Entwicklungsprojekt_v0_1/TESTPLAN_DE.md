@@ -1,4 +1,4 @@
-# Aktueller Testplan – v0.39.9-dev29
+# Aktueller Testplan – v0.39.9-dev30
 
 Der vollständige verbindliche [Abnahmeplan für alle fünf Designpakete](Aragorn_ArmyOfTheDead/Design/ABNAHME_DE.md) wird mit der installierbaren Mod ausgeliefert. Der alte v0.1-Testplan ist historisch und bleibt in der Git-History erhalten.
 
@@ -13,3 +13,6 @@ Dev28: alle neun individuellen Beleuchtungspläne, native Brennstoffkapazität, 
 
 
 Dev29: AP 1–6 gemäß Abnahmeplan prüfen (Rüstung, Schaden, Genauigkeit, Waffenanzeige, Weltkartenmarker, Festungsbedrohung). Paketprüfung für beide Frameworks, neun WorldSites-Texturen, ZIP-CRC und unveränderte Mod-Identität. Ingame-Abnahme bleibt offen.
+
+
+Dev30: QuestThreatPolicy-Harness und native Input-Limiter, dynamische Cap-Grenzen, Altspielstände und beide Spielversionen prüfen.

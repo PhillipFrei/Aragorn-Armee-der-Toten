@@ -1,3 +1,7 @@
+# v0.39.9-dev30
+
+Dev30: quest danger 50–300%, default 100%, 25-point steps; old settings above 300% are clamped. Aragorn-only native threat query caps storyteller wealth at 1 million and threat scale at 220% before the native calculation. Budget = native points × quest danger × mission factor. Dynamic cap: 50 at 50%, 100 at 100%, 150 at 200%, 200–300 at 300%, with a continuous bonus above 200% based on wealth and storyteller scale (100–220%). Existing combat-capable enemies of the same faction count against the cap. The mech fortress retains its 4× budget, minimum 24 × slider and maximum 12 new defenders at 50%; freezes budget and cap at site creation. Existing battles and normal raids are not reset or changed. Runtime verification pending.
+
 # v0.39.9-dev29
 
 Dev29 (AP 1–6): native staged spirit armor with independent controls; triple normal spirit attack damage without an extra penetration multiplier; 95% base melee accuracy and 99% base ranged aim with forced scatter removed (actual hits still depend on native conditions). Duplicate equipment drawing is suppressed within the normal render call. Nine unique world-map markers and migration of legacy tracked trial sites without resetting maps. The final mech fortress alone uses fourfold native threat points and a minimum target of 24 × the danger slider (12 at 50%, when generation succeeds; capped at 100). Existing battles are not repopulated. In-game verification is pending.

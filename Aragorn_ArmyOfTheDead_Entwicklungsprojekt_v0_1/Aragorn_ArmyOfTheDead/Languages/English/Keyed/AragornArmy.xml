@@ -477,7 +477,7 @@ Cross the bridge and rescue Aragorn.</AR_Rescue_MoatBody>
   <AR_Settings_Header>ARAGORN – ARMY OF THE DEAD</AR_Settings_Header>
   <AR_Settings_Subtitle>Campaign Settings</AR_Settings_Subtitle>
   <AR_Settings_NameDanger>Quest Danger</AR_Settings_NameDanger>
-  <AR_Settings_HelpDanger>Adjusts enemy numbers in the campaign. The mod's enemy calculation allows up to 100 combat-capable enemies per map and faction. Normal raids are unchanged.</AR_Settings_HelpDanger>
+  <AR_Settings_HelpDanger>Scales native campaign threat points (50–300%, default 100%). Dynamic cap of up to 300 combat-capable enemies per map and faction; wealth capped at 1 million and storyteller threat scale at 220%. Normal raids are unchanged.</AR_Settings_HelpDanger>
   <AR_Settings_NameDuration>Summon Duration</AR_Settings_NameDuration>
   <AR_Settings_HelpDuration>Scheduled summon duration. Cooldown: 13 in-game hours from summoning.</AR_Settings_HelpDuration>
   <AR_Settings_NameArmor>Profaned quest armor</AR_Settings_NameArmor>

@@ -1,6 +1,6 @@
 # Aragorn – Armee der Toten | Design-Leitfaden
 
-**Geltung:** v0.39.9-dev29 (RimWorld 1.6 / 1.7), auf der dev14-Spielbasis mit den Designpaketen dev15–20. Verbindliche Gestaltungsreferenz; aktuelle Spielmechanik ergibt sich aus Code, Defs und Übersetzungen. Die Nachrichtenvorgaben des Nutzers vom 01.12.2026 ersetzen frühere Regeln zu eigenen Chronik-Fenstern.
+**Geltung:** v0.39.9-dev30 (RimWorld 1.6 / 1.7), auf der dev14-Spielbasis mit den Designpaketen dev15–20. Verbindliche Gestaltungsreferenz; aktuelle Spielmechanik ergibt sich aus Code, Defs und Übersetzungen. Die Nachrichtenvorgaben des Nutzers vom 01.12.2026 ersetzen frühere Regeln zu eigenen Chronik-Fenstern.
 
 ## 1. Leitidee
 
@@ -56,7 +56,7 @@ Eine gemeinsame scrollbare Seite mit Kopfzeile ARAGORN – ARMY OF THE DEAD / Ca
 
 | Bereich | Einstellung / gespeicherter Schlüssel | Standard | Grenzen | Schritt |
 |---|---|---:|---|---|
-| Kampagne | Questgefahr / questDangerMultiplier | 2 | 0,5–5 | 0,25 |
+| Kampagne | Questgefahr / questDangerMultiplier | 1 | 0,5–3 | 0,25 |
 | Geisterarmee | Beschwörungsdauer / summonHours | 6 h | 6–13 h | 1 h |
 | Geisterarmee | Geisterrüstung / ghostArmorEnabled | an | an/aus | Checkbox |
 | Geisterarmee | Klassenfaktor / ghostArmorMultiplier | 1 | 0,5–2,0 | Schritt 0,05 |
@@ -68,7 +68,7 @@ Eine gemeinsame scrollbare Seite mit Kopfzeile ARAGORN – ARMY OF THE DEAD / Ca
 | Benachrichtigungen | Auftragsangebote / notifyOffers | an | an/aus | Checkbox |
 | Benachrichtigungen | Freiwilliger Fortschritt / notifyProgress | an | an/aus | Checkbox |
 
-Geisterrüstung: separater Schalter, Klassenfaktor 50–200 % in 5er-Schritten (Standard 100 %). Basis Bogen/Bombardier 450, Schwert 512, Axt 555, Hauptleute 575, König 600 Prozentpunkte. Gesundheitsskalierung 1,0. Profaned-Quest-Rüstung: eigener Faktor 50–200 % in 5er-Schritten, Standard 100 % = +1000 Prozentpunkte nur bei explizit erzeugten Profaned-Missionsgegnern; native Rüstung und Verschleiß bleiben erhalten. Die heutigen Klassenprüfungen haben keinen zusätzlichen Ritualschutz für erwachte Geister. Aus: inaktive Hediff-Markierung ohne Bonus. Sofortige Aktualisierung geladener markierter Pawns über bestehende Refresh-Routine. Beschwörungs-Cooldown 13 Spielstunden; Questgefahr: die betreffenden mod-eigenen Erzeugungsroutinen berücksichtigen bis zu 100 kampffähige Gegner pro Karte und Fraktion; kein globales Limit für normale Überfälle. Entwicklerwerkzeuge nur bei Prefs.DevMode; bestehende Voraussetzungen unverändert. Legacy-Feld profanedCount, Speicherschlüssel, Defaults und Schrittweiten erhalten.
+Geisterrüstung: separater Schalter, Klassenfaktor 50–200 % in 5er-Schritten (Standard 100 %). Basis Bogen/Bombardier 450, Schwert 512, Axt 555, Hauptleute 575, König 600 Prozentpunkte. Gesundheitsskalierung 1,0. Profaned-Quest-Rüstung: eigener Faktor 50–200 % in 5er-Schritten, Standard 100 % = +1000 Prozentpunkte nur bei explizit erzeugten Profaned-Missionsgegnern; native Rüstung und Verschleiß bleiben erhalten. Die heutigen Klassenprüfungen haben keinen zusätzlichen Ritualschutz für erwachte Geister. Aus: inaktive Hediff-Markierung ohne Bonus. Sofortige Aktualisierung geladener markierter Pawns über bestehende Refresh-Routine. Beschwörungs-Cooldown 13 Spielstunden; Questgefahr: die betreffenden mod-eigenen Erzeugungsroutinen berücksichtigen bis zu 300 kampffähige Gegner pro Karte und Fraktion; kein globales Limit für normale Überfälle. Entwicklerwerkzeuge nur bei Prefs.DevMode; bestehende Voraussetzungen unverändert. Legacy-Feld profanedCount, Speicherschlüssel, Defaults und Schrittweiten erhalten.
 
 Implementierung: `Source/AragornSettingsUI.cs` und `Source/AragornMod.cs`. Mess-/Layoutdurchlauf darf keine Werte schreiben oder Aktionen auslösen.
 
@@ -178,3 +178,7 @@ Neun individuelle Beleuchtungspläne in AragornQuestLighting.cs, Zielobergrenzen
 ## Dev29 – Geisterkampf, Weltkartenmarker und Finale
 
 Dev29 (AP 1–6): Klassenrüstung über native Hediff-Stufen (unabhängiger Schalter, 50–200 %); die drei Rüstungsarten erhalten die vorgesehenen Klassenwerte. Normale Geisterangriffe mit Faktor 3, ohne zusätzlichen Durchdringungsfaktor; Nahkampf-Grundwert 95 %, Fernkampf-Grundziel 99 %, keine erzwungene Streuung. Deckung, Wetter, Rauch, Ausweichen und Fremdmod-Effekte bleiben relevant. Waffenanzeige bevorzugt den nativen Renderpfad und unterdrückt doppelte Zeichnung im selben Renderaufruf. Neun individuelle Weltkartenmarker, Migration alter verfolgter Prüfungsorte ohne Kartenreset. Nur die Maschinenfestung erhält vierfache native Bedrohungspunkte und eine Mindestanzahl von 24 × Regler (50 %: Ziel 12 Verteidiger bei funktionierender Generierung; maximal 100). Begonnene Kämpfe bleiben unverändert. Technische Prüfungen ersetzen keine Spielabnahme.
+
+
+## Dev30 – Questgefahr
+Dev30: Questgefahr 50–300 %, Standard 100 %, Schritt 25 %. Gespeicherte Werte über 300 % werden begrenzt. Native Bedrohungspunkte nur für Aragorn mit Erzähler-Wohlstand bis 1 Mio. und Erzähler-Gefahrenstufe bis 220 % berechnen; Budget = native Punkte × Questgefahr × Missionsfaktor. Gegnerobergrenze: 50 bei 50 %, 100 bei 100 %, 150 bei 200 %, 200 bis 300 bei 300 %; Bonus ab 200 % abhängig vom Wohlstand und Erzähler (100–220 %). Bestehende kampffähige Gegner derselben Fraktion zählen mit. Maschinenfestung behält Faktor 4, Mindestziel 24 × Regler und bei 50 % maximal 12 neue Verteidiger; Budget und Cap bei Site-Erstellung gespeichert. Bestehende Kämpfe werden nicht zurückgesetzt. Normale Überfälle unverändert; Laufzeitprüfung offen.
