@@ -43,6 +43,7 @@ namespace AragornArmy
             Thing objectToBuild = ThingMaker.MakeThing(def,
                 def.MadeFromStuff ? Stone : null);
             GenSpawn.Spawn(objectToBuild, cell, map, WipeMode.Vanish);
+            AragornQuestLighting.InitializeNewLight(objectToBuild);
             if (required)
                 AragornTrialSitePreparation.RequireBuilding(map, cell, def);
         }

@@ -504,6 +504,8 @@ namespace AragornArmy
                 built = true;
                 forgeExteriorVerified = false;
                 EnsureForgeDefenders(map);
+                AragornQuestLighting.Forge(map, SmithStandCell, AragornStandCell,
+                    defenderSlots.Where(s => s.post.IsValid).Select(s => s.post));
                 AragornNotificationUI.Progress("forge.ready", AragornText.T("AR_Forge_Ready"), forge, quest);
                 Log.Message("[Aragorn] Golden forge site generated, Divine Order smith at " + smithCell);
             }

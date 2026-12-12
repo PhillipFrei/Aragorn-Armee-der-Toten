@@ -1,3 +1,7 @@
+# v0.39.9-dev28
+
+Nine mission-specific decorative lighting plans for newly populated maps. Original Profaned lanterns along room edges, gates and open areas, with safe placement and per-mission caps. Newly generated Profaned braziers (including darklight/blood variants) start with their native fuel capacity, as do lanterns if their loaded definition has a refuelable component. No global definition changes, automatic recurring refueling or retroactive decoration of completed map generation. Existing roof/fog, objectives and defenses preserved. Playtest pending.
+
 # v0.39.9-dev27
 
 Mission 1: automatically create a native wood-only critical-priority stockpile beside the bridge sign (capacity based on wood stack limit); existing suitable player zones respected. Bridge work increased from 10,000 to 20,000 (8 in-game hours at 100% ConstructionSpeed), wood remains 500, old paid status and relative progress preserved. Both languages updated. In-game verification pending.

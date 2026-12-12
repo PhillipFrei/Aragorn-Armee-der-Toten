@@ -371,6 +371,8 @@ namespace AragornArmy
                         ", markers=" + trialMarkers.Count + "/" + expectedMarkers +
                         ", defenders=" + trialGuards.Count);
                 if (cls != 0 && cls != 1 && cls != 2 && cls != 3) GuardMission(hostile);
+                AragornQuestLighting.Trial(map, trialFortCenter, cls,
+                    trialMarkers.Where(t => t != null && t.Spawned).Select(t => t.Position));
                 // Sword crypt, archer towers and ritual-crypt chambers have
                 // separate defenders, so they must keep their own Lords.
                 // One encounter report. The opening instructions remain in the native quest book.

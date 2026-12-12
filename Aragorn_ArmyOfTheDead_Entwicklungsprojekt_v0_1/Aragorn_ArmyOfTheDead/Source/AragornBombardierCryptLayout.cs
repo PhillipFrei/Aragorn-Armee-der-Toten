@@ -140,6 +140,7 @@ namespace AragornArmy
                 Thing thing = ThingMaker.MakeThing(def,
                     def.MadeFromStuff ? Stone : null);
                 GenSpawn.Spawn(thing, cell, map, WipeMode.Vanish);
+                AragornQuestLighting.InitializeNewLight(thing);
             }
             catch (Exception e)
             {

@@ -244,6 +244,7 @@ namespace AragornArmy
                     new LordJob_DefendPoint(center, wanderRadius: 12f,
                         defendRadius: 35f, isCaravanSendable: false, addFleeToil: false),
                     map, defenders);
+                AragornQuestLighting.Mech(map, center);
                 AragornNotificationUI.Encounter(AragornText.T("AR_Notify_MechEncounterTitle"),
                     AragornText.F("AR_Mech_Encounter", defenders.Count), defenders[0], quest);
             }

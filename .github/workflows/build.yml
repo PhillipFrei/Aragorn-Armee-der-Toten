@@ -1,7 +1,7 @@
 name: Build Aragorn Army of the Dead
 on:
   push:
-    branches: [main, codex/dev23, codex/dev24, codex/dev25, codex/dev26, codex/dev27]
+    branches: [main, codex/dev23, codex/dev24, codex/dev25, codex/dev26, codex/dev27, codex/dev28]
     paths:
       - 'Aragorn_ArmyOfTheDead_Entwicklungsprojekt_v0_1/**'
       - '.github/workflows/build.yml'
@@ -49,6 +49,8 @@ jobs:
         run: python "Aragorn_ArmyOfTheDead_Entwicklungsprojekt_v0_1/scripts/test_dev23.py"
       - name: Test native bridge stockpile logic and doubled work migration
         run: python "Aragorn_ArmyOfTheDead_Entwicklungsprojekt_v0_1/scripts/test_bridge_supply.py"
+      - name: Test quest-specific lighting placement and initial fuel
+        run: python "Aragorn_ArmyOfTheDead_Entwicklungsprojekt_v0_1/scripts/test_quest_lighting.py"
       - name: Compile RimWorld 1.6 assembly
         run: dotnet build "Aragorn_ArmyOfTheDead_Entwicklungsprojekt_v0_1/Aragorn_ArmyOfTheDead/Source/Aragorn_ArmyOfTheDead.csproj" -c Release --nologo
       - name: Compile RimWorld 1.7 assembly
@@ -76,8 +78,8 @@ jobs:
         if: success()
         uses: actions/upload-artifact@v4
         with:
-          name: Aragorn_Armee_der_Toten_v0.39.9-dev27_Komplettmod
-          path: Aragorn_ArmyOfTheDead_Entwicklungsprojekt_v0_1/dist/Aragorn_Armee_der_Toten_v0.39.9-dev27_Komplettmod.zip
+          name: Aragorn_Armee_der_Toten_v0.39.9-dev28_Komplettmod
+          path: Aragorn_ArmyOfTheDead_Entwicklungsprojekt_v0_1/dist/Aragorn_Armee_der_Toten_v0.39.9-dev28_Komplettmod.zip
           if-no-files-found: error
 
       - name: Render separate Workshop information graphics
@@ -86,7 +88,7 @@ jobs:
       - name: Upload separate English Workshop presentation
         uses: actions/upload-artifact@v4
         with:
-          name: Aragorn_v0.39.9-dev27_Workshop
+          name: Aragorn_v0.39.9-dev28_Workshop
           path: Aragorn_ArmyOfTheDead_Entwicklungsprojekt_v0_1/dist/Workshop/
           if-no-files-found: error
 

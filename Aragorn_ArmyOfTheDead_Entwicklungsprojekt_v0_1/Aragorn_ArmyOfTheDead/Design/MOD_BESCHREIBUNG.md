@@ -1,5 +1,5 @@
 # Aragorn – Army of the Dead | Aktueller Modstand
-**v0.39.9-dev27 · RimWorld 1.6 / 1.7 · Deutsch / Englisch**
+**v0.39.9-dev28 · RimWorld 1.6 / 1.7 · Deutsch / Englisch**
 
 Diese neutrale Übersicht beschreibt den implementierten Stand, nicht eine Garantie der Spielbarkeit. Die aktuellen Quellen und Definitionen haben bei Abweichungen Vorrang. Spieltests auf Mac M3 stehen aus.
 
@@ -38,3 +38,5 @@ Seit dev22 beide Spielversionen in About.xml, separate DLLs per LoadFolders.xml.
 Dev25: Der König der Toten führt keine Waffe. Die zehn Divine-Order-Wachen verteidigen individuelle Posten um die goldene Schmiede.
 
 Dev26: Divine-Order-Wachen verteidigen die Goldschmiede von außen. Verbliebene natürliche Dächer und Nebelfelder im offenen Bereich werden nach der Generierung korrigiert.
+
+Dev28: Missionskarten erhalten zusätzliche originalgetreue Profaned-Laternen; neu erzeugte Kohlebecken starten voll befüllt und verbrauchen anschließend regulär Brennstoff.

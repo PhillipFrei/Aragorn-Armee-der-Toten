@@ -468,6 +468,8 @@ namespace AragornArmy
                     guards.Count + " Profaned bowmen/skeletons spawned.");
                 encounterCreated = true;
                 EnsureBridgeSite();
+                if (moatRequiresPreparation)
+                    AragornQuestLighting.Rescue(map, prisoner.Position, AragornRescueMoatFortress.SouthBank(map));
                 AragornNotificationUI.Encounter(AragornText.T("AR_Notify_RescueEncounterTitle"),
                     AragornNotificationUI.Body(AragornText.F("AR_Rescue_Encounter", guards.Count),
                         AragornText.T("AR_Rescue_MoatBody")),

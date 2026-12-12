@@ -1,6 +1,6 @@
 # Aragorn – Armee der Toten | Design-Leitfaden
 
-**Geltung:** v0.39.9-dev27 (RimWorld 1.6), auf der dev14-Spielbasis mit den Designpaketen dev15–20. Verbindliche Gestaltungsreferenz; aktuelle Spielmechanik ergibt sich aus Code, Defs und Übersetzungen. Die Nachrichtenvorgaben des Nutzers vom 01.12.2026 ersetzen frühere Regeln zu eigenen Chronik-Fenstern.
+**Geltung:** v0.39.9-dev28 (RimWorld 1.6), auf der dev14-Spielbasis mit den Designpaketen dev15–20. Verbindliche Gestaltungsreferenz; aktuelle Spielmechanik ergibt sich aus Code, Defs und Übersetzungen. Die Nachrichtenvorgaben des Nutzers vom 01.12.2026 ersetzen frühere Regeln zu eigenen Chronik-Fenstern.
 
 ## 1. Leitidee
 
@@ -170,3 +170,6 @@ Die zehn Posten liegen mindestens drei Felder außerhalb der 25 × 21 Außenmaue
 
 ## Dev27 – Brückenversorgung
 Automatisch beim Erzeugen der Baustelle (und einmalig auf aktiven Altkarten) angelegtes natives Holzlager: ausschließlich Holz, höchste Priorität, mindestens neun zusammenhängende begehbare erreichbare freie Uferfelder innerhalb fünf Feldern zur Baustelle, mehr bei kleinen Holzstapeln soweit Platz vorhanden. Keine Überschneidung mit bestehenden Zonen, keine Blockade der Brückenachse; geeignete vorhandene Lager werden unverändert akzeptiert. Normale Transportarbeit, kein Holzspawning oder Teleportieren. Spieleränderungen nach erfolgreicher Anlage werden nicht überschrieben; bei fehlendem Platz wird die Anlage später erneut versucht. Holzbedarf unverändert 500, Arbeitsbedarf 20.000 statt 10.000, acht Spielstunden bei 100 % Baugeschwindigkeit. Alte bezahlte Baustellen behalten Bezahlstatus und prozentualen Fortschritt, fertige Brücken bleiben fertig.
+
+## Dev28 – Missionsbeleuchtung
+Neun individuelle Beleuchtungspläne in AragornQuestLighting.cs, Zielobergrenzen 40/20/32/30/30/26/32/34/20 Laternen in Kampagnenreihenfolge. Wandnahe Räume, Ecken, Vorhöfe, Torflanken. Originale Profaned-Laterne (1.6-Referenz Buildings_Profaned.xml: Radius 4, kein Brennstoff); keine Änderung der Defs. Mindestens 3,5 Felder Abstand; belegte Felder, Zonen, Wasser, Türen, enge Durchgänge, Särge und reservierte Arbeits-/Wachposten ausschließen. Bei Konflikten Laterne auslassen statt Architektur ändern. Neue originale Profaned-Braziers unmittelbar nach Spawn mit CompRefuelable.Refuel bis zur tatsächlich geladenen Kapazität befüllen (1.6-Referenz: 30, Startwert 0). Kein periodisches Nachfüllen oder Eingriff in Spielerbauten. Nur neue Kartengenerierung, keine nachträgliche Überbauung aktiver Karten. 1.7-Fremdmod-Def und tatsächliche Lichtwirkung noch im Spiel prüfen.

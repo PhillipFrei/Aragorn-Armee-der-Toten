@@ -7,7 +7,7 @@ import hashlib
 root = Path(__file__).resolve().parents[1]
 mod = root / "Aragorn_ArmyOfTheDead"
 version = (mod / "Design/VERSION.txt").read_text(encoding="utf-8").strip()
-assert version == "v0.39.9-dev27"
+assert version == "v0.39.9-dev28"
 meta = ET.parse(mod / "About/About.xml").getroot()
 assert meta.findtext("name") == "ARAGORN – ARMY OF THE DEAD"
 assert meta.findtext("packageId") == "aragorn.armyofthedead"

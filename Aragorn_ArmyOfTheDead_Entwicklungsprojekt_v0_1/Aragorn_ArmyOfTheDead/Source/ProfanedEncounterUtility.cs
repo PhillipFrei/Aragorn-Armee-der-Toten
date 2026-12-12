@@ -338,8 +338,9 @@ namespace AragornArmy
                 cell.GetThingList(map).Any(t => t is Building)) return;
             try
             {
-                GenSpawn.Spawn(ThingMaker.MakeThing(def,
-                    def.MadeFromStuff ? stuff : null), cell, map, WipeMode.Vanish);
+                Thing decoration = ThingMaker.MakeThing(def, def.MadeFromStuff ? stuff : null);
+                GenSpawn.Spawn(decoration, cell, map, WipeMode.Vanish);
+                AragornQuestLighting.InitializeNewLight(decoration);
             }
             catch (Exception e)
             {
