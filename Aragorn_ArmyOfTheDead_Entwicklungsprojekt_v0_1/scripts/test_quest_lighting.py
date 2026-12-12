@@ -38,7 +38,7 @@ namespace Verse {
   public float DistanceTo(IntVec3 c)=>(float)Math.Sqrt((x-c.x)*(x-c.x)+(z-c.z)*(z-c.z));
   public bool Standable(Map m)=>!m.blocked.Contains(this)&&!GetThingList(m).Any(t=>t is Building);
   public TerrainDef GetTerrain(Map m)=>new(){IsWater=m.water.Contains(this)};
-  public List<Thing> GetThingList(Map m)=>m.things.Where(t=>t.Position.Equals(this)).ToList();
+  public List<Thing> GetThingList(Map m){var cell=this;return m.things.Where(t=>t.Position.Equals(cell)).ToList();}
   public Building GetDoor(Map m)=>m.doors.Contains(this)?new Building():null;
  }
  public struct IntVec2 {public int x,z;public IntVec2(int a,int b){x=a;z=b;}}
