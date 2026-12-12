@@ -47,7 +47,7 @@ namespace AragornArmy
             var scope = current;
             return scope != null && ReferenceEquals(scope.Pawn, pawn) &&
                 !scope.DrawRequested && !GhostDefinitions.IsKing(pawn) &&
-                pawn.Spawned && !pawn.Dead && !pawn.IsHiddenFromPlayer() &&
+                pawn.Spawned && !pawn.Dead && !pawn.Position.Fogged(pawn.Map) &&
                 scope.Weapon != null && ReferenceEquals(scope.Weapon, pawn.equipment?.Primary) &&
                 pawn.CurJob?.def?.neverShowWeapon != true;
         }

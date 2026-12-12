@@ -38,10 +38,12 @@ namespace Verse {
  public class Stances {public object curStance;}
  public struct Cell {public Vector3 Pos;public Vector3 ToVector3Shifted()=>Pos;}
  public struct Target {public bool IsValid;public bool HasThing;public Thing Thing;public Cell Cell;}
+ public class Map {public bool Hidden;}
+ public struct IntVec3 {public bool Fogged(Map map)=>map?.Hidden==true;}
  public class Pawn:Thing {
+  public IntVec3 Position; public Map Map=>new Map{Hidden=Hidden};
   public string Kind;public bool Spawned=true,Dead,Hidden;public Rot4 Rotation;
   public Equipment equipment=new Equipment();public Job CurJob=new Job();public Stances stances=new Stances();
-  public bool IsHiddenFromPlayer()=>Hidden;
  }
  public class PawnRenderer {
   private Pawn pawn;public PawnRenderer(Pawn p){pawn=p;}

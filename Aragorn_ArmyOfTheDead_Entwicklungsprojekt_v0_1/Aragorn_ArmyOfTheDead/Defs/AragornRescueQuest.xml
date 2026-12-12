@@ -17,8 +17,9 @@
     <label>Aragorns Gefängnis</label>
     <description>Ein verborgenes Lager, in dem Aragorn von den Profaned gefangen gehalten wird.</description>
     <workerClass>AragornArmy.SitePartWorker_AragornRescue</workerClass>
-    <siteTexture>World/WorldObjects/ProfanedFactionIcon</siteTexture>
-    <expandingIconTexture>World/WorldObjects/ProfanedFactionIcon</expandingIconTexture>
+    <siteTexture>Aragorn/WorldSites/RescuePrison</siteTexture>
+    <expandingIconTexture>Aragorn/WorldSites/RescuePrison</expandingIconTexture>
+    <applyFactionColorToSiteTexture>false</applyFactionColorToSiteTexture>
     <requiresFaction>false</requiresFaction>
     <showFactionInInspectString>false</showFactionInInspectString>
     <increasesPopulation>true</increasesPopulation>
@@ -40,8 +41,100 @@
     <label>Geisterkrypta</label>
     <description>Eine wechselnde Klassenprüfung: Profaned-Bergkrypta, Schützentürme, Ritual, Duelltempel, Festung oder Königsthron.</description>
     <workerClass>AragornArmy.SitePartWorker_AragornTrial</workerClass>
-    <siteTexture>World/WorldObjects/ProfanedFactionIcon</siteTexture>
-    <expandingIconTexture>World/WorldObjects/ProfanedFactionIcon</expandingIconTexture>
+    <siteTexture>Aragorn/WorldSites/SwordGraves</siteTexture>
+    <expandingIconTexture>Aragorn/WorldSites/SwordGraves</expandingIconTexture>
+    <applyFactionColorToSiteTexture>false</applyFactionColorToSiteTexture>
+    <requiresFaction>false</requiresFaction>
+    <showFactionInInspectString>false</showFactionInInspectString>
+    <increasesPopulation>true</increasesPopulation>
+    <wantsThreatPoints>true</wantsThreatPoints>
+    <forceExitAndRemoveMapCountdownDurationDays>4</forceExitAndRemoveMapCountdownDurationDays>
+  </SitePartDef>
+
+  <!-- Per-class marker definitions share the original worker and encounter settings. -->
+  <SitePartDef>
+    <defName>AR_GhostTrialSwordCamp</defName>
+    <label>Die drei Gräber des Eides</label>
+    <description>Eine wechselnde Klassenprüfung: Profaned-Bergkrypta, Schützentürme, Ritual, Duelltempel, Festung oder Königsthron.</description>
+    <workerClass>AragornArmy.SitePartWorker_AragornTrial</workerClass>
+    <siteTexture>Aragorn/WorldSites/SwordGraves</siteTexture>
+    <expandingIconTexture>Aragorn/WorldSites/SwordGraves</expandingIconTexture>
+    <applyFactionColorToSiteTexture>false</applyFactionColorToSiteTexture>
+    <requiresFaction>false</requiresFaction>
+    <showFactionInInspectString>false</showFactionInInspectString>
+    <increasesPopulation>true</increasesPopulation>
+    <wantsThreatPoints>true</wantsThreatPoints>
+    <forceExitAndRemoveMapCountdownDurationDays>4</forceExitAndRemoveMapCountdownDurationDays>
+  </SitePartDef>
+
+  <SitePartDef>
+    <defName>AR_GhostTrialArcherCamp</defName>
+    <label>Die Zinnen der Schatten</label>
+    <description>Eine wechselnde Klassenprüfung: Profaned-Bergkrypta, Schützentürme, Ritual, Duelltempel, Festung oder Königsthron.</description>
+    <workerClass>AragornArmy.SitePartWorker_AragornTrial</workerClass>
+    <siteTexture>Aragorn/WorldSites/ArcherBow</siteTexture>
+    <expandingIconTexture>Aragorn/WorldSites/ArcherBow</expandingIconTexture>
+    <applyFactionColorToSiteTexture>false</applyFactionColorToSiteTexture>
+    <requiresFaction>false</requiresFaction>
+    <showFactionInInspectString>false</showFactionInInspectString>
+    <increasesPopulation>true</increasesPopulation>
+    <wantsThreatPoints>true</wantsThreatPoints>
+    <forceExitAndRemoveMapCountdownDurationDays>4</forceExitAndRemoveMapCountdownDurationDays>
+  </SitePartDef>
+
+  <SitePartDef>
+    <defName>AR_GhostTrialBombardierCamp</defName>
+    <label>Die Feuer des Fluchs</label>
+    <description>Eine wechselnde Klassenprüfung: Profaned-Bergkrypta, Schützentürme, Ritual, Duelltempel, Festung oder Königsthron.</description>
+    <workerClass>AragornArmy.SitePartWorker_AragornTrial</workerClass>
+    <siteTexture>Aragorn/WorldSites/BombardierFlame</siteTexture>
+    <expandingIconTexture>Aragorn/WorldSites/BombardierFlame</expandingIconTexture>
+    <applyFactionColorToSiteTexture>false</applyFactionColorToSiteTexture>
+    <requiresFaction>false</requiresFaction>
+    <showFactionInInspectString>false</showFactionInInspectString>
+    <increasesPopulation>true</increasesPopulation>
+    <wantsThreatPoints>true</wantsThreatPoints>
+    <forceExitAndRemoveMapCountdownDurationDays>4</forceExitAndRemoveMapCountdownDurationDays>
+  </SitePartDef>
+
+  <SitePartDef>
+    <defName>AR_GhostTrialAxeCamp</defName>
+    <label>Die Äxte des gebrochenen Schwurs</label>
+    <description>Eine wechselnde Klassenprüfung: Profaned-Bergkrypta, Schützentürme, Ritual, Duelltempel, Festung oder Königsthron.</description>
+    <workerClass>AragornArmy.SitePartWorker_AragornTrial</workerClass>
+    <siteTexture>Aragorn/WorldSites/AxeOath</siteTexture>
+    <expandingIconTexture>Aragorn/WorldSites/AxeOath</expandingIconTexture>
+    <applyFactionColorToSiteTexture>false</applyFactionColorToSiteTexture>
+    <requiresFaction>false</requiresFaction>
+    <showFactionInInspectString>false</showFactionInInspectString>
+    <increasesPopulation>true</increasesPopulation>
+    <wantsThreatPoints>true</wantsThreatPoints>
+    <forceExitAndRemoveMapCountdownDurationDays>4</forceExitAndRemoveMapCountdownDurationDays>
+  </SitePartDef>
+
+  <SitePartDef>
+    <defName>AR_GhostTrialCaptainCamp</defName>
+    <label>Die Banner der Verlorenen</label>
+    <description>Eine wechselnde Klassenprüfung: Profaned-Bergkrypta, Schützentürme, Ritual, Duelltempel, Festung oder Königsthron.</description>
+    <workerClass>AragornArmy.SitePartWorker_AragornTrial</workerClass>
+    <siteTexture>Aragorn/WorldSites/CaptainBanner</siteTexture>
+    <expandingIconTexture>Aragorn/WorldSites/CaptainBanner</expandingIconTexture>
+    <applyFactionColorToSiteTexture>false</applyFactionColorToSiteTexture>
+    <requiresFaction>false</requiresFaction>
+    <showFactionInInspectString>false</showFactionInInspectString>
+    <increasesPopulation>true</increasesPopulation>
+    <wantsThreatPoints>true</wantsThreatPoints>
+    <forceExitAndRemoveMapCountdownDurationDays>4</forceExitAndRemoveMapCountdownDurationDays>
+  </SitePartDef>
+
+  <SitePartDef>
+    <defName>AR_GhostTrialKingCamp</defName>
+    <label>Der letzte Eid</label>
+    <description>Eine wechselnde Klassenprüfung: Profaned-Bergkrypta, Schützentürme, Ritual, Duelltempel, Festung oder Königsthron.</description>
+    <workerClass>AragornArmy.SitePartWorker_AragornTrial</workerClass>
+    <siteTexture>Aragorn/WorldSites/KingCrown</siteTexture>
+    <expandingIconTexture>Aragorn/WorldSites/KingCrown</expandingIconTexture>
+    <applyFactionColorToSiteTexture>false</applyFactionColorToSiteTexture>
     <requiresFaction>false</requiresFaction>
     <showFactionInInspectString>false</showFactionInInspectString>
     <increasesPopulation>true</increasesPopulation>
@@ -63,8 +156,9 @@
     <label>goldene Schmiede der Divine Order</label>
     <description>Ein goldener Schmiedetempel, in dem die zerbrochene Klinge neu geschmiedet werden kann.</description>
     <workerClass>AragornArmy.SitePartWorker_AndurilForge</workerClass>
-    <siteTexture>World/WorldObjects/DivineOrderIcon</siteTexture>
-    <expandingIconTexture>World/WorldObjects/DivineOrderIcon</expandingIconTexture>
+    <siteTexture>Aragorn/WorldSites/AndurilForge</siteTexture>
+    <expandingIconTexture>Aragorn/WorldSites/AndurilForge</expandingIconTexture>
+    <applyFactionColorToSiteTexture>false</applyFactionColorToSiteTexture>
     <requiresFaction>false</requiresFaction>
     <showFactionInInspectString>false</showFactionInInspectString>
     <increasesPopulation>true</increasesPopulation>
@@ -98,6 +192,9 @@
     <label>Mechanoidenfestung</label>
     <description>Ein altes Mechanoidengarnisonlager, das den Bann des Koenigs bewacht.</description>
     <workerClass>AragornArmy.SitePartWorker_AragornMechSilence</workerClass>
+    <siteTexture>Aragorn/WorldSites/MechSilence</siteTexture>
+    <expandingIconTexture>Aragorn/WorldSites/MechSilence</expandingIconTexture>
+    <applyFactionColorToSiteTexture>false</applyFactionColorToSiteTexture>
     <requiresFaction>false</requiresFaction>
     <showFactionInInspectString>false</showFactionInInspectString>
     <increasesPopulation>true</increasesPopulation>

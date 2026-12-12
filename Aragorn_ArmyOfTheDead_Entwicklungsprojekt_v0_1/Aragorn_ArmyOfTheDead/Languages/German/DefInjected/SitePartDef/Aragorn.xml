@@ -8,4 +8,16 @@
   <AR_AndurilForgeSite.description>Ein goldener Schmiedetempel, in dem die zerbrochene Klinge neu geschmiedet werden kann.</AR_AndurilForgeSite.description>
   <AR_MechSilenceFortress.label>Mechanoidenfestung</AR_MechSilenceFortress.label>
   <AR_MechSilenceFortress.description>Eine alte Mechanoidengarnison, die den Bann des Königs bewacht.</AR_MechSilenceFortress.description>
+  <AR_GhostTrialSwordCamp.label>Die drei Gräber des Eides</AR_GhostTrialSwordCamp.label>
+  <AR_GhostTrialSwordCamp.description>Eine von Profaned-Wachen besetzte Krypta mit einem verfluchten Geisterkrieger.</AR_GhostTrialSwordCamp.description>
+  <AR_GhostTrialArcherCamp.label>Die Zinnen der Schatten</AR_GhostTrialArcherCamp.label>
+  <AR_GhostTrialArcherCamp.description>Eine von Profaned-Wachen besetzte Krypta mit einem verfluchten Geisterkrieger.</AR_GhostTrialArcherCamp.description>
+  <AR_GhostTrialBombardierCamp.label>Die Feuer des Fluchs</AR_GhostTrialBombardierCamp.label>
+  <AR_GhostTrialBombardierCamp.description>Eine von Profaned-Wachen besetzte Krypta mit einem verfluchten Geisterkrieger.</AR_GhostTrialBombardierCamp.description>
+  <AR_GhostTrialAxeCamp.label>Die Äxte des gebrochenen Schwurs</AR_GhostTrialAxeCamp.label>
+  <AR_GhostTrialAxeCamp.description>Eine von Profaned-Wachen besetzte Krypta mit einem verfluchten Geisterkrieger.</AR_GhostTrialAxeCamp.description>
+  <AR_GhostTrialCaptainCamp.label>Die Banner der Verlorenen</AR_GhostTrialCaptainCamp.label>
+  <AR_GhostTrialCaptainCamp.description>Eine von Profaned-Wachen besetzte Krypta mit einem verfluchten Geisterkrieger.</AR_GhostTrialCaptainCamp.description>
+  <AR_GhostTrialKingCamp.label>Der letzte Eid</AR_GhostTrialKingCamp.label>
+  <AR_GhostTrialKingCamp.description>Eine von Profaned-Wachen besetzte Krypta mit einem verfluchten Geisterkrieger.</AR_GhostTrialKingCamp.description>
 </LanguageData>

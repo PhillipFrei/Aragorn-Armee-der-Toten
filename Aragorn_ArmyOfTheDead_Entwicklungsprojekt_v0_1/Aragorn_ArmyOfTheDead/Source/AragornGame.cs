@@ -66,6 +66,16 @@ namespace AragornArmy
             }
         }
 
+        public override void LoadedGame()
+        {
+            base.LoadedGame();
+            // The tracked trial index belongs to the active quest, not the
+            // possibly advanced global unlock count. Preserve the same site,
+            // SitePart, parameters, map and all quest references.
+            if (trialSite != null && trialIndex >= 0 && trialIndex < 13)
+                QuestWorldIcons.MigrateLegacyTrial(trialSite, ClassNumber(trialIndex));
+        }
+
         private static int Ticks => Find.TickManager.TicksGame;
         private static bool IsPlayerGhost(Pawn pawn) =>
             pawn != null && !pawn.Destroyed && pawn.Faction == Faction.OfPlayer
@@ -515,12 +525,13 @@ namespace AragornArmy
                 Reject(AragornText.T("AR_Error_ProfanedMissing"));
                 return;
             }
-            SitePartDef part = DefDatabase<SitePartDef>.GetNamedSilentFail("AR_GhostTrialCamp");
+            int groupIndex = ClassNumber(Unlocked);
+            SitePartDef part = QuestWorldIcons.TrialPart(groupIndex);
             QuestScriptDef root = DefDatabase<QuestScriptDef>.GetNamedSilentFail("AR_GhostTrialQuest");
             if (part == null || root == null)
             {
                 Reject(AragornText.T("AR_Error_TrialDefsMissing"));
-                Log.Error("[Aragorn] Missing AR_GhostTrialCamp or AR_GhostTrialQuest.");
+                Log.Error("[Aragorn] Missing class trial site or AR_GhostTrialQuest.");
                 return;
             }
             if (!TileFinder.TryFindNewSiteTile(out PlanetTile tile, minDist: 5, maxDist: 20)
@@ -534,7 +545,6 @@ namespace AragornArmy
                 Site site = SiteMaker.MakeSite(part, tile, hostile,
                     ifHostileThenMustRemainHostile: false,
                     threatPoints: AragornThreat.Points(1.25f));
-                int groupIndex = ClassNumber(Unlocked);
                 int firstGhost = ClassStart(Unlocked);
                 site.customLabel = AragornText.F("AR_Class_Site", groupIndex + 1, GhostDefinitions.Names[firstGhost]);
                 Find.WorldObjects.Add(site);

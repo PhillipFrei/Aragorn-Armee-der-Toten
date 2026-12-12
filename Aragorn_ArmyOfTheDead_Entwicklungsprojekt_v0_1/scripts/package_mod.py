@@ -2,6 +2,7 @@
 """Package the playable RimWorld mod with the exact original top-level folder."""
 from pathlib import Path
 import sys
+import subprocess
 import hashlib
 import zipfile
 import xml.etree.ElementTree as ET
@@ -9,6 +10,7 @@ from PIL import Image
 
 root = Path(__file__).resolve().parents[1]
 mod = root / "Aragorn_ArmyOfTheDead"
+subprocess.run([sys.executable, str(root / "scripts" / "generate_world_icons.py")], check=True)
 name = "Aragorn_Armee_der_Toten_v0.39.9-dev28_Komplettmod.zip"
 out = root / "dist" / name
 meta = ET.parse(mod / "About" / "About.xml").getroot()
@@ -40,6 +42,7 @@ required += [f"Textures/Aragorn/Gizmos/{icon}.png" for icon in
               "KingsLightning","RecallGhosts","SummonGhosts","SwordWhirl","EmpStorm","QuestBook","Notifications")]
 required += ["Textures/Aragorn/Buildings/BridgeWorksite.png", "About/ModIcon.png", "About/Preview.png", "Textures/Aragorn/Weapons/Anduril_Reforged.png",
              "Textures/Things/Weapons/AR_KingSpectralStaff.png"]
+required += [f"Textures/Aragorn/WorldSites/{icon}.png" for icon in ["RescuePrison","AndurilForge","SwordGraves","ArcherBow","BombardierFlame","AxeOath","CaptainBanner","KingCrown","MechSilence"]]
 for rel in required:
     if not (mod / rel).is_file():
         sys.exit("ERROR: missing " + rel)

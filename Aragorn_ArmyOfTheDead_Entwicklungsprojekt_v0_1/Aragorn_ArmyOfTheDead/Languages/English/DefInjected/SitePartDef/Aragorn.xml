@@ -8,4 +8,16 @@
   <AR_AndurilForgeSite.description>A golden forge temple where the broken blade can be reforged.</AR_AndurilForgeSite.description>
   <AR_MechSilenceFortress.label>Mechanoid Fortress</AR_MechSilenceFortress.label>
   <AR_MechSilenceFortress.description>An ancient mechanoid garrison guarding the king's forbidden power.</AR_MechSilenceFortress.description>
+  <AR_GhostTrialSwordCamp.label>The Three Graves of the Oath</AR_GhostTrialSwordCamp.label>
+  <AR_GhostTrialSwordCamp.description>A crypt occupied by Profaned guards and a cursed spirit warrior.</AR_GhostTrialSwordCamp.description>
+  <AR_GhostTrialArcherCamp.label>The Shadowed Battlements</AR_GhostTrialArcherCamp.label>
+  <AR_GhostTrialArcherCamp.description>A crypt occupied by Profaned guards and a cursed spirit warrior.</AR_GhostTrialArcherCamp.description>
+  <AR_GhostTrialBombardierCamp.label>The Fires of the Curse</AR_GhostTrialBombardierCamp.label>
+  <AR_GhostTrialBombardierCamp.description>A crypt occupied by Profaned guards and a cursed spirit warrior.</AR_GhostTrialBombardierCamp.description>
+  <AR_GhostTrialAxeCamp.label>The Axes of the Forsworn</AR_GhostTrialAxeCamp.label>
+  <AR_GhostTrialAxeCamp.description>A crypt occupied by Profaned guards and a cursed spirit warrior.</AR_GhostTrialAxeCamp.description>
+  <AR_GhostTrialCaptainCamp.label>The Banners of the Lost</AR_GhostTrialCaptainCamp.label>
+  <AR_GhostTrialCaptainCamp.description>A crypt occupied by Profaned guards and a cursed spirit warrior.</AR_GhostTrialCaptainCamp.description>
+  <AR_GhostTrialKingCamp.label>The Final Oath</AR_GhostTrialKingCamp.label>
+  <AR_GhostTrialKingCamp.description>A crypt occupied by Profaned guards and a cursed spirit warrior.</AR_GhostTrialKingCamp.description>
 </LanguageData>
