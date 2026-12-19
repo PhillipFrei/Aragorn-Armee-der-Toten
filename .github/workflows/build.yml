@@ -1,7 +1,7 @@
 name: Build Aragorn Army of the Dead
 on:
   push:
-    branches: [main, codex/dev23, codex/dev24, codex/dev25, codex/dev26, codex/dev27, codex/dev28, codex/dev29, codex/dev30]
+    branches: [main, codex/dev23, codex/dev24, codex/dev25, codex/dev26, codex/dev27, codex/dev28, codex/dev29, codex/dev30, codex/dev31]
     paths:
       - 'Aragorn_ArmyOfTheDead_Entwicklungsprojekt_v0_1/**'
       - '.github/workflows/build.yml'
@@ -27,6 +27,8 @@ jobs:
         run: python "Aragorn_ArmyOfTheDead_Entwicklungsprojekt_v0_1/scripts/validate_chronicle_ui.py"
       - name: Validate current documentation and Workshop identity
         run: python "Aragorn_ArmyOfTheDead_Entwicklungsprojekt_v0_1/scripts/validate_release_docs.py"
+      - name: Validate quest-only weapons and removed staff
+        run: python "Aragorn_ArmyOfTheDead_Entwicklungsprojekt_v0_1/scripts/validate_quest_weapons.py"
       - name: Validate approved sword crypt map
         run: python "Aragorn_ArmyOfTheDead_Entwicklungsprojekt_v0_1/scripts/validate_sword_crypt.py"
       - name: Validate bombardier ritual crypt layout and stages
@@ -89,8 +91,8 @@ jobs:
 
         uses: actions/upload-artifact@v4
         with:
-          name: Aragorn_Armee_der_Toten_v0.39.9-dev30_Komplettmod
-          path: Aragorn_ArmyOfTheDead_Entwicklungsprojekt_v0_1/dist/Aragorn_Armee_der_Toten_v0.39.9-dev30_Komplettmod.zip
+          name: Aragorn_Armee_der_Toten_v0.39.9-dev31_Komplettmod
+          path: Aragorn_ArmyOfTheDead_Entwicklungsprojekt_v0_1/dist/Aragorn_Armee_der_Toten_v0.39.9-dev31_Komplettmod.zip
           if-no-files-found: error
 
       - name: Render separate Workshop information graphics
@@ -101,7 +103,7 @@ jobs:
 
         uses: actions/upload-artifact@v4
         with:
-          name: Aragorn_v0.39.9-dev30_Workshop
+          name: Aragorn_v0.39.9-dev31_Workshop
           path: Aragorn_ArmyOfTheDead_Entwicklungsprojekt_v0_1/dist/Workshop/
           if-no-files-found: error
 

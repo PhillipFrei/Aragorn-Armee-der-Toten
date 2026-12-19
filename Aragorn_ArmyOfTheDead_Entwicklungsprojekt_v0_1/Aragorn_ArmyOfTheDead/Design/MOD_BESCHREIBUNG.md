@@ -1,5 +1,5 @@
 # Aragorn – Army of the Dead | Aktueller Modstand
-**v0.39.9-dev30 · RimWorld 1.6 / 1.7 · Deutsch / Englisch**
+**v0.39.9-dev31 · RimWorld 1.6 / 1.7 · Deutsch / Englisch**
 
 Diese neutrale Übersicht beschreibt den implementierten Stand, nicht eine Garantie der Spielbarkeit. Die aktuellen Quellen und Definitionen haben bei Abweichungen Vorrang. Spieltests auf Mac M3 stehen aus.
 
@@ -46,3 +46,6 @@ Dev29 (AP 1–6): Klassenrüstung über native Hediff-Stufen (unabhängiger Scha
 
 
 Dev30: Questgefahr 50–300 %, Standard 100 %, Schritt 25 %. Gespeicherte Werte über 300 % werden begrenzt. Native Bedrohungspunkte nur für Aragorn mit Erzähler-Wohlstand bis 1 Mio. und Erzähler-Gefahrenstufe bis 220 % berechnen; Budget = native Punkte × Questgefahr × Missionsfaktor. Gegnerobergrenze: 50 bei 50 %, 100 bei 100 %, 150 bei 200 %, 200 bis 300 bei 300 %; Bonus ab 200 % abhängig vom Wohlstand und Erzähler (100–220 %). Bestehende kampffähige Gegner derselben Fraktion zählen mit. Maschinenfestung behält Faktor 4, Mindestziel 24 × Regler und bei 50 % maximal 12 neue Verteidiger; Budget und Cap bei Site-Erstellung gespeichert. Bestehende Kämpfe werden nicht zurückgesetzt. Normale Überfälle unverändert; Laufzeitprüfung offen.
+
+
+Dev31: Andúril bleibt eine exklusive Questwaffe. Der alte Königsstab ist vollständig entfernt.

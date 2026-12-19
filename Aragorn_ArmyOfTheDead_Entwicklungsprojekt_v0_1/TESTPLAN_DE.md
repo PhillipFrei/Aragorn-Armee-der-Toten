@@ -1,4 +1,4 @@
-# Aktueller Testplan – v0.39.9-dev30
+# Aktueller Testplan – v0.39.9-dev31
 
 Der vollständige verbindliche [Abnahmeplan für alle fünf Designpakete](Aragorn_ArmyOfTheDead/Design/ABNAHME_DE.md) wird mit der installierbaren Mod ausgeliefert. Der alte v0.1-Testplan ist historisch und bleibt in der Git-History erhalten.
 
@@ -16,3 +16,7 @@ Dev29: AP 1–6 gemäß Abnahmeplan prüfen (Rüstung, Schaden, Genauigkeit, Waf
 
 
 Dev30: QuestThreatPolicy-Harness und native Input-Limiter, dynamische Cap-Grenzen, Altspielstände und beide Spielversionen prüfen.
+
+
+## Dev31
+- [ ] Native Händler/Waffen- und Beutegenerierung, andere Questbelohnungen und Relikte: kein Andúril oder Königsstab. Schmiede und Wiederherstellung nach Questabschluss unverändert. Altspielstände mit Stab nur als Sicherungskopie testen.

@@ -1,5 +1,5 @@
 # Abschlussprüfung der fünf Designpakete
-**Prüfziel v0.39.9-dev30 · RimWorld 1.6 / 1.7 · Mac M3**
+**Prüfziel v0.39.9-dev31 · RimWorld 1.6 / 1.7 · Mac M3**
 
 ## Technischer Nachweis und Grenze
 Die bisherige dev19-Komplettmod wurde aus dem gelieferten ZIP geprüft: 118 Dateien, CRC ohne Fehler, 24 XML, 55 PNG, 27 C#-Dateien, 450 Keyed-Einträge je Sprache, eine kompilierte Mod-DLL. GitHub-Basis: f2656279844898da5e02f8e8beee81c217431f1d, Build 46712868359. Die neue dev20-Version erhält erneut sämtliche vorhandenen Validatoren, den Klassen-/Migrations-Harness, eine Dokumentationsprüfung, Kompilierung und Paketprüfung. Den tatsächlichen Laufstatus im zugehörigen GitHub Actions Run nachsehen. Keine dieser Prüfungen ist ein RimWorld-Spieltest.
@@ -97,3 +97,9 @@ Originaltexturen 1.7 liegen lokal in RimWorld.app/Contents/MacOS/Assets.zip als 
 ## Dev30 – Questgefahr
 - [ ] 50–300 %, Altwert 500 % auf 300 %, Standard 100 %; native Punkte bei 220/300/500 % und 1/40 Mio. vergleichen. Andere Überfälle unverändert.
 - [ ] Kleine Kolonien, Wellen, Fraktionscap, alte/unbesuchte Festung, Save/Load, 12 Mechs bei 50 % und bis 300 Gegner nur unter Maximalbedingungen; Performance auf Mac M3 separat prüfen.
+
+
+## Dev31 – Questexklusive Waffe
+- [ ] Neue Händler (Karawane, Siedlung, Orbit), zufällige Beute und fremde Questbelohnungen ohne Andúril und Königsstab prüfen.
+- [ ] Zufällige Pawn-Ausrüstung, Reliktauswahl, Schmiedeerfolg und Wiederherstellung von Andúril nach Questabschluss prüfen.
+- [ ] Altspielstand ohne Königsstab laden; Altspielstand mit ihm nur als Kopie testen (Def ist bewusst entfernt).

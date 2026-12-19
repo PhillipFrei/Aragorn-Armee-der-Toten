@@ -1,6 +1,6 @@
 # Aragorn – Armee der Toten | Design-Leitfaden
 
-**Geltung:** v0.39.9-dev30 (RimWorld 1.6 / 1.7), auf der dev14-Spielbasis mit den Designpaketen dev15–20. Verbindliche Gestaltungsreferenz; aktuelle Spielmechanik ergibt sich aus Code, Defs und Übersetzungen. Die Nachrichtenvorgaben des Nutzers vom 01.12.2026 ersetzen frühere Regeln zu eigenen Chronik-Fenstern.
+**Geltung:** v0.39.9-dev31 (RimWorld 1.6 / 1.7), auf der dev14-Spielbasis mit den Designpaketen dev15–20. Verbindliche Gestaltungsreferenz; aktuelle Spielmechanik ergibt sich aus Code, Defs und Übersetzungen. Die Nachrichtenvorgaben des Nutzers vom 01.12.2026 ersetzen frühere Regeln zu eigenen Chronik-Fenstern.
 
 ## 1. Leitidee
 
@@ -92,7 +92,7 @@ Für aktuelle Details sind C#, Defs, Übersetzungen und Validatoren maßgeblich.
 
 ## 6. Grafik und Assets
 
-Geister: leuchtendes Türkis, klare Silhouetten je Klasse, König mit Krone, Schützen mit Kapuze, unterschiedliche Rüstungen; Original-Spielgrafiken verwenden. 13 Geister × east/north/south = 39 Texturen unter `Textures/Aragorn/Spirits/`. Waffen bleiben separate RimWorld-Assets, keine in Sprites eingebrannten Waffen. Andúril: `Textures/Aragorn/Weapons/Anduril_Reforged.png`, akzeptierte v0.26-Gestaltung rekonstruiert in dev3. König seit dev25 unbewaffnet; alter Königsstab-Def und Textur bleiben nur für bestehende Spielstände erhalten. Gizmos unter `Textures/Aragorn/Gizmos/`; vorhandene Symbole wiederverwenden. `About/ModIcon.png` bleibt das kleine Menü-/Ladesymbol und wird nicht automatisch durch das Workshop-Titelbild ersetzt. Keine alten Grafiken ungeprüft über produktive Assets kopieren.
+Geister: leuchtendes Türkis, klare Silhouetten je Klasse, König mit Krone, Schützen mit Kapuze, unterschiedliche Rüstungen; Original-Spielgrafiken verwenden. 13 Geister × east/north/south = 39 Texturen unter `Textures/Aragorn/Spirits/`. Waffen bleiben separate RimWorld-Assets, keine in Sprites eingebrannten Waffen. Andúril: `Textures/Aragorn/Weapons/Anduril_Reforged.png`, akzeptierte v0.26-Gestaltung rekonstruiert in dev3. König seit dev25 unbewaffnet; der alte Königsstab einschließlich Def, Textur und Übersetzungen ist seit dev31 vollständig entfernt. Gizmos unter `Textures/Aragorn/Gizmos/`; vorhandene Symbole wiederverwenden. `About/ModIcon.png` bleibt das kleine Menü-/Ladesymbol und wird nicht automatisch durch das Workshop-Titelbild ersetzt. Keine alten Grafiken ungeprüft über produktive Assets kopieren.
 
 ## 7. Steam Workshop und Titelbild
 
@@ -182,3 +182,7 @@ Dev29 (AP 1–6): Klassenrüstung über native Hediff-Stufen (unabhängiger Scha
 
 ## Dev30 – Questgefahr
 Dev30: Questgefahr 50–300 %, Standard 100 %, Schritt 25 %. Gespeicherte Werte über 300 % werden begrenzt. Native Bedrohungspunkte nur für Aragorn mit Erzähler-Wohlstand bis 1 Mio. und Erzähler-Gefahrenstufe bis 220 % berechnen; Budget = native Punkte × Questgefahr × Missionsfaktor. Gegnerobergrenze: 50 bei 50 %, 100 bei 100 %, 150 bei 200 %, 200 bis 300 bei 300 %; Bonus ab 200 % abhängig vom Wohlstand und Erzähler (100–220 %). Bestehende kampffähige Gegner derselben Fraktion zählen mit. Maschinenfestung behält Faktor 4, Mindestziel 24 × Regler und bei 50 % maximal 12 neue Verteidiger; Budget und Cap bei Site-Erstellung gespeichert. Bestehende Kämpfe werden nicht zurückgesetzt. Normale Überfälle unverändert; Laufzeitprüfung offen.
+
+
+## Dev31 – Exklusive Questwaffe
+Andúril wird ausschließlich durch die Schmiedequest, die Wiederherstellung nach abgeschlossener Quest oder die ausdrückliche Dev-Abkürzung erzeugt. Handel, automatische Ausrüstung, allgemeine Beute/Belohnungen und Relikte werden über native Def-Felder ausgeschlossen; ThingSetMakerUtility.CanGenerate und ThingSetMaker.Generate sind zusätzlich nur für AR_Anduril abgesichert. Andere Mods, die direkt ThingMaker aufrufen, sind nicht durch allgemeine Generatorfilter kontrollierbar. Der Königsstab ist entfernt; bei Altspielständen mit dem Stab vor dem Update ein Backup anlegen und vorhandene Exemplare möglichst vorher entfernen.

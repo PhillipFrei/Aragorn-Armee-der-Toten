@@ -10,14 +10,21 @@
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>1.18</drawSize>
     </graphicData>
-    <thingCategories><li>WeaponsMelee</li></thingCategories>
+    <!-- Quest-only. No category/tag-based random stocks, rewards, or pawn loadouts. -->
+    <thingCategories Inherit="False" />
+    <tradeTags Inherit="False" />
+    <tradeability>None</tradeability>
+    <generateAllowChance>0</generateAllowChance>
+    <generateCommonality>0</generateCommonality>
+    <relicChance>0</relicChance>
+    <thingSetMakerTags Inherit="False"><li>NonStandardReward</li></thingSetMakerTags>
     <techLevel>Ultra</techLevel>
     <statBases>
       <MaxHitPoints>999999</MaxHitPoints>
       <MarketValue>5000</MarketValue>
       <Mass>4</Mass>
     </statBases>
-    <weaponTags><li>AR_Anduril</li></weaponTags>
+    <weaponTags Inherit="False" />
     <tools>
       <li>
         <label>Knauf</label>
